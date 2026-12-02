@@ -9,7 +9,7 @@
  * into the xtext grammar. The GenAI tools were mainly used to check the coherency of all the rules and helping it 
  * been as close as possible to the original specifications. I take responsibility for all the modifications i made 
  * due to the GenAI tools advices.
- * Tools: Claude Sonnet, Gemini, OpenAI 5.3 Codex
+ * Tools: Claude Sonnet
  * Queries/use period: 1/2/2026 - 1/5/2026
  * Reason: The grammar of a general purpose programming language is really complex, its hard for a single person to translate such big grammar in such short time
  * . The GenAI tools helped me spot mistakes, fix them quicker and reducing the time required to complete the project.
@@ -200,7 +200,7 @@ MemberDeclaration:
     );
 
 /*
- * MethodSignature.
+ * MethodSignature. (TODO: conflicts with Declaration??)
  * Spec §10:
  * 
  * <methodSignature> ::= <constructorSignature> <initializers>?
