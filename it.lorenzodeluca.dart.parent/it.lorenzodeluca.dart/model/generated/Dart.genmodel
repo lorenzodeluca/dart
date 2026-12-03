@@ -28,35 +28,35 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionDeclaration/signature"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionDeclaration/body"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//GetterSignature">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//GetterSignature/returnType"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//GetterSignature/name"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//SetterSignature">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SetterSignature/returnType"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SetterSignature/name"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SetterSignature/parameters"/>
-    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//FormalParameterPart">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FormalParameterPart/typeParameters"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FormalParameterPart/parameters"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//FunctionBody">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionBody/isAsync"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionBody/expression"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionBody/isStar"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionBody/isSync"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionBody/block"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//Block">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Block/statements"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//FormalParameterList">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FormalParameterList/optionalParameters"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FormalParameterList/normalParameters"/>
     </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//OptionalOrNamedFormalParameters"/>
+    <genClasses ecoreClass="Dart.ecore#//OptionalPositionalFormalParameters">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//OptionalPositionalFormalParameters/parameters"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//NamedFormalParameters">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NamedFormalParameters/parameters"/>
+    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//NormalFormalParameter">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NormalFormalParameter/metadata"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NormalFormalParameter/type"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NormalFormalParameter/name"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//FieldFormalParameter">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FieldFormalParameter/isLate"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FieldFormalParameter/isFinal"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FieldFormalParameter/isConst"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FieldFormalParameter/isVar"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FieldFormalParameter/signature"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FieldFormalParameter/isNullable"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//FunctionFormalParameter">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionFormalParameter/isCovariant"/>
@@ -70,12 +70,22 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SimpleFormalParameter/isConst"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SimpleFormalParameter/isVar"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//OptionalOrNamedFormalParameters"/>
-    <genClasses ecoreClass="Dart.ecore#//OptionalPositionalFormalParameters">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//OptionalPositionalFormalParameters/parameters"/>
+    <genClasses ecoreClass="Dart.ecore#//DeclaredIdentifier">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/isCovariant"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/isLate"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/isFinal"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//DeclaredIdentifier/type"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/isConst"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/isVar"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/name"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//NamedFormalParameters">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NamedFormalParameters/parameters"/>
+    <genClasses ecoreClass="Dart.ecore#//FieldFormalParameter">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FieldFormalParameter/isLate"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FieldFormalParameter/isFinal"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FieldFormalParameter/isConst"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FieldFormalParameter/isVar"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FieldFormalParameter/signature"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FieldFormalParameter/isNullable"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//DefaultFormalParameter">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//DefaultFormalParameter/parameter"/>
@@ -87,13 +97,6 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//DefaultNamedParameter/parameter"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//DefaultNamedParameter/defaultValue"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//FunctionBody">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionBody/isAsync"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionBody/expression"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionBody/isStar"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionBody/isSync"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionBody/block"/>
-    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//ClassDeclaration">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ClassDeclaration/isAbstract"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ClassDeclaration/name"/>
@@ -101,16 +104,6 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ClassDeclaration/superclass"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ClassDeclaration/interfaces"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ClassDeclaration/members"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//Superclass">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Superclass/type"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Superclass/mixins"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//Mixins">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Mixins/types"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//Interfaces">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Interfaces/types"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//MemberDeclaration">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//MemberDeclaration/metadata"/>
@@ -164,6 +157,15 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//StaticFinalDeclaration/name"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//StaticFinalDeclaration/expression"/>
     </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//GetterSignature">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//GetterSignature/returnType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//GetterSignature/name"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//SetterSignature">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SetterSignature/returnType"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SetterSignature/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SetterSignature/parameters"/>
+    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//ConstructorSignature">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ConstructorSignature/isConst"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConstructorSignature/name"/>
@@ -210,16 +212,26 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConstructorDesignation/typeArguments"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ConstructorDesignation/constructorId"/>
     </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//Superclass">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Superclass/type"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Superclass/mixins"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//Mixins">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Mixins/types"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//Interfaces">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Interfaces/types"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//MixinApplicationClass">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//MixinApplicationClass/type"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//MixinApplicationClass/mixins"/>
+    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//MixinDeclaration">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//MixinDeclaration/name"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//MixinDeclaration/typeParameters"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//MixinDeclaration/onTypes"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//MixinDeclaration/interfaces"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//MixinDeclaration/members"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//MixinApplicationClass">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//MixinApplicationClass/type"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//MixinApplicationClass/mixins"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//ExtensionDeclaration">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ExtensionDeclaration/name"/>
@@ -241,56 +253,28 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//EnumEntry/constructorId"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//EnumEntry/args"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//TypeParameters">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeParameters/parameters"/>
-    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//TypeParameter">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeParameter/metadata"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//TypeParameter/name"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeParameter/bound"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//TypeParameters">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeParameters/parameters"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//Metadata">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Metadata/constructor"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Metadata/arguments"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//Metadata/name"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//Arguments">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Arguments/argumentList"/>
+    <genClasses ecoreClass="Dart.ecore#//StringLiteral">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//StringLiteral/parts"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ArgumentList">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ArgumentList/named"/>
+    <genClasses ecoreClass="Dart.ecore#//SymbolLiteral">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SymbolLiteral/symbol"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SymbolLiteral/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SymbolLiteral/operator"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SymbolLiteral/isVoid"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//NamedArgument">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NamedArgument/name"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NamedArgument/value"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ThrowExpression">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ThrowExpression/expression"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//CascadeSection">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//CascadeSection/index"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//CascadeSection/name"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//CascadeSection/assignment"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//CascadeSection/selectors"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//CascadeSelectorPart"/>
-    <genClasses ecoreClass="Dart.ecore#//CascadeAssignment">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//CascadeAssignment/operator"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//CascadeAssignment/expression"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//FunctionExpression">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionExpression/signature"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionExpression/body"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionExpression/functionExpr"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//FunctionExpressionBody">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionExpressionBody/isAsync"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionExpressionBody/expression"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionExpressionBody/isStar"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionExpressionBody/isSync"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionExpressionBody/block"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ThrowExpressionWithoutCascade"/>
     <genClasses ecoreClass="Dart.ecore#//CollectionElement"/>
     <genClasses ecoreClass="Dart.ecore#//ExpressionElement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ExpressionElement/expression"/>
@@ -313,25 +297,50 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ForElement/forLoopParts"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ForElement/element"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//StringLiteral">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//StringLiteral/parts"/>
+    <genClasses ecoreClass="Dart.ecore#//ThrowExpression">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ThrowExpression/expression"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//SymbolLiteral">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SymbolLiteral/symbol"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SymbolLiteral/name"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SymbolLiteral/operator"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SymbolLiteral/isVoid"/>
+    <genClasses ecoreClass="Dart.ecore#//ThrowExpressionWithoutCascade"/>
+    <genClasses ecoreClass="Dart.ecore#//FunctionExpression">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionExpression/functionExpr"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionExpression/signature"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionExpression/body"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//FunctionExpressionBody">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionExpressionBody/isAsync"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionExpressionBody/expression"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionExpressionBody/isStar"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionExpressionBody/isSync"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionExpressionBody/block"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//Arguments">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Arguments/argumentList"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//ArgumentList">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ArgumentList/named"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//NamedArgument">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NamedArgument/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NamedArgument/value"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//CascadeSection">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//CascadeSection/index"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//CascadeSection/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//CascadeSection/assignment"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//CascadeSection/selectors"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//CascadeSelectorPart"/>
+    <genClasses ecoreClass="Dart.ecore#//CascadeAssignment">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//CascadeAssignment/operator"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//CascadeAssignment/expression"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//Statement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Statement/labels"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Statement/statement"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//Label">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//Label/name"/>
-    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//NonLabelledStatement"/>
-    <genClasses ecoreClass="Dart.ecore#//Block">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Block/statements"/>
+    <genClasses ecoreClass="Dart.ecore#//ExpressionStatement">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ExpressionStatement/expression"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//LocalVariableDeclaration">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//LocalVariableDeclaration/variable"/>
@@ -359,15 +368,6 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ForInLoopParts/metadata"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ForInLoopParts/declaredId"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ForInLoopParts/name"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//DeclaredIdentifier">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/isCovariant"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/isLate"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/isFinal"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//DeclaredIdentifier/type"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/isConst"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/isVar"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//DeclaredIdentifier/name"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//ForInitializerStatement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ForInitializerStatement/cond"/>
@@ -412,18 +412,17 @@
     <genClasses ecoreClass="Dart.ecore#//FinallyClause">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FinallyClause/block"/>
     </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//ReturnStatement">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ReturnStatement/expression"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//Label">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//Label/name"/>
+    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//BreakStatement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//BreakStatement/label"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//ContinueStatement">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ContinueStatement/label"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ReturnStatement">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ReturnStatement/expression"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//AssertStatement">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//AssertStatement/condition"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//AssertStatement/message"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//YieldStatement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//YieldStatement/expression"/>
@@ -431,17 +430,32 @@
     <genClasses ecoreClass="Dart.ecore#//YieldEachStatement">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//YieldEachStatement/expression"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ExpressionStatement">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ExpressionStatement/expression"/>
+    <genClasses ecoreClass="Dart.ecore#//AssertStatement">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//AssertStatement/condition"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//AssertStatement/message"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//TopLevelDeclaration">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TopLevelDeclaration/metadata"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//TopLevelGetter">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TopLevelGetter/signature"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TopLevelGetter/body"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//TopLevelSetter">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TopLevelSetter/signature"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TopLevelSetter/body"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//ExternalGetter">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ExternalGetter/signature"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//ExternalSetter">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ExternalSetter/signature"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//LibraryDeclaration">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//LibraryDeclaration/scriptTag"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//LibraryDeclaration/libraryName"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//LibraryDeclaration/directives"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//LibraryDeclaration/partDirectives"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//PartDeclaration">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//PartDeclaration/partHeader"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//ScriptTag">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ScriptTag/content"/>
@@ -462,6 +476,9 @@
     <genClasses ecoreClass="Dart.ecore#//LibraryExport">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//LibraryExport/exportURI"/>
     </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//Combinator">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//Combinator/identifiers"/>
+    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//PartDirective">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//PartDirective/metadata"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//PartDirective/partURI"/>
@@ -471,25 +488,8 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//PartHeader/name"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//PartHeader/uri"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//Combinator">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//Combinator/identifiers"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//TopLevelDeclaration">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TopLevelDeclaration/metadata"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//TopLevelGetter">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TopLevelGetter/signature"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TopLevelGetter/body"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//TopLevelSetter">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TopLevelSetter/signature"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TopLevelSetter/body"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ExternalGetter">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ExternalGetter/signature"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ExternalSetter">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ExternalSetter/signature"/>
+    <genClasses ecoreClass="Dart.ecore#//PartDeclaration">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//PartDeclaration/partHeader"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//ConfigurableUri">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConfigurableUri/base"/>
@@ -503,23 +503,7 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//UriTest/key"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//UriTest/value"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//TypeAlias">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//TypeAlias/name"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeAlias/typeParameters"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeAlias/type"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeAlias/returnType"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeAlias/signature"/>
-    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//Type"/>
-    <genClasses ecoreClass="Dart.ecore#//FunctionType">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionType/base"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionType/tails"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//FunctionTypeTail">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionTypeTail/typeParameters"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionTypeTail/parameters"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionTypeTail/isNullable"/>
-    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//TypeNotFunction">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//TypeNotFunction/isVoid"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeNotFunction/name"/>
@@ -530,6 +514,18 @@
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//TypeName">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//TypeName/name"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//TypeArguments">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeArguments/types"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//FunctionType">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionType/base"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionType/tails"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//FunctionTypeTail">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionTypeTail/typeParameters"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//FunctionTypeTail/parameters"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//FunctionTypeTail/isNullable"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//ParameterTypeList">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ParameterTypeList/optionalTypes"/>
@@ -553,8 +549,60 @@
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NamedParameterType/type"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NamedParameterType/name"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//TypeArguments">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeArguments/types"/>
+    <genClasses ecoreClass="Dart.ecore#//TypeAlias">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//TypeAlias/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeAlias/typeParameters"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeAlias/type"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeAlias/returnType"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//TypeAlias/signature"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//ThisExpression"/>
+    <genClasses ecoreClass="Dart.ecore#//SuperExpression">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SuperExpression/property"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SuperExpression/index"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SuperExpression/typeArguments"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SuperExpression/args"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//NullLiteral"/>
+    <genClasses ecoreClass="Dart.ecore#//BooleanLiteral">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//BooleanLiteral/boolValue"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//NewExpression">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NewExpression/designation"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NewExpression/args"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//ConstExpression">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConstExpression/designation"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConstExpression/args"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//ListLiteral">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ListLiteral/isConst"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ListLiteral/typeArguments"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ListLiteral/elements"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//SetOrMapLiteral">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SetOrMapLiteral/isConst"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SetOrMapLiteral/typeArguments"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SetOrMapLiteral/elements"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//ConstructorInvocation">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ConstructorInvocation/typeName"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConstructorInvocation/typeArguments"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ConstructorInvocation/constructor"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConstructorInvocation/args"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//IdentifierRef">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//IdentifierRef/name"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//ParenthesizedExpression">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ParenthesizedExpression/expression"/>
+    </genClasses>
+    <genClasses ecoreClass="Dart.ecore#//NumberLiteral">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NumberLiteral/intValue"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NumberLiteral/decimalPart"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NumberLiteral/doubleValue"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NumberLiteral/expValue"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NumberLiteral/hexValue"/>
     </genClasses>
     <genClasses ecoreClass="Dart.ecore#//ArgumentListNamedOnly"/>
     <genClasses ecoreClass="Dart.ecore#//ArgumentListPositionalThenNamed">
@@ -654,12 +702,6 @@
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//PrefixExpression/operator"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//PrefixExpression/operand"/>
     </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//SuperExpression">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SuperExpression/property"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SuperExpression/index"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SuperExpression/typeArguments"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SuperExpression/args"/>
-    </genClasses>
     <genClasses ecoreClass="Dart.ecore#//MethodInvocation">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//MethodInvocation/receiver"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//MethodInvocation/method"/>
@@ -699,48 +741,6 @@
     <genClasses ecoreClass="Dart.ecore#//Postfix">
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//Postfix/operand"/>
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//Postfix/operator"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ThisExpression"/>
-    <genClasses ecoreClass="Dart.ecore#//NullLiteral"/>
-    <genClasses ecoreClass="Dart.ecore#//BooleanLiteral">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//BooleanLiteral/boolValue"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//NewExpression">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NewExpression/designation"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//NewExpression/args"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ConstExpression">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConstExpression/designation"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConstExpression/args"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ListLiteral">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ListLiteral/isConst"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ListLiteral/typeArguments"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ListLiteral/elements"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//SetOrMapLiteral">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//SetOrMapLiteral/isConst"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SetOrMapLiteral/typeArguments"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//SetOrMapLiteral/elements"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ConstructorInvocation">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ConstructorInvocation/typeName"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConstructorInvocation/typeArguments"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//ConstructorInvocation/constructor"/>
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ConstructorInvocation/args"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//IdentifierRef">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//IdentifierRef/name"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//ParenthesizedExpression">
-      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference Dart.ecore#//ParenthesizedExpression/expression"/>
-    </genClasses>
-    <genClasses ecoreClass="Dart.ecore#//NumberLiteral">
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NumberLiteral/intValue"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NumberLiteral/decimalPart"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NumberLiteral/doubleValue"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NumberLiteral/expValue"/>
-      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute Dart.ecore#//NumberLiteral/hexValue"/>
     </genClasses>
   </genPackages>
 </genmodel:GenModel>

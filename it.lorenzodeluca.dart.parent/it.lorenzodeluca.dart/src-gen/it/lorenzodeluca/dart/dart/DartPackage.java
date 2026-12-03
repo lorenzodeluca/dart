@@ -93,7 +93,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTopLevelDeclaration()
    * @generated
    */
-  int TOP_LEVEL_DECLARATION = 103;
+  int TOP_LEVEL_DECLARATION = 93;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -306,89 +306,6 @@ public interface DartPackage extends EPackage
   int FUNCTION_DECLARATION_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 5;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.GetterSignatureImpl <em>Getter Signature</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.GetterSignatureImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getGetterSignature()
-   * @generated
-   */
-  int GETTER_SIGNATURE = 4;
-
-  /**
-   * The feature id for the '<em><b>Return Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int GETTER_SIGNATURE__RETURN_TYPE = 0;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int GETTER_SIGNATURE__NAME = 1;
-
-  /**
-   * The number of structural features of the '<em>Getter Signature</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int GETTER_SIGNATURE_FEATURE_COUNT = 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SetterSignatureImpl <em>Setter Signature</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.SetterSignatureImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSetterSignature()
-   * @generated
-   */
-  int SETTER_SIGNATURE = 5;
-
-  /**
-   * The feature id for the '<em><b>Return Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SETTER_SIGNATURE__RETURN_TYPE = 0;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SETTER_SIGNATURE__NAME = 1;
-
-  /**
-   * The feature id for the '<em><b>Parameters</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SETTER_SIGNATURE__PARAMETERS = 2;
-
-  /**
-   * The number of structural features of the '<em>Setter Signature</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SETTER_SIGNATURE_FEATURE_COUNT = 3;
-
-  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FormalParameterPartImpl <em>Formal Parameter Part</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -396,7 +313,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFormalParameterPart()
    * @generated
    */
-  int FORMAL_PARAMETER_PART = 6;
+  int FORMAL_PARAMETER_PART = 4;
 
   /**
    * The feature id for the '<em><b>Type Parameters</b></em>' containment reference.
@@ -424,6 +341,117 @@ public interface DartPackage extends EPackage
    * @ordered
    */
   int FORMAL_PARAMETER_PART_FEATURE_COUNT = 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl <em>Function Body</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionBody()
+   * @generated
+   */
+  int FUNCTION_BODY = 5;
+
+  /**
+   * The feature id for the '<em><b>Is Async</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_BODY__IS_ASYNC = 0;
+
+  /**
+   * The feature id for the '<em><b>Expression</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_BODY__EXPRESSION = 1;
+
+  /**
+   * The feature id for the '<em><b>Is Star</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_BODY__IS_STAR = 2;
+
+  /**
+   * The feature id for the '<em><b>Is Sync</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_BODY__IS_SYNC = 3;
+
+  /**
+   * The feature id for the '<em><b>Block</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_BODY__BLOCK = 4;
+
+  /**
+   * The number of structural features of the '<em>Function Body</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_BODY_FEATURE_COUNT = 5;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NonLabelledStatementImpl <em>Non Labelled Statement</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.NonLabelledStatementImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNonLabelledStatement()
+   * @generated
+   */
+  int NON_LABELLED_STATEMENT = 68;
+
+  /**
+   * The number of structural features of the '<em>Non Labelled Statement</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NON_LABELLED_STATEMENT_FEATURE_COUNT = 0;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.BlockImpl <em>Block</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.BlockImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getBlock()
+   * @generated
+   */
+  int BLOCK = 6;
+
+  /**
+   * The feature id for the '<em><b>Statements</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BLOCK__STATEMENTS = NON_LABELLED_STATEMENT_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Block</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BLOCK_FEATURE_COUNT = NON_LABELLED_STATEMENT_FEATURE_COUNT + 1;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FormalParameterListImpl <em>Formal Parameter List</em>}' class.
@@ -463,6 +491,81 @@ public interface DartPackage extends EPackage
   int FORMAL_PARAMETER_LIST_FEATURE_COUNT = 2;
 
   /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.OptionalOrNamedFormalParametersImpl <em>Optional Or Named Formal Parameters</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.OptionalOrNamedFormalParametersImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getOptionalOrNamedFormalParameters()
+   * @generated
+   */
+  int OPTIONAL_OR_NAMED_FORMAL_PARAMETERS = 8;
+
+  /**
+   * The number of structural features of the '<em>Optional Or Named Formal Parameters</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int OPTIONAL_OR_NAMED_FORMAL_PARAMETERS_FEATURE_COUNT = 0;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.OptionalPositionalFormalParametersImpl <em>Optional Positional Formal Parameters</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.OptionalPositionalFormalParametersImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getOptionalPositionalFormalParameters()
+   * @generated
+   */
+  int OPTIONAL_POSITIONAL_FORMAL_PARAMETERS = 9;
+
+  /**
+   * The feature id for the '<em><b>Parameters</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int OPTIONAL_POSITIONAL_FORMAL_PARAMETERS__PARAMETERS = OPTIONAL_OR_NAMED_FORMAL_PARAMETERS_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Optional Positional Formal Parameters</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int OPTIONAL_POSITIONAL_FORMAL_PARAMETERS_FEATURE_COUNT = OPTIONAL_OR_NAMED_FORMAL_PARAMETERS_FEATURE_COUNT + 1;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NamedFormalParametersImpl <em>Named Formal Parameters</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.NamedFormalParametersImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNamedFormalParameters()
+   * @generated
+   */
+  int NAMED_FORMAL_PARAMETERS = 10;
+
+  /**
+   * The feature id for the '<em><b>Parameters</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NAMED_FORMAL_PARAMETERS__PARAMETERS = OPTIONAL_OR_NAMED_FORMAL_PARAMETERS_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Named Formal Parameters</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NAMED_FORMAL_PARAMETERS_FEATURE_COUNT = OPTIONAL_OR_NAMED_FORMAL_PARAMETERS_FEATURE_COUNT + 1;
+
+  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NormalFormalParameterImpl <em>Normal Formal Parameter</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -470,7 +573,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNormalFormalParameter()
    * @generated
    */
-  int NORMAL_FORMAL_PARAMETER = 8;
+  int NORMAL_FORMAL_PARAMETER = 11;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -509,6 +612,252 @@ public interface DartPackage extends EPackage
   int NORMAL_FORMAL_PARAMETER_FEATURE_COUNT = 3;
 
   /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionFormalParameterImpl <em>Function Formal Parameter</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.FunctionFormalParameterImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionFormalParameter()
+   * @generated
+   */
+  int FUNCTION_FORMAL_PARAMETER = 12;
+
+  /**
+   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_FORMAL_PARAMETER__METADATA = NORMAL_FORMAL_PARAMETER__METADATA;
+
+  /**
+   * The feature id for the '<em><b>Type</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_FORMAL_PARAMETER__TYPE = NORMAL_FORMAL_PARAMETER__TYPE;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_FORMAL_PARAMETER__NAME = NORMAL_FORMAL_PARAMETER__NAME;
+
+  /**
+   * The feature id for the '<em><b>Is Covariant</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_FORMAL_PARAMETER__IS_COVARIANT = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Signature</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_FORMAL_PARAMETER__SIGNATURE = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Is Nullable</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_FORMAL_PARAMETER__IS_NULLABLE = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Function Formal Parameter</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_FORMAL_PARAMETER_FEATURE_COUNT = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SimpleFormalParameterImpl <em>Simple Formal Parameter</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.SimpleFormalParameterImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSimpleFormalParameter()
+   * @generated
+   */
+  int SIMPLE_FORMAL_PARAMETER = 13;
+
+  /**
+   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SIMPLE_FORMAL_PARAMETER__METADATA = NORMAL_FORMAL_PARAMETER__METADATA;
+
+  /**
+   * The feature id for the '<em><b>Type</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SIMPLE_FORMAL_PARAMETER__TYPE = NORMAL_FORMAL_PARAMETER__TYPE;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SIMPLE_FORMAL_PARAMETER__NAME = NORMAL_FORMAL_PARAMETER__NAME;
+
+  /**
+   * The feature id for the '<em><b>Is Covariant</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SIMPLE_FORMAL_PARAMETER__IS_COVARIANT = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Is Late</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SIMPLE_FORMAL_PARAMETER__IS_LATE = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Is Final</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SIMPLE_FORMAL_PARAMETER__IS_FINAL = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 2;
+
+  /**
+   * The feature id for the '<em><b>Is Const</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SIMPLE_FORMAL_PARAMETER__IS_CONST = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 3;
+
+  /**
+   * The feature id for the '<em><b>Is Var</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SIMPLE_FORMAL_PARAMETER__IS_VAR = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 4;
+
+  /**
+   * The number of structural features of the '<em>Simple Formal Parameter</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SIMPLE_FORMAL_PARAMETER_FEATURE_COUNT = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 5;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl <em>Declared Identifier</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getDeclaredIdentifier()
+   * @generated
+   */
+  int DECLARED_IDENTIFIER = 14;
+
+  /**
+   * The feature id for the '<em><b>Is Covariant</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int DECLARED_IDENTIFIER__IS_COVARIANT = 0;
+
+  /**
+   * The feature id for the '<em><b>Is Late</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int DECLARED_IDENTIFIER__IS_LATE = 1;
+
+  /**
+   * The feature id for the '<em><b>Is Final</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int DECLARED_IDENTIFIER__IS_FINAL = 2;
+
+  /**
+   * The feature id for the '<em><b>Type</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int DECLARED_IDENTIFIER__TYPE = 3;
+
+  /**
+   * The feature id for the '<em><b>Is Const</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int DECLARED_IDENTIFIER__IS_CONST = 4;
+
+  /**
+   * The feature id for the '<em><b>Is Var</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int DECLARED_IDENTIFIER__IS_VAR = 5;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int DECLARED_IDENTIFIER__NAME = 6;
+
+  /**
+   * The number of structural features of the '<em>Declared Identifier</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int DECLARED_IDENTIFIER_FEATURE_COUNT = 7;
+
+  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FieldFormalParameterImpl <em>Field Formal Parameter</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -516,7 +865,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFieldFormalParameter()
    * @generated
    */
-  int FIELD_FORMAL_PARAMETER = 9;
+  int FIELD_FORMAL_PARAMETER = 15;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -609,245 +958,6 @@ public interface DartPackage extends EPackage
   int FIELD_FORMAL_PARAMETER_FEATURE_COUNT = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 6;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionFormalParameterImpl <em>Function Formal Parameter</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.FunctionFormalParameterImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionFormalParameter()
-   * @generated
-   */
-  int FUNCTION_FORMAL_PARAMETER = 10;
-
-  /**
-   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_FORMAL_PARAMETER__METADATA = NORMAL_FORMAL_PARAMETER__METADATA;
-
-  /**
-   * The feature id for the '<em><b>Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_FORMAL_PARAMETER__TYPE = NORMAL_FORMAL_PARAMETER__TYPE;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_FORMAL_PARAMETER__NAME = NORMAL_FORMAL_PARAMETER__NAME;
-
-  /**
-   * The feature id for the '<em><b>Is Covariant</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_FORMAL_PARAMETER__IS_COVARIANT = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Signature</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_FORMAL_PARAMETER__SIGNATURE = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Is Nullable</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_FORMAL_PARAMETER__IS_NULLABLE = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Function Formal Parameter</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_FORMAL_PARAMETER_FEATURE_COUNT = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SimpleFormalParameterImpl <em>Simple Formal Parameter</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.SimpleFormalParameterImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSimpleFormalParameter()
-   * @generated
-   */
-  int SIMPLE_FORMAL_PARAMETER = 11;
-
-  /**
-   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SIMPLE_FORMAL_PARAMETER__METADATA = NORMAL_FORMAL_PARAMETER__METADATA;
-
-  /**
-   * The feature id for the '<em><b>Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SIMPLE_FORMAL_PARAMETER__TYPE = NORMAL_FORMAL_PARAMETER__TYPE;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SIMPLE_FORMAL_PARAMETER__NAME = NORMAL_FORMAL_PARAMETER__NAME;
-
-  /**
-   * The feature id for the '<em><b>Is Covariant</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SIMPLE_FORMAL_PARAMETER__IS_COVARIANT = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Is Late</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SIMPLE_FORMAL_PARAMETER__IS_LATE = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Is Final</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SIMPLE_FORMAL_PARAMETER__IS_FINAL = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 2;
-
-  /**
-   * The feature id for the '<em><b>Is Const</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SIMPLE_FORMAL_PARAMETER__IS_CONST = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 3;
-
-  /**
-   * The feature id for the '<em><b>Is Var</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SIMPLE_FORMAL_PARAMETER__IS_VAR = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 4;
-
-  /**
-   * The number of structural features of the '<em>Simple Formal Parameter</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SIMPLE_FORMAL_PARAMETER_FEATURE_COUNT = NORMAL_FORMAL_PARAMETER_FEATURE_COUNT + 5;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.OptionalOrNamedFormalParametersImpl <em>Optional Or Named Formal Parameters</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.OptionalOrNamedFormalParametersImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getOptionalOrNamedFormalParameters()
-   * @generated
-   */
-  int OPTIONAL_OR_NAMED_FORMAL_PARAMETERS = 12;
-
-  /**
-   * The number of structural features of the '<em>Optional Or Named Formal Parameters</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int OPTIONAL_OR_NAMED_FORMAL_PARAMETERS_FEATURE_COUNT = 0;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.OptionalPositionalFormalParametersImpl <em>Optional Positional Formal Parameters</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.OptionalPositionalFormalParametersImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getOptionalPositionalFormalParameters()
-   * @generated
-   */
-  int OPTIONAL_POSITIONAL_FORMAL_PARAMETERS = 13;
-
-  /**
-   * The feature id for the '<em><b>Parameters</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int OPTIONAL_POSITIONAL_FORMAL_PARAMETERS__PARAMETERS = OPTIONAL_OR_NAMED_FORMAL_PARAMETERS_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Optional Positional Formal Parameters</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int OPTIONAL_POSITIONAL_FORMAL_PARAMETERS_FEATURE_COUNT = OPTIONAL_OR_NAMED_FORMAL_PARAMETERS_FEATURE_COUNT + 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NamedFormalParametersImpl <em>Named Formal Parameters</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.NamedFormalParametersImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNamedFormalParameters()
-   * @generated
-   */
-  int NAMED_FORMAL_PARAMETERS = 14;
-
-  /**
-   * The feature id for the '<em><b>Parameters</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NAMED_FORMAL_PARAMETERS__PARAMETERS = OPTIONAL_OR_NAMED_FORMAL_PARAMETERS_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Named Formal Parameters</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NAMED_FORMAL_PARAMETERS_FEATURE_COUNT = OPTIONAL_OR_NAMED_FORMAL_PARAMETERS_FEATURE_COUNT + 1;
-
-  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.DefaultFormalParameterImpl <em>Default Formal Parameter</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -855,7 +965,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getDefaultFormalParameter()
    * @generated
    */
-  int DEFAULT_FORMAL_PARAMETER = 15;
+  int DEFAULT_FORMAL_PARAMETER = 16;
 
   /**
    * The feature id for the '<em><b>Parameter</b></em>' containment reference.
@@ -892,7 +1002,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getDefaultNamedParameter()
    * @generated
    */
-  int DEFAULT_NAMED_PARAMETER = 16;
+  int DEFAULT_NAMED_PARAMETER = 17;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -938,70 +1048,6 @@ public interface DartPackage extends EPackage
    * @ordered
    */
   int DEFAULT_NAMED_PARAMETER_FEATURE_COUNT = 4;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl <em>Function Body</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionBody()
-   * @generated
-   */
-  int FUNCTION_BODY = 17;
-
-  /**
-   * The feature id for the '<em><b>Is Async</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_BODY__IS_ASYNC = 0;
-
-  /**
-   * The feature id for the '<em><b>Expression</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_BODY__EXPRESSION = 1;
-
-  /**
-   * The feature id for the '<em><b>Is Star</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_BODY__IS_STAR = 2;
-
-  /**
-   * The feature id for the '<em><b>Is Sync</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_BODY__IS_SYNC = 3;
-
-  /**
-   * The feature id for the '<em><b>Block</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_BODY__BLOCK = 4;
-
-  /**
-   * The number of structural features of the '<em>Function Body</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_BODY_FEATURE_COUNT = 5;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ClassDeclarationImpl <em>Class Declaration</em>}' class.
@@ -1086,99 +1132,6 @@ public interface DartPackage extends EPackage
   int CLASS_DECLARATION_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 6;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SuperclassImpl <em>Superclass</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.SuperclassImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSuperclass()
-   * @generated
-   */
-  int SUPERCLASS = 19;
-
-  /**
-   * The feature id for the '<em><b>Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SUPERCLASS__TYPE = 0;
-
-  /**
-   * The feature id for the '<em><b>Mixins</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SUPERCLASS__MIXINS = 1;
-
-  /**
-   * The number of structural features of the '<em>Superclass</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SUPERCLASS_FEATURE_COUNT = 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MixinsImpl <em>Mixins</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.MixinsImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMixins()
-   * @generated
-   */
-  int MIXINS = 20;
-
-  /**
-   * The feature id for the '<em><b>Types</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int MIXINS__TYPES = 0;
-
-  /**
-   * The number of structural features of the '<em>Mixins</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int MIXINS_FEATURE_COUNT = 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.InterfacesImpl <em>Interfaces</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.InterfacesImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getInterfaces()
-   * @generated
-   */
-  int INTERFACES = 21;
-
-  /**
-   * The feature id for the '<em><b>Types</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int INTERFACES__TYPES = 0;
-
-  /**
-   * The number of structural features of the '<em>Interfaces</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int INTERFACES_FEATURE_COUNT = 1;
-
-  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MemberDeclarationImpl <em>Member Declaration</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -1186,7 +1139,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMemberDeclaration()
    * @generated
    */
-  int MEMBER_DECLARATION = 22;
+  int MEMBER_DECLARATION = 19;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -1286,7 +1239,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMethodSignature()
    * @generated
    */
-  int METHOD_SIGNATURE = 23;
+  int METHOD_SIGNATURE = 20;
 
   /**
    * The feature id for the '<em><b>Return Type</b></em>' containment reference.
@@ -1386,7 +1339,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getDeclaration()
    * @generated
    */
-  int DECLARATION = 24;
+  int DECLARATION = 21;
 
   /**
    * The feature id for the '<em><b>Is External</b></em>' attribute.
@@ -1576,7 +1529,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionSignatureInDecl()
    * @generated
    */
-  int FUNCTION_SIGNATURE_IN_DECL = 25;
+  int FUNCTION_SIGNATURE_IN_DECL = 22;
 
   /**
    * The feature id for the '<em><b>Return Type</b></em>' containment reference.
@@ -1622,7 +1575,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getStaticFinalDeclaration()
    * @generated
    */
-  int STATIC_FINAL_DECLARATION = 26;
+  int STATIC_FINAL_DECLARATION = 23;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1652,6 +1605,89 @@ public interface DartPackage extends EPackage
   int STATIC_FINAL_DECLARATION_FEATURE_COUNT = 2;
 
   /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.GetterSignatureImpl <em>Getter Signature</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.GetterSignatureImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getGetterSignature()
+   * @generated
+   */
+  int GETTER_SIGNATURE = 24;
+
+  /**
+   * The feature id for the '<em><b>Return Type</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int GETTER_SIGNATURE__RETURN_TYPE = 0;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int GETTER_SIGNATURE__NAME = 1;
+
+  /**
+   * The number of structural features of the '<em>Getter Signature</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int GETTER_SIGNATURE_FEATURE_COUNT = 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SetterSignatureImpl <em>Setter Signature</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.SetterSignatureImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSetterSignature()
+   * @generated
+   */
+  int SETTER_SIGNATURE = 25;
+
+  /**
+   * The feature id for the '<em><b>Return Type</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SETTER_SIGNATURE__RETURN_TYPE = 0;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SETTER_SIGNATURE__NAME = 1;
+
+  /**
+   * The feature id for the '<em><b>Parameters</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SETTER_SIGNATURE__PARAMETERS = 2;
+
+  /**
+   * The number of structural features of the '<em>Setter Signature</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SETTER_SIGNATURE_FEATURE_COUNT = 3;
+
+  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ConstructorSignatureImpl <em>Constructor Signature</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -1659,7 +1695,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getConstructorSignature()
    * @generated
    */
-  int CONSTRUCTOR_SIGNATURE = 27;
+  int CONSTRUCTOR_SIGNATURE = 26;
 
   /**
    * The feature id for the '<em><b>Is Const</b></em>' attribute.
@@ -1705,7 +1741,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getConstructorName()
    * @generated
    */
-  int CONSTRUCTOR_NAME = 28;
+  int CONSTRUCTOR_NAME = 27;
 
   /**
    * The feature id for the '<em><b>Class Name</b></em>' attribute.
@@ -1742,7 +1778,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getRedirection()
    * @generated
    */
-  int REDIRECTION = 29;
+  int REDIRECTION = 28;
 
   /**
    * The feature id for the '<em><b>Constructor Id</b></em>' attribute.
@@ -1779,7 +1815,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getInitializers()
    * @generated
    */
-  int INITIALIZERS = 30;
+  int INITIALIZERS = 29;
 
   /**
    * The feature id for the '<em><b>Entries</b></em>' containment reference list.
@@ -1807,7 +1843,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getInitializerEntry()
    * @generated
    */
-  int INITIALIZER_ENTRY = 31;
+  int INITIALIZER_ENTRY = 30;
 
   /**
    * The number of structural features of the '<em>Initializer Entry</em>' class.
@@ -1826,7 +1862,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSuperInitializer()
    * @generated
    */
-  int SUPER_INITIALIZER = 32;
+  int SUPER_INITIALIZER = 31;
 
   /**
    * The feature id for the '<em><b>Id</b></em>' attribute.
@@ -1863,7 +1899,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFieldInitializer()
    * @generated
    */
-  int FIELD_INITIALIZER = 33;
+  int FIELD_INITIALIZER = 32;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -1900,7 +1936,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getExpression()
    * @generated
    */
-  int EXPRESSION = 34;
+  int EXPRESSION = 33;
 
   /**
    * The number of structural features of the '<em>Expression</em>' class.
@@ -1919,7 +1955,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getAssertInitializer()
    * @generated
    */
-  int ASSERT_INITIALIZER = 35;
+  int ASSERT_INITIALIZER = 34;
 
   /**
    * The feature id for the '<em><b>Condition</b></em>' containment reference.
@@ -1956,7 +1992,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFactoryConstructorSignature()
    * @generated
    */
-  int FACTORY_CONSTRUCTOR_SIGNATURE = 36;
+  int FACTORY_CONSTRUCTOR_SIGNATURE = 35;
 
   /**
    * The feature id for the '<em><b>Is Const</b></em>' attribute.
@@ -2002,7 +2038,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getRedirectingFactoryConstructorSignature()
    * @generated
    */
-  int REDIRECTING_FACTORY_CONSTRUCTOR_SIGNATURE = 37;
+  int REDIRECTING_FACTORY_CONSTRUCTOR_SIGNATURE = 36;
 
   /**
    * The feature id for the '<em><b>Is Const</b></em>' attribute.
@@ -2057,7 +2093,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getConstructorDesignation()
    * @generated
    */
-  int CONSTRUCTOR_DESIGNATION = 38;
+  int CONSTRUCTOR_DESIGNATION = 37;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -2096,77 +2132,97 @@ public interface DartPackage extends EPackage
   int CONSTRUCTOR_DESIGNATION_FEATURE_COUNT = 3;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MixinDeclarationImpl <em>Mixin Declaration</em>}' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SuperclassImpl <em>Superclass</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.MixinDeclarationImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMixinDeclaration()
+   * @see it.lorenzodeluca.dart.dart.impl.SuperclassImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSuperclass()
    * @generated
    */
-  int MIXIN_DECLARATION = 39;
+  int SUPERCLASS = 38;
 
   /**
-   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
+   * The feature id for the '<em><b>Type</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int MIXIN_DECLARATION__METADATA = TOP_LEVEL_DECLARATION__METADATA;
+  int SUPERCLASS__TYPE = 0;
 
   /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * The feature id for the '<em><b>Mixins</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int MIXIN_DECLARATION__NAME = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
+  int SUPERCLASS__MIXINS = 1;
 
   /**
-   * The feature id for the '<em><b>Type Parameters</b></em>' containment reference.
+   * The number of structural features of the '<em>Superclass</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int MIXIN_DECLARATION__TYPE_PARAMETERS = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
+  int SUPERCLASS_FEATURE_COUNT = 2;
 
   /**
-   * The feature id for the '<em><b>On Types</b></em>' containment reference list.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MixinsImpl <em>Mixins</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.MixinsImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMixins()
+   * @generated
+   */
+  int MIXINS = 39;
+
+  /**
+   * The feature id for the '<em><b>Types</b></em>' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int MIXIN_DECLARATION__ON_TYPES = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 2;
+  int MIXINS__TYPES = 0;
 
   /**
-   * The feature id for the '<em><b>Interfaces</b></em>' containment reference.
+   * The number of structural features of the '<em>Mixins</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int MIXIN_DECLARATION__INTERFACES = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 3;
+  int MIXINS_FEATURE_COUNT = 1;
 
   /**
-   * The feature id for the '<em><b>Members</b></em>' containment reference list.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.InterfacesImpl <em>Interfaces</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.InterfacesImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getInterfaces()
+   * @generated
+   */
+  int INTERFACES = 40;
+
+  /**
+   * The feature id for the '<em><b>Types</b></em>' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int MIXIN_DECLARATION__MEMBERS = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 4;
+  int INTERFACES__TYPES = 0;
 
   /**
-   * The number of structural features of the '<em>Mixin Declaration</em>' class.
+   * The number of structural features of the '<em>Interfaces</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int MIXIN_DECLARATION_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 5;
+  int INTERFACES_FEATURE_COUNT = 1;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MixinApplicationClassImpl <em>Mixin Application Class</em>}' class.
@@ -2176,7 +2232,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMixinApplicationClass()
    * @generated
    */
-  int MIXIN_APPLICATION_CLASS = 40;
+  int MIXIN_APPLICATION_CLASS = 41;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -2269,6 +2325,79 @@ public interface DartPackage extends EPackage
   int MIXIN_APPLICATION_CLASS_FEATURE_COUNT = CLASS_DECLARATION_FEATURE_COUNT + 2;
 
   /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MixinDeclarationImpl <em>Mixin Declaration</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.MixinDeclarationImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMixinDeclaration()
+   * @generated
+   */
+  int MIXIN_DECLARATION = 42;
+
+  /**
+   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MIXIN_DECLARATION__METADATA = TOP_LEVEL_DECLARATION__METADATA;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MIXIN_DECLARATION__NAME = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Type Parameters</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MIXIN_DECLARATION__TYPE_PARAMETERS = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>On Types</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MIXIN_DECLARATION__ON_TYPES = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 2;
+
+  /**
+   * The feature id for the '<em><b>Interfaces</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MIXIN_DECLARATION__INTERFACES = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 3;
+
+  /**
+   * The feature id for the '<em><b>Members</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MIXIN_DECLARATION__MEMBERS = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 4;
+
+  /**
+   * The number of structural features of the '<em>Mixin Declaration</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MIXIN_DECLARATION_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 5;
+
+  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ExtensionDeclarationImpl <em>Extension Declaration</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -2276,7 +2405,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getExtensionDeclaration()
    * @generated
    */
-  int EXTENSION_DECLARATION = 41;
+  int EXTENSION_DECLARATION = 43;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -2340,7 +2469,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getEnumDeclaration()
    * @generated
    */
-  int ENUM_DECLARATION = 42;
+  int ENUM_DECLARATION = 44;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -2413,7 +2542,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getEnumEntry()
    * @generated
    */
-  int ENUM_ENTRY = 43;
+  int ENUM_ENTRY = 45;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -2470,34 +2599,6 @@ public interface DartPackage extends EPackage
   int ENUM_ENTRY_FEATURE_COUNT = 5;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeParametersImpl <em>Type Parameters</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.TypeParametersImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeParameters()
-   * @generated
-   */
-  int TYPE_PARAMETERS = 44;
-
-  /**
-   * The feature id for the '<em><b>Parameters</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_PARAMETERS__PARAMETERS = 0;
-
-  /**
-   * The number of structural features of the '<em>Type Parameters</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_PARAMETERS_FEATURE_COUNT = 1;
-
-  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeParameterImpl <em>Type Parameter</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -2505,7 +2606,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeParameter()
    * @generated
    */
-  int TYPE_PARAMETER = 45;
+  int TYPE_PARAMETER = 46;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -2544,6 +2645,34 @@ public interface DartPackage extends EPackage
   int TYPE_PARAMETER_FEATURE_COUNT = 3;
 
   /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeParametersImpl <em>Type Parameters</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.TypeParametersImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeParameters()
+   * @generated
+   */
+  int TYPE_PARAMETERS = 47;
+
+  /**
+   * The feature id for the '<em><b>Parameters</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TYPE_PARAMETERS__PARAMETERS = 0;
+
+  /**
+   * The number of structural features of the '<em>Type Parameters</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TYPE_PARAMETERS_FEATURE_COUNT = 1;
+
+  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MetadataImpl <em>Metadata</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -2551,7 +2680,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMetadata()
    * @generated
    */
-  int METADATA = 46;
+  int METADATA = 48;
 
   /**
    * The feature id for the '<em><b>Constructor</b></em>' containment reference.
@@ -2590,70 +2719,51 @@ public interface DartPackage extends EPackage
   int METADATA_FEATURE_COUNT = 3;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ArgumentsImpl <em>Arguments</em>}' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.StringLiteralImpl <em>String Literal</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ArgumentsImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getArguments()
+   * @see it.lorenzodeluca.dart.dart.impl.StringLiteralImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getStringLiteral()
    * @generated
    */
-  int ARGUMENTS = 47;
+  int STRING_LITERAL = 49;
 
   /**
-   * The feature id for the '<em><b>Argument List</b></em>' containment reference.
+   * The feature id for the '<em><b>Parts</b></em>' attribute list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int ARGUMENTS__ARGUMENT_LIST = 0;
+  int STRING_LITERAL__PARTS = EXPRESSION_FEATURE_COUNT + 0;
 
   /**
-   * The number of structural features of the '<em>Arguments</em>' class.
+   * The number of structural features of the '<em>String Literal</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int ARGUMENTS_FEATURE_COUNT = 1;
+  int STRING_LITERAL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 1;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ArgumentListImpl <em>Argument List</em>}' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SymbolLiteralImpl <em>Symbol Literal</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ArgumentListImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getArgumentList()
+   * @see it.lorenzodeluca.dart.dart.impl.SymbolLiteralImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSymbolLiteral()
    * @generated
    */
-  int ARGUMENT_LIST = 48;
+  int SYMBOL_LITERAL = 50;
 
   /**
-   * The feature id for the '<em><b>Named</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ARGUMENT_LIST__NAMED = 0;
-
-  /**
-   * The number of structural features of the '<em>Argument List</em>' class.
+   * The feature id for the '<em><b>Symbol</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int ARGUMENT_LIST_FEATURE_COUNT = 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NamedArgumentImpl <em>Named Argument</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.NamedArgumentImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNamedArgument()
-   * @generated
-   */
-  int NAMED_ARGUMENT = 49;
+  int SYMBOL_LITERAL__SYMBOL = EXPRESSION_FEATURE_COUNT + 0;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -2662,7 +2772,100 @@ public interface DartPackage extends EPackage
    * @generated
    * @ordered
    */
-  int NAMED_ARGUMENT__NAME = 0;
+  int SYMBOL_LITERAL__NAME = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SYMBOL_LITERAL__OPERATOR = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The feature id for the '<em><b>Is Void</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SYMBOL_LITERAL__IS_VOID = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The number of structural features of the '<em>Symbol Literal</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SYMBOL_LITERAL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 4;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CollectionElementImpl <em>Collection Element</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.CollectionElementImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCollectionElement()
+   * @generated
+   */
+  int COLLECTION_ELEMENT = 51;
+
+  /**
+   * The number of structural features of the '<em>Collection Element</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int COLLECTION_ELEMENT_FEATURE_COUNT = 0;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ExpressionElementImpl <em>Expression Element</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.ExpressionElementImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getExpressionElement()
+   * @generated
+   */
+  int EXPRESSION_ELEMENT = 52;
+
+  /**
+   * The feature id for the '<em><b>Expression</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EXPRESSION_ELEMENT__EXPRESSION = COLLECTION_ELEMENT_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Expression Element</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EXPRESSION_ELEMENT_FEATURE_COUNT = COLLECTION_ELEMENT_FEATURE_COUNT + 1;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MapElementImpl <em>Map Element</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.MapElementImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMapElement()
+   * @generated
+   */
+  int MAP_ELEMENT = 53;
+
+  /**
+   * The feature id for the '<em><b>Key</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MAP_ELEMENT__KEY = COLLECTION_ELEMENT_FEATURE_COUNT + 0;
 
   /**
    * The feature id for the '<em><b>Value</b></em>' containment reference.
@@ -2671,16 +2874,145 @@ public interface DartPackage extends EPackage
    * @generated
    * @ordered
    */
-  int NAMED_ARGUMENT__VALUE = 1;
+  int MAP_ELEMENT__VALUE = COLLECTION_ELEMENT_FEATURE_COUNT + 1;
 
   /**
-   * The number of structural features of the '<em>Named Argument</em>' class.
+   * The number of structural features of the '<em>Map Element</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int NAMED_ARGUMENT_FEATURE_COUNT = 2;
+  int MAP_ELEMENT_FEATURE_COUNT = COLLECTION_ELEMENT_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SpreadElementImpl <em>Spread Element</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.SpreadElementImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSpreadElement()
+   * @generated
+   */
+  int SPREAD_ELEMENT = 54;
+
+  /**
+   * The feature id for the '<em><b>Is Null Aware</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SPREAD_ELEMENT__IS_NULL_AWARE = COLLECTION_ELEMENT_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Expression</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SPREAD_ELEMENT__EXPRESSION = COLLECTION_ELEMENT_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Spread Element</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SPREAD_ELEMENT_FEATURE_COUNT = COLLECTION_ELEMENT_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.IfElementImpl <em>If Element</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.IfElementImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getIfElement()
+   * @generated
+   */
+  int IF_ELEMENT = 55;
+
+  /**
+   * The feature id for the '<em><b>Condition</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int IF_ELEMENT__CONDITION = COLLECTION_ELEMENT_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Then Element</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int IF_ELEMENT__THEN_ELEMENT = COLLECTION_ELEMENT_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Else Element</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int IF_ELEMENT__ELSE_ELEMENT = COLLECTION_ELEMENT_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>If Element</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int IF_ELEMENT_FEATURE_COUNT = COLLECTION_ELEMENT_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ForElementImpl <em>For Element</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.ForElementImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getForElement()
+   * @generated
+   */
+  int FOR_ELEMENT = 56;
+
+  /**
+   * The feature id for the '<em><b>Is Await</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FOR_ELEMENT__IS_AWAIT = COLLECTION_ELEMENT_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>For Loop Parts</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FOR_ELEMENT__FOR_LOOP_PARTS = COLLECTION_ELEMENT_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Element</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FOR_ELEMENT__ELEMENT = COLLECTION_ELEMENT_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>For Element</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FOR_ELEMENT_FEATURE_COUNT = COLLECTION_ELEMENT_FEATURE_COUNT + 3;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ThrowExpressionImpl <em>Throw Expression</em>}' class.
@@ -2690,7 +3022,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getThrowExpression()
    * @generated
    */
-  int THROW_EXPRESSION = 50;
+  int THROW_EXPRESSION = 57;
 
   /**
    * The feature id for the '<em><b>Expression</b></em>' containment reference.
@@ -2711,115 +3043,23 @@ public interface DartPackage extends EPackage
   int THROW_EXPRESSION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 1;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl <em>Cascade Section</em>}' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ThrowExpressionWithoutCascadeImpl <em>Throw Expression Without Cascade</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCascadeSection()
+   * @see it.lorenzodeluca.dart.dart.impl.ThrowExpressionWithoutCascadeImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getThrowExpressionWithoutCascade()
    * @generated
    */
-  int CASCADE_SECTION = 51;
+  int THROW_EXPRESSION_WITHOUT_CASCADE = 58;
 
   /**
-   * The feature id for the '<em><b>Index</b></em>' containment reference.
+   * The number of structural features of the '<em>Throw Expression Without Cascade</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int CASCADE_SECTION__INDEX = 0;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE_SECTION__NAME = 1;
-
-  /**
-   * The feature id for the '<em><b>Assignment</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE_SECTION__ASSIGNMENT = 2;
-
-  /**
-   * The feature id for the '<em><b>Selectors</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE_SECTION__SELECTORS = 3;
-
-  /**
-   * The number of structural features of the '<em>Cascade Section</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE_SECTION_FEATURE_COUNT = 4;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CascadeSelectorPartImpl <em>Cascade Selector Part</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.CascadeSelectorPartImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCascadeSelectorPart()
-   * @generated
-   */
-  int CASCADE_SELECTOR_PART = 52;
-
-  /**
-   * The number of structural features of the '<em>Cascade Selector Part</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE_SELECTOR_PART_FEATURE_COUNT = 0;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CascadeAssignmentImpl <em>Cascade Assignment</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.CascadeAssignmentImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCascadeAssignment()
-   * @generated
-   */
-  int CASCADE_ASSIGNMENT = 53;
-
-  /**
-   * The feature id for the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE_ASSIGNMENT__OPERATOR = 0;
-
-  /**
-   * The feature id for the '<em><b>Expression</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE_ASSIGNMENT__EXPRESSION = 1;
-
-  /**
-   * The number of structural features of the '<em>Cascade Assignment</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE_ASSIGNMENT_FEATURE_COUNT = 2;
+  int THROW_EXPRESSION_WITHOUT_CASCADE_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 0;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionExpressionImpl <em>Function Expression</em>}' class.
@@ -2829,25 +3069,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionExpression()
    * @generated
    */
-  int FUNCTION_EXPRESSION = 54;
-
-  /**
-   * The feature id for the '<em><b>Signature</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_EXPRESSION__SIGNATURE = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Body</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_EXPRESSION__BODY = EXPRESSION_FEATURE_COUNT + 1;
+  int FUNCTION_EXPRESSION = 59;
 
   /**
    * The feature id for the '<em><b>Function Expr</b></em>' containment reference.
@@ -2856,7 +3078,25 @@ public interface DartPackage extends EPackage
    * @generated
    * @ordered
    */
-  int FUNCTION_EXPRESSION__FUNCTION_EXPR = EXPRESSION_FEATURE_COUNT + 2;
+  int FUNCTION_EXPRESSION__FUNCTION_EXPR = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Signature</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_EXPRESSION__SIGNATURE = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Body</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_EXPRESSION__BODY = EXPRESSION_FEATURE_COUNT + 2;
 
   /**
    * The number of structural features of the '<em>Function Expression</em>' class.
@@ -2875,7 +3115,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionExpressionBody()
    * @generated
    */
-  int FUNCTION_EXPRESSION_BODY = 55;
+  int FUNCTION_EXPRESSION_BODY = 60;
 
   /**
    * The feature id for the '<em><b>Is Async</b></em>' attribute.
@@ -2932,283 +3172,70 @@ public interface DartPackage extends EPackage
   int FUNCTION_EXPRESSION_BODY_FEATURE_COUNT = 5;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ThrowExpressionWithoutCascadeImpl <em>Throw Expression Without Cascade</em>}' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ArgumentsImpl <em>Arguments</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ThrowExpressionWithoutCascadeImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getThrowExpressionWithoutCascade()
+   * @see it.lorenzodeluca.dart.dart.impl.ArgumentsImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getArguments()
    * @generated
    */
-  int THROW_EXPRESSION_WITHOUT_CASCADE = 56;
+  int ARGUMENTS = 61;
 
   /**
-   * The number of structural features of the '<em>Throw Expression Without Cascade</em>' class.
+   * The feature id for the '<em><b>Argument List</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int THROW_EXPRESSION_WITHOUT_CASCADE_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 0;
+  int ARGUMENTS__ARGUMENT_LIST = 0;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CollectionElementImpl <em>Collection Element</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.CollectionElementImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCollectionElement()
-   * @generated
-   */
-  int COLLECTION_ELEMENT = 57;
-
-  /**
-   * The number of structural features of the '<em>Collection Element</em>' class.
+   * The number of structural features of the '<em>Arguments</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int COLLECTION_ELEMENT_FEATURE_COUNT = 0;
+  int ARGUMENTS_FEATURE_COUNT = 1;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ExpressionElementImpl <em>Expression Element</em>}' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ArgumentListImpl <em>Argument List</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ExpressionElementImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getExpressionElement()
+   * @see it.lorenzodeluca.dart.dart.impl.ArgumentListImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getArgumentList()
    * @generated
    */
-  int EXPRESSION_ELEMENT = 58;
+  int ARGUMENT_LIST = 62;
 
   /**
-   * The feature id for the '<em><b>Expression</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EXPRESSION_ELEMENT__EXPRESSION = COLLECTION_ELEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Expression Element</em>' class.
+   * The feature id for the '<em><b>Named</b></em>' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int EXPRESSION_ELEMENT_FEATURE_COUNT = COLLECTION_ELEMENT_FEATURE_COUNT + 1;
+  int ARGUMENT_LIST__NAMED = 0;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MapElementImpl <em>Map Element</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.MapElementImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMapElement()
-   * @generated
-   */
-  int MAP_ELEMENT = 59;
-
-  /**
-   * The feature id for the '<em><b>Key</b></em>' containment reference.
+   * The number of structural features of the '<em>Argument List</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int MAP_ELEMENT__KEY = COLLECTION_ELEMENT_FEATURE_COUNT + 0;
+  int ARGUMENT_LIST_FEATURE_COUNT = 1;
 
   /**
-   * The feature id for the '<em><b>Value</b></em>' containment reference.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NamedArgumentImpl <em>Named Argument</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int MAP_ELEMENT__VALUE = COLLECTION_ELEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Map Element</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int MAP_ELEMENT_FEATURE_COUNT = COLLECTION_ELEMENT_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SpreadElementImpl <em>Spread Element</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.SpreadElementImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSpreadElement()
+   * @see it.lorenzodeluca.dart.dart.impl.NamedArgumentImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNamedArgument()
    * @generated
    */
-  int SPREAD_ELEMENT = 60;
-
-  /**
-   * The feature id for the '<em><b>Is Null Aware</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SPREAD_ELEMENT__IS_NULL_AWARE = COLLECTION_ELEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Expression</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SPREAD_ELEMENT__EXPRESSION = COLLECTION_ELEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Spread Element</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SPREAD_ELEMENT_FEATURE_COUNT = COLLECTION_ELEMENT_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.IfElementImpl <em>If Element</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.IfElementImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getIfElement()
-   * @generated
-   */
-  int IF_ELEMENT = 61;
-
-  /**
-   * The feature id for the '<em><b>Condition</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int IF_ELEMENT__CONDITION = COLLECTION_ELEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Then Element</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int IF_ELEMENT__THEN_ELEMENT = COLLECTION_ELEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Else Element</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int IF_ELEMENT__ELSE_ELEMENT = COLLECTION_ELEMENT_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>If Element</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int IF_ELEMENT_FEATURE_COUNT = COLLECTION_ELEMENT_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ForElementImpl <em>For Element</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ForElementImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getForElement()
-   * @generated
-   */
-  int FOR_ELEMENT = 62;
-
-  /**
-   * The feature id for the '<em><b>Is Await</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FOR_ELEMENT__IS_AWAIT = COLLECTION_ELEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>For Loop Parts</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FOR_ELEMENT__FOR_LOOP_PARTS = COLLECTION_ELEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Element</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FOR_ELEMENT__ELEMENT = COLLECTION_ELEMENT_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>For Element</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FOR_ELEMENT_FEATURE_COUNT = COLLECTION_ELEMENT_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.StringLiteralImpl <em>String Literal</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.StringLiteralImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getStringLiteral()
-   * @generated
-   */
-  int STRING_LITERAL = 63;
-
-  /**
-   * The feature id for the '<em><b>Parts</b></em>' attribute list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int STRING_LITERAL__PARTS = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>String Literal</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int STRING_LITERAL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SymbolLiteralImpl <em>Symbol Literal</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.SymbolLiteralImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSymbolLiteral()
-   * @generated
-   */
-  int SYMBOL_LITERAL = 64;
-
-  /**
-   * The feature id for the '<em><b>Symbol</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SYMBOL_LITERAL__SYMBOL = EXPRESSION_FEATURE_COUNT + 0;
+  int NAMED_ARGUMENT = 63;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -3217,7 +3244,109 @@ public interface DartPackage extends EPackage
    * @generated
    * @ordered
    */
-  int SYMBOL_LITERAL__NAME = EXPRESSION_FEATURE_COUNT + 1;
+  int NAMED_ARGUMENT__NAME = 0;
+
+  /**
+   * The feature id for the '<em><b>Value</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NAMED_ARGUMENT__VALUE = 1;
+
+  /**
+   * The number of structural features of the '<em>Named Argument</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NAMED_ARGUMENT_FEATURE_COUNT = 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl <em>Cascade Section</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCascadeSection()
+   * @generated
+   */
+  int CASCADE_SECTION = 64;
+
+  /**
+   * The feature id for the '<em><b>Index</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CASCADE_SECTION__INDEX = 0;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CASCADE_SECTION__NAME = 1;
+
+  /**
+   * The feature id for the '<em><b>Assignment</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CASCADE_SECTION__ASSIGNMENT = 2;
+
+  /**
+   * The feature id for the '<em><b>Selectors</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CASCADE_SECTION__SELECTORS = 3;
+
+  /**
+   * The number of structural features of the '<em>Cascade Section</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CASCADE_SECTION_FEATURE_COUNT = 4;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CascadeSelectorPartImpl <em>Cascade Selector Part</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.CascadeSelectorPartImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCascadeSelectorPart()
+   * @generated
+   */
+  int CASCADE_SELECTOR_PART = 65;
+
+  /**
+   * The number of structural features of the '<em>Cascade Selector Part</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CASCADE_SELECTOR_PART_FEATURE_COUNT = 0;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CascadeAssignmentImpl <em>Cascade Assignment</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.CascadeAssignmentImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCascadeAssignment()
+   * @generated
+   */
+  int CASCADE_ASSIGNMENT = 66;
 
   /**
    * The feature id for the '<em><b>Operator</b></em>' attribute.
@@ -3226,25 +3355,25 @@ public interface DartPackage extends EPackage
    * @generated
    * @ordered
    */
-  int SYMBOL_LITERAL__OPERATOR = EXPRESSION_FEATURE_COUNT + 2;
+  int CASCADE_ASSIGNMENT__OPERATOR = 0;
 
   /**
-   * The feature id for the '<em><b>Is Void</b></em>' attribute.
+   * The feature id for the '<em><b>Expression</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int SYMBOL_LITERAL__IS_VOID = EXPRESSION_FEATURE_COUNT + 3;
+  int CASCADE_ASSIGNMENT__EXPRESSION = 1;
 
   /**
-   * The number of structural features of the '<em>Symbol Literal</em>' class.
+   * The number of structural features of the '<em>Cascade Assignment</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int SYMBOL_LITERAL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 4;
+  int CASCADE_ASSIGNMENT_FEATURE_COUNT = 2;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.StatementImpl <em>Statement</em>}' class.
@@ -3254,7 +3383,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getStatement()
    * @generated
    */
-  int STATEMENT = 65;
+  int STATEMENT = 67;
 
   /**
    * The feature id for the '<em><b>Labels</b></em>' containment reference list.
@@ -3284,79 +3413,32 @@ public interface DartPackage extends EPackage
   int STATEMENT_FEATURE_COUNT = 2;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.LabelImpl <em>Label</em>}' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ExpressionStatementImpl <em>Expression Statement</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.LabelImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLabel()
+   * @see it.lorenzodeluca.dart.dart.impl.ExpressionStatementImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getExpressionStatement()
    * @generated
    */
-  int LABEL = 66;
+  int EXPRESSION_STATEMENT = 69;
 
   /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * The feature id for the '<em><b>Expression</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int LABEL__NAME = 0;
+  int EXPRESSION_STATEMENT__EXPRESSION = NON_LABELLED_STATEMENT_FEATURE_COUNT + 0;
 
   /**
-   * The number of structural features of the '<em>Label</em>' class.
+   * The number of structural features of the '<em>Expression Statement</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int LABEL_FEATURE_COUNT = 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NonLabelledStatementImpl <em>Non Labelled Statement</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.NonLabelledStatementImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNonLabelledStatement()
-   * @generated
-   */
-  int NON_LABELLED_STATEMENT = 67;
-
-  /**
-   * The number of structural features of the '<em>Non Labelled Statement</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NON_LABELLED_STATEMENT_FEATURE_COUNT = 0;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.BlockImpl <em>Block</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.BlockImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getBlock()
-   * @generated
-   */
-  int BLOCK = 68;
-
-  /**
-   * The feature id for the '<em><b>Statements</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int BLOCK__STATEMENTS = NON_LABELLED_STATEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Block</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int BLOCK_FEATURE_COUNT = NON_LABELLED_STATEMENT_FEATURE_COUNT + 1;
+  int EXPRESSION_STATEMENT_FEATURE_COUNT = NON_LABELLED_STATEMENT_FEATURE_COUNT + 1;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.LocalVariableDeclarationImpl <em>Local Variable Declaration</em>}' class.
@@ -3366,7 +3448,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLocalVariableDeclaration()
    * @generated
    */
-  int LOCAL_VARIABLE_DECLARATION = 69;
+  int LOCAL_VARIABLE_DECLARATION = 70;
 
   /**
    * The feature id for the '<em><b>Variable</b></em>' containment reference.
@@ -3394,7 +3476,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLocalFunctionDeclaration()
    * @generated
    */
-  int LOCAL_FUNCTION_DECLARATION = 70;
+  int LOCAL_FUNCTION_DECLARATION = 71;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -3458,7 +3540,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getIfStatement()
    * @generated
    */
-  int IF_STATEMENT = 71;
+  int IF_STATEMENT = 72;
 
   /**
    * The feature id for the '<em><b>Condition</b></em>' containment reference.
@@ -3504,7 +3586,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getForStatement()
    * @generated
    */
-  int FOR_STATEMENT = 72;
+  int FOR_STATEMENT = 73;
 
   /**
    * The feature id for the '<em><b>Is Await</b></em>' attribute.
@@ -3550,7 +3632,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getForLoopParts()
    * @generated
    */
-  int FOR_LOOP_PARTS = 73;
+  int FOR_LOOP_PARTS = 74;
 
   /**
    * The number of structural features of the '<em>For Loop Parts</em>' class.
@@ -3569,7 +3651,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getForInLoopParts()
    * @generated
    */
-  int FOR_IN_LOOP_PARTS = 74;
+  int FOR_IN_LOOP_PARTS = 75;
 
   /**
    * The feature id for the '<em><b>Iterable</b></em>' containment reference.
@@ -3615,88 +3697,6 @@ public interface DartPackage extends EPackage
    * @ordered
    */
   int FOR_IN_LOOP_PARTS_FEATURE_COUNT = FOR_LOOP_PARTS_FEATURE_COUNT + 4;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl <em>Declared Identifier</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getDeclaredIdentifier()
-   * @generated
-   */
-  int DECLARED_IDENTIFIER = 75;
-
-  /**
-   * The feature id for the '<em><b>Is Covariant</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int DECLARED_IDENTIFIER__IS_COVARIANT = 0;
-
-  /**
-   * The feature id for the '<em><b>Is Late</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int DECLARED_IDENTIFIER__IS_LATE = 1;
-
-  /**
-   * The feature id for the '<em><b>Is Final</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int DECLARED_IDENTIFIER__IS_FINAL = 2;
-
-  /**
-   * The feature id for the '<em><b>Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int DECLARED_IDENTIFIER__TYPE = 3;
-
-  /**
-   * The feature id for the '<em><b>Is Const</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int DECLARED_IDENTIFIER__IS_CONST = 4;
-
-  /**
-   * The feature id for the '<em><b>Is Var</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int DECLARED_IDENTIFIER__IS_VAR = 5;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int DECLARED_IDENTIFIER__NAME = 6;
-
-  /**
-   * The number of structural features of the '<em>Declared Identifier</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int DECLARED_IDENTIFIER_FEATURE_COUNT = 7;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl <em>For Initializer Statement</em>}' class.
@@ -4105,6 +4105,62 @@ public interface DartPackage extends EPackage
   int FINALLY_CLAUSE_FEATURE_COUNT = 1;
 
   /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ReturnStatementImpl <em>Return Statement</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.ReturnStatementImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getReturnStatement()
+   * @generated
+   */
+  int RETURN_STATEMENT = 86;
+
+  /**
+   * The feature id for the '<em><b>Expression</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int RETURN_STATEMENT__EXPRESSION = NON_LABELLED_STATEMENT_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Return Statement</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int RETURN_STATEMENT_FEATURE_COUNT = NON_LABELLED_STATEMENT_FEATURE_COUNT + 1;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.LabelImpl <em>Label</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.LabelImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLabel()
+   * @generated
+   */
+  int LABEL = 87;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LABEL__NAME = 0;
+
+  /**
+   * The number of structural features of the '<em>Label</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LABEL_FEATURE_COUNT = 1;
+
+  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.BreakStatementImpl <em>Break Statement</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -4112,7 +4168,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getBreakStatement()
    * @generated
    */
-  int BREAK_STATEMENT = 86;
+  int BREAK_STATEMENT = 88;
 
   /**
    * The feature id for the '<em><b>Label</b></em>' attribute.
@@ -4140,7 +4196,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getContinueStatement()
    * @generated
    */
-  int CONTINUE_STATEMENT = 87;
+  int CONTINUE_STATEMENT = 89;
 
   /**
    * The feature id for the '<em><b>Label</b></em>' attribute.
@@ -4159,71 +4215,6 @@ public interface DartPackage extends EPackage
    * @ordered
    */
   int CONTINUE_STATEMENT_FEATURE_COUNT = NON_LABELLED_STATEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ReturnStatementImpl <em>Return Statement</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ReturnStatementImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getReturnStatement()
-   * @generated
-   */
-  int RETURN_STATEMENT = 88;
-
-  /**
-   * The feature id for the '<em><b>Expression</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int RETURN_STATEMENT__EXPRESSION = NON_LABELLED_STATEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Return Statement</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int RETURN_STATEMENT_FEATURE_COUNT = NON_LABELLED_STATEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.AssertStatementImpl <em>Assert Statement</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.AssertStatementImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getAssertStatement()
-   * @generated
-   */
-  int ASSERT_STATEMENT = 89;
-
-  /**
-   * The feature id for the '<em><b>Condition</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ASSERT_STATEMENT__CONDITION = NON_LABELLED_STATEMENT_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Message</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ASSERT_STATEMENT__MESSAGE = NON_LABELLED_STATEMENT_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Assert Statement</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ASSERT_STATEMENT_FEATURE_COUNT = NON_LABELLED_STATEMENT_FEATURE_COUNT + 2;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.YieldStatementImpl <em>Yield Statement</em>}' class.
@@ -4282,32 +4273,207 @@ public interface DartPackage extends EPackage
   int YIELD_EACH_STATEMENT_FEATURE_COUNT = NON_LABELLED_STATEMENT_FEATURE_COUNT + 1;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ExpressionStatementImpl <em>Expression Statement</em>}' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.AssertStatementImpl <em>Assert Statement</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ExpressionStatementImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getExpressionStatement()
+   * @see it.lorenzodeluca.dart.dart.impl.AssertStatementImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getAssertStatement()
    * @generated
    */
-  int EXPRESSION_STATEMENT = 92;
+  int ASSERT_STATEMENT = 92;
 
   /**
-   * The feature id for the '<em><b>Expression</b></em>' containment reference.
+   * The feature id for the '<em><b>Condition</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int EXPRESSION_STATEMENT__EXPRESSION = NON_LABELLED_STATEMENT_FEATURE_COUNT + 0;
+  int ASSERT_STATEMENT__CONDITION = NON_LABELLED_STATEMENT_FEATURE_COUNT + 0;
 
   /**
-   * The number of structural features of the '<em>Expression Statement</em>' class.
+   * The feature id for the '<em><b>Message</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int EXPRESSION_STATEMENT_FEATURE_COUNT = NON_LABELLED_STATEMENT_FEATURE_COUNT + 1;
+  int ASSERT_STATEMENT__MESSAGE = NON_LABELLED_STATEMENT_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Assert Statement</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ASSERT_STATEMENT_FEATURE_COUNT = NON_LABELLED_STATEMENT_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TopLevelGetterImpl <em>Top Level Getter</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.TopLevelGetterImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTopLevelGetter()
+   * @generated
+   */
+  int TOP_LEVEL_GETTER = 94;
+
+  /**
+   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TOP_LEVEL_GETTER__METADATA = TOP_LEVEL_DECLARATION__METADATA;
+
+  /**
+   * The feature id for the '<em><b>Signature</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TOP_LEVEL_GETTER__SIGNATURE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Body</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TOP_LEVEL_GETTER__BODY = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Top Level Getter</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TOP_LEVEL_GETTER_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TopLevelSetterImpl <em>Top Level Setter</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.TopLevelSetterImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTopLevelSetter()
+   * @generated
+   */
+  int TOP_LEVEL_SETTER = 95;
+
+  /**
+   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TOP_LEVEL_SETTER__METADATA = TOP_LEVEL_DECLARATION__METADATA;
+
+  /**
+   * The feature id for the '<em><b>Signature</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TOP_LEVEL_SETTER__SIGNATURE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Body</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TOP_LEVEL_SETTER__BODY = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Top Level Setter</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TOP_LEVEL_SETTER_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ExternalGetterImpl <em>External Getter</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.ExternalGetterImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getExternalGetter()
+   * @generated
+   */
+  int EXTERNAL_GETTER = 96;
+
+  /**
+   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EXTERNAL_GETTER__METADATA = TOP_LEVEL_DECLARATION__METADATA;
+
+  /**
+   * The feature id for the '<em><b>Signature</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EXTERNAL_GETTER__SIGNATURE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>External Getter</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EXTERNAL_GETTER_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ExternalSetterImpl <em>External Setter</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.ExternalSetterImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getExternalSetter()
+   * @generated
+   */
+  int EXTERNAL_SETTER = 97;
+
+  /**
+   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EXTERNAL_SETTER__METADATA = TOP_LEVEL_DECLARATION__METADATA;
+
+  /**
+   * The feature id for the '<em><b>Signature</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EXTERNAL_SETTER__SIGNATURE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>External Setter</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EXTERNAL_SETTER_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.LibraryDeclarationImpl <em>Library Declaration</em>}' class.
@@ -4317,7 +4483,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLibraryDeclaration()
    * @generated
    */
-  int LIBRARY_DECLARATION = 93;
+  int LIBRARY_DECLARATION = 98;
 
   /**
    * The feature id for the '<em><b>Declarations</b></em>' containment reference list.
@@ -4374,43 +4540,6 @@ public interface DartPackage extends EPackage
   int LIBRARY_DECLARATION_FEATURE_COUNT = DART_FILE_FEATURE_COUNT + 4;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.PartDeclarationImpl <em>Part Declaration</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.PartDeclarationImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getPartDeclaration()
-   * @generated
-   */
-  int PART_DECLARATION = 94;
-
-  /**
-   * The feature id for the '<em><b>Declarations</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PART_DECLARATION__DECLARATIONS = DART_FILE__DECLARATIONS;
-
-  /**
-   * The feature id for the '<em><b>Part Header</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PART_DECLARATION__PART_HEADER = DART_FILE_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Part Declaration</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PART_DECLARATION_FEATURE_COUNT = DART_FILE_FEATURE_COUNT + 1;
-
-  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ScriptTagImpl <em>Script Tag</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -4418,7 +4547,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getScriptTag()
    * @generated
    */
-  int SCRIPT_TAG = 95;
+  int SCRIPT_TAG = 99;
 
   /**
    * The feature id for the '<em><b>Content</b></em>' attribute.
@@ -4446,7 +4575,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLibraryName()
    * @generated
    */
-  int LIBRARY_NAME = 96;
+  int LIBRARY_NAME = 100;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -4483,7 +4612,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getImportOrExport()
    * @generated
    */
-  int IMPORT_OR_EXPORT = 97;
+  int IMPORT_OR_EXPORT = 101;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -4520,7 +4649,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLibraryImport()
    * @generated
    */
-  int LIBRARY_IMPORT = 98;
+  int LIBRARY_IMPORT = 102;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -4584,7 +4713,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLibraryExport()
    * @generated
    */
-  int LIBRARY_EXPORT = 99;
+  int LIBRARY_EXPORT = 103;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -4623,6 +4752,34 @@ public interface DartPackage extends EPackage
   int LIBRARY_EXPORT_FEATURE_COUNT = IMPORT_OR_EXPORT_FEATURE_COUNT + 1;
 
   /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CombinatorImpl <em>Combinator</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.CombinatorImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCombinator()
+   * @generated
+   */
+  int COMBINATOR = 104;
+
+  /**
+   * The feature id for the '<em><b>Identifiers</b></em>' attribute list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int COMBINATOR__IDENTIFIERS = 0;
+
+  /**
+   * The number of structural features of the '<em>Combinator</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int COMBINATOR_FEATURE_COUNT = 1;
+
+  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.PartDirectiveImpl <em>Part Directive</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -4630,7 +4787,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getPartDirective()
    * @generated
    */
-  int PART_DIRECTIVE = 100;
+  int PART_DIRECTIVE = 105;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -4667,7 +4824,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getPartHeader()
    * @generated
    */
-  int PART_HEADER = 101;
+  int PART_HEADER = 106;
 
   /**
    * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
@@ -4706,198 +4863,41 @@ public interface DartPackage extends EPackage
   int PART_HEADER_FEATURE_COUNT = 3;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CombinatorImpl <em>Combinator</em>}' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.PartDeclarationImpl <em>Part Declaration</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.CombinatorImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCombinator()
+   * @see it.lorenzodeluca.dart.dart.impl.PartDeclarationImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getPartDeclaration()
    * @generated
    */
-  int COMBINATOR = 102;
+  int PART_DECLARATION = 107;
 
   /**
-   * The feature id for the '<em><b>Identifiers</b></em>' attribute list.
+   * The feature id for the '<em><b>Declarations</b></em>' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int COMBINATOR__IDENTIFIERS = 0;
+  int PART_DECLARATION__DECLARATIONS = DART_FILE__DECLARATIONS;
 
   /**
-   * The number of structural features of the '<em>Combinator</em>' class.
+   * The feature id for the '<em><b>Part Header</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int COMBINATOR_FEATURE_COUNT = 1;
+  int PART_DECLARATION__PART_HEADER = DART_FILE_FEATURE_COUNT + 0;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TopLevelGetterImpl <em>Top Level Getter</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.TopLevelGetterImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTopLevelGetter()
-   * @generated
-   */
-  int TOP_LEVEL_GETTER = 104;
-
-  /**
-   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
+   * The number of structural features of the '<em>Part Declaration</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int TOP_LEVEL_GETTER__METADATA = TOP_LEVEL_DECLARATION__METADATA;
-
-  /**
-   * The feature id for the '<em><b>Signature</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TOP_LEVEL_GETTER__SIGNATURE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Body</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TOP_LEVEL_GETTER__BODY = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Top Level Getter</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TOP_LEVEL_GETTER_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TopLevelSetterImpl <em>Top Level Setter</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.TopLevelSetterImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTopLevelSetter()
-   * @generated
-   */
-  int TOP_LEVEL_SETTER = 105;
-
-  /**
-   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TOP_LEVEL_SETTER__METADATA = TOP_LEVEL_DECLARATION__METADATA;
-
-  /**
-   * The feature id for the '<em><b>Signature</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TOP_LEVEL_SETTER__SIGNATURE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Body</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TOP_LEVEL_SETTER__BODY = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Top Level Setter</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TOP_LEVEL_SETTER_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ExternalGetterImpl <em>External Getter</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ExternalGetterImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getExternalGetter()
-   * @generated
-   */
-  int EXTERNAL_GETTER = 106;
-
-  /**
-   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EXTERNAL_GETTER__METADATA = TOP_LEVEL_DECLARATION__METADATA;
-
-  /**
-   * The feature id for the '<em><b>Signature</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EXTERNAL_GETTER__SIGNATURE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>External Getter</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EXTERNAL_GETTER_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ExternalSetterImpl <em>External Setter</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ExternalSetterImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getExternalSetter()
-   * @generated
-   */
-  int EXTERNAL_SETTER = 107;
-
-  /**
-   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EXTERNAL_SETTER__METADATA = TOP_LEVEL_DECLARATION__METADATA;
-
-  /**
-   * The feature id for the '<em><b>Signature</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EXTERNAL_SETTER__SIGNATURE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>External Setter</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EXTERNAL_SETTER_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
+  int PART_DECLARATION_FEATURE_COUNT = DART_FILE_FEATURE_COUNT + 1;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ConfigurableUriImpl <em>Configurable Uri</em>}' class.
@@ -5011,79 +5011,6 @@ public interface DartPackage extends EPackage
   int URI_TEST_FEATURE_COUNT = 2;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeAliasImpl <em>Type Alias</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.TypeAliasImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeAlias()
-   * @generated
-   */
-  int TYPE_ALIAS = 111;
-
-  /**
-   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_ALIAS__METADATA = TOP_LEVEL_DECLARATION__METADATA;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_ALIAS__NAME = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Type Parameters</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_ALIAS__TYPE_PARAMETERS = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_ALIAS__TYPE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 2;
-
-  /**
-   * The feature id for the '<em><b>Return Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_ALIAS__RETURN_TYPE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 3;
-
-  /**
-   * The feature id for the '<em><b>Signature</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_ALIAS__SIGNATURE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 4;
-
-  /**
-   * The number of structural features of the '<em>Type Alias</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_ALIAS_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 5;
-
-  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeImpl <em>Type</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -5091,7 +5018,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getType()
    * @generated
    */
-  int TYPE = 112;
+  int TYPE = 111;
 
   /**
    * The number of structural features of the '<em>Type</em>' class.
@@ -5103,89 +5030,6 @@ public interface DartPackage extends EPackage
   int TYPE_FEATURE_COUNT = 0;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionTypeImpl <em>Function Type</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.FunctionTypeImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionType()
-   * @generated
-   */
-  int FUNCTION_TYPE = 113;
-
-  /**
-   * The feature id for the '<em><b>Base</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_TYPE__BASE = TYPE_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Tails</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_TYPE__TAILS = TYPE_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Function Type</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_TYPE_FEATURE_COUNT = TYPE_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionTypeTailImpl <em>Function Type Tail</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.FunctionTypeTailImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionTypeTail()
-   * @generated
-   */
-  int FUNCTION_TYPE_TAIL = 114;
-
-  /**
-   * The feature id for the '<em><b>Type Parameters</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_TYPE_TAIL__TYPE_PARAMETERS = 0;
-
-  /**
-   * The feature id for the '<em><b>Parameters</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_TYPE_TAIL__PARAMETERS = 1;
-
-  /**
-   * The feature id for the '<em><b>Is Nullable</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_TYPE_TAIL__IS_NULLABLE = 2;
-
-  /**
-   * The number of structural features of the '<em>Function Type Tail</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_TYPE_TAIL_FEATURE_COUNT = 3;
-
-  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeNotFunctionImpl <em>Type Not Function</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -5193,7 +5037,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeNotFunction()
    * @generated
    */
-  int TYPE_NOT_FUNCTION = 115;
+  int TYPE_NOT_FUNCTION = 112;
 
   /**
    * The feature id for the '<em><b>Is Void</b></em>' attribute.
@@ -5266,7 +5110,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeName()
    * @generated
    */
-  int TYPE_NAME = 116;
+  int TYPE_NAME = 113;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -5285,6 +5129,117 @@ public interface DartPackage extends EPackage
    * @ordered
    */
   int TYPE_NAME_FEATURE_COUNT = 1;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeArgumentsImpl <em>Type Arguments</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.TypeArgumentsImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeArguments()
+   * @generated
+   */
+  int TYPE_ARGUMENTS = 114;
+
+  /**
+   * The feature id for the '<em><b>Types</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TYPE_ARGUMENTS__TYPES = 0;
+
+  /**
+   * The number of structural features of the '<em>Type Arguments</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TYPE_ARGUMENTS_FEATURE_COUNT = 1;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionTypeImpl <em>Function Type</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.FunctionTypeImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionType()
+   * @generated
+   */
+  int FUNCTION_TYPE = 115;
+
+  /**
+   * The feature id for the '<em><b>Base</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_TYPE__BASE = TYPE_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Tails</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_TYPE__TAILS = TYPE_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Function Type</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_TYPE_FEATURE_COUNT = TYPE_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionTypeTailImpl <em>Function Type Tail</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.FunctionTypeTailImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionTypeTail()
+   * @generated
+   */
+  int FUNCTION_TYPE_TAIL = 116;
+
+  /**
+   * The feature id for the '<em><b>Type Parameters</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_TYPE_TAIL__TYPE_PARAMETERS = 0;
+
+  /**
+   * The feature id for the '<em><b>Parameters</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_TYPE_TAIL__PARAMETERS = 1;
+
+  /**
+   * The feature id for the '<em><b>Is Nullable</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_TYPE_TAIL__IS_NULLABLE = 2;
+
+  /**
+   * The number of structural features of the '<em>Function Type Tail</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_TYPE_TAIL_FEATURE_COUNT = 3;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ParameterTypeListImpl <em>Parameter Type List</em>}' class.
@@ -5500,172 +5455,23 @@ public interface DartPackage extends EPackage
   int NAMED_PARAMETER_TYPE_FEATURE_COUNT = 4;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeArgumentsImpl <em>Type Arguments</em>}' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeAliasImpl <em>Type Alias</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.TypeArgumentsImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeArguments()
+   * @see it.lorenzodeluca.dart.dart.impl.TypeAliasImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeAlias()
    * @generated
    */
-  int TYPE_ARGUMENTS = 123;
+  int TYPE_ALIAS = 123;
 
   /**
-   * The feature id for the '<em><b>Types</b></em>' containment reference list.
+   * The feature id for the '<em><b>Metadata</b></em>' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int TYPE_ARGUMENTS__TYPES = 0;
-
-  /**
-   * The number of structural features of the '<em>Type Arguments</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_ARGUMENTS_FEATURE_COUNT = 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ArgumentListNamedOnlyImpl <em>Argument List Named Only</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ArgumentListNamedOnlyImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getArgumentListNamedOnly()
-   * @generated
-   */
-  int ARGUMENT_LIST_NAMED_ONLY = 124;
-
-  /**
-   * The feature id for the '<em><b>Named</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ARGUMENT_LIST_NAMED_ONLY__NAMED = ARGUMENT_LIST__NAMED;
-
-  /**
-   * The number of structural features of the '<em>Argument List Named Only</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ARGUMENT_LIST_NAMED_ONLY_FEATURE_COUNT = ARGUMENT_LIST_FEATURE_COUNT + 0;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ArgumentListPositionalThenNamedImpl <em>Argument List Positional Then Named</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ArgumentListPositionalThenNamedImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getArgumentListPositionalThenNamed()
-   * @generated
-   */
-  int ARGUMENT_LIST_POSITIONAL_THEN_NAMED = 125;
-
-  /**
-   * The feature id for the '<em><b>Named</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ARGUMENT_LIST_POSITIONAL_THEN_NAMED__NAMED = ARGUMENT_LIST__NAMED;
-
-  /**
-   * The feature id for the '<em><b>Positional</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ARGUMENT_LIST_POSITIONAL_THEN_NAMED__POSITIONAL = ARGUMENT_LIST_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Argument List Positional Then Named</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ARGUMENT_LIST_POSITIONAL_THEN_NAMED_FEATURE_COUNT = ARGUMENT_LIST_FEATURE_COUNT + 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CascadeImpl <em>Cascade</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.CascadeImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCascade()
-   * @generated
-   */
-  int CASCADE = 126;
-
-  /**
-   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Is Null Aware</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE__IS_NULL_AWARE = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Sections</b></em>' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE__SECTIONS = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Cascade</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CASCADE_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAssertSelectorImpl <em>Null Assert Selector</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.NullAssertSelectorImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAssertSelector()
-   * @generated
-   */
-  int NULL_ASSERT_SELECTOR = 127;
-
-  /**
-   * The number of structural features of the '<em>Null Assert Selector</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_ASSERT_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MethodOrPropertySelectorImpl <em>Method Or Property Selector</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.MethodOrPropertySelectorImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMethodOrPropertySelector()
-   * @generated
-   */
-  int METHOD_OR_PROPERTY_SELECTOR = 128;
+  int TYPE_ALIAS__METADATA = TOP_LEVEL_DECLARATION__METADATA;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -5674,496 +5480,16 @@ public interface DartPackage extends EPackage
    * @generated
    * @ordered
    */
-  int METHOD_OR_PROPERTY_SELECTOR__NAME = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
+  int TYPE_ALIAS__NAME = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 0;
 
   /**
-   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
+   * The feature id for the '<em><b>Type Parameters</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int METHOD_OR_PROPERTY_SELECTOR__TYPE_ARGUMENTS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Args</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int METHOD_OR_PROPERTY_SELECTOR__ARGS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Method Or Property Selector</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int METHOD_OR_PROPERTY_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAwareMethodOrPropertySelectorImpl <em>Null Aware Method Or Property Selector</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.NullAwareMethodOrPropertySelectorImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAwareMethodOrPropertySelector()
-   * @generated
-   */
-  int NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR = 129;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR__NAME = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR__TYPE_ARGUMENTS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Args</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR__ARGS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Null Aware Method Or Property Selector</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.IndexSelectorImpl <em>Index Selector</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.IndexSelectorImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getIndexSelector()
-   * @generated
-   */
-  int INDEX_SELECTOR = 130;
-
-  /**
-   * The feature id for the '<em><b>Index</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int INDEX_SELECTOR__INDEX = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Index Selector</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int INDEX_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAwareIndexSelectorImpl <em>Null Aware Index Selector</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.NullAwareIndexSelectorImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAwareIndexSelector()
-   * @generated
-   */
-  int NULL_AWARE_INDEX_SELECTOR = 131;
-
-  /**
-   * The feature id for the '<em><b>Index</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_INDEX_SELECTOR__INDEX = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Null Aware Index Selector</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_INDEX_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CallSelectorImpl <em>Call Selector</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.CallSelectorImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCallSelector()
-   * @generated
-   */
-  int CALL_SELECTOR = 132;
-
-  /**
-   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CALL_SELECTOR__TYPE_ARGUMENTS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Args</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CALL_SELECTOR__ARGS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Call Selector</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CALL_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.AssignmentImpl <em>Assignment</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.AssignmentImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getAssignment()
-   * @generated
-   */
-  int ASSIGNMENT = 133;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ASSIGNMENT__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ASSIGNMENT__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ASSIGNMENT__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Assignment</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ASSIGNMENT_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ConditionalImpl <em>Conditional</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ConditionalImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getConditional()
-   * @generated
-   */
-  int CONDITIONAL = 134;
-
-  /**
-   * The feature id for the '<em><b>Condition</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CONDITIONAL__CONDITION = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Then Expr</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CONDITIONAL__THEN_EXPR = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Else Expr</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CONDITIONAL__ELSE_EXPR = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Conditional</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int CONDITIONAL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.IfNullImpl <em>If Null</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.IfNullImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getIfNull()
-   * @generated
-   */
-  int IF_NULL = 135;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int IF_NULL__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int IF_NULL__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>If Null</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int IF_NULL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.LogicalOrImpl <em>Logical Or</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.LogicalOrImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLogicalOr()
-   * @generated
-   */
-  int LOGICAL_OR = 136;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int LOGICAL_OR__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int LOGICAL_OR__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Logical Or</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int LOGICAL_OR_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.LogicalAndImpl <em>Logical And</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.LogicalAndImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLogicalAnd()
-   * @generated
-   */
-  int LOGICAL_AND = 137;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int LOGICAL_AND__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int LOGICAL_AND__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Logical And</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int LOGICAL_AND_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.EqualityImpl <em>Equality</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.EqualityImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getEquality()
-   * @generated
-   */
-  int EQUALITY = 138;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EQUALITY__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EQUALITY__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EQUALITY__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Equality</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int EQUALITY_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.RelationalImpl <em>Relational</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.RelationalImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getRelational()
-   * @generated
-   */
-  int RELATIONAL = 139;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int RELATIONAL__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int RELATIONAL__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int RELATIONAL__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Relational</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int RELATIONAL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeCheckImpl <em>Type Check</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.TypeCheckImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeCheck()
-   * @generated
-   */
-  int TYPE_CHECK = 140;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_CHECK__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int TYPE_CHECK__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
+  int TYPE_ALIAS__TYPE_PARAMETERS = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 1;
 
   /**
    * The feature id for the '<em><b>Type</b></em>' containment reference.
@@ -6172,302 +5498,53 @@ public interface DartPackage extends EPackage
    * @generated
    * @ordered
    */
-  int TYPE_CHECK__TYPE = EXPRESSION_FEATURE_COUNT + 2;
+  int TYPE_ALIAS__TYPE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 2;
 
   /**
-   * The number of structural features of the '<em>Type Check</em>' class.
+   * The feature id for the '<em><b>Return Type</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int TYPE_CHECK_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+  int TYPE_ALIAS__RETURN_TYPE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 3;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.BitwiseOrImpl <em>Bitwise Or</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.BitwiseOrImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getBitwiseOr()
-   * @generated
-   */
-  int BITWISE_OR = 141;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * The feature id for the '<em><b>Signature</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int BITWISE_OR__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+  int TYPE_ALIAS__SIGNATURE = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 4;
 
   /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * The number of structural features of the '<em>Type Alias</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int BITWISE_OR__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
+  int TYPE_ALIAS_FEATURE_COUNT = TOP_LEVEL_DECLARATION_FEATURE_COUNT + 5;
 
   /**
-   * The number of structural features of the '<em>Bitwise Or</em>' class.
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ThisExpressionImpl <em>This Expression</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.ThisExpressionImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getThisExpression()
+   * @generated
+   */
+  int THIS_EXPRESSION = 124;
+
+  /**
+   * The number of structural features of the '<em>This Expression</em>' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    * @ordered
    */
-  int BITWISE_OR_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.BitwiseXorImpl <em>Bitwise Xor</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.BitwiseXorImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getBitwiseXor()
-   * @generated
-   */
-  int BITWISE_XOR = 142;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int BITWISE_XOR__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int BITWISE_XOR__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Bitwise Xor</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int BITWISE_XOR_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.BitwiseAndImpl <em>Bitwise And</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.BitwiseAndImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getBitwiseAnd()
-   * @generated
-   */
-  int BITWISE_AND = 143;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int BITWISE_AND__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int BITWISE_AND__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Bitwise And</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int BITWISE_AND_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ShiftImpl <em>Shift</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ShiftImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getShift()
-   * @generated
-   */
-  int SHIFT = 144;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SHIFT__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SHIFT__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SHIFT__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Shift</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int SHIFT_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.AdditiveImpl <em>Additive</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.AdditiveImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getAdditive()
-   * @generated
-   */
-  int ADDITIVE = 145;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ADDITIVE__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ADDITIVE__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ADDITIVE__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Additive</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int ADDITIVE_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MultiplicativeImpl <em>Multiplicative</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.MultiplicativeImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMultiplicative()
-   * @generated
-   */
-  int MULTIPLICATIVE = 146;
-
-  /**
-   * The feature id for the '<em><b>Left</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int MULTIPLICATIVE__LEFT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int MULTIPLICATIVE__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Right</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int MULTIPLICATIVE__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Multiplicative</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int MULTIPLICATIVE_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.PrefixExpressionImpl <em>Prefix Expression</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.PrefixExpressionImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getPrefixExpression()
-   * @generated
-   */
-  int PREFIX_EXPRESSION = 147;
-
-  /**
-   * The feature id for the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PREFIX_EXPRESSION__OPERATOR = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Operand</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PREFIX_EXPRESSION__OPERAND = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Prefix Expression</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PREFIX_EXPRESSION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+  int THIS_EXPRESSION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 0;
 
   /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.SuperExpressionImpl <em>Super Expression</em>}' class.
@@ -6477,7 +5554,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSuperExpression()
    * @generated
    */
-  int SUPER_EXPRESSION = 148;
+  int SUPER_EXPRESSION = 125;
 
   /**
    * The feature id for the '<em><b>Property</b></em>' attribute.
@@ -6525,394 +5602,6 @@ public interface DartPackage extends EPackage
   int SUPER_EXPRESSION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 4;
 
   /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MethodInvocationImpl <em>Method Invocation</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.MethodInvocationImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMethodInvocation()
-   * @generated
-   */
-  int METHOD_INVOCATION = 149;
-
-  /**
-   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int METHOD_INVOCATION__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Method</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int METHOD_INVOCATION__METHOD = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int METHOD_INVOCATION__TYPE_ARGUMENTS = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The feature id for the '<em><b>Args</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int METHOD_INVOCATION__ARGS = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The number of structural features of the '<em>Method Invocation</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int METHOD_INVOCATION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 4;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAwareMethodInvocationImpl <em>Null Aware Method Invocation</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.NullAwareMethodInvocationImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAwareMethodInvocation()
-   * @generated
-   */
-  int NULL_AWARE_METHOD_INVOCATION = 150;
-
-  /**
-   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_METHOD_INVOCATION__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Method</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_METHOD_INVOCATION__METHOD = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_METHOD_INVOCATION__TYPE_ARGUMENTS = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The feature id for the '<em><b>Args</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_METHOD_INVOCATION__ARGS = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The number of structural features of the '<em>Null Aware Method Invocation</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_METHOD_INVOCATION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 4;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionCallImpl <em>Function Call</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.FunctionCallImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionCall()
-   * @generated
-   */
-  int FUNCTION_CALL = 151;
-
-  /**
-   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_CALL__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_CALL__TYPE_ARGUMENTS = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The feature id for the '<em><b>Args</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_CALL__ARGS = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The number of structural features of the '<em>Function Call</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int FUNCTION_CALL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.IndexExpressionImpl <em>Index Expression</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.IndexExpressionImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getIndexExpression()
-   * @generated
-   */
-  int INDEX_EXPRESSION = 152;
-
-  /**
-   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int INDEX_EXPRESSION__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Index</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int INDEX_EXPRESSION__INDEX = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Index Expression</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int INDEX_EXPRESSION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAwareIndexImpl <em>Null Aware Index</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.NullAwareIndexImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAwareIndex()
-   * @generated
-   */
-  int NULL_AWARE_INDEX = 153;
-
-  /**
-   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_INDEX__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Index</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_INDEX__INDEX = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Null Aware Index</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_INDEX_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAssertImpl <em>Null Assert</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.NullAssertImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAssert()
-   * @generated
-   */
-  int NULL_ASSERT = 154;
-
-  /**
-   * The feature id for the '<em><b>Operand</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_ASSERT__OPERAND = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The number of structural features of the '<em>Null Assert</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_ASSERT_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.PropertyAccessImpl <em>Property Access</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.PropertyAccessImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getPropertyAccess()
-   * @generated
-   */
-  int PROPERTY_ACCESS = 155;
-
-  /**
-   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PROPERTY_ACCESS__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PROPERTY_ACCESS__NAME = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Property Access</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int PROPERTY_ACCESS_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAwarePropertyAccessImpl <em>Null Aware Property Access</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.NullAwarePropertyAccessImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAwarePropertyAccess()
-   * @generated
-   */
-  int NULL_AWARE_PROPERTY_ACCESS = 156;
-
-  /**
-   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_PROPERTY_ACCESS__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_PROPERTY_ACCESS__NAME = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Null Aware Property Access</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int NULL_AWARE_PROPERTY_ACCESS_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.PostfixImpl <em>Postfix</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.PostfixImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getPostfix()
-   * @generated
-   */
-  int POSTFIX = 157;
-
-  /**
-   * The feature id for the '<em><b>Operand</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int POSTFIX__OPERAND = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
-   * The feature id for the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int POSTFIX__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
-
-  /**
-   * The number of structural features of the '<em>Postfix</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int POSTFIX_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
-
-  /**
-   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ThisExpressionImpl <em>This Expression</em>}' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see it.lorenzodeluca.dart.dart.impl.ThisExpressionImpl
-   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getThisExpression()
-   * @generated
-   */
-  int THIS_EXPRESSION = 158;
-
-  /**
-   * The number of structural features of the '<em>This Expression</em>' class.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   * @ordered
-   */
-  int THIS_EXPRESSION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 0;
-
-  /**
    * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullLiteralImpl <em>Null Literal</em>}' class.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -6920,7 +5609,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullLiteral()
    * @generated
    */
-  int NULL_LITERAL = 159;
+  int NULL_LITERAL = 126;
 
   /**
    * The number of structural features of the '<em>Null Literal</em>' class.
@@ -6939,7 +5628,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getBooleanLiteral()
    * @generated
    */
-  int BOOLEAN_LITERAL = 160;
+  int BOOLEAN_LITERAL = 127;
 
   /**
    * The feature id for the '<em><b>Bool Value</b></em>' attribute.
@@ -6967,7 +5656,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNewExpression()
    * @generated
    */
-  int NEW_EXPRESSION = 161;
+  int NEW_EXPRESSION = 128;
 
   /**
    * The feature id for the '<em><b>Designation</b></em>' containment reference.
@@ -7004,7 +5693,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getConstExpression()
    * @generated
    */
-  int CONST_EXPRESSION = 162;
+  int CONST_EXPRESSION = 129;
 
   /**
    * The feature id for the '<em><b>Designation</b></em>' containment reference.
@@ -7041,7 +5730,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getListLiteral()
    * @generated
    */
-  int LIST_LITERAL = 163;
+  int LIST_LITERAL = 130;
 
   /**
    * The feature id for the '<em><b>Is Const</b></em>' attribute.
@@ -7087,7 +5776,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getSetOrMapLiteral()
    * @generated
    */
-  int SET_OR_MAP_LITERAL = 164;
+  int SET_OR_MAP_LITERAL = 131;
 
   /**
    * The feature id for the '<em><b>Is Const</b></em>' attribute.
@@ -7133,7 +5822,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getConstructorInvocation()
    * @generated
    */
-  int CONSTRUCTOR_INVOCATION = 165;
+  int CONSTRUCTOR_INVOCATION = 132;
 
   /**
    * The feature id for the '<em><b>Type Name</b></em>' attribute.
@@ -7188,7 +5877,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getIdentifierRef()
    * @generated
    */
-  int IDENTIFIER_REF = 166;
+  int IDENTIFIER_REF = 133;
 
   /**
    * The feature id for the '<em><b>Name</b></em>' attribute.
@@ -7216,7 +5905,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getParenthesizedExpression()
    * @generated
    */
-  int PARENTHESIZED_EXPRESSION = 167;
+  int PARENTHESIZED_EXPRESSION = 134;
 
   /**
    * The feature id for the '<em><b>Expression</b></em>' containment reference.
@@ -7244,7 +5933,7 @@ public interface DartPackage extends EPackage
    * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNumberLiteral()
    * @generated
    */
-  int NUMBER_LITERAL = 168;
+  int NUMBER_LITERAL = 135;
 
   /**
    * The feature id for the '<em><b>Int Value</b></em>' attribute.
@@ -7299,6 +5988,1317 @@ public interface DartPackage extends EPackage
    * @ordered
    */
   int NUMBER_LITERAL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 5;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ArgumentListNamedOnlyImpl <em>Argument List Named Only</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.ArgumentListNamedOnlyImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getArgumentListNamedOnly()
+   * @generated
+   */
+  int ARGUMENT_LIST_NAMED_ONLY = 136;
+
+  /**
+   * The feature id for the '<em><b>Named</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ARGUMENT_LIST_NAMED_ONLY__NAMED = ARGUMENT_LIST__NAMED;
+
+  /**
+   * The number of structural features of the '<em>Argument List Named Only</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ARGUMENT_LIST_NAMED_ONLY_FEATURE_COUNT = ARGUMENT_LIST_FEATURE_COUNT + 0;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ArgumentListPositionalThenNamedImpl <em>Argument List Positional Then Named</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.ArgumentListPositionalThenNamedImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getArgumentListPositionalThenNamed()
+   * @generated
+   */
+  int ARGUMENT_LIST_POSITIONAL_THEN_NAMED = 137;
+
+  /**
+   * The feature id for the '<em><b>Named</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ARGUMENT_LIST_POSITIONAL_THEN_NAMED__NAMED = ARGUMENT_LIST__NAMED;
+
+  /**
+   * The feature id for the '<em><b>Positional</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ARGUMENT_LIST_POSITIONAL_THEN_NAMED__POSITIONAL = ARGUMENT_LIST_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Argument List Positional Then Named</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ARGUMENT_LIST_POSITIONAL_THEN_NAMED_FEATURE_COUNT = ARGUMENT_LIST_FEATURE_COUNT + 1;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CascadeImpl <em>Cascade</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.CascadeImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCascade()
+   * @generated
+   */
+  int CASCADE = 138;
+
+  /**
+   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CASCADE__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Is Null Aware</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CASCADE__IS_NULL_AWARE = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Sections</b></em>' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CASCADE__SECTIONS = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Cascade</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CASCADE_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAssertSelectorImpl <em>Null Assert Selector</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.NullAssertSelectorImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAssertSelector()
+   * @generated
+   */
+  int NULL_ASSERT_SELECTOR = 139;
+
+  /**
+   * The number of structural features of the '<em>Null Assert Selector</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_ASSERT_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MethodOrPropertySelectorImpl <em>Method Or Property Selector</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.MethodOrPropertySelectorImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMethodOrPropertySelector()
+   * @generated
+   */
+  int METHOD_OR_PROPERTY_SELECTOR = 140;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int METHOD_OR_PROPERTY_SELECTOR__NAME = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int METHOD_OR_PROPERTY_SELECTOR__TYPE_ARGUMENTS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Args</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int METHOD_OR_PROPERTY_SELECTOR__ARGS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Method Or Property Selector</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int METHOD_OR_PROPERTY_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAwareMethodOrPropertySelectorImpl <em>Null Aware Method Or Property Selector</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.NullAwareMethodOrPropertySelectorImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAwareMethodOrPropertySelector()
+   * @generated
+   */
+  int NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR = 141;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR__NAME = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR__TYPE_ARGUMENTS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Args</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR__ARGS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Null Aware Method Or Property Selector</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.IndexSelectorImpl <em>Index Selector</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.IndexSelectorImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getIndexSelector()
+   * @generated
+   */
+  int INDEX_SELECTOR = 142;
+
+  /**
+   * The feature id for the '<em><b>Index</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int INDEX_SELECTOR__INDEX = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Index Selector</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int INDEX_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 1;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAwareIndexSelectorImpl <em>Null Aware Index Selector</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.NullAwareIndexSelectorImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAwareIndexSelector()
+   * @generated
+   */
+  int NULL_AWARE_INDEX_SELECTOR = 143;
+
+  /**
+   * The feature id for the '<em><b>Index</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_INDEX_SELECTOR__INDEX = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Null Aware Index Selector</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_INDEX_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 1;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.CallSelectorImpl <em>Call Selector</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.CallSelectorImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getCallSelector()
+   * @generated
+   */
+  int CALL_SELECTOR = 144;
+
+  /**
+   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CALL_SELECTOR__TYPE_ARGUMENTS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Args</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CALL_SELECTOR__ARGS = CASCADE_SELECTOR_PART_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Call Selector</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CALL_SELECTOR_FEATURE_COUNT = CASCADE_SELECTOR_PART_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.AssignmentImpl <em>Assignment</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.AssignmentImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getAssignment()
+   * @generated
+   */
+  int ASSIGNMENT = 145;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ASSIGNMENT__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ASSIGNMENT__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ASSIGNMENT__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Assignment</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ASSIGNMENT_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ConditionalImpl <em>Conditional</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.ConditionalImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getConditional()
+   * @generated
+   */
+  int CONDITIONAL = 146;
+
+  /**
+   * The feature id for the '<em><b>Condition</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CONDITIONAL__CONDITION = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Then Expr</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CONDITIONAL__THEN_EXPR = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Else Expr</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CONDITIONAL__ELSE_EXPR = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Conditional</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int CONDITIONAL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.IfNullImpl <em>If Null</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.IfNullImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getIfNull()
+   * @generated
+   */
+  int IF_NULL = 147;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int IF_NULL__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int IF_NULL__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>If Null</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int IF_NULL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.LogicalOrImpl <em>Logical Or</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.LogicalOrImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLogicalOr()
+   * @generated
+   */
+  int LOGICAL_OR = 148;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LOGICAL_OR__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LOGICAL_OR__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Logical Or</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LOGICAL_OR_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.LogicalAndImpl <em>Logical And</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.LogicalAndImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getLogicalAnd()
+   * @generated
+   */
+  int LOGICAL_AND = 149;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LOGICAL_AND__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LOGICAL_AND__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Logical And</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int LOGICAL_AND_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.EqualityImpl <em>Equality</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.EqualityImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getEquality()
+   * @generated
+   */
+  int EQUALITY = 150;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EQUALITY__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EQUALITY__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EQUALITY__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Equality</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int EQUALITY_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.RelationalImpl <em>Relational</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.RelationalImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getRelational()
+   * @generated
+   */
+  int RELATIONAL = 151;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int RELATIONAL__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int RELATIONAL__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int RELATIONAL__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Relational</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int RELATIONAL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.TypeCheckImpl <em>Type Check</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.TypeCheckImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getTypeCheck()
+   * @generated
+   */
+  int TYPE_CHECK = 152;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TYPE_CHECK__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TYPE_CHECK__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Type</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TYPE_CHECK__TYPE = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Type Check</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int TYPE_CHECK_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.BitwiseOrImpl <em>Bitwise Or</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.BitwiseOrImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getBitwiseOr()
+   * @generated
+   */
+  int BITWISE_OR = 153;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BITWISE_OR__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BITWISE_OR__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Bitwise Or</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BITWISE_OR_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.BitwiseXorImpl <em>Bitwise Xor</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.BitwiseXorImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getBitwiseXor()
+   * @generated
+   */
+  int BITWISE_XOR = 154;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BITWISE_XOR__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BITWISE_XOR__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Bitwise Xor</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BITWISE_XOR_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.BitwiseAndImpl <em>Bitwise And</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.BitwiseAndImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getBitwiseAnd()
+   * @generated
+   */
+  int BITWISE_AND = 155;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BITWISE_AND__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BITWISE_AND__RIGHT = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Bitwise And</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int BITWISE_AND_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.ShiftImpl <em>Shift</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.ShiftImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getShift()
+   * @generated
+   */
+  int SHIFT = 156;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SHIFT__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SHIFT__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SHIFT__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Shift</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int SHIFT_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.AdditiveImpl <em>Additive</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.AdditiveImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getAdditive()
+   * @generated
+   */
+  int ADDITIVE = 157;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ADDITIVE__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ADDITIVE__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ADDITIVE__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Additive</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int ADDITIVE_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MultiplicativeImpl <em>Multiplicative</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.MultiplicativeImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMultiplicative()
+   * @generated
+   */
+  int MULTIPLICATIVE = 158;
+
+  /**
+   * The feature id for the '<em><b>Left</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MULTIPLICATIVE__LEFT = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MULTIPLICATIVE__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Right</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MULTIPLICATIVE__RIGHT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Multiplicative</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int MULTIPLICATIVE_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.PrefixExpressionImpl <em>Prefix Expression</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.PrefixExpressionImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getPrefixExpression()
+   * @generated
+   */
+  int PREFIX_EXPRESSION = 159;
+
+  /**
+   * The feature id for the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int PREFIX_EXPRESSION__OPERATOR = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Operand</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int PREFIX_EXPRESSION__OPERAND = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Prefix Expression</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int PREFIX_EXPRESSION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.MethodInvocationImpl <em>Method Invocation</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.MethodInvocationImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getMethodInvocation()
+   * @generated
+   */
+  int METHOD_INVOCATION = 160;
+
+  /**
+   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int METHOD_INVOCATION__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Method</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int METHOD_INVOCATION__METHOD = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int METHOD_INVOCATION__TYPE_ARGUMENTS = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The feature id for the '<em><b>Args</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int METHOD_INVOCATION__ARGS = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The number of structural features of the '<em>Method Invocation</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int METHOD_INVOCATION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 4;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAwareMethodInvocationImpl <em>Null Aware Method Invocation</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.NullAwareMethodInvocationImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAwareMethodInvocation()
+   * @generated
+   */
+  int NULL_AWARE_METHOD_INVOCATION = 161;
+
+  /**
+   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_METHOD_INVOCATION__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Method</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_METHOD_INVOCATION__METHOD = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_METHOD_INVOCATION__TYPE_ARGUMENTS = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The feature id for the '<em><b>Args</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_METHOD_INVOCATION__ARGS = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The number of structural features of the '<em>Null Aware Method Invocation</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_METHOD_INVOCATION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 4;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.FunctionCallImpl <em>Function Call</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.FunctionCallImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getFunctionCall()
+   * @generated
+   */
+  int FUNCTION_CALL = 162;
+
+  /**
+   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_CALL__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Type Arguments</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_CALL__TYPE_ARGUMENTS = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The feature id for the '<em><b>Args</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_CALL__ARGS = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The number of structural features of the '<em>Function Call</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int FUNCTION_CALL_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 3;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.IndexExpressionImpl <em>Index Expression</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.IndexExpressionImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getIndexExpression()
+   * @generated
+   */
+  int INDEX_EXPRESSION = 163;
+
+  /**
+   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int INDEX_EXPRESSION__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Index</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int INDEX_EXPRESSION__INDEX = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Index Expression</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int INDEX_EXPRESSION_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAwareIndexImpl <em>Null Aware Index</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.NullAwareIndexImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAwareIndex()
+   * @generated
+   */
+  int NULL_AWARE_INDEX = 164;
+
+  /**
+   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_INDEX__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Index</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_INDEX__INDEX = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Null Aware Index</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_INDEX_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAssertImpl <em>Null Assert</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.NullAssertImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAssert()
+   * @generated
+   */
+  int NULL_ASSERT = 165;
+
+  /**
+   * The feature id for the '<em><b>Operand</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_ASSERT__OPERAND = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The number of structural features of the '<em>Null Assert</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_ASSERT_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.PropertyAccessImpl <em>Property Access</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.PropertyAccessImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getPropertyAccess()
+   * @generated
+   */
+  int PROPERTY_ACCESS = 166;
+
+  /**
+   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int PROPERTY_ACCESS__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int PROPERTY_ACCESS__NAME = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Property Access</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int PROPERTY_ACCESS_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.NullAwarePropertyAccessImpl <em>Null Aware Property Access</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.NullAwarePropertyAccessImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getNullAwarePropertyAccess()
+   * @generated
+   */
+  int NULL_AWARE_PROPERTY_ACCESS = 167;
+
+  /**
+   * The feature id for the '<em><b>Receiver</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_PROPERTY_ACCESS__RECEIVER = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_PROPERTY_ACCESS__NAME = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Null Aware Property Access</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int NULL_AWARE_PROPERTY_ACCESS_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
+
+  /**
+   * The meta object id for the '{@link it.lorenzodeluca.dart.dart.impl.PostfixImpl <em>Postfix</em>}' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see it.lorenzodeluca.dart.dart.impl.PostfixImpl
+   * @see it.lorenzodeluca.dart.dart.impl.DartPackageImpl#getPostfix()
+   * @generated
+   */
+  int POSTFIX = 168;
+
+  /**
+   * The feature id for the '<em><b>Operand</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int POSTFIX__OPERAND = EXPRESSION_FEATURE_COUNT + 0;
+
+  /**
+   * The feature id for the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int POSTFIX__OPERATOR = EXPRESSION_FEATURE_COUNT + 1;
+
+  /**
+   * The number of structural features of the '<em>Postfix</em>' class.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   * @ordered
+   */
+  int POSTFIX_FEATURE_COUNT = EXPRESSION_FEATURE_COUNT + 2;
 
 
   /**
@@ -7496,81 +7496,6 @@ public interface DartPackage extends EPackage
   EReference getFunctionDeclaration_Body();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.GetterSignature <em>Getter Signature</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Getter Signature</em>'.
-   * @see it.lorenzodeluca.dart.dart.GetterSignature
-   * @generated
-   */
-  EClass getGetterSignature();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.GetterSignature#getReturnType <em>Return Type</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Return Type</em>'.
-   * @see it.lorenzodeluca.dart.dart.GetterSignature#getReturnType()
-   * @see #getGetterSignature()
-   * @generated
-   */
-  EReference getGetterSignature_ReturnType();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.GetterSignature#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see it.lorenzodeluca.dart.dart.GetterSignature#getName()
-   * @see #getGetterSignature()
-   * @generated
-   */
-  EAttribute getGetterSignature_Name();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.SetterSignature <em>Setter Signature</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Setter Signature</em>'.
-   * @see it.lorenzodeluca.dart.dart.SetterSignature
-   * @generated
-   */
-  EClass getSetterSignature();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SetterSignature#getReturnType <em>Return Type</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Return Type</em>'.
-   * @see it.lorenzodeluca.dart.dart.SetterSignature#getReturnType()
-   * @see #getSetterSignature()
-   * @generated
-   */
-  EReference getSetterSignature_ReturnType();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SetterSignature#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see it.lorenzodeluca.dart.dart.SetterSignature#getName()
-   * @see #getSetterSignature()
-   * @generated
-   */
-  EAttribute getSetterSignature_Name();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SetterSignature#getParameters <em>Parameters</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.SetterSignature#getParameters()
-   * @see #getSetterSignature()
-   * @generated
-   */
-  EReference getSetterSignature_Parameters();
-
-  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FormalParameterPart <em>Formal Parameter Part</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -7603,6 +7528,92 @@ public interface DartPackage extends EPackage
   EReference getFormalParameterPart_Parameters();
 
   /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionBody <em>Function Body</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Function Body</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionBody
+   * @generated
+   */
+  EClass getFunctionBody();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsAsync <em>Is Async</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Async</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionBody#isIsAsync()
+   * @see #getFunctionBody()
+   * @generated
+   */
+  EAttribute getFunctionBody_IsAsync();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionBody#getExpression <em>Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionBody#getExpression()
+   * @see #getFunctionBody()
+   * @generated
+   */
+  EReference getFunctionBody_Expression();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsStar <em>Is Star</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Star</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionBody#isIsStar()
+   * @see #getFunctionBody()
+   * @generated
+   */
+  EAttribute getFunctionBody_IsStar();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsSync <em>Is Sync</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Sync</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionBody#isIsSync()
+   * @see #getFunctionBody()
+   * @generated
+   */
+  EAttribute getFunctionBody_IsSync();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionBody#getBlock <em>Block</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Block</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionBody#getBlock()
+   * @see #getFunctionBody()
+   * @generated
+   */
+  EReference getFunctionBody_Block();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Block <em>Block</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Block</em>'.
+   * @see it.lorenzodeluca.dart.dart.Block
+   * @generated
+   */
+  EClass getBlock();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.Block#getStatements <em>Statements</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Statements</em>'.
+   * @see it.lorenzodeluca.dart.dart.Block#getStatements()
+   * @see #getBlock()
+   * @generated
+   */
+  EReference getBlock_Statements();
+
+  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FormalParameterList <em>Formal Parameter List</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -7633,6 +7644,58 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EReference getFormalParameterList_NormalParameters();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.OptionalOrNamedFormalParameters <em>Optional Or Named Formal Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Optional Or Named Formal Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.OptionalOrNamedFormalParameters
+   * @generated
+   */
+  EClass getOptionalOrNamedFormalParameters();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.OptionalPositionalFormalParameters <em>Optional Positional Formal Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Optional Positional Formal Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.OptionalPositionalFormalParameters
+   * @generated
+   */
+  EClass getOptionalPositionalFormalParameters();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.OptionalPositionalFormalParameters#getParameters <em>Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.OptionalPositionalFormalParameters#getParameters()
+   * @see #getOptionalPositionalFormalParameters()
+   * @generated
+   */
+  EReference getOptionalPositionalFormalParameters_Parameters();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NamedFormalParameters <em>Named Formal Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Named Formal Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.NamedFormalParameters
+   * @generated
+   */
+  EClass getNamedFormalParameters();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.NamedFormalParameters#getParameters <em>Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.NamedFormalParameters#getParameters()
+   * @see #getNamedFormalParameters()
+   * @generated
+   */
+  EReference getNamedFormalParameters_Parameters();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NormalFormalParameter <em>Normal Formal Parameter</em>}'.
@@ -7676,82 +7739,6 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EAttribute getNormalFormalParameter_Name();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter <em>Field Formal Parameter</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Field Formal Parameter</em>'.
-   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter
-   * @generated
-   */
-  EClass getFieldFormalParameter();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsLate <em>Is Late</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Late</em>'.
-   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsLate()
-   * @see #getFieldFormalParameter()
-   * @generated
-   */
-  EAttribute getFieldFormalParameter_IsLate();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsFinal <em>Is Final</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Final</em>'.
-   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsFinal()
-   * @see #getFieldFormalParameter()
-   * @generated
-   */
-  EAttribute getFieldFormalParameter_IsFinal();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsConst <em>Is Const</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Const</em>'.
-   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsConst()
-   * @see #getFieldFormalParameter()
-   * @generated
-   */
-  EAttribute getFieldFormalParameter_IsConst();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsVar <em>Is Var</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Var</em>'.
-   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsVar()
-   * @see #getFieldFormalParameter()
-   * @generated
-   */
-  EAttribute getFieldFormalParameter_IsVar();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#getSignature <em>Signature</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Signature</em>'.
-   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#getSignature()
-   * @see #getFieldFormalParameter()
-   * @generated
-   */
-  EReference getFieldFormalParameter_Signature();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsNullable <em>Is Nullable</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Nullable</em>'.
-   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsNullable()
-   * @see #getFieldFormalParameter()
-   * @generated
-   */
-  EAttribute getFieldFormalParameter_IsNullable();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionFormalParameter <em>Function Formal Parameter</em>}'.
@@ -7862,56 +7849,167 @@ public interface DartPackage extends EPackage
   EAttribute getSimpleFormalParameter_IsVar();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.OptionalOrNamedFormalParameters <em>Optional Or Named Formal Parameters</em>}'.
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier <em>Declared Identifier</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Optional Or Named Formal Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.OptionalOrNamedFormalParameters
+   * @return the meta object for class '<em>Declared Identifier</em>'.
+   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier
    * @generated
    */
-  EClass getOptionalOrNamedFormalParameters();
+  EClass getDeclaredIdentifier();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.OptionalPositionalFormalParameters <em>Optional Positional Formal Parameters</em>}'.
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsCovariant <em>Is Covariant</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Optional Positional Formal Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.OptionalPositionalFormalParameters
+   * @return the meta object for the attribute '<em>Is Covariant</em>'.
+   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsCovariant()
+   * @see #getDeclaredIdentifier()
    * @generated
    */
-  EClass getOptionalPositionalFormalParameters();
+  EAttribute getDeclaredIdentifier_IsCovariant();
 
   /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.OptionalPositionalFormalParameters#getParameters <em>Parameters</em>}'.
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsLate <em>Is Late</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.OptionalPositionalFormalParameters#getParameters()
-   * @see #getOptionalPositionalFormalParameters()
+   * @return the meta object for the attribute '<em>Is Late</em>'.
+   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsLate()
+   * @see #getDeclaredIdentifier()
    * @generated
    */
-  EReference getOptionalPositionalFormalParameters_Parameters();
+  EAttribute getDeclaredIdentifier_IsLate();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NamedFormalParameters <em>Named Formal Parameters</em>}'.
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsFinal <em>Is Final</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Named Formal Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.NamedFormalParameters
+   * @return the meta object for the attribute '<em>Is Final</em>'.
+   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsFinal()
+   * @see #getDeclaredIdentifier()
    * @generated
    */
-  EClass getNamedFormalParameters();
+  EAttribute getDeclaredIdentifier_IsFinal();
 
   /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.NamedFormalParameters#getParameters <em>Parameters</em>}'.
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#getType <em>Type</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.NamedFormalParameters#getParameters()
-   * @see #getNamedFormalParameters()
+   * @return the meta object for the containment reference '<em>Type</em>'.
+   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#getType()
+   * @see #getDeclaredIdentifier()
    * @generated
    */
-  EReference getNamedFormalParameters_Parameters();
+  EReference getDeclaredIdentifier_Type();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsConst <em>Is Const</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Const</em>'.
+   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsConst()
+   * @see #getDeclaredIdentifier()
+   * @generated
+   */
+  EAttribute getDeclaredIdentifier_IsConst();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsVar <em>Is Var</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Var</em>'.
+   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsVar()
+   * @see #getDeclaredIdentifier()
+   * @generated
+   */
+  EAttribute getDeclaredIdentifier_IsVar();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#getName <em>Name</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Name</em>'.
+   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#getName()
+   * @see #getDeclaredIdentifier()
+   * @generated
+   */
+  EAttribute getDeclaredIdentifier_Name();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter <em>Field Formal Parameter</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Field Formal Parameter</em>'.
+   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter
+   * @generated
+   */
+  EClass getFieldFormalParameter();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsLate <em>Is Late</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Late</em>'.
+   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsLate()
+   * @see #getFieldFormalParameter()
+   * @generated
+   */
+  EAttribute getFieldFormalParameter_IsLate();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsFinal <em>Is Final</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Final</em>'.
+   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsFinal()
+   * @see #getFieldFormalParameter()
+   * @generated
+   */
+  EAttribute getFieldFormalParameter_IsFinal();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsConst <em>Is Const</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Const</em>'.
+   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsConst()
+   * @see #getFieldFormalParameter()
+   * @generated
+   */
+  EAttribute getFieldFormalParameter_IsConst();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsVar <em>Is Var</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Var</em>'.
+   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsVar()
+   * @see #getFieldFormalParameter()
+   * @generated
+   */
+  EAttribute getFieldFormalParameter_IsVar();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#getSignature <em>Signature</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Signature</em>'.
+   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#getSignature()
+   * @see #getFieldFormalParameter()
+   * @generated
+   */
+  EReference getFieldFormalParameter_Signature();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsNullable <em>Is Nullable</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Nullable</em>'.
+   * @see it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsNullable()
+   * @see #getFieldFormalParameter()
+   * @generated
+   */
+  EAttribute getFieldFormalParameter_IsNullable();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.DefaultFormalParameter <em>Default Formal Parameter</em>}'.
@@ -8000,71 +8098,6 @@ public interface DartPackage extends EPackage
   EReference getDefaultNamedParameter_DefaultValue();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionBody <em>Function Body</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Function Body</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionBody
-   * @generated
-   */
-  EClass getFunctionBody();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsAsync <em>Is Async</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Async</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionBody#isIsAsync()
-   * @see #getFunctionBody()
-   * @generated
-   */
-  EAttribute getFunctionBody_IsAsync();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionBody#getExpression <em>Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionBody#getExpression()
-   * @see #getFunctionBody()
-   * @generated
-   */
-  EReference getFunctionBody_Expression();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsStar <em>Is Star</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Star</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionBody#isIsStar()
-   * @see #getFunctionBody()
-   * @generated
-   */
-  EAttribute getFunctionBody_IsStar();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsSync <em>Is Sync</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Sync</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionBody#isIsSync()
-   * @see #getFunctionBody()
-   * @generated
-   */
-  EAttribute getFunctionBody_IsSync();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionBody#getBlock <em>Block</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Block</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionBody#getBlock()
-   * @see #getFunctionBody()
-   * @generated
-   */
-  EReference getFunctionBody_Block();
-
-  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ClassDeclaration <em>Class Declaration</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -8139,80 +8172,6 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EReference getClassDeclaration_Members();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Superclass <em>Superclass</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Superclass</em>'.
-   * @see it.lorenzodeluca.dart.dart.Superclass
-   * @generated
-   */
-  EClass getSuperclass();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.Superclass#getType <em>Type</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Type</em>'.
-   * @see it.lorenzodeluca.dart.dart.Superclass#getType()
-   * @see #getSuperclass()
-   * @generated
-   */
-  EReference getSuperclass_Type();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.Superclass#getMixins <em>Mixins</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Mixins</em>'.
-   * @see it.lorenzodeluca.dart.dart.Superclass#getMixins()
-   * @see #getSuperclass()
-   * @generated
-   */
-  EReference getSuperclass_Mixins();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Mixins <em>Mixins</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Mixins</em>'.
-   * @see it.lorenzodeluca.dart.dart.Mixins
-   * @generated
-   */
-  EClass getMixins();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.Mixins#getTypes <em>Types</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Types</em>'.
-   * @see it.lorenzodeluca.dart.dart.Mixins#getTypes()
-   * @see #getMixins()
-   * @generated
-   */
-  EReference getMixins_Types();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Interfaces <em>Interfaces</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Interfaces</em>'.
-   * @see it.lorenzodeluca.dart.dart.Interfaces
-   * @generated
-   */
-  EClass getInterfaces();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.Interfaces#getTypes <em>Types</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Types</em>'.
-   * @see it.lorenzodeluca.dart.dart.Interfaces#getTypes()
-   * @see #getInterfaces()
-   * @generated
-   */
-  EReference getInterfaces_Types();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.MemberDeclaration <em>Member Declaration</em>}'.
@@ -8727,6 +8686,81 @@ public interface DartPackage extends EPackage
   EReference getStaticFinalDeclaration_Expression();
 
   /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.GetterSignature <em>Getter Signature</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Getter Signature</em>'.
+   * @see it.lorenzodeluca.dart.dart.GetterSignature
+   * @generated
+   */
+  EClass getGetterSignature();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.GetterSignature#getReturnType <em>Return Type</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Return Type</em>'.
+   * @see it.lorenzodeluca.dart.dart.GetterSignature#getReturnType()
+   * @see #getGetterSignature()
+   * @generated
+   */
+  EReference getGetterSignature_ReturnType();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.GetterSignature#getName <em>Name</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Name</em>'.
+   * @see it.lorenzodeluca.dart.dart.GetterSignature#getName()
+   * @see #getGetterSignature()
+   * @generated
+   */
+  EAttribute getGetterSignature_Name();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.SetterSignature <em>Setter Signature</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Setter Signature</em>'.
+   * @see it.lorenzodeluca.dart.dart.SetterSignature
+   * @generated
+   */
+  EClass getSetterSignature();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SetterSignature#getReturnType <em>Return Type</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Return Type</em>'.
+   * @see it.lorenzodeluca.dart.dart.SetterSignature#getReturnType()
+   * @see #getSetterSignature()
+   * @generated
+   */
+  EReference getSetterSignature_ReturnType();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SetterSignature#getName <em>Name</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Name</em>'.
+   * @see it.lorenzodeluca.dart.dart.SetterSignature#getName()
+   * @see #getSetterSignature()
+   * @generated
+   */
+  EAttribute getSetterSignature_Name();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SetterSignature#getParameters <em>Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.SetterSignature#getParameters()
+   * @see #getSetterSignature()
+   * @generated
+   */
+  EReference getSetterSignature_Parameters();
+
+  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ConstructorSignature <em>Constructor Signature</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -9111,6 +9145,112 @@ public interface DartPackage extends EPackage
   EAttribute getConstructorDesignation_ConstructorId();
 
   /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Superclass <em>Superclass</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Superclass</em>'.
+   * @see it.lorenzodeluca.dart.dart.Superclass
+   * @generated
+   */
+  EClass getSuperclass();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.Superclass#getType <em>Type</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Type</em>'.
+   * @see it.lorenzodeluca.dart.dart.Superclass#getType()
+   * @see #getSuperclass()
+   * @generated
+   */
+  EReference getSuperclass_Type();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.Superclass#getMixins <em>Mixins</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Mixins</em>'.
+   * @see it.lorenzodeluca.dart.dart.Superclass#getMixins()
+   * @see #getSuperclass()
+   * @generated
+   */
+  EReference getSuperclass_Mixins();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Mixins <em>Mixins</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Mixins</em>'.
+   * @see it.lorenzodeluca.dart.dart.Mixins
+   * @generated
+   */
+  EClass getMixins();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.Mixins#getTypes <em>Types</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Types</em>'.
+   * @see it.lorenzodeluca.dart.dart.Mixins#getTypes()
+   * @see #getMixins()
+   * @generated
+   */
+  EReference getMixins_Types();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Interfaces <em>Interfaces</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Interfaces</em>'.
+   * @see it.lorenzodeluca.dart.dart.Interfaces
+   * @generated
+   */
+  EClass getInterfaces();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.Interfaces#getTypes <em>Types</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Types</em>'.
+   * @see it.lorenzodeluca.dart.dart.Interfaces#getTypes()
+   * @see #getInterfaces()
+   * @generated
+   */
+  EReference getInterfaces_Types();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.MixinApplicationClass <em>Mixin Application Class</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Mixin Application Class</em>'.
+   * @see it.lorenzodeluca.dart.dart.MixinApplicationClass
+   * @generated
+   */
+  EClass getMixinApplicationClass();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getType <em>Type</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Type</em>'.
+   * @see it.lorenzodeluca.dart.dart.MixinApplicationClass#getType()
+   * @see #getMixinApplicationClass()
+   * @generated
+   */
+  EReference getMixinApplicationClass_Type();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getMixins <em>Mixins</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Mixins</em>'.
+   * @see it.lorenzodeluca.dart.dart.MixinApplicationClass#getMixins()
+   * @see #getMixinApplicationClass()
+   * @generated
+   */
+  EReference getMixinApplicationClass_Mixins();
+
+  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.MixinDeclaration <em>Mixin Declaration</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -9174,38 +9314,6 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EReference getMixinDeclaration_Members();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.MixinApplicationClass <em>Mixin Application Class</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Mixin Application Class</em>'.
-   * @see it.lorenzodeluca.dart.dart.MixinApplicationClass
-   * @generated
-   */
-  EClass getMixinApplicationClass();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getType <em>Type</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Type</em>'.
-   * @see it.lorenzodeluca.dart.dart.MixinApplicationClass#getType()
-   * @see #getMixinApplicationClass()
-   * @generated
-   */
-  EReference getMixinApplicationClass_Type();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getMixins <em>Mixins</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Mixins</em>'.
-   * @see it.lorenzodeluca.dart.dart.MixinApplicationClass#getMixins()
-   * @see #getMixinApplicationClass()
-   * @generated
-   */
-  EReference getMixinApplicationClass_Mixins();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ExtensionDeclaration <em>Extension Declaration</em>}'.
@@ -9392,27 +9500,6 @@ public interface DartPackage extends EPackage
   EReference getEnumEntry_Args();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TypeParameters <em>Type Parameters</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Type Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.TypeParameters
-   * @generated
-   */
-  EClass getTypeParameters();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.TypeParameters#getParameters <em>Parameters</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.TypeParameters#getParameters()
-   * @see #getTypeParameters()
-   * @generated
-   */
-  EReference getTypeParameters_Parameters();
-
-  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TypeParameter <em>Type Parameter</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -9454,6 +9541,27 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EReference getTypeParameter_Bound();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TypeParameters <em>Type Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Type Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.TypeParameters
+   * @generated
+   */
+  EClass getTypeParameters();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.TypeParameters#getParameters <em>Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.TypeParameters#getParameters()
+   * @see #getTypeParameters()
+   * @generated
+   */
+  EReference getTypeParameters_Parameters();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Metadata <em>Metadata</em>}'.
@@ -9499,313 +9607,79 @@ public interface DartPackage extends EPackage
   EAttribute getMetadata_Name();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Arguments <em>Arguments</em>}'.
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.StringLiteral <em>String Literal</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Arguments</em>'.
-   * @see it.lorenzodeluca.dart.dart.Arguments
+   * @return the meta object for class '<em>String Literal</em>'.
+   * @see it.lorenzodeluca.dart.dart.StringLiteral
    * @generated
    */
-  EClass getArguments();
+  EClass getStringLiteral();
 
   /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.Arguments#getArgumentList <em>Argument List</em>}'.
+   * Returns the meta object for the attribute list '{@link it.lorenzodeluca.dart.dart.StringLiteral#getParts <em>Parts</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Argument List</em>'.
-   * @see it.lorenzodeluca.dart.dart.Arguments#getArgumentList()
-   * @see #getArguments()
+   * @return the meta object for the attribute list '<em>Parts</em>'.
+   * @see it.lorenzodeluca.dart.dart.StringLiteral#getParts()
+   * @see #getStringLiteral()
    * @generated
    */
-  EReference getArguments_ArgumentList();
+  EAttribute getStringLiteral_Parts();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ArgumentList <em>Argument List</em>}'.
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.SymbolLiteral <em>Symbol Literal</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Argument List</em>'.
-   * @see it.lorenzodeluca.dart.dart.ArgumentList
+   * @return the meta object for class '<em>Symbol Literal</em>'.
+   * @see it.lorenzodeluca.dart.dart.SymbolLiteral
    * @generated
    */
-  EClass getArgumentList();
+  EClass getSymbolLiteral();
 
   /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.ArgumentList#getNamed <em>Named</em>}'.
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SymbolLiteral#getSymbol <em>Symbol</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Named</em>'.
-   * @see it.lorenzodeluca.dart.dart.ArgumentList#getNamed()
-   * @see #getArgumentList()
+   * @return the meta object for the containment reference '<em>Symbol</em>'.
+   * @see it.lorenzodeluca.dart.dart.SymbolLiteral#getSymbol()
+   * @see #getSymbolLiteral()
    * @generated
    */
-  EReference getArgumentList_Named();
+  EReference getSymbolLiteral_Symbol();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NamedArgument <em>Named Argument</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Named Argument</em>'.
-   * @see it.lorenzodeluca.dart.dart.NamedArgument
-   * @generated
-   */
-  EClass getNamedArgument();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NamedArgument#getName <em>Name</em>}'.
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SymbolLiteral#getName <em>Name</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the meta object for the attribute '<em>Name</em>'.
-   * @see it.lorenzodeluca.dart.dart.NamedArgument#getName()
-   * @see #getNamedArgument()
+   * @see it.lorenzodeluca.dart.dart.SymbolLiteral#getName()
+   * @see #getSymbolLiteral()
    * @generated
    */
-  EAttribute getNamedArgument_Name();
+  EAttribute getSymbolLiteral_Name();
 
   /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.NamedArgument#getValue <em>Value</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Value</em>'.
-   * @see it.lorenzodeluca.dart.dart.NamedArgument#getValue()
-   * @see #getNamedArgument()
-   * @generated
-   */
-  EReference getNamedArgument_Value();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ThrowExpression <em>Throw Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Throw Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.ThrowExpression
-   * @generated
-   */
-  EClass getThrowExpression();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ThrowExpression#getExpression <em>Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.ThrowExpression#getExpression()
-   * @see #getThrowExpression()
-   * @generated
-   */
-  EReference getThrowExpression_Expression();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.CascadeSection <em>Cascade Section</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Cascade Section</em>'.
-   * @see it.lorenzodeluca.dart.dart.CascadeSection
-   * @generated
-   */
-  EClass getCascadeSection();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.CascadeSection#getIndex <em>Index</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Index</em>'.
-   * @see it.lorenzodeluca.dart.dart.CascadeSection#getIndex()
-   * @see #getCascadeSection()
-   * @generated
-   */
-  EReference getCascadeSection_Index();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.CascadeSection#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see it.lorenzodeluca.dart.dart.CascadeSection#getName()
-   * @see #getCascadeSection()
-   * @generated
-   */
-  EAttribute getCascadeSection_Name();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.CascadeSection#getAssignment <em>Assignment</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Assignment</em>'.
-   * @see it.lorenzodeluca.dart.dart.CascadeSection#getAssignment()
-   * @see #getCascadeSection()
-   * @generated
-   */
-  EReference getCascadeSection_Assignment();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.CascadeSection#getSelectors <em>Selectors</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Selectors</em>'.
-   * @see it.lorenzodeluca.dart.dart.CascadeSection#getSelectors()
-   * @see #getCascadeSection()
-   * @generated
-   */
-  EReference getCascadeSection_Selectors();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.CascadeSelectorPart <em>Cascade Selector Part</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Cascade Selector Part</em>'.
-   * @see it.lorenzodeluca.dart.dart.CascadeSelectorPart
-   * @generated
-   */
-  EClass getCascadeSelectorPart();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.CascadeAssignment <em>Cascade Assignment</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Cascade Assignment</em>'.
-   * @see it.lorenzodeluca.dart.dart.CascadeAssignment
-   * @generated
-   */
-  EClass getCascadeAssignment();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.CascadeAssignment#getOperator <em>Operator</em>}'.
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SymbolLiteral#getOperator <em>Operator</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the meta object for the attribute '<em>Operator</em>'.
-   * @see it.lorenzodeluca.dart.dart.CascadeAssignment#getOperator()
-   * @see #getCascadeAssignment()
+   * @see it.lorenzodeluca.dart.dart.SymbolLiteral#getOperator()
+   * @see #getSymbolLiteral()
    * @generated
    */
-  EAttribute getCascadeAssignment_Operator();
+  EAttribute getSymbolLiteral_Operator();
 
   /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.CascadeAssignment#getExpression <em>Expression</em>}'.
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SymbolLiteral#isIsVoid <em>Is Void</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.CascadeAssignment#getExpression()
-   * @see #getCascadeAssignment()
+   * @return the meta object for the attribute '<em>Is Void</em>'.
+   * @see it.lorenzodeluca.dart.dart.SymbolLiteral#isIsVoid()
+   * @see #getSymbolLiteral()
    * @generated
    */
-  EReference getCascadeAssignment_Expression();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionExpression <em>Function Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Function Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionExpression
-   * @generated
-   */
-  EClass getFunctionExpression();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionExpression#getSignature <em>Signature</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Signature</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionExpression#getSignature()
-   * @see #getFunctionExpression()
-   * @generated
-   */
-  EReference getFunctionExpression_Signature();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionExpression#getBody <em>Body</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Body</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionExpression#getBody()
-   * @see #getFunctionExpression()
-   * @generated
-   */
-  EReference getFunctionExpression_Body();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionExpression#getFunctionExpr <em>Function Expr</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Function Expr</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionExpression#getFunctionExpr()
-   * @see #getFunctionExpression()
-   * @generated
-   */
-  EReference getFunctionExpression_FunctionExpr();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody <em>Function Expression Body</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Function Expression Body</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody
-   * @generated
-   */
-  EClass getFunctionExpressionBody();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsAsync <em>Is Async</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Async</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsAsync()
-   * @see #getFunctionExpressionBody()
-   * @generated
-   */
-  EAttribute getFunctionExpressionBody_IsAsync();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody#getExpression <em>Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody#getExpression()
-   * @see #getFunctionExpressionBody()
-   * @generated
-   */
-  EReference getFunctionExpressionBody_Expression();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsStar <em>Is Star</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Star</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsStar()
-   * @see #getFunctionExpressionBody()
-   * @generated
-   */
-  EAttribute getFunctionExpressionBody_IsStar();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsSync <em>Is Sync</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Sync</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsSync()
-   * @see #getFunctionExpressionBody()
-   * @generated
-   */
-  EAttribute getFunctionExpressionBody_IsSync();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody#getBlock <em>Block</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Block</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody#getBlock()
-   * @see #getFunctionExpressionBody()
-   * @generated
-   */
-  EReference getFunctionExpressionBody_Block();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ThrowExpressionWithoutCascade <em>Throw Expression Without Cascade</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Throw Expression Without Cascade</em>'.
-   * @see it.lorenzodeluca.dart.dart.ThrowExpressionWithoutCascade
-   * @generated
-   */
-  EClass getThrowExpressionWithoutCascade();
+  EAttribute getSymbolLiteral_IsVoid();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.CollectionElement <em>Collection Element</em>}'.
@@ -9989,79 +9863,313 @@ public interface DartPackage extends EPackage
   EReference getForElement_Element();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.StringLiteral <em>String Literal</em>}'.
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ThrowExpression <em>Throw Expression</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>String Literal</em>'.
-   * @see it.lorenzodeluca.dart.dart.StringLiteral
+   * @return the meta object for class '<em>Throw Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.ThrowExpression
    * @generated
    */
-  EClass getStringLiteral();
+  EClass getThrowExpression();
 
   /**
-   * Returns the meta object for the attribute list '{@link it.lorenzodeluca.dart.dart.StringLiteral#getParts <em>Parts</em>}'.
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ThrowExpression#getExpression <em>Expression</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the attribute list '<em>Parts</em>'.
-   * @see it.lorenzodeluca.dart.dart.StringLiteral#getParts()
-   * @see #getStringLiteral()
+   * @return the meta object for the containment reference '<em>Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.ThrowExpression#getExpression()
+   * @see #getThrowExpression()
    * @generated
    */
-  EAttribute getStringLiteral_Parts();
+  EReference getThrowExpression_Expression();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.SymbolLiteral <em>Symbol Literal</em>}'.
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ThrowExpressionWithoutCascade <em>Throw Expression Without Cascade</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Symbol Literal</em>'.
-   * @see it.lorenzodeluca.dart.dart.SymbolLiteral
+   * @return the meta object for class '<em>Throw Expression Without Cascade</em>'.
+   * @see it.lorenzodeluca.dart.dart.ThrowExpressionWithoutCascade
    * @generated
    */
-  EClass getSymbolLiteral();
+  EClass getThrowExpressionWithoutCascade();
 
   /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SymbolLiteral#getSymbol <em>Symbol</em>}'.
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionExpression <em>Function Expression</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Symbol</em>'.
-   * @see it.lorenzodeluca.dart.dart.SymbolLiteral#getSymbol()
-   * @see #getSymbolLiteral()
+   * @return the meta object for class '<em>Function Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpression
    * @generated
    */
-  EReference getSymbolLiteral_Symbol();
+  EClass getFunctionExpression();
 
   /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SymbolLiteral#getName <em>Name</em>}'.
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionExpression#getFunctionExpr <em>Function Expr</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Function Expr</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpression#getFunctionExpr()
+   * @see #getFunctionExpression()
+   * @generated
+   */
+  EReference getFunctionExpression_FunctionExpr();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionExpression#getSignature <em>Signature</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Signature</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpression#getSignature()
+   * @see #getFunctionExpression()
+   * @generated
+   */
+  EReference getFunctionExpression_Signature();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionExpression#getBody <em>Body</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Body</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpression#getBody()
+   * @see #getFunctionExpression()
+   * @generated
+   */
+  EReference getFunctionExpression_Body();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody <em>Function Expression Body</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Function Expression Body</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody
+   * @generated
+   */
+  EClass getFunctionExpressionBody();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsAsync <em>Is Async</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Async</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsAsync()
+   * @see #getFunctionExpressionBody()
+   * @generated
+   */
+  EAttribute getFunctionExpressionBody_IsAsync();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody#getExpression <em>Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody#getExpression()
+   * @see #getFunctionExpressionBody()
+   * @generated
+   */
+  EReference getFunctionExpressionBody_Expression();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsStar <em>Is Star</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Star</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsStar()
+   * @see #getFunctionExpressionBody()
+   * @generated
+   */
+  EAttribute getFunctionExpressionBody_IsStar();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsSync <em>Is Sync</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Sync</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody#isIsSync()
+   * @see #getFunctionExpressionBody()
+   * @generated
+   */
+  EAttribute getFunctionExpressionBody_IsSync();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody#getBlock <em>Block</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Block</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody#getBlock()
+   * @see #getFunctionExpressionBody()
+   * @generated
+   */
+  EReference getFunctionExpressionBody_Block();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Arguments <em>Arguments</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Arguments</em>'.
+   * @see it.lorenzodeluca.dart.dart.Arguments
+   * @generated
+   */
+  EClass getArguments();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.Arguments#getArgumentList <em>Argument List</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Argument List</em>'.
+   * @see it.lorenzodeluca.dart.dart.Arguments#getArgumentList()
+   * @see #getArguments()
+   * @generated
+   */
+  EReference getArguments_ArgumentList();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ArgumentList <em>Argument List</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Argument List</em>'.
+   * @see it.lorenzodeluca.dart.dart.ArgumentList
+   * @generated
+   */
+  EClass getArgumentList();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.ArgumentList#getNamed <em>Named</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Named</em>'.
+   * @see it.lorenzodeluca.dart.dart.ArgumentList#getNamed()
+   * @see #getArgumentList()
+   * @generated
+   */
+  EReference getArgumentList_Named();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NamedArgument <em>Named Argument</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Named Argument</em>'.
+   * @see it.lorenzodeluca.dart.dart.NamedArgument
+   * @generated
+   */
+  EClass getNamedArgument();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NamedArgument#getName <em>Name</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the meta object for the attribute '<em>Name</em>'.
-   * @see it.lorenzodeluca.dart.dart.SymbolLiteral#getName()
-   * @see #getSymbolLiteral()
+   * @see it.lorenzodeluca.dart.dart.NamedArgument#getName()
+   * @see #getNamedArgument()
    * @generated
    */
-  EAttribute getSymbolLiteral_Name();
+  EAttribute getNamedArgument_Name();
 
   /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SymbolLiteral#getOperator <em>Operator</em>}'.
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.NamedArgument#getValue <em>Value</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Value</em>'.
+   * @see it.lorenzodeluca.dart.dart.NamedArgument#getValue()
+   * @see #getNamedArgument()
+   * @generated
+   */
+  EReference getNamedArgument_Value();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.CascadeSection <em>Cascade Section</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Cascade Section</em>'.
+   * @see it.lorenzodeluca.dart.dart.CascadeSection
+   * @generated
+   */
+  EClass getCascadeSection();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.CascadeSection#getIndex <em>Index</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Index</em>'.
+   * @see it.lorenzodeluca.dart.dart.CascadeSection#getIndex()
+   * @see #getCascadeSection()
+   * @generated
+   */
+  EReference getCascadeSection_Index();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.CascadeSection#getName <em>Name</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Name</em>'.
+   * @see it.lorenzodeluca.dart.dart.CascadeSection#getName()
+   * @see #getCascadeSection()
+   * @generated
+   */
+  EAttribute getCascadeSection_Name();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.CascadeSection#getAssignment <em>Assignment</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Assignment</em>'.
+   * @see it.lorenzodeluca.dart.dart.CascadeSection#getAssignment()
+   * @see #getCascadeSection()
+   * @generated
+   */
+  EReference getCascadeSection_Assignment();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.CascadeSection#getSelectors <em>Selectors</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Selectors</em>'.
+   * @see it.lorenzodeluca.dart.dart.CascadeSection#getSelectors()
+   * @see #getCascadeSection()
+   * @generated
+   */
+  EReference getCascadeSection_Selectors();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.CascadeSelectorPart <em>Cascade Selector Part</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Cascade Selector Part</em>'.
+   * @see it.lorenzodeluca.dart.dart.CascadeSelectorPart
+   * @generated
+   */
+  EClass getCascadeSelectorPart();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.CascadeAssignment <em>Cascade Assignment</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Cascade Assignment</em>'.
+   * @see it.lorenzodeluca.dart.dart.CascadeAssignment
+   * @generated
+   */
+  EClass getCascadeAssignment();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.CascadeAssignment#getOperator <em>Operator</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the meta object for the attribute '<em>Operator</em>'.
-   * @see it.lorenzodeluca.dart.dart.SymbolLiteral#getOperator()
-   * @see #getSymbolLiteral()
+   * @see it.lorenzodeluca.dart.dart.CascadeAssignment#getOperator()
+   * @see #getCascadeAssignment()
    * @generated
    */
-  EAttribute getSymbolLiteral_Operator();
+  EAttribute getCascadeAssignment_Operator();
 
   /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SymbolLiteral#isIsVoid <em>Is Void</em>}'.
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.CascadeAssignment#getExpression <em>Expression</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Void</em>'.
-   * @see it.lorenzodeluca.dart.dart.SymbolLiteral#isIsVoid()
-   * @see #getSymbolLiteral()
+   * @return the meta object for the containment reference '<em>Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.CascadeAssignment#getExpression()
+   * @see #getCascadeAssignment()
    * @generated
    */
-  EAttribute getSymbolLiteral_IsVoid();
+  EReference getCascadeAssignment_Expression();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Statement <em>Statement</em>}'.
@@ -10096,27 +10204,6 @@ public interface DartPackage extends EPackage
   EReference getStatement_Statement();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Label <em>Label</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Label</em>'.
-   * @see it.lorenzodeluca.dart.dart.Label
-   * @generated
-   */
-  EClass getLabel();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.Label#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see it.lorenzodeluca.dart.dart.Label#getName()
-   * @see #getLabel()
-   * @generated
-   */
-  EAttribute getLabel_Name();
-
-  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NonLabelledStatement <em>Non Labelled Statement</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -10127,25 +10214,25 @@ public interface DartPackage extends EPackage
   EClass getNonLabelledStatement();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Block <em>Block</em>}'.
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ExpressionStatement <em>Expression Statement</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Block</em>'.
-   * @see it.lorenzodeluca.dart.dart.Block
+   * @return the meta object for class '<em>Expression Statement</em>'.
+   * @see it.lorenzodeluca.dart.dart.ExpressionStatement
    * @generated
    */
-  EClass getBlock();
+  EClass getExpressionStatement();
 
   /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.Block#getStatements <em>Statements</em>}'.
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ExpressionStatement#getExpression <em>Expression</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Statements</em>'.
-   * @see it.lorenzodeluca.dart.dart.Block#getStatements()
-   * @see #getBlock()
+   * @return the meta object for the containment reference '<em>Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.ExpressionStatement#getExpression()
+   * @see #getExpressionStatement()
    * @generated
    */
-  EReference getBlock_Statements();
+  EReference getExpressionStatement_Expression();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.LocalVariableDeclaration <em>Local Variable Declaration</em>}'.
@@ -10382,93 +10469,6 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EAttribute getForInLoopParts_Name();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier <em>Declared Identifier</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Declared Identifier</em>'.
-   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier
-   * @generated
-   */
-  EClass getDeclaredIdentifier();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsCovariant <em>Is Covariant</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Covariant</em>'.
-   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsCovariant()
-   * @see #getDeclaredIdentifier()
-   * @generated
-   */
-  EAttribute getDeclaredIdentifier_IsCovariant();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsLate <em>Is Late</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Late</em>'.
-   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsLate()
-   * @see #getDeclaredIdentifier()
-   * @generated
-   */
-  EAttribute getDeclaredIdentifier_IsLate();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsFinal <em>Is Final</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Final</em>'.
-   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsFinal()
-   * @see #getDeclaredIdentifier()
-   * @generated
-   */
-  EAttribute getDeclaredIdentifier_IsFinal();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#getType <em>Type</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Type</em>'.
-   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#getType()
-   * @see #getDeclaredIdentifier()
-   * @generated
-   */
-  EReference getDeclaredIdentifier_Type();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsConst <em>Is Const</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Const</em>'.
-   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsConst()
-   * @see #getDeclaredIdentifier()
-   * @generated
-   */
-  EAttribute getDeclaredIdentifier_IsConst();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsVar <em>Is Var</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Var</em>'.
-   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#isIsVar()
-   * @see #getDeclaredIdentifier()
-   * @generated
-   */
-  EAttribute getDeclaredIdentifier_IsVar();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.DeclaredIdentifier#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see it.lorenzodeluca.dart.dart.DeclaredIdentifier#getName()
-   * @see #getDeclaredIdentifier()
-   * @generated
-   */
-  EAttribute getDeclaredIdentifier_Name();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ForInitializerStatement <em>For Initializer Statement</em>}'.
@@ -10835,6 +10835,48 @@ public interface DartPackage extends EPackage
   EReference getFinallyClause_Block();
 
   /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ReturnStatement <em>Return Statement</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Return Statement</em>'.
+   * @see it.lorenzodeluca.dart.dart.ReturnStatement
+   * @generated
+   */
+  EClass getReturnStatement();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ReturnStatement#getExpression <em>Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.ReturnStatement#getExpression()
+   * @see #getReturnStatement()
+   * @generated
+   */
+  EReference getReturnStatement_Expression();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Label <em>Label</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Label</em>'.
+   * @see it.lorenzodeluca.dart.dart.Label
+   * @generated
+   */
+  EClass getLabel();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.Label#getName <em>Name</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Name</em>'.
+   * @see it.lorenzodeluca.dart.dart.Label#getName()
+   * @see #getLabel()
+   * @generated
+   */
+  EAttribute getLabel_Name();
+
+  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.BreakStatement <em>Break Statement</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -10875,59 +10917,6 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EAttribute getContinueStatement_Label();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ReturnStatement <em>Return Statement</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Return Statement</em>'.
-   * @see it.lorenzodeluca.dart.dart.ReturnStatement
-   * @generated
-   */
-  EClass getReturnStatement();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ReturnStatement#getExpression <em>Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.ReturnStatement#getExpression()
-   * @see #getReturnStatement()
-   * @generated
-   */
-  EReference getReturnStatement_Expression();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.AssertStatement <em>Assert Statement</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Assert Statement</em>'.
-   * @see it.lorenzodeluca.dart.dart.AssertStatement
-   * @generated
-   */
-  EClass getAssertStatement();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.AssertStatement#getCondition <em>Condition</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Condition</em>'.
-   * @see it.lorenzodeluca.dart.dart.AssertStatement#getCondition()
-   * @see #getAssertStatement()
-   * @generated
-   */
-  EReference getAssertStatement_Condition();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.AssertStatement#getMessage <em>Message</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Message</em>'.
-   * @see it.lorenzodeluca.dart.dart.AssertStatement#getMessage()
-   * @see #getAssertStatement()
-   * @generated
-   */
-  EReference getAssertStatement_Message();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.YieldStatement <em>Yield Statement</em>}'.
@@ -10972,25 +10961,163 @@ public interface DartPackage extends EPackage
   EReference getYieldEachStatement_Expression();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ExpressionStatement <em>Expression Statement</em>}'.
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.AssertStatement <em>Assert Statement</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Expression Statement</em>'.
-   * @see it.lorenzodeluca.dart.dart.ExpressionStatement
+   * @return the meta object for class '<em>Assert Statement</em>'.
+   * @see it.lorenzodeluca.dart.dart.AssertStatement
    * @generated
    */
-  EClass getExpressionStatement();
+  EClass getAssertStatement();
 
   /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ExpressionStatement#getExpression <em>Expression</em>}'.
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.AssertStatement#getCondition <em>Condition</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.ExpressionStatement#getExpression()
-   * @see #getExpressionStatement()
+   * @return the meta object for the containment reference '<em>Condition</em>'.
+   * @see it.lorenzodeluca.dart.dart.AssertStatement#getCondition()
+   * @see #getAssertStatement()
    * @generated
    */
-  EReference getExpressionStatement_Expression();
+  EReference getAssertStatement_Condition();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.AssertStatement#getMessage <em>Message</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Message</em>'.
+   * @see it.lorenzodeluca.dart.dart.AssertStatement#getMessage()
+   * @see #getAssertStatement()
+   * @generated
+   */
+  EReference getAssertStatement_Message();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TopLevelDeclaration <em>Top Level Declaration</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Top Level Declaration</em>'.
+   * @see it.lorenzodeluca.dart.dart.TopLevelDeclaration
+   * @generated
+   */
+  EClass getTopLevelDeclaration();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.TopLevelDeclaration#getMetadata <em>Metadata</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Metadata</em>'.
+   * @see it.lorenzodeluca.dart.dart.TopLevelDeclaration#getMetadata()
+   * @see #getTopLevelDeclaration()
+   * @generated
+   */
+  EReference getTopLevelDeclaration_Metadata();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TopLevelGetter <em>Top Level Getter</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Top Level Getter</em>'.
+   * @see it.lorenzodeluca.dart.dart.TopLevelGetter
+   * @generated
+   */
+  EClass getTopLevelGetter();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TopLevelGetter#getSignature <em>Signature</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Signature</em>'.
+   * @see it.lorenzodeluca.dart.dart.TopLevelGetter#getSignature()
+   * @see #getTopLevelGetter()
+   * @generated
+   */
+  EReference getTopLevelGetter_Signature();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TopLevelGetter#getBody <em>Body</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Body</em>'.
+   * @see it.lorenzodeluca.dart.dart.TopLevelGetter#getBody()
+   * @see #getTopLevelGetter()
+   * @generated
+   */
+  EReference getTopLevelGetter_Body();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TopLevelSetter <em>Top Level Setter</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Top Level Setter</em>'.
+   * @see it.lorenzodeluca.dart.dart.TopLevelSetter
+   * @generated
+   */
+  EClass getTopLevelSetter();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TopLevelSetter#getSignature <em>Signature</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Signature</em>'.
+   * @see it.lorenzodeluca.dart.dart.TopLevelSetter#getSignature()
+   * @see #getTopLevelSetter()
+   * @generated
+   */
+  EReference getTopLevelSetter_Signature();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TopLevelSetter#getBody <em>Body</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Body</em>'.
+   * @see it.lorenzodeluca.dart.dart.TopLevelSetter#getBody()
+   * @see #getTopLevelSetter()
+   * @generated
+   */
+  EReference getTopLevelSetter_Body();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ExternalGetter <em>External Getter</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>External Getter</em>'.
+   * @see it.lorenzodeluca.dart.dart.ExternalGetter
+   * @generated
+   */
+  EClass getExternalGetter();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ExternalGetter#getSignature <em>Signature</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Signature</em>'.
+   * @see it.lorenzodeluca.dart.dart.ExternalGetter#getSignature()
+   * @see #getExternalGetter()
+   * @generated
+   */
+  EReference getExternalGetter_Signature();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ExternalSetter <em>External Setter</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>External Setter</em>'.
+   * @see it.lorenzodeluca.dart.dart.ExternalSetter
+   * @generated
+   */
+  EClass getExternalSetter();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ExternalSetter#getSignature <em>Signature</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Signature</em>'.
+   * @see it.lorenzodeluca.dart.dart.ExternalSetter#getSignature()
+   * @see #getExternalSetter()
+   * @generated
+   */
+  EReference getExternalSetter_Signature();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.LibraryDeclaration <em>Library Declaration</em>}'.
@@ -11045,27 +11172,6 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EReference getLibraryDeclaration_PartDirectives();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.PartDeclaration <em>Part Declaration</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Part Declaration</em>'.
-   * @see it.lorenzodeluca.dart.dart.PartDeclaration
-   * @generated
-   */
-  EClass getPartDeclaration();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.PartDeclaration#getPartHeader <em>Part Header</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Part Header</em>'.
-   * @see it.lorenzodeluca.dart.dart.PartDeclaration#getPartHeader()
-   * @see #getPartDeclaration()
-   * @generated
-   */
-  EReference getPartDeclaration_PartHeader();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ScriptTag <em>Script Tag</em>}'.
@@ -11217,6 +11323,27 @@ public interface DartPackage extends EPackage
   EReference getLibraryExport_ExportURI();
 
   /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Combinator <em>Combinator</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Combinator</em>'.
+   * @see it.lorenzodeluca.dart.dart.Combinator
+   * @generated
+   */
+  EClass getCombinator();
+
+  /**
+   * Returns the meta object for the attribute list '{@link it.lorenzodeluca.dart.dart.Combinator#getIdentifiers <em>Identifiers</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute list '<em>Identifiers</em>'.
+   * @see it.lorenzodeluca.dart.dart.Combinator#getIdentifiers()
+   * @see #getCombinator()
+   * @generated
+   */
+  EAttribute getCombinator_Identifiers();
+
+  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.PartDirective <em>Part Directive</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -11292,152 +11419,25 @@ public interface DartPackage extends EPackage
   EReference getPartHeader_Uri();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Combinator <em>Combinator</em>}'.
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.PartDeclaration <em>Part Declaration</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Combinator</em>'.
-   * @see it.lorenzodeluca.dart.dart.Combinator
+   * @return the meta object for class '<em>Part Declaration</em>'.
+   * @see it.lorenzodeluca.dart.dart.PartDeclaration
    * @generated
    */
-  EClass getCombinator();
+  EClass getPartDeclaration();
 
   /**
-   * Returns the meta object for the attribute list '{@link it.lorenzodeluca.dart.dart.Combinator#getIdentifiers <em>Identifiers</em>}'.
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.PartDeclaration#getPartHeader <em>Part Header</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the attribute list '<em>Identifiers</em>'.
-   * @see it.lorenzodeluca.dart.dart.Combinator#getIdentifiers()
-   * @see #getCombinator()
+   * @return the meta object for the containment reference '<em>Part Header</em>'.
+   * @see it.lorenzodeluca.dart.dart.PartDeclaration#getPartHeader()
+   * @see #getPartDeclaration()
    * @generated
    */
-  EAttribute getCombinator_Identifiers();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TopLevelDeclaration <em>Top Level Declaration</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Top Level Declaration</em>'.
-   * @see it.lorenzodeluca.dart.dart.TopLevelDeclaration
-   * @generated
-   */
-  EClass getTopLevelDeclaration();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.TopLevelDeclaration#getMetadata <em>Metadata</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Metadata</em>'.
-   * @see it.lorenzodeluca.dart.dart.TopLevelDeclaration#getMetadata()
-   * @see #getTopLevelDeclaration()
-   * @generated
-   */
-  EReference getTopLevelDeclaration_Metadata();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TopLevelGetter <em>Top Level Getter</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Top Level Getter</em>'.
-   * @see it.lorenzodeluca.dart.dart.TopLevelGetter
-   * @generated
-   */
-  EClass getTopLevelGetter();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TopLevelGetter#getSignature <em>Signature</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Signature</em>'.
-   * @see it.lorenzodeluca.dart.dart.TopLevelGetter#getSignature()
-   * @see #getTopLevelGetter()
-   * @generated
-   */
-  EReference getTopLevelGetter_Signature();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TopLevelGetter#getBody <em>Body</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Body</em>'.
-   * @see it.lorenzodeluca.dart.dart.TopLevelGetter#getBody()
-   * @see #getTopLevelGetter()
-   * @generated
-   */
-  EReference getTopLevelGetter_Body();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TopLevelSetter <em>Top Level Setter</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Top Level Setter</em>'.
-   * @see it.lorenzodeluca.dart.dart.TopLevelSetter
-   * @generated
-   */
-  EClass getTopLevelSetter();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TopLevelSetter#getSignature <em>Signature</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Signature</em>'.
-   * @see it.lorenzodeluca.dart.dart.TopLevelSetter#getSignature()
-   * @see #getTopLevelSetter()
-   * @generated
-   */
-  EReference getTopLevelSetter_Signature();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TopLevelSetter#getBody <em>Body</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Body</em>'.
-   * @see it.lorenzodeluca.dart.dart.TopLevelSetter#getBody()
-   * @see #getTopLevelSetter()
-   * @generated
-   */
-  EReference getTopLevelSetter_Body();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ExternalGetter <em>External Getter</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>External Getter</em>'.
-   * @see it.lorenzodeluca.dart.dart.ExternalGetter
-   * @generated
-   */
-  EClass getExternalGetter();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ExternalGetter#getSignature <em>Signature</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Signature</em>'.
-   * @see it.lorenzodeluca.dart.dart.ExternalGetter#getSignature()
-   * @see #getExternalGetter()
-   * @generated
-   */
-  EReference getExternalGetter_Signature();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ExternalSetter <em>External Setter</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>External Setter</em>'.
-   * @see it.lorenzodeluca.dart.dart.ExternalSetter
-   * @generated
-   */
-  EClass getExternalSetter();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ExternalSetter#getSignature <em>Signature</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Signature</em>'.
-   * @see it.lorenzodeluca.dart.dart.ExternalSetter#getSignature()
-   * @see #getExternalSetter()
-   * @generated
-   */
-  EReference getExternalSetter_Signature();
+  EReference getPartDeclaration_PartHeader();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ConfigurableUri <em>Configurable Uri</em>}'.
@@ -11536,71 +11536,6 @@ public interface DartPackage extends EPackage
   EReference getUriTest_Value();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TypeAlias <em>Type Alias</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Type Alias</em>'.
-   * @see it.lorenzodeluca.dart.dart.TypeAlias
-   * @generated
-   */
-  EClass getTypeAlias();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.TypeAlias#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see it.lorenzodeluca.dart.dart.TypeAlias#getName()
-   * @see #getTypeAlias()
-   * @generated
-   */
-  EAttribute getTypeAlias_Name();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TypeAlias#getTypeParameters <em>Type Parameters</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Type Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.TypeAlias#getTypeParameters()
-   * @see #getTypeAlias()
-   * @generated
-   */
-  EReference getTypeAlias_TypeParameters();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TypeAlias#getType <em>Type</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Type</em>'.
-   * @see it.lorenzodeluca.dart.dart.TypeAlias#getType()
-   * @see #getTypeAlias()
-   * @generated
-   */
-  EReference getTypeAlias_Type();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TypeAlias#getReturnType <em>Return Type</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Return Type</em>'.
-   * @see it.lorenzodeluca.dart.dart.TypeAlias#getReturnType()
-   * @see #getTypeAlias()
-   * @generated
-   */
-  EReference getTypeAlias_ReturnType();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TypeAlias#getSignature <em>Signature</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Signature</em>'.
-   * @see it.lorenzodeluca.dart.dart.TypeAlias#getSignature()
-   * @see #getTypeAlias()
-   * @generated
-   */
-  EReference getTypeAlias_Signature();
-
-  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.Type <em>Type</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -11609,81 +11544,6 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EClass getType();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionType <em>Function Type</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Function Type</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionType
-   * @generated
-   */
-  EClass getFunctionType();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionType#getBase <em>Base</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Base</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionType#getBase()
-   * @see #getFunctionType()
-   * @generated
-   */
-  EReference getFunctionType_Base();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.FunctionType#getTails <em>Tails</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Tails</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionType#getTails()
-   * @see #getFunctionType()
-   * @generated
-   */
-  EReference getFunctionType_Tails();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionTypeTail <em>Function Type Tail</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Function Type Tail</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionTypeTail
-   * @generated
-   */
-  EClass getFunctionTypeTail();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionTypeTail#getTypeParameters <em>Type Parameters</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Type Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionTypeTail#getTypeParameters()
-   * @see #getFunctionTypeTail()
-   * @generated
-   */
-  EReference getFunctionTypeTail_TypeParameters();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionTypeTail#getParameters <em>Parameters</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Parameters</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionTypeTail#getParameters()
-   * @see #getFunctionTypeTail()
-   * @generated
-   */
-  EReference getFunctionTypeTail_Parameters();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionTypeTail#isIsNullable <em>Is Nullable</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Nullable</em>'.
-   * @see it.lorenzodeluca.dart.dart.FunctionTypeTail#isIsNullable()
-   * @see #getFunctionTypeTail()
-   * @generated
-   */
-  EAttribute getFunctionTypeTail_IsNullable();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TypeNotFunction <em>Type Not Function</em>}'.
@@ -11781,6 +11641,102 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EAttribute getTypeName_Name();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TypeArguments <em>Type Arguments</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Type Arguments</em>'.
+   * @see it.lorenzodeluca.dart.dart.TypeArguments
+   * @generated
+   */
+  EClass getTypeArguments();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.TypeArguments#getTypes <em>Types</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Types</em>'.
+   * @see it.lorenzodeluca.dart.dart.TypeArguments#getTypes()
+   * @see #getTypeArguments()
+   * @generated
+   */
+  EReference getTypeArguments_Types();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionType <em>Function Type</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Function Type</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionType
+   * @generated
+   */
+  EClass getFunctionType();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionType#getBase <em>Base</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Base</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionType#getBase()
+   * @see #getFunctionType()
+   * @generated
+   */
+  EReference getFunctionType_Base();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.FunctionType#getTails <em>Tails</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Tails</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionType#getTails()
+   * @see #getFunctionType()
+   * @generated
+   */
+  EReference getFunctionType_Tails();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.FunctionTypeTail <em>Function Type Tail</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Function Type Tail</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionTypeTail
+   * @generated
+   */
+  EClass getFunctionTypeTail();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionTypeTail#getTypeParameters <em>Type Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Type Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionTypeTail#getTypeParameters()
+   * @see #getFunctionTypeTail()
+   * @generated
+   */
+  EReference getFunctionTypeTail_TypeParameters();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.FunctionTypeTail#getParameters <em>Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionTypeTail#getParameters()
+   * @see #getFunctionTypeTail()
+   * @generated
+   */
+  EReference getFunctionTypeTail_Parameters();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.FunctionTypeTail#isIsNullable <em>Is Nullable</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Nullable</em>'.
+   * @see it.lorenzodeluca.dart.dart.FunctionTypeTail#isIsNullable()
+   * @see #getFunctionTypeTail()
+   * @generated
+   */
+  EAttribute getFunctionTypeTail_IsNullable();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ParameterTypeList <em>Parameter Type List</em>}'.
@@ -11964,25 +11920,475 @@ public interface DartPackage extends EPackage
   EAttribute getNamedParameterType_Name();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TypeArguments <em>Type Arguments</em>}'.
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.TypeAlias <em>Type Alias</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Type Arguments</em>'.
-   * @see it.lorenzodeluca.dart.dart.TypeArguments
+   * @return the meta object for class '<em>Type Alias</em>'.
+   * @see it.lorenzodeluca.dart.dart.TypeAlias
    * @generated
    */
-  EClass getTypeArguments();
+  EClass getTypeAlias();
 
   /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.TypeArguments#getTypes <em>Types</em>}'.
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.TypeAlias#getName <em>Name</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Types</em>'.
-   * @see it.lorenzodeluca.dart.dart.TypeArguments#getTypes()
-   * @see #getTypeArguments()
+   * @return the meta object for the attribute '<em>Name</em>'.
+   * @see it.lorenzodeluca.dart.dart.TypeAlias#getName()
+   * @see #getTypeAlias()
    * @generated
    */
-  EReference getTypeArguments_Types();
+  EAttribute getTypeAlias_Name();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TypeAlias#getTypeParameters <em>Type Parameters</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Type Parameters</em>'.
+   * @see it.lorenzodeluca.dart.dart.TypeAlias#getTypeParameters()
+   * @see #getTypeAlias()
+   * @generated
+   */
+  EReference getTypeAlias_TypeParameters();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TypeAlias#getType <em>Type</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Type</em>'.
+   * @see it.lorenzodeluca.dart.dart.TypeAlias#getType()
+   * @see #getTypeAlias()
+   * @generated
+   */
+  EReference getTypeAlias_Type();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TypeAlias#getReturnType <em>Return Type</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Return Type</em>'.
+   * @see it.lorenzodeluca.dart.dart.TypeAlias#getReturnType()
+   * @see #getTypeAlias()
+   * @generated
+   */
+  EReference getTypeAlias_ReturnType();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.TypeAlias#getSignature <em>Signature</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Signature</em>'.
+   * @see it.lorenzodeluca.dart.dart.TypeAlias#getSignature()
+   * @see #getTypeAlias()
+   * @generated
+   */
+  EReference getTypeAlias_Signature();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ThisExpression <em>This Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>This Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.ThisExpression
+   * @generated
+   */
+  EClass getThisExpression();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.SuperExpression <em>Super Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Super Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.SuperExpression
+   * @generated
+   */
+  EClass getSuperExpression();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SuperExpression#getProperty <em>Property</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Property</em>'.
+   * @see it.lorenzodeluca.dart.dart.SuperExpression#getProperty()
+   * @see #getSuperExpression()
+   * @generated
+   */
+  EAttribute getSuperExpression_Property();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SuperExpression#getIndex <em>Index</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Index</em>'.
+   * @see it.lorenzodeluca.dart.dart.SuperExpression#getIndex()
+   * @see #getSuperExpression()
+   * @generated
+   */
+  EReference getSuperExpression_Index();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SuperExpression#getTypeArguments <em>Type Arguments</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Type Arguments</em>'.
+   * @see it.lorenzodeluca.dart.dart.SuperExpression#getTypeArguments()
+   * @see #getSuperExpression()
+   * @generated
+   */
+  EReference getSuperExpression_TypeArguments();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SuperExpression#getArgs <em>Args</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Args</em>'.
+   * @see it.lorenzodeluca.dart.dart.SuperExpression#getArgs()
+   * @see #getSuperExpression()
+   * @generated
+   */
+  EReference getSuperExpression_Args();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NullLiteral <em>Null Literal</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Null Literal</em>'.
+   * @see it.lorenzodeluca.dart.dart.NullLiteral
+   * @generated
+   */
+  EClass getNullLiteral();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.BooleanLiteral <em>Boolean Literal</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Boolean Literal</em>'.
+   * @see it.lorenzodeluca.dart.dart.BooleanLiteral
+   * @generated
+   */
+  EClass getBooleanLiteral();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.BooleanLiteral#getBoolValue <em>Bool Value</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Bool Value</em>'.
+   * @see it.lorenzodeluca.dart.dart.BooleanLiteral#getBoolValue()
+   * @see #getBooleanLiteral()
+   * @generated
+   */
+  EAttribute getBooleanLiteral_BoolValue();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NewExpression <em>New Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>New Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.NewExpression
+   * @generated
+   */
+  EClass getNewExpression();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.NewExpression#getDesignation <em>Designation</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Designation</em>'.
+   * @see it.lorenzodeluca.dart.dart.NewExpression#getDesignation()
+   * @see #getNewExpression()
+   * @generated
+   */
+  EReference getNewExpression_Designation();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.NewExpression#getArgs <em>Args</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Args</em>'.
+   * @see it.lorenzodeluca.dart.dart.NewExpression#getArgs()
+   * @see #getNewExpression()
+   * @generated
+   */
+  EReference getNewExpression_Args();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ConstExpression <em>Const Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Const Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.ConstExpression
+   * @generated
+   */
+  EClass getConstExpression();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ConstExpression#getDesignation <em>Designation</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Designation</em>'.
+   * @see it.lorenzodeluca.dart.dart.ConstExpression#getDesignation()
+   * @see #getConstExpression()
+   * @generated
+   */
+  EReference getConstExpression_Designation();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ConstExpression#getArgs <em>Args</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Args</em>'.
+   * @see it.lorenzodeluca.dart.dart.ConstExpression#getArgs()
+   * @see #getConstExpression()
+   * @generated
+   */
+  EReference getConstExpression_Args();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ListLiteral <em>List Literal</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>List Literal</em>'.
+   * @see it.lorenzodeluca.dart.dart.ListLiteral
+   * @generated
+   */
+  EClass getListLiteral();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.ListLiteral#isIsConst <em>Is Const</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Const</em>'.
+   * @see it.lorenzodeluca.dart.dart.ListLiteral#isIsConst()
+   * @see #getListLiteral()
+   * @generated
+   */
+  EAttribute getListLiteral_IsConst();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ListLiteral#getTypeArguments <em>Type Arguments</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Type Arguments</em>'.
+   * @see it.lorenzodeluca.dart.dart.ListLiteral#getTypeArguments()
+   * @see #getListLiteral()
+   * @generated
+   */
+  EReference getListLiteral_TypeArguments();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.ListLiteral#getElements <em>Elements</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Elements</em>'.
+   * @see it.lorenzodeluca.dart.dart.ListLiteral#getElements()
+   * @see #getListLiteral()
+   * @generated
+   */
+  EReference getListLiteral_Elements();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.SetOrMapLiteral <em>Set Or Map Literal</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Set Or Map Literal</em>'.
+   * @see it.lorenzodeluca.dart.dart.SetOrMapLiteral
+   * @generated
+   */
+  EClass getSetOrMapLiteral();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SetOrMapLiteral#isIsConst <em>Is Const</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Is Const</em>'.
+   * @see it.lorenzodeluca.dart.dart.SetOrMapLiteral#isIsConst()
+   * @see #getSetOrMapLiteral()
+   * @generated
+   */
+  EAttribute getSetOrMapLiteral_IsConst();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SetOrMapLiteral#getTypeArguments <em>Type Arguments</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Type Arguments</em>'.
+   * @see it.lorenzodeluca.dart.dart.SetOrMapLiteral#getTypeArguments()
+   * @see #getSetOrMapLiteral()
+   * @generated
+   */
+  EReference getSetOrMapLiteral_TypeArguments();
+
+  /**
+   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.SetOrMapLiteral#getElements <em>Elements</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference list '<em>Elements</em>'.
+   * @see it.lorenzodeluca.dart.dart.SetOrMapLiteral#getElements()
+   * @see #getSetOrMapLiteral()
+   * @generated
+   */
+  EReference getSetOrMapLiteral_Elements();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation <em>Constructor Invocation</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Constructor Invocation</em>'.
+   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation
+   * @generated
+   */
+  EClass getConstructorInvocation();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation#getTypeName <em>Type Name</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Type Name</em>'.
+   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation#getTypeName()
+   * @see #getConstructorInvocation()
+   * @generated
+   */
+  EAttribute getConstructorInvocation_TypeName();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation#getTypeArguments <em>Type Arguments</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Type Arguments</em>'.
+   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation#getTypeArguments()
+   * @see #getConstructorInvocation()
+   * @generated
+   */
+  EReference getConstructorInvocation_TypeArguments();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation#getConstructor <em>Constructor</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Constructor</em>'.
+   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation#getConstructor()
+   * @see #getConstructorInvocation()
+   * @generated
+   */
+  EAttribute getConstructorInvocation_Constructor();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation#getArgs <em>Args</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Args</em>'.
+   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation#getArgs()
+   * @see #getConstructorInvocation()
+   * @generated
+   */
+  EReference getConstructorInvocation_Args();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.IdentifierRef <em>Identifier Ref</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Identifier Ref</em>'.
+   * @see it.lorenzodeluca.dart.dart.IdentifierRef
+   * @generated
+   */
+  EClass getIdentifierRef();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.IdentifierRef#getName <em>Name</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Name</em>'.
+   * @see it.lorenzodeluca.dart.dart.IdentifierRef#getName()
+   * @see #getIdentifierRef()
+   * @generated
+   */
+  EAttribute getIdentifierRef_Name();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ParenthesizedExpression <em>Parenthesized Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Parenthesized Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.ParenthesizedExpression
+   * @generated
+   */
+  EClass getParenthesizedExpression();
+
+  /**
+   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ParenthesizedExpression#getExpression <em>Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the containment reference '<em>Expression</em>'.
+   * @see it.lorenzodeluca.dart.dart.ParenthesizedExpression#getExpression()
+   * @see #getParenthesizedExpression()
+   * @generated
+   */
+  EReference getParenthesizedExpression_Expression();
+
+  /**
+   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NumberLiteral <em>Number Literal</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for class '<em>Number Literal</em>'.
+   * @see it.lorenzodeluca.dart.dart.NumberLiteral
+   * @generated
+   */
+  EClass getNumberLiteral();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getIntValue <em>Int Value</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Int Value</em>'.
+   * @see it.lorenzodeluca.dart.dart.NumberLiteral#getIntValue()
+   * @see #getNumberLiteral()
+   * @generated
+   */
+  EAttribute getNumberLiteral_IntValue();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getDecimalPart <em>Decimal Part</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Decimal Part</em>'.
+   * @see it.lorenzodeluca.dart.dart.NumberLiteral#getDecimalPart()
+   * @see #getNumberLiteral()
+   * @generated
+   */
+  EAttribute getNumberLiteral_DecimalPart();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getDoubleValue <em>Double Value</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Double Value</em>'.
+   * @see it.lorenzodeluca.dart.dart.NumberLiteral#getDoubleValue()
+   * @see #getNumberLiteral()
+   * @generated
+   */
+  EAttribute getNumberLiteral_DoubleValue();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getExpValue <em>Exp Value</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Exp Value</em>'.
+   * @see it.lorenzodeluca.dart.dart.NumberLiteral#getExpValue()
+   * @see #getNumberLiteral()
+   * @generated
+   */
+  EAttribute getNumberLiteral_ExpValue();
+
+  /**
+   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getHexValue <em>Hex Value</em>}'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the meta object for the attribute '<em>Hex Value</em>'.
+   * @see it.lorenzodeluca.dart.dart.NumberLiteral#getHexValue()
+   * @see #getNumberLiteral()
+   * @generated
+   */
+  EAttribute getNumberLiteral_HexValue();
 
   /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ArgumentListNamedOnly <em>Argument List Named Only</em>}'.
@@ -12797,60 +13203,6 @@ public interface DartPackage extends EPackage
   EReference getPrefixExpression_Operand();
 
   /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.SuperExpression <em>Super Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Super Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.SuperExpression
-   * @generated
-   */
-  EClass getSuperExpression();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SuperExpression#getProperty <em>Property</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Property</em>'.
-   * @see it.lorenzodeluca.dart.dart.SuperExpression#getProperty()
-   * @see #getSuperExpression()
-   * @generated
-   */
-  EAttribute getSuperExpression_Property();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SuperExpression#getIndex <em>Index</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Index</em>'.
-   * @see it.lorenzodeluca.dart.dart.SuperExpression#getIndex()
-   * @see #getSuperExpression()
-   * @generated
-   */
-  EReference getSuperExpression_Index();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SuperExpression#getTypeArguments <em>Type Arguments</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Type Arguments</em>'.
-   * @see it.lorenzodeluca.dart.dart.SuperExpression#getTypeArguments()
-   * @see #getSuperExpression()
-   * @generated
-   */
-  EReference getSuperExpression_TypeArguments();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SuperExpression#getArgs <em>Args</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Args</em>'.
-   * @see it.lorenzodeluca.dart.dart.SuperExpression#getArgs()
-   * @see #getSuperExpression()
-   * @generated
-   */
-  EReference getSuperExpression_Args();
-
-  /**
    * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.MethodInvocation <em>Method Invocation</em>}'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -13181,358 +13533,6 @@ public interface DartPackage extends EPackage
    * @generated
    */
   EAttribute getPostfix_Operator();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ThisExpression <em>This Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>This Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.ThisExpression
-   * @generated
-   */
-  EClass getThisExpression();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NullLiteral <em>Null Literal</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Null Literal</em>'.
-   * @see it.lorenzodeluca.dart.dart.NullLiteral
-   * @generated
-   */
-  EClass getNullLiteral();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.BooleanLiteral <em>Boolean Literal</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Boolean Literal</em>'.
-   * @see it.lorenzodeluca.dart.dart.BooleanLiteral
-   * @generated
-   */
-  EClass getBooleanLiteral();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.BooleanLiteral#getBoolValue <em>Bool Value</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Bool Value</em>'.
-   * @see it.lorenzodeluca.dart.dart.BooleanLiteral#getBoolValue()
-   * @see #getBooleanLiteral()
-   * @generated
-   */
-  EAttribute getBooleanLiteral_BoolValue();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NewExpression <em>New Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>New Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.NewExpression
-   * @generated
-   */
-  EClass getNewExpression();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.NewExpression#getDesignation <em>Designation</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Designation</em>'.
-   * @see it.lorenzodeluca.dart.dart.NewExpression#getDesignation()
-   * @see #getNewExpression()
-   * @generated
-   */
-  EReference getNewExpression_Designation();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.NewExpression#getArgs <em>Args</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Args</em>'.
-   * @see it.lorenzodeluca.dart.dart.NewExpression#getArgs()
-   * @see #getNewExpression()
-   * @generated
-   */
-  EReference getNewExpression_Args();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ConstExpression <em>Const Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Const Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.ConstExpression
-   * @generated
-   */
-  EClass getConstExpression();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ConstExpression#getDesignation <em>Designation</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Designation</em>'.
-   * @see it.lorenzodeluca.dart.dart.ConstExpression#getDesignation()
-   * @see #getConstExpression()
-   * @generated
-   */
-  EReference getConstExpression_Designation();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ConstExpression#getArgs <em>Args</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Args</em>'.
-   * @see it.lorenzodeluca.dart.dart.ConstExpression#getArgs()
-   * @see #getConstExpression()
-   * @generated
-   */
-  EReference getConstExpression_Args();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ListLiteral <em>List Literal</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>List Literal</em>'.
-   * @see it.lorenzodeluca.dart.dart.ListLiteral
-   * @generated
-   */
-  EClass getListLiteral();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.ListLiteral#isIsConst <em>Is Const</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Const</em>'.
-   * @see it.lorenzodeluca.dart.dart.ListLiteral#isIsConst()
-   * @see #getListLiteral()
-   * @generated
-   */
-  EAttribute getListLiteral_IsConst();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ListLiteral#getTypeArguments <em>Type Arguments</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Type Arguments</em>'.
-   * @see it.lorenzodeluca.dart.dart.ListLiteral#getTypeArguments()
-   * @see #getListLiteral()
-   * @generated
-   */
-  EReference getListLiteral_TypeArguments();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.ListLiteral#getElements <em>Elements</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Elements</em>'.
-   * @see it.lorenzodeluca.dart.dart.ListLiteral#getElements()
-   * @see #getListLiteral()
-   * @generated
-   */
-  EReference getListLiteral_Elements();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.SetOrMapLiteral <em>Set Or Map Literal</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Set Or Map Literal</em>'.
-   * @see it.lorenzodeluca.dart.dart.SetOrMapLiteral
-   * @generated
-   */
-  EClass getSetOrMapLiteral();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.SetOrMapLiteral#isIsConst <em>Is Const</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Is Const</em>'.
-   * @see it.lorenzodeluca.dart.dart.SetOrMapLiteral#isIsConst()
-   * @see #getSetOrMapLiteral()
-   * @generated
-   */
-  EAttribute getSetOrMapLiteral_IsConst();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.SetOrMapLiteral#getTypeArguments <em>Type Arguments</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Type Arguments</em>'.
-   * @see it.lorenzodeluca.dart.dart.SetOrMapLiteral#getTypeArguments()
-   * @see #getSetOrMapLiteral()
-   * @generated
-   */
-  EReference getSetOrMapLiteral_TypeArguments();
-
-  /**
-   * Returns the meta object for the containment reference list '{@link it.lorenzodeluca.dart.dart.SetOrMapLiteral#getElements <em>Elements</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference list '<em>Elements</em>'.
-   * @see it.lorenzodeluca.dart.dart.SetOrMapLiteral#getElements()
-   * @see #getSetOrMapLiteral()
-   * @generated
-   */
-  EReference getSetOrMapLiteral_Elements();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation <em>Constructor Invocation</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Constructor Invocation</em>'.
-   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation
-   * @generated
-   */
-  EClass getConstructorInvocation();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation#getTypeName <em>Type Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Type Name</em>'.
-   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation#getTypeName()
-   * @see #getConstructorInvocation()
-   * @generated
-   */
-  EAttribute getConstructorInvocation_TypeName();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation#getTypeArguments <em>Type Arguments</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Type Arguments</em>'.
-   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation#getTypeArguments()
-   * @see #getConstructorInvocation()
-   * @generated
-   */
-  EReference getConstructorInvocation_TypeArguments();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation#getConstructor <em>Constructor</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Constructor</em>'.
-   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation#getConstructor()
-   * @see #getConstructorInvocation()
-   * @generated
-   */
-  EAttribute getConstructorInvocation_Constructor();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation#getArgs <em>Args</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Args</em>'.
-   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation#getArgs()
-   * @see #getConstructorInvocation()
-   * @generated
-   */
-  EReference getConstructorInvocation_Args();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.IdentifierRef <em>Identifier Ref</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Identifier Ref</em>'.
-   * @see it.lorenzodeluca.dart.dart.IdentifierRef
-   * @generated
-   */
-  EClass getIdentifierRef();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.IdentifierRef#getName <em>Name</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Name</em>'.
-   * @see it.lorenzodeluca.dart.dart.IdentifierRef#getName()
-   * @see #getIdentifierRef()
-   * @generated
-   */
-  EAttribute getIdentifierRef_Name();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.ParenthesizedExpression <em>Parenthesized Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Parenthesized Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.ParenthesizedExpression
-   * @generated
-   */
-  EClass getParenthesizedExpression();
-
-  /**
-   * Returns the meta object for the containment reference '{@link it.lorenzodeluca.dart.dart.ParenthesizedExpression#getExpression <em>Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the containment reference '<em>Expression</em>'.
-   * @see it.lorenzodeluca.dart.dart.ParenthesizedExpression#getExpression()
-   * @see #getParenthesizedExpression()
-   * @generated
-   */
-  EReference getParenthesizedExpression_Expression();
-
-  /**
-   * Returns the meta object for class '{@link it.lorenzodeluca.dart.dart.NumberLiteral <em>Number Literal</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for class '<em>Number Literal</em>'.
-   * @see it.lorenzodeluca.dart.dart.NumberLiteral
-   * @generated
-   */
-  EClass getNumberLiteral();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getIntValue <em>Int Value</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Int Value</em>'.
-   * @see it.lorenzodeluca.dart.dart.NumberLiteral#getIntValue()
-   * @see #getNumberLiteral()
-   * @generated
-   */
-  EAttribute getNumberLiteral_IntValue();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getDecimalPart <em>Decimal Part</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Decimal Part</em>'.
-   * @see it.lorenzodeluca.dart.dart.NumberLiteral#getDecimalPart()
-   * @see #getNumberLiteral()
-   * @generated
-   */
-  EAttribute getNumberLiteral_DecimalPart();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getDoubleValue <em>Double Value</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Double Value</em>'.
-   * @see it.lorenzodeluca.dart.dart.NumberLiteral#getDoubleValue()
-   * @see #getNumberLiteral()
-   * @generated
-   */
-  EAttribute getNumberLiteral_DoubleValue();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getExpValue <em>Exp Value</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Exp Value</em>'.
-   * @see it.lorenzodeluca.dart.dart.NumberLiteral#getExpValue()
-   * @see #getNumberLiteral()
-   * @generated
-   */
-  EAttribute getNumberLiteral_ExpValue();
-
-  /**
-   * Returns the meta object for the attribute '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getHexValue <em>Hex Value</em>}'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the meta object for the attribute '<em>Hex Value</em>'.
-   * @see it.lorenzodeluca.dart.dart.NumberLiteral#getHexValue()
-   * @see #getNumberLiteral()
-   * @generated
-   */
-  EAttribute getNumberLiteral_HexValue();
 
   /**
    * Returns the factory that creates the instances of the model.

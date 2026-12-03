@@ -69,29 +69,28 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.VARIABLE_DECLARATION: return createVariableDeclaration();
       case DartPackage.INITIALIZED_IDENTIFIER: return createInitializedIdentifier();
       case DartPackage.FUNCTION_DECLARATION: return createFunctionDeclaration();
-      case DartPackage.GETTER_SIGNATURE: return createGetterSignature();
-      case DartPackage.SETTER_SIGNATURE: return createSetterSignature();
       case DartPackage.FORMAL_PARAMETER_PART: return createFormalParameterPart();
+      case DartPackage.FUNCTION_BODY: return createFunctionBody();
+      case DartPackage.BLOCK: return createBlock();
       case DartPackage.FORMAL_PARAMETER_LIST: return createFormalParameterList();
-      case DartPackage.NORMAL_FORMAL_PARAMETER: return createNormalFormalParameter();
-      case DartPackage.FIELD_FORMAL_PARAMETER: return createFieldFormalParameter();
-      case DartPackage.FUNCTION_FORMAL_PARAMETER: return createFunctionFormalParameter();
-      case DartPackage.SIMPLE_FORMAL_PARAMETER: return createSimpleFormalParameter();
       case DartPackage.OPTIONAL_OR_NAMED_FORMAL_PARAMETERS: return createOptionalOrNamedFormalParameters();
       case DartPackage.OPTIONAL_POSITIONAL_FORMAL_PARAMETERS: return createOptionalPositionalFormalParameters();
       case DartPackage.NAMED_FORMAL_PARAMETERS: return createNamedFormalParameters();
+      case DartPackage.NORMAL_FORMAL_PARAMETER: return createNormalFormalParameter();
+      case DartPackage.FUNCTION_FORMAL_PARAMETER: return createFunctionFormalParameter();
+      case DartPackage.SIMPLE_FORMAL_PARAMETER: return createSimpleFormalParameter();
+      case DartPackage.DECLARED_IDENTIFIER: return createDeclaredIdentifier();
+      case DartPackage.FIELD_FORMAL_PARAMETER: return createFieldFormalParameter();
       case DartPackage.DEFAULT_FORMAL_PARAMETER: return createDefaultFormalParameter();
       case DartPackage.DEFAULT_NAMED_PARAMETER: return createDefaultNamedParameter();
-      case DartPackage.FUNCTION_BODY: return createFunctionBody();
       case DartPackage.CLASS_DECLARATION: return createClassDeclaration();
-      case DartPackage.SUPERCLASS: return createSuperclass();
-      case DartPackage.MIXINS: return createMixins();
-      case DartPackage.INTERFACES: return createInterfaces();
       case DartPackage.MEMBER_DECLARATION: return createMemberDeclaration();
       case DartPackage.METHOD_SIGNATURE: return createMethodSignature();
       case DartPackage.DECLARATION: return createDeclaration();
       case DartPackage.FUNCTION_SIGNATURE_IN_DECL: return createFunctionSignatureInDecl();
       case DartPackage.STATIC_FINAL_DECLARATION: return createStaticFinalDeclaration();
+      case DartPackage.GETTER_SIGNATURE: return createGetterSignature();
+      case DartPackage.SETTER_SIGNATURE: return createSetterSignature();
       case DartPackage.CONSTRUCTOR_SIGNATURE: return createConstructorSignature();
       case DartPackage.CONSTRUCTOR_NAME: return createConstructorName();
       case DartPackage.REDIRECTION: return createRedirection();
@@ -104,43 +103,44 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.FACTORY_CONSTRUCTOR_SIGNATURE: return createFactoryConstructorSignature();
       case DartPackage.REDIRECTING_FACTORY_CONSTRUCTOR_SIGNATURE: return createRedirectingFactoryConstructorSignature();
       case DartPackage.CONSTRUCTOR_DESIGNATION: return createConstructorDesignation();
-      case DartPackage.MIXIN_DECLARATION: return createMixinDeclaration();
+      case DartPackage.SUPERCLASS: return createSuperclass();
+      case DartPackage.MIXINS: return createMixins();
+      case DartPackage.INTERFACES: return createInterfaces();
       case DartPackage.MIXIN_APPLICATION_CLASS: return createMixinApplicationClass();
+      case DartPackage.MIXIN_DECLARATION: return createMixinDeclaration();
       case DartPackage.EXTENSION_DECLARATION: return createExtensionDeclaration();
       case DartPackage.ENUM_DECLARATION: return createEnumDeclaration();
       case DartPackage.ENUM_ENTRY: return createEnumEntry();
-      case DartPackage.TYPE_PARAMETERS: return createTypeParameters();
       case DartPackage.TYPE_PARAMETER: return createTypeParameter();
+      case DartPackage.TYPE_PARAMETERS: return createTypeParameters();
       case DartPackage.METADATA: return createMetadata();
-      case DartPackage.ARGUMENTS: return createArguments();
-      case DartPackage.ARGUMENT_LIST: return createArgumentList();
-      case DartPackage.NAMED_ARGUMENT: return createNamedArgument();
-      case DartPackage.THROW_EXPRESSION: return createThrowExpression();
-      case DartPackage.CASCADE_SECTION: return createCascadeSection();
-      case DartPackage.CASCADE_SELECTOR_PART: return createCascadeSelectorPart();
-      case DartPackage.CASCADE_ASSIGNMENT: return createCascadeAssignment();
-      case DartPackage.FUNCTION_EXPRESSION: return createFunctionExpression();
-      case DartPackage.FUNCTION_EXPRESSION_BODY: return createFunctionExpressionBody();
-      case DartPackage.THROW_EXPRESSION_WITHOUT_CASCADE: return createThrowExpressionWithoutCascade();
+      case DartPackage.STRING_LITERAL: return createStringLiteral();
+      case DartPackage.SYMBOL_LITERAL: return createSymbolLiteral();
       case DartPackage.COLLECTION_ELEMENT: return createCollectionElement();
       case DartPackage.EXPRESSION_ELEMENT: return createExpressionElement();
       case DartPackage.MAP_ELEMENT: return createMapElement();
       case DartPackage.SPREAD_ELEMENT: return createSpreadElement();
       case DartPackage.IF_ELEMENT: return createIfElement();
       case DartPackage.FOR_ELEMENT: return createForElement();
-      case DartPackage.STRING_LITERAL: return createStringLiteral();
-      case DartPackage.SYMBOL_LITERAL: return createSymbolLiteral();
+      case DartPackage.THROW_EXPRESSION: return createThrowExpression();
+      case DartPackage.THROW_EXPRESSION_WITHOUT_CASCADE: return createThrowExpressionWithoutCascade();
+      case DartPackage.FUNCTION_EXPRESSION: return createFunctionExpression();
+      case DartPackage.FUNCTION_EXPRESSION_BODY: return createFunctionExpressionBody();
+      case DartPackage.ARGUMENTS: return createArguments();
+      case DartPackage.ARGUMENT_LIST: return createArgumentList();
+      case DartPackage.NAMED_ARGUMENT: return createNamedArgument();
+      case DartPackage.CASCADE_SECTION: return createCascadeSection();
+      case DartPackage.CASCADE_SELECTOR_PART: return createCascadeSelectorPart();
+      case DartPackage.CASCADE_ASSIGNMENT: return createCascadeAssignment();
       case DartPackage.STATEMENT: return createStatement();
-      case DartPackage.LABEL: return createLabel();
       case DartPackage.NON_LABELLED_STATEMENT: return createNonLabelledStatement();
-      case DartPackage.BLOCK: return createBlock();
+      case DartPackage.EXPRESSION_STATEMENT: return createExpressionStatement();
       case DartPackage.LOCAL_VARIABLE_DECLARATION: return createLocalVariableDeclaration();
       case DartPackage.LOCAL_FUNCTION_DECLARATION: return createLocalFunctionDeclaration();
       case DartPackage.IF_STATEMENT: return createIfStatement();
       case DartPackage.FOR_STATEMENT: return createForStatement();
       case DartPackage.FOR_LOOP_PARTS: return createForLoopParts();
       case DartPackage.FOR_IN_LOOP_PARTS: return createForInLoopParts();
-      case DartPackage.DECLARED_IDENTIFIER: return createDeclaredIdentifier();
       case DartPackage.FOR_INITIALIZER_STATEMENT: return createForInitializerStatement();
       case DartPackage.WHILE_STATEMENT: return createWhileStatement();
       case DartPackage.DO_STATEMENT: return createDoStatement();
@@ -151,44 +151,56 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.TRY_STATEMENT: return createTryStatement();
       case DartPackage.CATCH_CLAUSE: return createCatchClause();
       case DartPackage.FINALLY_CLAUSE: return createFinallyClause();
+      case DartPackage.RETURN_STATEMENT: return createReturnStatement();
+      case DartPackage.LABEL: return createLabel();
       case DartPackage.BREAK_STATEMENT: return createBreakStatement();
       case DartPackage.CONTINUE_STATEMENT: return createContinueStatement();
-      case DartPackage.RETURN_STATEMENT: return createReturnStatement();
-      case DartPackage.ASSERT_STATEMENT: return createAssertStatement();
       case DartPackage.YIELD_STATEMENT: return createYieldStatement();
       case DartPackage.YIELD_EACH_STATEMENT: return createYieldEachStatement();
-      case DartPackage.EXPRESSION_STATEMENT: return createExpressionStatement();
-      case DartPackage.LIBRARY_DECLARATION: return createLibraryDeclaration();
-      case DartPackage.PART_DECLARATION: return createPartDeclaration();
-      case DartPackage.SCRIPT_TAG: return createScriptTag();
-      case DartPackage.LIBRARY_NAME: return createLibraryName();
-      case DartPackage.IMPORT_OR_EXPORT: return createImportOrExport();
-      case DartPackage.LIBRARY_IMPORT: return createLibraryImport();
-      case DartPackage.LIBRARY_EXPORT: return createLibraryExport();
-      case DartPackage.PART_DIRECTIVE: return createPartDirective();
-      case DartPackage.PART_HEADER: return createPartHeader();
-      case DartPackage.COMBINATOR: return createCombinator();
+      case DartPackage.ASSERT_STATEMENT: return createAssertStatement();
       case DartPackage.TOP_LEVEL_DECLARATION: return createTopLevelDeclaration();
       case DartPackage.TOP_LEVEL_GETTER: return createTopLevelGetter();
       case DartPackage.TOP_LEVEL_SETTER: return createTopLevelSetter();
       case DartPackage.EXTERNAL_GETTER: return createExternalGetter();
       case DartPackage.EXTERNAL_SETTER: return createExternalSetter();
+      case DartPackage.LIBRARY_DECLARATION: return createLibraryDeclaration();
+      case DartPackage.SCRIPT_TAG: return createScriptTag();
+      case DartPackage.LIBRARY_NAME: return createLibraryName();
+      case DartPackage.IMPORT_OR_EXPORT: return createImportOrExport();
+      case DartPackage.LIBRARY_IMPORT: return createLibraryImport();
+      case DartPackage.LIBRARY_EXPORT: return createLibraryExport();
+      case DartPackage.COMBINATOR: return createCombinator();
+      case DartPackage.PART_DIRECTIVE: return createPartDirective();
+      case DartPackage.PART_HEADER: return createPartHeader();
+      case DartPackage.PART_DECLARATION: return createPartDeclaration();
       case DartPackage.CONFIGURABLE_URI: return createConfigurableUri();
       case DartPackage.CONFIGURATION_URI: return createConfigurationUri();
       case DartPackage.URI_TEST: return createUriTest();
-      case DartPackage.TYPE_ALIAS: return createTypeAlias();
       case DartPackage.TYPE: return createType();
-      case DartPackage.FUNCTION_TYPE: return createFunctionType();
-      case DartPackage.FUNCTION_TYPE_TAIL: return createFunctionTypeTail();
       case DartPackage.TYPE_NOT_FUNCTION: return createTypeNotFunction();
       case DartPackage.TYPE_NAME: return createTypeName();
+      case DartPackage.TYPE_ARGUMENTS: return createTypeArguments();
+      case DartPackage.FUNCTION_TYPE: return createFunctionType();
+      case DartPackage.FUNCTION_TYPE_TAIL: return createFunctionTypeTail();
       case DartPackage.PARAMETER_TYPE_LIST: return createParameterTypeList();
       case DartPackage.OPTIONAL_PARAMETER_TYPES: return createOptionalParameterTypes();
       case DartPackage.OPTIONAL_POSITIONAL_PARAMETER_TYPES: return createOptionalPositionalParameterTypes();
       case DartPackage.NAMED_PARAMETER_TYPES: return createNamedParameterTypes();
       case DartPackage.NORMAL_PARAMETER_TYPE: return createNormalParameterType();
       case DartPackage.NAMED_PARAMETER_TYPE: return createNamedParameterType();
-      case DartPackage.TYPE_ARGUMENTS: return createTypeArguments();
+      case DartPackage.TYPE_ALIAS: return createTypeAlias();
+      case DartPackage.THIS_EXPRESSION: return createThisExpression();
+      case DartPackage.SUPER_EXPRESSION: return createSuperExpression();
+      case DartPackage.NULL_LITERAL: return createNullLiteral();
+      case DartPackage.BOOLEAN_LITERAL: return createBooleanLiteral();
+      case DartPackage.NEW_EXPRESSION: return createNewExpression();
+      case DartPackage.CONST_EXPRESSION: return createConstExpression();
+      case DartPackage.LIST_LITERAL: return createListLiteral();
+      case DartPackage.SET_OR_MAP_LITERAL: return createSetOrMapLiteral();
+      case DartPackage.CONSTRUCTOR_INVOCATION: return createConstructorInvocation();
+      case DartPackage.IDENTIFIER_REF: return createIdentifierRef();
+      case DartPackage.PARENTHESIZED_EXPRESSION: return createParenthesizedExpression();
+      case DartPackage.NUMBER_LITERAL: return createNumberLiteral();
       case DartPackage.ARGUMENT_LIST_NAMED_ONLY: return createArgumentListNamedOnly();
       case DartPackage.ARGUMENT_LIST_POSITIONAL_THEN_NAMED: return createArgumentListPositionalThenNamed();
       case DartPackage.CASCADE: return createCascade();
@@ -213,7 +225,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.ADDITIVE: return createAdditive();
       case DartPackage.MULTIPLICATIVE: return createMultiplicative();
       case DartPackage.PREFIX_EXPRESSION: return createPrefixExpression();
-      case DartPackage.SUPER_EXPRESSION: return createSuperExpression();
       case DartPackage.METHOD_INVOCATION: return createMethodInvocation();
       case DartPackage.NULL_AWARE_METHOD_INVOCATION: return createNullAwareMethodInvocation();
       case DartPackage.FUNCTION_CALL: return createFunctionCall();
@@ -223,17 +234,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.PROPERTY_ACCESS: return createPropertyAccess();
       case DartPackage.NULL_AWARE_PROPERTY_ACCESS: return createNullAwarePropertyAccess();
       case DartPackage.POSTFIX: return createPostfix();
-      case DartPackage.THIS_EXPRESSION: return createThisExpression();
-      case DartPackage.NULL_LITERAL: return createNullLiteral();
-      case DartPackage.BOOLEAN_LITERAL: return createBooleanLiteral();
-      case DartPackage.NEW_EXPRESSION: return createNewExpression();
-      case DartPackage.CONST_EXPRESSION: return createConstExpression();
-      case DartPackage.LIST_LITERAL: return createListLiteral();
-      case DartPackage.SET_OR_MAP_LITERAL: return createSetOrMapLiteral();
-      case DartPackage.CONSTRUCTOR_INVOCATION: return createConstructorInvocation();
-      case DartPackage.IDENTIFIER_REF: return createIdentifierRef();
-      case DartPackage.PARENTHESIZED_EXPRESSION: return createParenthesizedExpression();
-      case DartPackage.NUMBER_LITERAL: return createNumberLiteral();
       default:
         throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
     }
@@ -293,30 +293,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public GetterSignature createGetterSignature()
-  {
-    GetterSignatureImpl getterSignature = new GetterSignatureImpl();
-    return getterSignature;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public SetterSignature createSetterSignature()
-  {
-    SetterSignatureImpl setterSignature = new SetterSignatureImpl();
-    return setterSignature;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public FormalParameterPart createFormalParameterPart()
   {
     FormalParameterPartImpl formalParameterPart = new FormalParameterPartImpl();
@@ -329,58 +305,34 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public FunctionBody createFunctionBody()
+  {
+    FunctionBodyImpl functionBody = new FunctionBodyImpl();
+    return functionBody;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Block createBlock()
+  {
+    BlockImpl block = new BlockImpl();
+    return block;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public FormalParameterList createFormalParameterList()
   {
     FormalParameterListImpl formalParameterList = new FormalParameterListImpl();
     return formalParameterList;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public NormalFormalParameter createNormalFormalParameter()
-  {
-    NormalFormalParameterImpl normalFormalParameter = new NormalFormalParameterImpl();
-    return normalFormalParameter;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public FieldFormalParameter createFieldFormalParameter()
-  {
-    FieldFormalParameterImpl fieldFormalParameter = new FieldFormalParameterImpl();
-    return fieldFormalParameter;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public FunctionFormalParameter createFunctionFormalParameter()
-  {
-    FunctionFormalParameterImpl functionFormalParameter = new FunctionFormalParameterImpl();
-    return functionFormalParameter;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public SimpleFormalParameter createSimpleFormalParameter()
-  {
-    SimpleFormalParameterImpl simpleFormalParameter = new SimpleFormalParameterImpl();
-    return simpleFormalParameter;
   }
 
   /**
@@ -425,6 +377,66 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public NormalFormalParameter createNormalFormalParameter()
+  {
+    NormalFormalParameterImpl normalFormalParameter = new NormalFormalParameterImpl();
+    return normalFormalParameter;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FunctionFormalParameter createFunctionFormalParameter()
+  {
+    FunctionFormalParameterImpl functionFormalParameter = new FunctionFormalParameterImpl();
+    return functionFormalParameter;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public SimpleFormalParameter createSimpleFormalParameter()
+  {
+    SimpleFormalParameterImpl simpleFormalParameter = new SimpleFormalParameterImpl();
+    return simpleFormalParameter;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public DeclaredIdentifier createDeclaredIdentifier()
+  {
+    DeclaredIdentifierImpl declaredIdentifier = new DeclaredIdentifierImpl();
+    return declaredIdentifier;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FieldFormalParameter createFieldFormalParameter()
+  {
+    FieldFormalParameterImpl fieldFormalParameter = new FieldFormalParameterImpl();
+    return fieldFormalParameter;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public DefaultFormalParameter createDefaultFormalParameter()
   {
     DefaultFormalParameterImpl defaultFormalParameter = new DefaultFormalParameterImpl();
@@ -449,58 +461,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public FunctionBody createFunctionBody()
-  {
-    FunctionBodyImpl functionBody = new FunctionBodyImpl();
-    return functionBody;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public ClassDeclaration createClassDeclaration()
   {
     ClassDeclarationImpl classDeclaration = new ClassDeclarationImpl();
     return classDeclaration;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Superclass createSuperclass()
-  {
-    SuperclassImpl superclass = new SuperclassImpl();
-    return superclass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Mixins createMixins()
-  {
-    MixinsImpl mixins = new MixinsImpl();
-    return mixins;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Interfaces createInterfaces()
-  {
-    InterfacesImpl interfaces = new InterfacesImpl();
-    return interfaces;
   }
 
   /**
@@ -561,6 +525,30 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     StaticFinalDeclarationImpl staticFinalDeclaration = new StaticFinalDeclarationImpl();
     return staticFinalDeclaration;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public GetterSignature createGetterSignature()
+  {
+    GetterSignatureImpl getterSignature = new GetterSignatureImpl();
+    return getterSignature;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public SetterSignature createSetterSignature()
+  {
+    SetterSignatureImpl setterSignature = new SetterSignatureImpl();
+    return setterSignature;
   }
 
   /**
@@ -713,10 +701,34 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public MixinDeclaration createMixinDeclaration()
+  public Superclass createSuperclass()
   {
-    MixinDeclarationImpl mixinDeclaration = new MixinDeclarationImpl();
-    return mixinDeclaration;
+    SuperclassImpl superclass = new SuperclassImpl();
+    return superclass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Mixins createMixins()
+  {
+    MixinsImpl mixins = new MixinsImpl();
+    return mixins;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Interfaces createInterfaces()
+  {
+    InterfacesImpl interfaces = new InterfacesImpl();
+    return interfaces;
   }
 
   /**
@@ -729,6 +741,18 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     MixinApplicationClassImpl mixinApplicationClass = new MixinApplicationClassImpl();
     return mixinApplicationClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public MixinDeclaration createMixinDeclaration()
+  {
+    MixinDeclarationImpl mixinDeclaration = new MixinDeclarationImpl();
+    return mixinDeclaration;
   }
 
   /**
@@ -773,10 +797,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public TypeParameters createTypeParameters()
+  public TypeParameter createTypeParameter()
   {
-    TypeParametersImpl typeParameters = new TypeParametersImpl();
-    return typeParameters;
+    TypeParameterImpl typeParameter = new TypeParameterImpl();
+    return typeParameter;
   }
 
   /**
@@ -785,10 +809,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public TypeParameter createTypeParameter()
+  public TypeParameters createTypeParameters()
   {
-    TypeParameterImpl typeParameter = new TypeParameterImpl();
-    return typeParameter;
+    TypeParametersImpl typeParameters = new TypeParametersImpl();
+    return typeParameters;
   }
 
   /**
@@ -809,10 +833,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public Arguments createArguments()
+  public StringLiteral createStringLiteral()
   {
-    ArgumentsImpl arguments = new ArgumentsImpl();
-    return arguments;
+    StringLiteralImpl stringLiteral = new StringLiteralImpl();
+    return stringLiteral;
   }
 
   /**
@@ -821,106 +845,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public ArgumentList createArgumentList()
+  public SymbolLiteral createSymbolLiteral()
   {
-    ArgumentListImpl argumentList = new ArgumentListImpl();
-    return argumentList;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public NamedArgument createNamedArgument()
-  {
-    NamedArgumentImpl namedArgument = new NamedArgumentImpl();
-    return namedArgument;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ThrowExpression createThrowExpression()
-  {
-    ThrowExpressionImpl throwExpression = new ThrowExpressionImpl();
-    return throwExpression;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public CascadeSection createCascadeSection()
-  {
-    CascadeSectionImpl cascadeSection = new CascadeSectionImpl();
-    return cascadeSection;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public CascadeSelectorPart createCascadeSelectorPart()
-  {
-    CascadeSelectorPartImpl cascadeSelectorPart = new CascadeSelectorPartImpl();
-    return cascadeSelectorPart;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public CascadeAssignment createCascadeAssignment()
-  {
-    CascadeAssignmentImpl cascadeAssignment = new CascadeAssignmentImpl();
-    return cascadeAssignment;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public FunctionExpression createFunctionExpression()
-  {
-    FunctionExpressionImpl functionExpression = new FunctionExpressionImpl();
-    return functionExpression;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public FunctionExpressionBody createFunctionExpressionBody()
-  {
-    FunctionExpressionBodyImpl functionExpressionBody = new FunctionExpressionBodyImpl();
-    return functionExpressionBody;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ThrowExpressionWithoutCascade createThrowExpressionWithoutCascade()
-  {
-    ThrowExpressionWithoutCascadeImpl throwExpressionWithoutCascade = new ThrowExpressionWithoutCascadeImpl();
-    return throwExpressionWithoutCascade;
+    SymbolLiteralImpl symbolLiteral = new SymbolLiteralImpl();
+    return symbolLiteral;
   }
 
   /**
@@ -1001,10 +929,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public StringLiteral createStringLiteral()
+  public ThrowExpression createThrowExpression()
   {
-    StringLiteralImpl stringLiteral = new StringLiteralImpl();
-    return stringLiteral;
+    ThrowExpressionImpl throwExpression = new ThrowExpressionImpl();
+    return throwExpression;
   }
 
   /**
@@ -1013,10 +941,106 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public SymbolLiteral createSymbolLiteral()
+  public ThrowExpressionWithoutCascade createThrowExpressionWithoutCascade()
   {
-    SymbolLiteralImpl symbolLiteral = new SymbolLiteralImpl();
-    return symbolLiteral;
+    ThrowExpressionWithoutCascadeImpl throwExpressionWithoutCascade = new ThrowExpressionWithoutCascadeImpl();
+    return throwExpressionWithoutCascade;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FunctionExpression createFunctionExpression()
+  {
+    FunctionExpressionImpl functionExpression = new FunctionExpressionImpl();
+    return functionExpression;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FunctionExpressionBody createFunctionExpressionBody()
+  {
+    FunctionExpressionBodyImpl functionExpressionBody = new FunctionExpressionBodyImpl();
+    return functionExpressionBody;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Arguments createArguments()
+  {
+    ArgumentsImpl arguments = new ArgumentsImpl();
+    return arguments;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ArgumentList createArgumentList()
+  {
+    ArgumentListImpl argumentList = new ArgumentListImpl();
+    return argumentList;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NamedArgument createNamedArgument()
+  {
+    NamedArgumentImpl namedArgument = new NamedArgumentImpl();
+    return namedArgument;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public CascadeSection createCascadeSection()
+  {
+    CascadeSectionImpl cascadeSection = new CascadeSectionImpl();
+    return cascadeSection;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public CascadeSelectorPart createCascadeSelectorPart()
+  {
+    CascadeSelectorPartImpl cascadeSelectorPart = new CascadeSelectorPartImpl();
+    return cascadeSelectorPart;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public CascadeAssignment createCascadeAssignment()
+  {
+    CascadeAssignmentImpl cascadeAssignment = new CascadeAssignmentImpl();
+    return cascadeAssignment;
   }
 
   /**
@@ -1037,18 +1061,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public Label createLabel()
-  {
-    LabelImpl label = new LabelImpl();
-    return label;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public NonLabelledStatement createNonLabelledStatement()
   {
     NonLabelledStatementImpl nonLabelledStatement = new NonLabelledStatementImpl();
@@ -1061,10 +1073,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public Block createBlock()
+  public ExpressionStatement createExpressionStatement()
   {
-    BlockImpl block = new BlockImpl();
-    return block;
+    ExpressionStatementImpl expressionStatement = new ExpressionStatementImpl();
+    return expressionStatement;
   }
 
   /**
@@ -1137,18 +1149,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     ForInLoopPartsImpl forInLoopParts = new ForInLoopPartsImpl();
     return forInLoopParts;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public DeclaredIdentifier createDeclaredIdentifier()
-  {
-    DeclaredIdentifierImpl declaredIdentifier = new DeclaredIdentifierImpl();
-    return declaredIdentifier;
   }
 
   /**
@@ -1277,6 +1277,30 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public ReturnStatement createReturnStatement()
+  {
+    ReturnStatementImpl returnStatement = new ReturnStatementImpl();
+    return returnStatement;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Label createLabel()
+  {
+    LabelImpl label = new LabelImpl();
+    return label;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public BreakStatement createBreakStatement()
   {
     BreakStatementImpl breakStatement = new BreakStatementImpl();
@@ -1293,30 +1317,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     ContinueStatementImpl continueStatement = new ContinueStatementImpl();
     return continueStatement;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ReturnStatement createReturnStatement()
-  {
-    ReturnStatementImpl returnStatement = new ReturnStatementImpl();
-    return returnStatement;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public AssertStatement createAssertStatement()
-  {
-    AssertStatementImpl assertStatement = new AssertStatementImpl();
-    return assertStatement;
   }
 
   /**
@@ -1349,130 +1349,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public ExpressionStatement createExpressionStatement()
+  public AssertStatement createAssertStatement()
   {
-    ExpressionStatementImpl expressionStatement = new ExpressionStatementImpl();
-    return expressionStatement;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public LibraryDeclaration createLibraryDeclaration()
-  {
-    LibraryDeclarationImpl libraryDeclaration = new LibraryDeclarationImpl();
-    return libraryDeclaration;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public PartDeclaration createPartDeclaration()
-  {
-    PartDeclarationImpl partDeclaration = new PartDeclarationImpl();
-    return partDeclaration;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ScriptTag createScriptTag()
-  {
-    ScriptTagImpl scriptTag = new ScriptTagImpl();
-    return scriptTag;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public LibraryName createLibraryName()
-  {
-    LibraryNameImpl libraryName = new LibraryNameImpl();
-    return libraryName;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ImportOrExport createImportOrExport()
-  {
-    ImportOrExportImpl importOrExport = new ImportOrExportImpl();
-    return importOrExport;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public LibraryImport createLibraryImport()
-  {
-    LibraryImportImpl libraryImport = new LibraryImportImpl();
-    return libraryImport;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public LibraryExport createLibraryExport()
-  {
-    LibraryExportImpl libraryExport = new LibraryExportImpl();
-    return libraryExport;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public PartDirective createPartDirective()
-  {
-    PartDirectiveImpl partDirective = new PartDirectiveImpl();
-    return partDirective;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public PartHeader createPartHeader()
-  {
-    PartHeaderImpl partHeader = new PartHeaderImpl();
-    return partHeader;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Combinator createCombinator()
-  {
-    CombinatorImpl combinator = new CombinatorImpl();
-    return combinator;
+    AssertStatementImpl assertStatement = new AssertStatementImpl();
+    return assertStatement;
   }
 
   /**
@@ -1541,6 +1421,126 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public LibraryDeclaration createLibraryDeclaration()
+  {
+    LibraryDeclarationImpl libraryDeclaration = new LibraryDeclarationImpl();
+    return libraryDeclaration;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ScriptTag createScriptTag()
+  {
+    ScriptTagImpl scriptTag = new ScriptTagImpl();
+    return scriptTag;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public LibraryName createLibraryName()
+  {
+    LibraryNameImpl libraryName = new LibraryNameImpl();
+    return libraryName;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ImportOrExport createImportOrExport()
+  {
+    ImportOrExportImpl importOrExport = new ImportOrExportImpl();
+    return importOrExport;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public LibraryImport createLibraryImport()
+  {
+    LibraryImportImpl libraryImport = new LibraryImportImpl();
+    return libraryImport;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public LibraryExport createLibraryExport()
+  {
+    LibraryExportImpl libraryExport = new LibraryExportImpl();
+    return libraryExport;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Combinator createCombinator()
+  {
+    CombinatorImpl combinator = new CombinatorImpl();
+    return combinator;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public PartDirective createPartDirective()
+  {
+    PartDirectiveImpl partDirective = new PartDirectiveImpl();
+    return partDirective;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public PartHeader createPartHeader()
+  {
+    PartHeaderImpl partHeader = new PartHeaderImpl();
+    return partHeader;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public PartDeclaration createPartDeclaration()
+  {
+    PartDeclarationImpl partDeclaration = new PartDeclarationImpl();
+    return partDeclaration;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public ConfigurableUri createConfigurableUri()
   {
     ConfigurableUriImpl configurableUri = new ConfigurableUriImpl();
@@ -1577,46 +1577,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public TypeAlias createTypeAlias()
-  {
-    TypeAliasImpl typeAlias = new TypeAliasImpl();
-    return typeAlias;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public Type createType()
   {
     TypeImpl type = new TypeImpl();
     return type;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public FunctionType createFunctionType()
-  {
-    FunctionTypeImpl functionType = new FunctionTypeImpl();
-    return functionType;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public FunctionTypeTail createFunctionTypeTail()
-  {
-    FunctionTypeTailImpl functionTypeTail = new FunctionTypeTailImpl();
-    return functionTypeTail;
   }
 
   /**
@@ -1641,6 +1605,42 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     TypeNameImpl typeName = new TypeNameImpl();
     return typeName;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public TypeArguments createTypeArguments()
+  {
+    TypeArgumentsImpl typeArguments = new TypeArgumentsImpl();
+    return typeArguments;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FunctionType createFunctionType()
+  {
+    FunctionTypeImpl functionType = new FunctionTypeImpl();
+    return functionType;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FunctionTypeTail createFunctionTypeTail()
+  {
+    FunctionTypeTailImpl functionTypeTail = new FunctionTypeTailImpl();
+    return functionTypeTail;
   }
 
   /**
@@ -1721,10 +1721,154 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public TypeArguments createTypeArguments()
+  public TypeAlias createTypeAlias()
   {
-    TypeArgumentsImpl typeArguments = new TypeArgumentsImpl();
-    return typeArguments;
+    TypeAliasImpl typeAlias = new TypeAliasImpl();
+    return typeAlias;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ThisExpression createThisExpression()
+  {
+    ThisExpressionImpl thisExpression = new ThisExpressionImpl();
+    return thisExpression;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public SuperExpression createSuperExpression()
+  {
+    SuperExpressionImpl superExpression = new SuperExpressionImpl();
+    return superExpression;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NullLiteral createNullLiteral()
+  {
+    NullLiteralImpl nullLiteral = new NullLiteralImpl();
+    return nullLiteral;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public BooleanLiteral createBooleanLiteral()
+  {
+    BooleanLiteralImpl booleanLiteral = new BooleanLiteralImpl();
+    return booleanLiteral;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NewExpression createNewExpression()
+  {
+    NewExpressionImpl newExpression = new NewExpressionImpl();
+    return newExpression;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ConstExpression createConstExpression()
+  {
+    ConstExpressionImpl constExpression = new ConstExpressionImpl();
+    return constExpression;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ListLiteral createListLiteral()
+  {
+    ListLiteralImpl listLiteral = new ListLiteralImpl();
+    return listLiteral;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public SetOrMapLiteral createSetOrMapLiteral()
+  {
+    SetOrMapLiteralImpl setOrMapLiteral = new SetOrMapLiteralImpl();
+    return setOrMapLiteral;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ConstructorInvocation createConstructorInvocation()
+  {
+    ConstructorInvocationImpl constructorInvocation = new ConstructorInvocationImpl();
+    return constructorInvocation;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public IdentifierRef createIdentifierRef()
+  {
+    IdentifierRefImpl identifierRef = new IdentifierRefImpl();
+    return identifierRef;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ParenthesizedExpression createParenthesizedExpression()
+  {
+    ParenthesizedExpressionImpl parenthesizedExpression = new ParenthesizedExpressionImpl();
+    return parenthesizedExpression;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NumberLiteral createNumberLiteral()
+  {
+    NumberLiteralImpl numberLiteral = new NumberLiteralImpl();
+    return numberLiteral;
   }
 
   /**
@@ -2021,18 +2165,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public SuperExpression createSuperExpression()
-  {
-    SuperExpressionImpl superExpression = new SuperExpressionImpl();
-    return superExpression;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public MethodInvocation createMethodInvocation()
   {
     MethodInvocationImpl methodInvocation = new MethodInvocationImpl();
@@ -2133,138 +2265,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     PostfixImpl postfix = new PostfixImpl();
     return postfix;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ThisExpression createThisExpression()
-  {
-    ThisExpressionImpl thisExpression = new ThisExpressionImpl();
-    return thisExpression;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public NullLiteral createNullLiteral()
-  {
-    NullLiteralImpl nullLiteral = new NullLiteralImpl();
-    return nullLiteral;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public BooleanLiteral createBooleanLiteral()
-  {
-    BooleanLiteralImpl booleanLiteral = new BooleanLiteralImpl();
-    return booleanLiteral;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public NewExpression createNewExpression()
-  {
-    NewExpressionImpl newExpression = new NewExpressionImpl();
-    return newExpression;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ConstExpression createConstExpression()
-  {
-    ConstExpressionImpl constExpression = new ConstExpressionImpl();
-    return constExpression;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ListLiteral createListLiteral()
-  {
-    ListLiteralImpl listLiteral = new ListLiteralImpl();
-    return listLiteral;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public SetOrMapLiteral createSetOrMapLiteral()
-  {
-    SetOrMapLiteralImpl setOrMapLiteral = new SetOrMapLiteralImpl();
-    return setOrMapLiteral;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ConstructorInvocation createConstructorInvocation()
-  {
-    ConstructorInvocationImpl constructorInvocation = new ConstructorInvocationImpl();
-    return constructorInvocation;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public IdentifierRef createIdentifierRef()
-  {
-    IdentifierRefImpl identifierRef = new IdentifierRefImpl();
-    return identifierRef;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public ParenthesizedExpression createParenthesizedExpression()
-  {
-    ParenthesizedExpressionImpl parenthesizedExpression = new ParenthesizedExpressionImpl();
-    return parenthesizedExpression;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public NumberLiteral createNumberLiteral()
-  {
-    NumberLiteralImpl numberLiteral = new NumberLiteralImpl();
-    return numberLiteral;
   }
 
   /**

@@ -188,11 +188,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.ADDITIVE:
 				if (rule == grammarAccess.getInitializerExpressionRule()
 						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
-						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getIfNullExpressionRule()
 						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
 						|| rule == grammarAccess.getLogicalOrExpressionRule()
@@ -256,11 +256,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.BITWISE_AND:
 				if (rule == grammarAccess.getInitializerExpressionRule()
 						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
-						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getIfNullExpressionRule()
 						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
 						|| rule == grammarAccess.getLogicalOrExpressionRule()
@@ -292,11 +292,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.BITWISE_OR:
 				if (rule == grammarAccess.getInitializerExpressionRule()
 						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
-						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getIfNullExpressionRule()
 						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
 						|| rule == grammarAccess.getLogicalOrExpressionRule()
@@ -324,11 +324,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.BITWISE_XOR:
 				if (rule == grammarAccess.getInitializerExpressionRule()
 						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
-						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getIfNullExpressionRule()
 						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
 						|| rule == grammarAccess.getLogicalOrExpressionRule()
@@ -514,11 +514,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				}
 				else if (rule == grammarAccess.getInitializerExpressionRule()
 						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
+						|| rule == grammarAccess.getPrimaryExpressionRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
-						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getIfNullExpressionRule()
 						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
 						|| rule == grammarAccess.getLogicalOrExpressionRule()
@@ -553,8 +554,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 						|| action == grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_6_0()
 						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_7_0()
 						|| action == grammarAccess.getPostfixExpressionAccess().getPostfixOperandAction_2_0()
-						|| rule == grammarAccess.getAssignableExpressionRule()
-						|| rule == grammarAccess.getPrimaryExpressionRule()) {
+						|| rule == grammarAccess.getAssignableExpressionRule()) {
 					sequence_PrimaryExpression(context, (FunctionExpression) semanticObject); 
 					return; 
 				}
@@ -664,11 +664,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.MULTIPLICATIVE:
 				if (rule == grammarAccess.getInitializerExpressionRule()
 						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
-						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getIfNullExpressionRule()
 						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
 						|| rule == grammarAccess.getLogicalOrExpressionRule()
@@ -805,11 +805,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.SHIFT:
 				if (rule == grammarAccess.getInitializerExpressionRule()
 						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
-						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getIfNullExpressionRule()
 						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
 						|| rule == grammarAccess.getLogicalOrExpressionRule()
@@ -858,11 +858,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.SUPER_EXPRESSION:
 				if (rule == grammarAccess.getInitializerExpressionRule()
 						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
+						|| rule == grammarAccess.getPrimaryExpressionRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
-						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getIfNullExpressionRule()
 						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
 						|| rule == grammarAccess.getLogicalOrExpressionRule()
@@ -897,8 +898,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 						|| action == grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_6_0()
 						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_7_0()
 						|| action == grammarAccess.getPostfixExpressionAccess().getPostfixOperandAction_2_0()
-						|| rule == grammarAccess.getAssignableExpressionRule()
-						|| rule == grammarAccess.getPrimaryExpressionRule()) {
+						|| rule == grammarAccess.getAssignableExpressionRule()) {
 					sequence_PrimaryExpression(context, (SuperExpression) semanticObject); 
 					return; 
 				}
@@ -930,11 +930,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.SYMBOL_LITERAL:
 				if (rule == grammarAccess.getInitializerExpressionRule()
 						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
+						|| rule == grammarAccess.getPrimaryExpressionRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
-						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
 						|| rule == grammarAccess.getIfNullExpressionRule()
 						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
 						|| rule == grammarAccess.getLogicalOrExpressionRule()
@@ -969,8 +970,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 						|| action == grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_6_0()
 						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_7_0()
 						|| action == grammarAccess.getPostfixExpressionAccess().getPostfixOperandAction_2_0()
-						|| rule == grammarAccess.getAssignableExpressionRule()
-						|| rule == grammarAccess.getPrimaryExpressionRule()) {
+						|| rule == grammarAccess.getAssignableExpressionRule()) {
 					sequence_PrimaryExpression(context, (SymbolLiteral) semanticObject); 
 					return; 
 				}
@@ -1059,11 +1059,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns Additive
 	 *     Expression returns Additive
+	 *     ExpressionWithoutCascade returns Additive
 	 *     CascadeExpression returns Additive
 	 *     CascadeExpression.Cascade_1_0 returns Additive
 	 *     ConditionalExpression returns Additive
 	 *     ConditionalExpression.Conditional_1_0 returns Additive
-	 *     ExpressionWithoutCascade returns Additive
 	 *     IfNullExpression returns Additive
 	 *     IfNullExpression.IfNull_1_0 returns Additive
 	 *     LogicalOrExpression returns Additive
@@ -1257,11 +1257,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns BitwiseAnd
 	 *     Expression returns BitwiseAnd
+	 *     ExpressionWithoutCascade returns BitwiseAnd
 	 *     CascadeExpression returns BitwiseAnd
 	 *     CascadeExpression.Cascade_1_0 returns BitwiseAnd
 	 *     ConditionalExpression returns BitwiseAnd
 	 *     ConditionalExpression.Conditional_1_0 returns BitwiseAnd
-	 *     ExpressionWithoutCascade returns BitwiseAnd
 	 *     IfNullExpression returns BitwiseAnd
 	 *     IfNullExpression.IfNull_1_0 returns BitwiseAnd
 	 *     LogicalOrExpression returns BitwiseAnd
@@ -1339,11 +1339,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns BitwiseOr
 	 *     Expression returns BitwiseOr
+	 *     ExpressionWithoutCascade returns BitwiseOr
 	 *     CascadeExpression returns BitwiseOr
 	 *     CascadeExpression.Cascade_1_0 returns BitwiseOr
 	 *     ConditionalExpression returns BitwiseOr
 	 *     ConditionalExpression.Conditional_1_0 returns BitwiseOr
-	 *     ExpressionWithoutCascade returns BitwiseOr
 	 *     IfNullExpression returns BitwiseOr
 	 *     IfNullExpression.IfNull_1_0 returns BitwiseOr
 	 *     LogicalOrExpression returns BitwiseOr
@@ -1417,11 +1417,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns BitwiseXor
 	 *     Expression returns BitwiseXor
+	 *     ExpressionWithoutCascade returns BitwiseXor
 	 *     CascadeExpression returns BitwiseXor
 	 *     CascadeExpression.Cascade_1_0 returns BitwiseXor
 	 *     ConditionalExpression returns BitwiseXor
 	 *     ConditionalExpression.Conditional_1_0 returns BitwiseXor
-	 *     ExpressionWithoutCascade returns BitwiseXor
 	 *     IfNullExpression returns BitwiseXor
 	 *     IfNullExpression.IfNull_1_0 returns BitwiseXor
 	 *     LogicalOrExpression returns BitwiseXor
@@ -1498,8 +1498,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     NonLabelledStatement returns Block
 	 *     Block returns Block
+	 *     NonLabelledStatement returns Block
 	 *
 	 * Constraint:
 	 *     statements+=Statement*
@@ -1730,10 +1730,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns Conditional
 	 *     Expression returns Conditional
+	 *     ExpressionWithoutCascade returns Conditional
 	 *     CascadeExpression returns Conditional
 	 *     CascadeExpression.Cascade_1_0 returns Conditional
 	 *     ConditionalExpression returns Conditional
-	 *     ExpressionWithoutCascade returns Conditional
 	 *
 	 * Constraint:
 	 *     (condition=ConditionalExpression_Conditional_1_0 thenExpr=ExpressionWithoutCascade elseExpr=ExpressionWithoutCascade)
@@ -2016,11 +2016,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns Equality
 	 *     Expression returns Equality
+	 *     ExpressionWithoutCascade returns Equality
 	 *     CascadeExpression returns Equality
 	 *     CascadeExpression.Cascade_1_0 returns Equality
 	 *     ConditionalExpression returns Equality
 	 *     ConditionalExpression.Conditional_1_0 returns Equality
-	 *     ExpressionWithoutCascade returns Equality
 	 *     IfNullExpression returns Equality
 	 *     IfNullExpression.IfNull_1_0 returns Equality
 	 *     LogicalOrExpression returns Equality
@@ -2489,11 +2489,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns IfNull
 	 *     Expression returns IfNull
+	 *     ExpressionWithoutCascade returns IfNull
 	 *     CascadeExpression returns IfNull
 	 *     CascadeExpression.Cascade_1_0 returns IfNull
 	 *     ConditionalExpression returns IfNull
 	 *     ConditionalExpression.Conditional_1_0 returns IfNull
-	 *     ExpressionWithoutCascade returns IfNull
 	 *     IfNullExpression returns IfNull
 	 *     IfNullExpression.IfNull_1_0 returns IfNull
 	 *
@@ -2692,11 +2692,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns LogicalAnd
 	 *     Expression returns LogicalAnd
+	 *     ExpressionWithoutCascade returns LogicalAnd
 	 *     CascadeExpression returns LogicalAnd
 	 *     CascadeExpression.Cascade_1_0 returns LogicalAnd
 	 *     ConditionalExpression returns LogicalAnd
 	 *     ConditionalExpression.Conditional_1_0 returns LogicalAnd
-	 *     ExpressionWithoutCascade returns LogicalAnd
 	 *     IfNullExpression returns LogicalAnd
 	 *     IfNullExpression.IfNull_1_0 returns LogicalAnd
 	 *     LogicalOrExpression returns LogicalAnd
@@ -2727,11 +2727,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns LogicalOr
 	 *     Expression returns LogicalOr
+	 *     ExpressionWithoutCascade returns LogicalOr
 	 *     CascadeExpression returns LogicalOr
 	 *     CascadeExpression.Cascade_1_0 returns LogicalOr
 	 *     ConditionalExpression returns LogicalOr
 	 *     ConditionalExpression.Conditional_1_0 returns LogicalOr
-	 *     ExpressionWithoutCascade returns LogicalOr
 	 *     IfNullExpression returns LogicalOr
 	 *     IfNullExpression.IfNull_1_0 returns LogicalOr
 	 *     LogicalOrExpression returns LogicalOr
@@ -2905,11 +2905,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns Multiplicative
 	 *     Expression returns Multiplicative
+	 *     ExpressionWithoutCascade returns Multiplicative
 	 *     CascadeExpression returns Multiplicative
 	 *     CascadeExpression.Cascade_1_0 returns Multiplicative
 	 *     ConditionalExpression returns Multiplicative
 	 *     ConditionalExpression.Conditional_1_0 returns Multiplicative
-	 *     ExpressionWithoutCascade returns Multiplicative
 	 *     IfNullExpression returns Multiplicative
 	 *     IfNullExpression.IfNull_1_0 returns Multiplicative
 	 *     LogicalOrExpression returns Multiplicative
@@ -3059,11 +3059,13 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns NumberLiteral
 	 *     Expression returns NumberLiteral
+	 *     ExpressionWithoutCascade returns NumberLiteral
+	 *     PrimaryExpression returns NumberLiteral
+	 *     NumericLiteral returns NumberLiteral
 	 *     CascadeExpression returns NumberLiteral
 	 *     CascadeExpression.Cascade_1_0 returns NumberLiteral
 	 *     ConditionalExpression returns NumberLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns NumberLiteral
-	 *     ExpressionWithoutCascade returns NumberLiteral
 	 *     IfNullExpression returns NumberLiteral
 	 *     IfNullExpression.IfNull_1_0 returns NumberLiteral
 	 *     LogicalOrExpression returns NumberLiteral
@@ -3099,8 +3101,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns NumberLiteral
 	 *     PostfixExpression.Postfix_2_0 returns NumberLiteral
 	 *     AssignableExpression returns NumberLiteral
-	 *     PrimaryExpression returns NumberLiteral
-	 *     NumericLiteral returns NumberLiteral
 	 *
 	 * Constraint:
 	 *     ((intValue=INT decimalPart=DOT_NUMBER?) | doubleValue=DOT_NUMBER | expValue=EXP_NUMBER | hexValue=HEX_NUMBER)
@@ -3206,11 +3206,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns FunctionCall
 	 *     Expression returns FunctionCall
+	 *     ExpressionWithoutCascade returns FunctionCall
 	 *     CascadeExpression returns FunctionCall
 	 *     CascadeExpression.Cascade_1_0 returns FunctionCall
 	 *     ConditionalExpression returns FunctionCall
 	 *     ConditionalExpression.Conditional_1_0 returns FunctionCall
-	 *     ExpressionWithoutCascade returns FunctionCall
 	 *     IfNullExpression returns FunctionCall
 	 *     IfNullExpression.IfNull_1_0 returns FunctionCall
 	 *     LogicalOrExpression returns FunctionCall
@@ -3261,11 +3261,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns IndexExpression
 	 *     Expression returns IndexExpression
+	 *     ExpressionWithoutCascade returns IndexExpression
 	 *     CascadeExpression returns IndexExpression
 	 *     CascadeExpression.Cascade_1_0 returns IndexExpression
 	 *     ConditionalExpression returns IndexExpression
 	 *     ConditionalExpression.Conditional_1_0 returns IndexExpression
-	 *     ExpressionWithoutCascade returns IndexExpression
 	 *     IfNullExpression returns IndexExpression
 	 *     IfNullExpression.IfNull_1_0 returns IndexExpression
 	 *     LogicalOrExpression returns IndexExpression
@@ -3325,11 +3325,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns MethodInvocation
 	 *     Expression returns MethodInvocation
+	 *     ExpressionWithoutCascade returns MethodInvocation
 	 *     CascadeExpression returns MethodInvocation
 	 *     CascadeExpression.Cascade_1_0 returns MethodInvocation
 	 *     ConditionalExpression returns MethodInvocation
 	 *     ConditionalExpression.Conditional_1_0 returns MethodInvocation
-	 *     ExpressionWithoutCascade returns MethodInvocation
 	 *     IfNullExpression returns MethodInvocation
 	 *     IfNullExpression.IfNull_1_0 returns MethodInvocation
 	 *     LogicalOrExpression returns MethodInvocation
@@ -3380,11 +3380,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns NullAssert
 	 *     Expression returns NullAssert
+	 *     ExpressionWithoutCascade returns NullAssert
 	 *     CascadeExpression returns NullAssert
 	 *     CascadeExpression.Cascade_1_0 returns NullAssert
 	 *     ConditionalExpression returns NullAssert
 	 *     ConditionalExpression.Conditional_1_0 returns NullAssert
-	 *     ExpressionWithoutCascade returns NullAssert
 	 *     IfNullExpression returns NullAssert
 	 *     IfNullExpression.IfNull_1_0 returns NullAssert
 	 *     LogicalOrExpression returns NullAssert
@@ -3441,11 +3441,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns NullAwareIndex
 	 *     Expression returns NullAwareIndex
+	 *     ExpressionWithoutCascade returns NullAwareIndex
 	 *     CascadeExpression returns NullAwareIndex
 	 *     CascadeExpression.Cascade_1_0 returns NullAwareIndex
 	 *     ConditionalExpression returns NullAwareIndex
 	 *     ConditionalExpression.Conditional_1_0 returns NullAwareIndex
-	 *     ExpressionWithoutCascade returns NullAwareIndex
 	 *     IfNullExpression returns NullAwareIndex
 	 *     IfNullExpression.IfNull_1_0 returns NullAwareIndex
 	 *     LogicalOrExpression returns NullAwareIndex
@@ -3505,11 +3505,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns NullAwareMethodInvocation
 	 *     Expression returns NullAwareMethodInvocation
+	 *     ExpressionWithoutCascade returns NullAwareMethodInvocation
 	 *     CascadeExpression returns NullAwareMethodInvocation
 	 *     CascadeExpression.Cascade_1_0 returns NullAwareMethodInvocation
 	 *     ConditionalExpression returns NullAwareMethodInvocation
 	 *     ConditionalExpression.Conditional_1_0 returns NullAwareMethodInvocation
-	 *     ExpressionWithoutCascade returns NullAwareMethodInvocation
 	 *     IfNullExpression returns NullAwareMethodInvocation
 	 *     IfNullExpression.IfNull_1_0 returns NullAwareMethodInvocation
 	 *     LogicalOrExpression returns NullAwareMethodInvocation
@@ -3560,11 +3560,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns NullAwarePropertyAccess
 	 *     Expression returns NullAwarePropertyAccess
+	 *     ExpressionWithoutCascade returns NullAwarePropertyAccess
 	 *     CascadeExpression returns NullAwarePropertyAccess
 	 *     CascadeExpression.Cascade_1_0 returns NullAwarePropertyAccess
 	 *     ConditionalExpression returns NullAwarePropertyAccess
 	 *     ConditionalExpression.Conditional_1_0 returns NullAwarePropertyAccess
-	 *     ExpressionWithoutCascade returns NullAwarePropertyAccess
 	 *     IfNullExpression returns NullAwarePropertyAccess
 	 *     IfNullExpression.IfNull_1_0 returns NullAwarePropertyAccess
 	 *     LogicalOrExpression returns NullAwarePropertyAccess
@@ -3624,11 +3624,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns Postfix
 	 *     Expression returns Postfix
+	 *     ExpressionWithoutCascade returns Postfix
 	 *     CascadeExpression returns Postfix
 	 *     CascadeExpression.Cascade_1_0 returns Postfix
 	 *     ConditionalExpression returns Postfix
 	 *     ConditionalExpression.Conditional_1_0 returns Postfix
-	 *     ExpressionWithoutCascade returns Postfix
 	 *     IfNullExpression returns Postfix
 	 *     IfNullExpression.IfNull_1_0 returns Postfix
 	 *     LogicalOrExpression returns Postfix
@@ -3670,11 +3670,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns PropertyAccess
 	 *     Expression returns PropertyAccess
+	 *     ExpressionWithoutCascade returns PropertyAccess
 	 *     CascadeExpression returns PropertyAccess
 	 *     CascadeExpression.Cascade_1_0 returns PropertyAccess
 	 *     ConditionalExpression returns PropertyAccess
 	 *     ConditionalExpression.Conditional_1_0 returns PropertyAccess
-	 *     ExpressionWithoutCascade returns PropertyAccess
 	 *     IfNullExpression returns PropertyAccess
 	 *     IfNullExpression.IfNull_1_0 returns PropertyAccess
 	 *     LogicalOrExpression returns PropertyAccess
@@ -3734,11 +3734,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns BooleanLiteral
 	 *     Expression returns BooleanLiteral
+	 *     ExpressionWithoutCascade returns BooleanLiteral
+	 *     PrimaryExpression returns BooleanLiteral
 	 *     CascadeExpression returns BooleanLiteral
 	 *     CascadeExpression.Cascade_1_0 returns BooleanLiteral
 	 *     ConditionalExpression returns BooleanLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns BooleanLiteral
-	 *     ExpressionWithoutCascade returns BooleanLiteral
 	 *     IfNullExpression returns BooleanLiteral
 	 *     IfNullExpression.IfNull_1_0 returns BooleanLiteral
 	 *     LogicalOrExpression returns BooleanLiteral
@@ -3774,7 +3775,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns BooleanLiteral
 	 *     PostfixExpression.Postfix_2_0 returns BooleanLiteral
 	 *     AssignableExpression returns BooleanLiteral
-	 *     PrimaryExpression returns BooleanLiteral
 	 *
 	 * Constraint:
 	 *     (boolValue='true' | boolValue='false')
@@ -3790,11 +3790,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns ConstExpression
 	 *     Expression returns ConstExpression
+	 *     ExpressionWithoutCascade returns ConstExpression
+	 *     PrimaryExpression returns ConstExpression
 	 *     CascadeExpression returns ConstExpression
 	 *     CascadeExpression.Cascade_1_0 returns ConstExpression
 	 *     ConditionalExpression returns ConstExpression
 	 *     ConditionalExpression.Conditional_1_0 returns ConstExpression
-	 *     ExpressionWithoutCascade returns ConstExpression
 	 *     IfNullExpression returns ConstExpression
 	 *     IfNullExpression.IfNull_1_0 returns ConstExpression
 	 *     LogicalOrExpression returns ConstExpression
@@ -3830,7 +3831,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns ConstExpression
 	 *     PostfixExpression.Postfix_2_0 returns ConstExpression
 	 *     AssignableExpression returns ConstExpression
-	 *     PrimaryExpression returns ConstExpression
 	 *
 	 * Constraint:
 	 *     (designation=ConstructorDesignation args=Arguments)
@@ -3855,11 +3855,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns ConstructorInvocation
 	 *     Expression returns ConstructorInvocation
+	 *     ExpressionWithoutCascade returns ConstructorInvocation
+	 *     PrimaryExpression returns ConstructorInvocation
 	 *     CascadeExpression returns ConstructorInvocation
 	 *     CascadeExpression.Cascade_1_0 returns ConstructorInvocation
 	 *     ConditionalExpression returns ConstructorInvocation
 	 *     ConditionalExpression.Conditional_1_0 returns ConstructorInvocation
-	 *     ExpressionWithoutCascade returns ConstructorInvocation
 	 *     IfNullExpression returns ConstructorInvocation
 	 *     IfNullExpression.IfNull_1_0 returns ConstructorInvocation
 	 *     LogicalOrExpression returns ConstructorInvocation
@@ -3895,7 +3896,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns ConstructorInvocation
 	 *     PostfixExpression.Postfix_2_0 returns ConstructorInvocation
 	 *     AssignableExpression returns ConstructorInvocation
-	 *     PrimaryExpression returns ConstructorInvocation
 	 *
 	 * Constraint:
 	 *     (typeName=TypeNameString typeArguments=TypeArguments constructor=Identifier args=Arguments)
@@ -3926,11 +3926,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns FunctionExpression
 	 *     Expression returns FunctionExpression
+	 *     ExpressionWithoutCascade returns FunctionExpression
+	 *     PrimaryExpression returns FunctionExpression
 	 *     CascadeExpression returns FunctionExpression
 	 *     CascadeExpression.Cascade_1_0 returns FunctionExpression
 	 *     ConditionalExpression returns FunctionExpression
 	 *     ConditionalExpression.Conditional_1_0 returns FunctionExpression
-	 *     ExpressionWithoutCascade returns FunctionExpression
 	 *     IfNullExpression returns FunctionExpression
 	 *     IfNullExpression.IfNull_1_0 returns FunctionExpression
 	 *     LogicalOrExpression returns FunctionExpression
@@ -3966,7 +3967,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns FunctionExpression
 	 *     PostfixExpression.Postfix_2_0 returns FunctionExpression
 	 *     AssignableExpression returns FunctionExpression
-	 *     PrimaryExpression returns FunctionExpression
 	 *
 	 * Constraint:
 	 *     functionExpr=FunctionExpression
@@ -3988,11 +3988,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns IdentifierRef
 	 *     Expression returns IdentifierRef
+	 *     ExpressionWithoutCascade returns IdentifierRef
+	 *     PrimaryExpression returns IdentifierRef
 	 *     CascadeExpression returns IdentifierRef
 	 *     CascadeExpression.Cascade_1_0 returns IdentifierRef
 	 *     ConditionalExpression returns IdentifierRef
 	 *     ConditionalExpression.Conditional_1_0 returns IdentifierRef
-	 *     ExpressionWithoutCascade returns IdentifierRef
 	 *     IfNullExpression returns IdentifierRef
 	 *     IfNullExpression.IfNull_1_0 returns IdentifierRef
 	 *     LogicalOrExpression returns IdentifierRef
@@ -4028,7 +4029,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns IdentifierRef
 	 *     PostfixExpression.Postfix_2_0 returns IdentifierRef
 	 *     AssignableExpression returns IdentifierRef
-	 *     PrimaryExpression returns IdentifierRef
 	 *
 	 * Constraint:
 	 *     name=Identifier
@@ -4050,11 +4050,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns ListLiteral
 	 *     Expression returns ListLiteral
+	 *     ExpressionWithoutCascade returns ListLiteral
+	 *     PrimaryExpression returns ListLiteral
 	 *     CascadeExpression returns ListLiteral
 	 *     CascadeExpression.Cascade_1_0 returns ListLiteral
 	 *     ConditionalExpression returns ListLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns ListLiteral
-	 *     ExpressionWithoutCascade returns ListLiteral
 	 *     IfNullExpression returns ListLiteral
 	 *     IfNullExpression.IfNull_1_0 returns ListLiteral
 	 *     LogicalOrExpression returns ListLiteral
@@ -4090,7 +4091,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns ListLiteral
 	 *     PostfixExpression.Postfix_2_0 returns ListLiteral
 	 *     AssignableExpression returns ListLiteral
-	 *     PrimaryExpression returns ListLiteral
 	 *
 	 * Constraint:
 	 *     (isConst?='const'? typeArguments=TypeArguments? (elements+=CollectionElement elements+=CollectionElement*)?)
@@ -4106,11 +4106,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns NewExpression
 	 *     Expression returns NewExpression
+	 *     ExpressionWithoutCascade returns NewExpression
+	 *     PrimaryExpression returns NewExpression
 	 *     CascadeExpression returns NewExpression
 	 *     CascadeExpression.Cascade_1_0 returns NewExpression
 	 *     ConditionalExpression returns NewExpression
 	 *     ConditionalExpression.Conditional_1_0 returns NewExpression
-	 *     ExpressionWithoutCascade returns NewExpression
 	 *     IfNullExpression returns NewExpression
 	 *     IfNullExpression.IfNull_1_0 returns NewExpression
 	 *     LogicalOrExpression returns NewExpression
@@ -4146,7 +4147,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns NewExpression
 	 *     PostfixExpression.Postfix_2_0 returns NewExpression
 	 *     AssignableExpression returns NewExpression
-	 *     PrimaryExpression returns NewExpression
 	 *
 	 * Constraint:
 	 *     (designation=ConstructorDesignation args=Arguments)
@@ -4171,11 +4171,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns NullLiteral
 	 *     Expression returns NullLiteral
+	 *     ExpressionWithoutCascade returns NullLiteral
+	 *     PrimaryExpression returns NullLiteral
 	 *     CascadeExpression returns NullLiteral
 	 *     CascadeExpression.Cascade_1_0 returns NullLiteral
 	 *     ConditionalExpression returns NullLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns NullLiteral
-	 *     ExpressionWithoutCascade returns NullLiteral
 	 *     IfNullExpression returns NullLiteral
 	 *     IfNullExpression.IfNull_1_0 returns NullLiteral
 	 *     LogicalOrExpression returns NullLiteral
@@ -4211,7 +4212,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns NullLiteral
 	 *     PostfixExpression.Postfix_2_0 returns NullLiteral
 	 *     AssignableExpression returns NullLiteral
-	 *     PrimaryExpression returns NullLiteral
 	 *
 	 * Constraint:
 	 *     {NullLiteral}
@@ -4227,11 +4227,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns ParenthesizedExpression
 	 *     Expression returns ParenthesizedExpression
+	 *     ExpressionWithoutCascade returns ParenthesizedExpression
+	 *     PrimaryExpression returns ParenthesizedExpression
 	 *     CascadeExpression returns ParenthesizedExpression
 	 *     CascadeExpression.Cascade_1_0 returns ParenthesizedExpression
 	 *     ConditionalExpression returns ParenthesizedExpression
 	 *     ConditionalExpression.Conditional_1_0 returns ParenthesizedExpression
-	 *     ExpressionWithoutCascade returns ParenthesizedExpression
 	 *     IfNullExpression returns ParenthesizedExpression
 	 *     IfNullExpression.IfNull_1_0 returns ParenthesizedExpression
 	 *     LogicalOrExpression returns ParenthesizedExpression
@@ -4267,7 +4268,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns ParenthesizedExpression
 	 *     PostfixExpression.Postfix_2_0 returns ParenthesizedExpression
 	 *     AssignableExpression returns ParenthesizedExpression
-	 *     PrimaryExpression returns ParenthesizedExpression
 	 *
 	 * Constraint:
 	 *     expression=Expression
@@ -4289,11 +4289,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns SetOrMapLiteral
 	 *     Expression returns SetOrMapLiteral
+	 *     ExpressionWithoutCascade returns SetOrMapLiteral
+	 *     PrimaryExpression returns SetOrMapLiteral
 	 *     CascadeExpression returns SetOrMapLiteral
 	 *     CascadeExpression.Cascade_1_0 returns SetOrMapLiteral
 	 *     ConditionalExpression returns SetOrMapLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns SetOrMapLiteral
-	 *     ExpressionWithoutCascade returns SetOrMapLiteral
 	 *     IfNullExpression returns SetOrMapLiteral
 	 *     IfNullExpression.IfNull_1_0 returns SetOrMapLiteral
 	 *     LogicalOrExpression returns SetOrMapLiteral
@@ -4329,7 +4330,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns SetOrMapLiteral
 	 *     PostfixExpression.Postfix_2_0 returns SetOrMapLiteral
 	 *     AssignableExpression returns SetOrMapLiteral
-	 *     PrimaryExpression returns SetOrMapLiteral
 	 *
 	 * Constraint:
 	 *     (isConst?='const'? typeArguments=TypeArguments? (elements+=CollectionElement elements+=CollectionElement*)?)
@@ -4345,11 +4345,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns SuperExpression
 	 *     Expression returns SuperExpression
+	 *     ExpressionWithoutCascade returns SuperExpression
+	 *     PrimaryExpression returns SuperExpression
 	 *     CascadeExpression returns SuperExpression
 	 *     CascadeExpression.Cascade_1_0 returns SuperExpression
 	 *     ConditionalExpression returns SuperExpression
 	 *     ConditionalExpression.Conditional_1_0 returns SuperExpression
-	 *     ExpressionWithoutCascade returns SuperExpression
 	 *     IfNullExpression returns SuperExpression
 	 *     IfNullExpression.IfNull_1_0 returns SuperExpression
 	 *     LogicalOrExpression returns SuperExpression
@@ -4385,7 +4386,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns SuperExpression
 	 *     PostfixExpression.Postfix_2_0 returns SuperExpression
 	 *     AssignableExpression returns SuperExpression
-	 *     PrimaryExpression returns SuperExpression
 	 *
 	 * Constraint:
 	 *     (property=Identifier | index=Expression | (typeArguments=TypeArguments? args=Arguments))
@@ -4401,11 +4401,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns SymbolLiteral
 	 *     Expression returns SymbolLiteral
+	 *     ExpressionWithoutCascade returns SymbolLiteral
+	 *     PrimaryExpression returns SymbolLiteral
 	 *     CascadeExpression returns SymbolLiteral
 	 *     CascadeExpression.Cascade_1_0 returns SymbolLiteral
 	 *     ConditionalExpression returns SymbolLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns SymbolLiteral
-	 *     ExpressionWithoutCascade returns SymbolLiteral
 	 *     IfNullExpression returns SymbolLiteral
 	 *     IfNullExpression.IfNull_1_0 returns SymbolLiteral
 	 *     LogicalOrExpression returns SymbolLiteral
@@ -4441,7 +4442,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns SymbolLiteral
 	 *     PostfixExpression.Postfix_2_0 returns SymbolLiteral
 	 *     AssignableExpression returns SymbolLiteral
-	 *     PrimaryExpression returns SymbolLiteral
 	 *
 	 * Constraint:
 	 *     symbol=SymbolLiteral
@@ -4463,11 +4463,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns ThisExpression
 	 *     Expression returns ThisExpression
+	 *     ExpressionWithoutCascade returns ThisExpression
+	 *     PrimaryExpression returns ThisExpression
 	 *     CascadeExpression returns ThisExpression
 	 *     CascadeExpression.Cascade_1_0 returns ThisExpression
 	 *     ConditionalExpression returns ThisExpression
 	 *     ConditionalExpression.Conditional_1_0 returns ThisExpression
-	 *     ExpressionWithoutCascade returns ThisExpression
 	 *     IfNullExpression returns ThisExpression
 	 *     IfNullExpression.IfNull_1_0 returns ThisExpression
 	 *     LogicalOrExpression returns ThisExpression
@@ -4503,7 +4504,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns ThisExpression
 	 *     PostfixExpression.Postfix_2_0 returns ThisExpression
 	 *     AssignableExpression returns ThisExpression
-	 *     PrimaryExpression returns ThisExpression
 	 *
 	 * Constraint:
 	 *     {ThisExpression}
@@ -4547,11 +4547,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns Relational
 	 *     Expression returns Relational
+	 *     ExpressionWithoutCascade returns Relational
 	 *     CascadeExpression returns Relational
 	 *     CascadeExpression.Cascade_1_0 returns Relational
 	 *     ConditionalExpression returns Relational
 	 *     ConditionalExpression.Conditional_1_0 returns Relational
-	 *     ExpressionWithoutCascade returns Relational
 	 *     IfNullExpression returns Relational
 	 *     IfNullExpression.IfNull_1_0 returns Relational
 	 *     LogicalOrExpression returns Relational
@@ -4579,11 +4579,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns TypeCheck
 	 *     Expression returns TypeCheck
+	 *     ExpressionWithoutCascade returns TypeCheck
 	 *     CascadeExpression returns TypeCheck
 	 *     CascadeExpression.Cascade_1_0 returns TypeCheck
 	 *     ConditionalExpression returns TypeCheck
 	 *     ConditionalExpression.Conditional_1_0 returns TypeCheck
-	 *     ExpressionWithoutCascade returns TypeCheck
 	 *     IfNullExpression returns TypeCheck
 	 *     IfNullExpression.IfNull_1_0 returns TypeCheck
 	 *     LogicalOrExpression returns TypeCheck
@@ -4684,11 +4684,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns Shift
 	 *     Expression returns Shift
+	 *     ExpressionWithoutCascade returns Shift
 	 *     CascadeExpression returns Shift
 	 *     CascadeExpression.Cascade_1_0 returns Shift
 	 *     ConditionalExpression returns Shift
 	 *     ConditionalExpression.Conditional_1_0 returns Shift
-	 *     ExpressionWithoutCascade returns Shift
 	 *     IfNullExpression returns Shift
 	 *     IfNullExpression.IfNull_1_0 returns Shift
 	 *     LogicalOrExpression returns Shift
@@ -4854,11 +4854,13 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns StringLiteral
 	 *     Expression returns StringLiteral
+	 *     ExpressionWithoutCascade returns StringLiteral
+	 *     PrimaryExpression returns StringLiteral
+	 *     StringLiteral returns StringLiteral
 	 *     CascadeExpression returns StringLiteral
 	 *     CascadeExpression.Cascade_1_0 returns StringLiteral
 	 *     ConditionalExpression returns StringLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns StringLiteral
-	 *     ExpressionWithoutCascade returns StringLiteral
 	 *     IfNullExpression returns StringLiteral
 	 *     IfNullExpression.IfNull_1_0 returns StringLiteral
 	 *     LogicalOrExpression returns StringLiteral
@@ -4894,8 +4896,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns StringLiteral
 	 *     PostfixExpression.Postfix_2_0 returns StringLiteral
 	 *     AssignableExpression returns StringLiteral
-	 *     PrimaryExpression returns StringLiteral
-	 *     StringLiteral returns StringLiteral
 	 *
 	 * Constraint:
 	 *     (parts+=STRING | parts+=MULTI_LINE_STRING | parts+=RAW_SINGLE_LINE_STRING | parts+=RAW_MULTI_LINE_STRING)+
@@ -5203,11 +5203,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Contexts:
 	 *     InitializerExpression returns PrefixExpression
 	 *     Expression returns PrefixExpression
+	 *     ExpressionWithoutCascade returns PrefixExpression
 	 *     CascadeExpression returns PrefixExpression
 	 *     CascadeExpression.Cascade_1_0 returns PrefixExpression
 	 *     ConditionalExpression returns PrefixExpression
 	 *     ConditionalExpression.Conditional_1_0 returns PrefixExpression
-	 *     ExpressionWithoutCascade returns PrefixExpression
 	 *     IfNullExpression returns PrefixExpression
 	 *     IfNullExpression.IfNull_1_0 returns PrefixExpression
 	 *     LogicalOrExpression returns PrefixExpression

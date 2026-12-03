@@ -24,15 +24,25 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionExpressionImpl#getFunctionExpr <em>Function Expr</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionExpressionImpl#getSignature <em>Signature</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionExpressionImpl#getBody <em>Body</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionExpressionImpl#getFunctionExpr <em>Function Expr</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class FunctionExpressionImpl extends ExpressionImpl implements FunctionExpression
 {
+  /**
+   * The cached value of the '{@link #getFunctionExpr() <em>Function Expr</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getFunctionExpr()
+   * @generated
+   * @ordered
+   */
+  protected FunctionExpression functionExpr;
+
   /**
    * The cached value of the '{@link #getSignature() <em>Signature</em>}' containment reference.
    * <!-- begin-user-doc -->
@@ -54,16 +64,6 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
   protected FunctionExpressionBody body;
 
   /**
-   * The cached value of the '{@link #getFunctionExpr() <em>Function Expr</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getFunctionExpr()
-   * @generated
-   * @ordered
-   */
-  protected FunctionExpression functionExpr;
-
-  /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
@@ -82,6 +82,56 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getFunctionExpression();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FunctionExpression getFunctionExpr()
+  {
+    return functionExpr;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetFunctionExpr(FunctionExpression newFunctionExpr, NotificationChain msgs)
+  {
+    FunctionExpression oldFunctionExpr = functionExpr;
+    functionExpr = newFunctionExpr;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR, oldFunctionExpr, newFunctionExpr);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setFunctionExpr(FunctionExpression newFunctionExpr)
+  {
+    if (newFunctionExpr != functionExpr)
+    {
+      NotificationChain msgs = null;
+      if (functionExpr != null)
+        msgs = ((InternalEObject)functionExpr).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR, null, msgs);
+      if (newFunctionExpr != null)
+        msgs = ((InternalEObject)newFunctionExpr).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR, null, msgs);
+      msgs = basicSetFunctionExpr(newFunctionExpr, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR, newFunctionExpr, newFunctionExpr));
   }
 
   /**
@@ -190,66 +240,16 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
    * @generated
    */
   @Override
-  public FunctionExpression getFunctionExpr()
-  {
-    return functionExpr;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetFunctionExpr(FunctionExpression newFunctionExpr, NotificationChain msgs)
-  {
-    FunctionExpression oldFunctionExpr = functionExpr;
-    functionExpr = newFunctionExpr;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR, oldFunctionExpr, newFunctionExpr);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setFunctionExpr(FunctionExpression newFunctionExpr)
-  {
-    if (newFunctionExpr != functionExpr)
-    {
-      NotificationChain msgs = null;
-      if (functionExpr != null)
-        msgs = ((InternalEObject)functionExpr).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR, null, msgs);
-      if (newFunctionExpr != null)
-        msgs = ((InternalEObject)newFunctionExpr).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR, null, msgs);
-      msgs = basicSetFunctionExpr(newFunctionExpr, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR, newFunctionExpr, newFunctionExpr));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
     {
+      case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
+        return basicSetFunctionExpr(null, msgs);
       case DartPackage.FUNCTION_EXPRESSION__SIGNATURE:
         return basicSetSignature(null, msgs);
       case DartPackage.FUNCTION_EXPRESSION__BODY:
         return basicSetBody(null, msgs);
-      case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
-        return basicSetFunctionExpr(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -264,12 +264,12 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
   {
     switch (featureID)
     {
+      case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
+        return getFunctionExpr();
       case DartPackage.FUNCTION_EXPRESSION__SIGNATURE:
         return getSignature();
       case DartPackage.FUNCTION_EXPRESSION__BODY:
         return getBody();
-      case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
-        return getFunctionExpr();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -284,14 +284,14 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
   {
     switch (featureID)
     {
+      case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
+        setFunctionExpr((FunctionExpression)newValue);
+        return;
       case DartPackage.FUNCTION_EXPRESSION__SIGNATURE:
         setSignature((FormalParameterPart)newValue);
         return;
       case DartPackage.FUNCTION_EXPRESSION__BODY:
         setBody((FunctionExpressionBody)newValue);
-        return;
-      case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
-        setFunctionExpr((FunctionExpression)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -307,14 +307,14 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
   {
     switch (featureID)
     {
+      case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
+        setFunctionExpr((FunctionExpression)null);
+        return;
       case DartPackage.FUNCTION_EXPRESSION__SIGNATURE:
         setSignature((FormalParameterPart)null);
         return;
       case DartPackage.FUNCTION_EXPRESSION__BODY:
         setBody((FunctionExpressionBody)null);
-        return;
-      case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
-        setFunctionExpr((FunctionExpression)null);
         return;
     }
     super.eUnset(featureID);
@@ -330,12 +330,12 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
   {
     switch (featureID)
     {
+      case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
+        return functionExpr != null;
       case DartPackage.FUNCTION_EXPRESSION__SIGNATURE:
         return signature != null;
       case DartPackage.FUNCTION_EXPRESSION__BODY:
         return body != null;
-      case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
-        return functionExpr != null;
     }
     return super.eIsSet(featureID);
   }

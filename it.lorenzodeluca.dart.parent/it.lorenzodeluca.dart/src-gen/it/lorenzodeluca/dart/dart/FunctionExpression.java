@@ -13,9 +13,9 @@ package it.lorenzodeluca.dart.dart;
  * The following features are supported:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.FunctionExpression#getFunctionExpr <em>Function Expr</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionExpression#getSignature <em>Signature</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionExpression#getBody <em>Body</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.FunctionExpression#getFunctionExpr <em>Function Expr</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionExpression()
@@ -24,6 +24,28 @@ package it.lorenzodeluca.dart.dart;
  */
 public interface FunctionExpression extends Expression
 {
+  /**
+   * Returns the value of the '<em><b>Function Expr</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Function Expr</em>' containment reference.
+   * @see #setFunctionExpr(FunctionExpression)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionExpression_FunctionExpr()
+   * @model containment="true"
+   * @generated
+   */
+  FunctionExpression getFunctionExpr();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FunctionExpression#getFunctionExpr <em>Function Expr</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Function Expr</em>' containment reference.
+   * @see #getFunctionExpr()
+   * @generated
+   */
+  void setFunctionExpr(FunctionExpression value);
+
   /**
    * Returns the value of the '<em><b>Signature</b></em>' containment reference.
    * <!-- begin-user-doc -->
@@ -67,27 +89,5 @@ public interface FunctionExpression extends Expression
    * @generated
    */
   void setBody(FunctionExpressionBody value);
-
-  /**
-   * Returns the value of the '<em><b>Function Expr</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Function Expr</em>' containment reference.
-   * @see #setFunctionExpr(FunctionExpression)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionExpression_FunctionExpr()
-   * @model containment="true"
-   * @generated
-   */
-  FunctionExpression getFunctionExpr();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FunctionExpression#getFunctionExpr <em>Function Expr</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Function Expr</em>' containment reference.
-   * @see #getFunctionExpr()
-   * @generated
-   */
-  void setFunctionExpr(FunctionExpression value);
 
 } // FunctionExpression

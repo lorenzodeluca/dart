@@ -103,20 +103,6 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.GETTER_SIGNATURE:
-      {
-        GetterSignature getterSignature = (GetterSignature)theEObject;
-        T result = caseGetterSignature(getterSignature);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.SETTER_SIGNATURE:
-      {
-        SetterSignature setterSignature = (SetterSignature)theEObject;
-        T result = caseSetterSignature(setterSignature);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       case DartPackage.FORMAL_PARAMETER_PART:
       {
         FormalParameterPart formalParameterPart = (FormalParameterPart)theEObject;
@@ -124,41 +110,25 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case DartPackage.FUNCTION_BODY:
+      {
+        FunctionBody functionBody = (FunctionBody)theEObject;
+        T result = caseFunctionBody(functionBody);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.BLOCK:
+      {
+        Block block = (Block)theEObject;
+        T result = caseBlock(block);
+        if (result == null) result = caseNonLabelledStatement(block);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       case DartPackage.FORMAL_PARAMETER_LIST:
       {
         FormalParameterList formalParameterList = (FormalParameterList)theEObject;
         T result = caseFormalParameterList(formalParameterList);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.NORMAL_FORMAL_PARAMETER:
-      {
-        NormalFormalParameter normalFormalParameter = (NormalFormalParameter)theEObject;
-        T result = caseNormalFormalParameter(normalFormalParameter);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.FIELD_FORMAL_PARAMETER:
-      {
-        FieldFormalParameter fieldFormalParameter = (FieldFormalParameter)theEObject;
-        T result = caseFieldFormalParameter(fieldFormalParameter);
-        if (result == null) result = caseNormalFormalParameter(fieldFormalParameter);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.FUNCTION_FORMAL_PARAMETER:
-      {
-        FunctionFormalParameter functionFormalParameter = (FunctionFormalParameter)theEObject;
-        T result = caseFunctionFormalParameter(functionFormalParameter);
-        if (result == null) result = caseNormalFormalParameter(functionFormalParameter);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.SIMPLE_FORMAL_PARAMETER:
-      {
-        SimpleFormalParameter simpleFormalParameter = (SimpleFormalParameter)theEObject;
-        T result = caseSimpleFormalParameter(simpleFormalParameter);
-        if (result == null) result = caseNormalFormalParameter(simpleFormalParameter);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -185,6 +155,44 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case DartPackage.NORMAL_FORMAL_PARAMETER:
+      {
+        NormalFormalParameter normalFormalParameter = (NormalFormalParameter)theEObject;
+        T result = caseNormalFormalParameter(normalFormalParameter);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.FUNCTION_FORMAL_PARAMETER:
+      {
+        FunctionFormalParameter functionFormalParameter = (FunctionFormalParameter)theEObject;
+        T result = caseFunctionFormalParameter(functionFormalParameter);
+        if (result == null) result = caseNormalFormalParameter(functionFormalParameter);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.SIMPLE_FORMAL_PARAMETER:
+      {
+        SimpleFormalParameter simpleFormalParameter = (SimpleFormalParameter)theEObject;
+        T result = caseSimpleFormalParameter(simpleFormalParameter);
+        if (result == null) result = caseNormalFormalParameter(simpleFormalParameter);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.DECLARED_IDENTIFIER:
+      {
+        DeclaredIdentifier declaredIdentifier = (DeclaredIdentifier)theEObject;
+        T result = caseDeclaredIdentifier(declaredIdentifier);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.FIELD_FORMAL_PARAMETER:
+      {
+        FieldFormalParameter fieldFormalParameter = (FieldFormalParameter)theEObject;
+        T result = caseFieldFormalParameter(fieldFormalParameter);
+        if (result == null) result = caseNormalFormalParameter(fieldFormalParameter);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       case DartPackage.DEFAULT_FORMAL_PARAMETER:
       {
         DefaultFormalParameter defaultFormalParameter = (DefaultFormalParameter)theEObject;
@@ -199,39 +207,11 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.FUNCTION_BODY:
-      {
-        FunctionBody functionBody = (FunctionBody)theEObject;
-        T result = caseFunctionBody(functionBody);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       case DartPackage.CLASS_DECLARATION:
       {
         ClassDeclaration classDeclaration = (ClassDeclaration)theEObject;
         T result = caseClassDeclaration(classDeclaration);
         if (result == null) result = caseTopLevelDeclaration(classDeclaration);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.SUPERCLASS:
-      {
-        Superclass superclass = (Superclass)theEObject;
-        T result = caseSuperclass(superclass);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.MIXINS:
-      {
-        Mixins mixins = (Mixins)theEObject;
-        T result = caseMixins(mixins);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.INTERFACES:
-      {
-        Interfaces interfaces = (Interfaces)theEObject;
-        T result = caseInterfaces(interfaces);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -267,6 +247,20 @@ public class DartSwitch<T> extends Switch<T>
       {
         StaticFinalDeclaration staticFinalDeclaration = (StaticFinalDeclaration)theEObject;
         T result = caseStaticFinalDeclaration(staticFinalDeclaration);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.GETTER_SIGNATURE:
+      {
+        GetterSignature getterSignature = (GetterSignature)theEObject;
+        T result = caseGetterSignature(getterSignature);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.SETTER_SIGNATURE:
+      {
+        SetterSignature setterSignature = (SetterSignature)theEObject;
+        T result = caseSetterSignature(setterSignature);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -357,11 +351,24 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.MIXIN_DECLARATION:
+      case DartPackage.SUPERCLASS:
       {
-        MixinDeclaration mixinDeclaration = (MixinDeclaration)theEObject;
-        T result = caseMixinDeclaration(mixinDeclaration);
-        if (result == null) result = caseTopLevelDeclaration(mixinDeclaration);
+        Superclass superclass = (Superclass)theEObject;
+        T result = caseSuperclass(superclass);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.MIXINS:
+      {
+        Mixins mixins = (Mixins)theEObject;
+        T result = caseMixins(mixins);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.INTERFACES:
+      {
+        Interfaces interfaces = (Interfaces)theEObject;
+        T result = caseInterfaces(interfaces);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -371,6 +378,14 @@ public class DartSwitch<T> extends Switch<T>
         T result = caseMixinApplicationClass(mixinApplicationClass);
         if (result == null) result = caseClassDeclaration(mixinApplicationClass);
         if (result == null) result = caseTopLevelDeclaration(mixinApplicationClass);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.MIXIN_DECLARATION:
+      {
+        MixinDeclaration mixinDeclaration = (MixinDeclaration)theEObject;
+        T result = caseMixinDeclaration(mixinDeclaration);
+        if (result == null) result = caseTopLevelDeclaration(mixinDeclaration);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -397,17 +412,17 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.TYPE_PARAMETERS:
-      {
-        TypeParameters typeParameters = (TypeParameters)theEObject;
-        T result = caseTypeParameters(typeParameters);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       case DartPackage.TYPE_PARAMETER:
       {
         TypeParameter typeParameter = (TypeParameter)theEObject;
         T result = caseTypeParameter(typeParameter);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.TYPE_PARAMETERS:
+      {
+        TypeParameters typeParameters = (TypeParameters)theEObject;
+        T result = caseTypeParameters(typeParameters);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -418,77 +433,19 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.ARGUMENTS:
+      case DartPackage.STRING_LITERAL:
       {
-        Arguments arguments = (Arguments)theEObject;
-        T result = caseArguments(arguments);
+        StringLiteral stringLiteral = (StringLiteral)theEObject;
+        T result = caseStringLiteral(stringLiteral);
+        if (result == null) result = caseExpression(stringLiteral);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.ARGUMENT_LIST:
+      case DartPackage.SYMBOL_LITERAL:
       {
-        ArgumentList argumentList = (ArgumentList)theEObject;
-        T result = caseArgumentList(argumentList);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.NAMED_ARGUMENT:
-      {
-        NamedArgument namedArgument = (NamedArgument)theEObject;
-        T result = caseNamedArgument(namedArgument);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.THROW_EXPRESSION:
-      {
-        ThrowExpression throwExpression = (ThrowExpression)theEObject;
-        T result = caseThrowExpression(throwExpression);
-        if (result == null) result = caseThrowExpressionWithoutCascade(throwExpression);
-        if (result == null) result = caseExpression(throwExpression);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.CASCADE_SECTION:
-      {
-        CascadeSection cascadeSection = (CascadeSection)theEObject;
-        T result = caseCascadeSection(cascadeSection);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.CASCADE_SELECTOR_PART:
-      {
-        CascadeSelectorPart cascadeSelectorPart = (CascadeSelectorPart)theEObject;
-        T result = caseCascadeSelectorPart(cascadeSelectorPart);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.CASCADE_ASSIGNMENT:
-      {
-        CascadeAssignment cascadeAssignment = (CascadeAssignment)theEObject;
-        T result = caseCascadeAssignment(cascadeAssignment);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.FUNCTION_EXPRESSION:
-      {
-        FunctionExpression functionExpression = (FunctionExpression)theEObject;
-        T result = caseFunctionExpression(functionExpression);
-        if (result == null) result = caseExpression(functionExpression);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.FUNCTION_EXPRESSION_BODY:
-      {
-        FunctionExpressionBody functionExpressionBody = (FunctionExpressionBody)theEObject;
-        T result = caseFunctionExpressionBody(functionExpressionBody);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.THROW_EXPRESSION_WITHOUT_CASCADE:
-      {
-        ThrowExpressionWithoutCascade throwExpressionWithoutCascade = (ThrowExpressionWithoutCascade)theEObject;
-        T result = caseThrowExpressionWithoutCascade(throwExpressionWithoutCascade);
-        if (result == null) result = caseExpression(throwExpressionWithoutCascade);
+        SymbolLiteral symbolLiteral = (SymbolLiteral)theEObject;
+        T result = caseSymbolLiteral(symbolLiteral);
+        if (result == null) result = caseExpression(symbolLiteral);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -539,19 +496,77 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.STRING_LITERAL:
+      case DartPackage.THROW_EXPRESSION:
       {
-        StringLiteral stringLiteral = (StringLiteral)theEObject;
-        T result = caseStringLiteral(stringLiteral);
-        if (result == null) result = caseExpression(stringLiteral);
+        ThrowExpression throwExpression = (ThrowExpression)theEObject;
+        T result = caseThrowExpression(throwExpression);
+        if (result == null) result = caseThrowExpressionWithoutCascade(throwExpression);
+        if (result == null) result = caseExpression(throwExpression);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.SYMBOL_LITERAL:
+      case DartPackage.THROW_EXPRESSION_WITHOUT_CASCADE:
       {
-        SymbolLiteral symbolLiteral = (SymbolLiteral)theEObject;
-        T result = caseSymbolLiteral(symbolLiteral);
-        if (result == null) result = caseExpression(symbolLiteral);
+        ThrowExpressionWithoutCascade throwExpressionWithoutCascade = (ThrowExpressionWithoutCascade)theEObject;
+        T result = caseThrowExpressionWithoutCascade(throwExpressionWithoutCascade);
+        if (result == null) result = caseExpression(throwExpressionWithoutCascade);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.FUNCTION_EXPRESSION:
+      {
+        FunctionExpression functionExpression = (FunctionExpression)theEObject;
+        T result = caseFunctionExpression(functionExpression);
+        if (result == null) result = caseExpression(functionExpression);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.FUNCTION_EXPRESSION_BODY:
+      {
+        FunctionExpressionBody functionExpressionBody = (FunctionExpressionBody)theEObject;
+        T result = caseFunctionExpressionBody(functionExpressionBody);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.ARGUMENTS:
+      {
+        Arguments arguments = (Arguments)theEObject;
+        T result = caseArguments(arguments);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.ARGUMENT_LIST:
+      {
+        ArgumentList argumentList = (ArgumentList)theEObject;
+        T result = caseArgumentList(argumentList);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.NAMED_ARGUMENT:
+      {
+        NamedArgument namedArgument = (NamedArgument)theEObject;
+        T result = caseNamedArgument(namedArgument);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.CASCADE_SECTION:
+      {
+        CascadeSection cascadeSection = (CascadeSection)theEObject;
+        T result = caseCascadeSection(cascadeSection);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.CASCADE_SELECTOR_PART:
+      {
+        CascadeSelectorPart cascadeSelectorPart = (CascadeSelectorPart)theEObject;
+        T result = caseCascadeSelectorPart(cascadeSelectorPart);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.CASCADE_ASSIGNMENT:
+      {
+        CascadeAssignment cascadeAssignment = (CascadeAssignment)theEObject;
+        T result = caseCascadeAssignment(cascadeAssignment);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -562,13 +577,6 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.LABEL:
-      {
-        Label label = (Label)theEObject;
-        T result = caseLabel(label);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       case DartPackage.NON_LABELLED_STATEMENT:
       {
         NonLabelledStatement nonLabelledStatement = (NonLabelledStatement)theEObject;
@@ -576,11 +584,11 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.BLOCK:
+      case DartPackage.EXPRESSION_STATEMENT:
       {
-        Block block = (Block)theEObject;
-        T result = caseBlock(block);
-        if (result == null) result = caseNonLabelledStatement(block);
+        ExpressionStatement expressionStatement = (ExpressionStatement)theEObject;
+        T result = caseExpressionStatement(expressionStatement);
+        if (result == null) result = caseNonLabelledStatement(expressionStatement);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -628,13 +636,6 @@ public class DartSwitch<T> extends Switch<T>
         ForInLoopParts forInLoopParts = (ForInLoopParts)theEObject;
         T result = caseForInLoopParts(forInLoopParts);
         if (result == null) result = caseForLoopParts(forInLoopParts);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.DECLARED_IDENTIFIER:
-      {
-        DeclaredIdentifier declaredIdentifier = (DeclaredIdentifier)theEObject;
-        T result = caseDeclaredIdentifier(declaredIdentifier);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -714,6 +715,21 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case DartPackage.RETURN_STATEMENT:
+      {
+        ReturnStatement returnStatement = (ReturnStatement)theEObject;
+        T result = caseReturnStatement(returnStatement);
+        if (result == null) result = caseNonLabelledStatement(returnStatement);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.LABEL:
+      {
+        Label label = (Label)theEObject;
+        T result = caseLabel(label);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       case DartPackage.BREAK_STATEMENT:
       {
         BreakStatement breakStatement = (BreakStatement)theEObject;
@@ -727,22 +743,6 @@ public class DartSwitch<T> extends Switch<T>
         ContinueStatement continueStatement = (ContinueStatement)theEObject;
         T result = caseContinueStatement(continueStatement);
         if (result == null) result = caseNonLabelledStatement(continueStatement);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.RETURN_STATEMENT:
-      {
-        ReturnStatement returnStatement = (ReturnStatement)theEObject;
-        T result = caseReturnStatement(returnStatement);
-        if (result == null) result = caseNonLabelledStatement(returnStatement);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.ASSERT_STATEMENT:
-      {
-        AssertStatement assertStatement = (AssertStatement)theEObject;
-        T result = caseAssertStatement(assertStatement);
-        if (result == null) result = caseNonLabelledStatement(assertStatement);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -762,85 +762,11 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.EXPRESSION_STATEMENT:
+      case DartPackage.ASSERT_STATEMENT:
       {
-        ExpressionStatement expressionStatement = (ExpressionStatement)theEObject;
-        T result = caseExpressionStatement(expressionStatement);
-        if (result == null) result = caseNonLabelledStatement(expressionStatement);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.LIBRARY_DECLARATION:
-      {
-        LibraryDeclaration libraryDeclaration = (LibraryDeclaration)theEObject;
-        T result = caseLibraryDeclaration(libraryDeclaration);
-        if (result == null) result = caseDartFile(libraryDeclaration);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.PART_DECLARATION:
-      {
-        PartDeclaration partDeclaration = (PartDeclaration)theEObject;
-        T result = casePartDeclaration(partDeclaration);
-        if (result == null) result = caseDartFile(partDeclaration);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.SCRIPT_TAG:
-      {
-        ScriptTag scriptTag = (ScriptTag)theEObject;
-        T result = caseScriptTag(scriptTag);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.LIBRARY_NAME:
-      {
-        LibraryName libraryName = (LibraryName)theEObject;
-        T result = caseLibraryName(libraryName);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.IMPORT_OR_EXPORT:
-      {
-        ImportOrExport importOrExport = (ImportOrExport)theEObject;
-        T result = caseImportOrExport(importOrExport);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.LIBRARY_IMPORT:
-      {
-        LibraryImport libraryImport = (LibraryImport)theEObject;
-        T result = caseLibraryImport(libraryImport);
-        if (result == null) result = caseImportOrExport(libraryImport);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.LIBRARY_EXPORT:
-      {
-        LibraryExport libraryExport = (LibraryExport)theEObject;
-        T result = caseLibraryExport(libraryExport);
-        if (result == null) result = caseImportOrExport(libraryExport);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.PART_DIRECTIVE:
-      {
-        PartDirective partDirective = (PartDirective)theEObject;
-        T result = casePartDirective(partDirective);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.PART_HEADER:
-      {
-        PartHeader partHeader = (PartHeader)theEObject;
-        T result = casePartHeader(partHeader);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.COMBINATOR:
-      {
-        Combinator combinator = (Combinator)theEObject;
-        T result = caseCombinator(combinator);
+        AssertStatement assertStatement = (AssertStatement)theEObject;
+        T result = caseAssertStatement(assertStatement);
+        if (result == null) result = caseNonLabelledStatement(assertStatement);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -883,6 +809,80 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case DartPackage.LIBRARY_DECLARATION:
+      {
+        LibraryDeclaration libraryDeclaration = (LibraryDeclaration)theEObject;
+        T result = caseLibraryDeclaration(libraryDeclaration);
+        if (result == null) result = caseDartFile(libraryDeclaration);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.SCRIPT_TAG:
+      {
+        ScriptTag scriptTag = (ScriptTag)theEObject;
+        T result = caseScriptTag(scriptTag);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.LIBRARY_NAME:
+      {
+        LibraryName libraryName = (LibraryName)theEObject;
+        T result = caseLibraryName(libraryName);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.IMPORT_OR_EXPORT:
+      {
+        ImportOrExport importOrExport = (ImportOrExport)theEObject;
+        T result = caseImportOrExport(importOrExport);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.LIBRARY_IMPORT:
+      {
+        LibraryImport libraryImport = (LibraryImport)theEObject;
+        T result = caseLibraryImport(libraryImport);
+        if (result == null) result = caseImportOrExport(libraryImport);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.LIBRARY_EXPORT:
+      {
+        LibraryExport libraryExport = (LibraryExport)theEObject;
+        T result = caseLibraryExport(libraryExport);
+        if (result == null) result = caseImportOrExport(libraryExport);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.COMBINATOR:
+      {
+        Combinator combinator = (Combinator)theEObject;
+        T result = caseCombinator(combinator);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.PART_DIRECTIVE:
+      {
+        PartDirective partDirective = (PartDirective)theEObject;
+        T result = casePartDirective(partDirective);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.PART_HEADER:
+      {
+        PartHeader partHeader = (PartHeader)theEObject;
+        T result = casePartHeader(partHeader);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.PART_DECLARATION:
+      {
+        PartDeclaration partDeclaration = (PartDeclaration)theEObject;
+        T result = casePartDeclaration(partDeclaration);
+        if (result == null) result = caseDartFile(partDeclaration);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       case DartPackage.CONFIGURABLE_URI:
       {
         ConfigurableUri configurableUri = (ConfigurableUri)theEObject;
@@ -904,33 +904,10 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.TYPE_ALIAS:
-      {
-        TypeAlias typeAlias = (TypeAlias)theEObject;
-        T result = caseTypeAlias(typeAlias);
-        if (result == null) result = caseTopLevelDeclaration(typeAlias);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       case DartPackage.TYPE:
       {
         Type type = (Type)theEObject;
         T result = caseType(type);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.FUNCTION_TYPE:
-      {
-        FunctionType functionType = (FunctionType)theEObject;
-        T result = caseFunctionType(functionType);
-        if (result == null) result = caseType(functionType);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.FUNCTION_TYPE_TAIL:
-      {
-        FunctionTypeTail functionTypeTail = (FunctionTypeTail)theEObject;
-        T result = caseFunctionTypeTail(functionTypeTail);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -946,6 +923,28 @@ public class DartSwitch<T> extends Switch<T>
       {
         TypeName typeName = (TypeName)theEObject;
         T result = caseTypeName(typeName);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.TYPE_ARGUMENTS:
+      {
+        TypeArguments typeArguments = (TypeArguments)theEObject;
+        T result = caseTypeArguments(typeArguments);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.FUNCTION_TYPE:
+      {
+        FunctionType functionType = (FunctionType)theEObject;
+        T result = caseFunctionType(functionType);
+        if (result == null) result = caseType(functionType);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.FUNCTION_TYPE_TAIL:
+      {
+        FunctionTypeTail functionTypeTail = (FunctionTypeTail)theEObject;
+        T result = caseFunctionTypeTail(functionTypeTail);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -993,10 +992,107 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.TYPE_ARGUMENTS:
+      case DartPackage.TYPE_ALIAS:
       {
-        TypeArguments typeArguments = (TypeArguments)theEObject;
-        T result = caseTypeArguments(typeArguments);
+        TypeAlias typeAlias = (TypeAlias)theEObject;
+        T result = caseTypeAlias(typeAlias);
+        if (result == null) result = caseTopLevelDeclaration(typeAlias);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.THIS_EXPRESSION:
+      {
+        ThisExpression thisExpression = (ThisExpression)theEObject;
+        T result = caseThisExpression(thisExpression);
+        if (result == null) result = caseExpression(thisExpression);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.SUPER_EXPRESSION:
+      {
+        SuperExpression superExpression = (SuperExpression)theEObject;
+        T result = caseSuperExpression(superExpression);
+        if (result == null) result = caseExpression(superExpression);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.NULL_LITERAL:
+      {
+        NullLiteral nullLiteral = (NullLiteral)theEObject;
+        T result = caseNullLiteral(nullLiteral);
+        if (result == null) result = caseExpression(nullLiteral);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.BOOLEAN_LITERAL:
+      {
+        BooleanLiteral booleanLiteral = (BooleanLiteral)theEObject;
+        T result = caseBooleanLiteral(booleanLiteral);
+        if (result == null) result = caseExpression(booleanLiteral);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.NEW_EXPRESSION:
+      {
+        NewExpression newExpression = (NewExpression)theEObject;
+        T result = caseNewExpression(newExpression);
+        if (result == null) result = caseExpression(newExpression);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.CONST_EXPRESSION:
+      {
+        ConstExpression constExpression = (ConstExpression)theEObject;
+        T result = caseConstExpression(constExpression);
+        if (result == null) result = caseExpression(constExpression);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.LIST_LITERAL:
+      {
+        ListLiteral listLiteral = (ListLiteral)theEObject;
+        T result = caseListLiteral(listLiteral);
+        if (result == null) result = caseExpression(listLiteral);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.SET_OR_MAP_LITERAL:
+      {
+        SetOrMapLiteral setOrMapLiteral = (SetOrMapLiteral)theEObject;
+        T result = caseSetOrMapLiteral(setOrMapLiteral);
+        if (result == null) result = caseExpression(setOrMapLiteral);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.CONSTRUCTOR_INVOCATION:
+      {
+        ConstructorInvocation constructorInvocation = (ConstructorInvocation)theEObject;
+        T result = caseConstructorInvocation(constructorInvocation);
+        if (result == null) result = caseExpression(constructorInvocation);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.IDENTIFIER_REF:
+      {
+        IdentifierRef identifierRef = (IdentifierRef)theEObject;
+        T result = caseIdentifierRef(identifierRef);
+        if (result == null) result = caseExpression(identifierRef);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.PARENTHESIZED_EXPRESSION:
+      {
+        ParenthesizedExpression parenthesizedExpression = (ParenthesizedExpression)theEObject;
+        T result = caseParenthesizedExpression(parenthesizedExpression);
+        if (result == null) result = caseExpression(parenthesizedExpression);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.NUMBER_LITERAL:
+      {
+        NumberLiteral numberLiteral = (NumberLiteral)theEObject;
+        T result = caseNumberLiteral(numberLiteral);
+        if (result == null) result = caseExpression(numberLiteral);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -1192,14 +1288,6 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.SUPER_EXPRESSION:
-      {
-        SuperExpression superExpression = (SuperExpression)theEObject;
-        T result = caseSuperExpression(superExpression);
-        if (result == null) result = caseExpression(superExpression);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       case DartPackage.METHOD_INVOCATION:
       {
         MethodInvocation methodInvocation = (MethodInvocation)theEObject;
@@ -1272,94 +1360,6 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.THIS_EXPRESSION:
-      {
-        ThisExpression thisExpression = (ThisExpression)theEObject;
-        T result = caseThisExpression(thisExpression);
-        if (result == null) result = caseExpression(thisExpression);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.NULL_LITERAL:
-      {
-        NullLiteral nullLiteral = (NullLiteral)theEObject;
-        T result = caseNullLiteral(nullLiteral);
-        if (result == null) result = caseExpression(nullLiteral);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.BOOLEAN_LITERAL:
-      {
-        BooleanLiteral booleanLiteral = (BooleanLiteral)theEObject;
-        T result = caseBooleanLiteral(booleanLiteral);
-        if (result == null) result = caseExpression(booleanLiteral);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.NEW_EXPRESSION:
-      {
-        NewExpression newExpression = (NewExpression)theEObject;
-        T result = caseNewExpression(newExpression);
-        if (result == null) result = caseExpression(newExpression);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.CONST_EXPRESSION:
-      {
-        ConstExpression constExpression = (ConstExpression)theEObject;
-        T result = caseConstExpression(constExpression);
-        if (result == null) result = caseExpression(constExpression);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.LIST_LITERAL:
-      {
-        ListLiteral listLiteral = (ListLiteral)theEObject;
-        T result = caseListLiteral(listLiteral);
-        if (result == null) result = caseExpression(listLiteral);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.SET_OR_MAP_LITERAL:
-      {
-        SetOrMapLiteral setOrMapLiteral = (SetOrMapLiteral)theEObject;
-        T result = caseSetOrMapLiteral(setOrMapLiteral);
-        if (result == null) result = caseExpression(setOrMapLiteral);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.CONSTRUCTOR_INVOCATION:
-      {
-        ConstructorInvocation constructorInvocation = (ConstructorInvocation)theEObject;
-        T result = caseConstructorInvocation(constructorInvocation);
-        if (result == null) result = caseExpression(constructorInvocation);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.IDENTIFIER_REF:
-      {
-        IdentifierRef identifierRef = (IdentifierRef)theEObject;
-        T result = caseIdentifierRef(identifierRef);
-        if (result == null) result = caseExpression(identifierRef);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.PARENTHESIZED_EXPRESSION:
-      {
-        ParenthesizedExpression parenthesizedExpression = (ParenthesizedExpression)theEObject;
-        T result = caseParenthesizedExpression(parenthesizedExpression);
-        if (result == null) result = caseExpression(parenthesizedExpression);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.NUMBER_LITERAL:
-      {
-        NumberLiteral numberLiteral = (NumberLiteral)theEObject;
-        T result = caseNumberLiteral(numberLiteral);
-        if (result == null) result = caseExpression(numberLiteral);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       default: return defaultCase(theEObject);
     }
   }
@@ -1429,38 +1429,6 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Getter Signature</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Getter Signature</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseGetterSignature(GetterSignature object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Setter Signature</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Setter Signature</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseSetterSignature(SetterSignature object)
-  {
-    return null;
-  }
-
-  /**
    * Returns the result of interpreting the object as an instance of '<em>Formal Parameter Part</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -1477,6 +1445,38 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
+   * Returns the result of interpreting the object as an instance of '<em>Function Body</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Function Body</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseFunctionBody(FunctionBody object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Block</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Block</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseBlock(Block object)
+  {
+    return null;
+  }
+
+  /**
    * Returns the result of interpreting the object as an instance of '<em>Formal Parameter List</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -1488,70 +1488,6 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseFormalParameterList(FormalParameterList object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Normal Formal Parameter</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Normal Formal Parameter</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseNormalFormalParameter(NormalFormalParameter object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Field Formal Parameter</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Field Formal Parameter</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseFieldFormalParameter(FieldFormalParameter object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Function Formal Parameter</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Function Formal Parameter</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseFunctionFormalParameter(FunctionFormalParameter object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Simple Formal Parameter</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Simple Formal Parameter</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseSimpleFormalParameter(SimpleFormalParameter object)
   {
     return null;
   }
@@ -1605,6 +1541,86 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
+   * Returns the result of interpreting the object as an instance of '<em>Normal Formal Parameter</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Normal Formal Parameter</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseNormalFormalParameter(NormalFormalParameter object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Function Formal Parameter</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Function Formal Parameter</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseFunctionFormalParameter(FunctionFormalParameter object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Simple Formal Parameter</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Simple Formal Parameter</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseSimpleFormalParameter(SimpleFormalParameter object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Declared Identifier</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Declared Identifier</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseDeclaredIdentifier(DeclaredIdentifier object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Field Formal Parameter</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Field Formal Parameter</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseFieldFormalParameter(FieldFormalParameter object)
+  {
+    return null;
+  }
+
+  /**
    * Returns the result of interpreting the object as an instance of '<em>Default Formal Parameter</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -1637,22 +1653,6 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Function Body</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Function Body</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseFunctionBody(FunctionBody object)
-  {
-    return null;
-  }
-
-  /**
    * Returns the result of interpreting the object as an instance of '<em>Class Declaration</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -1664,54 +1664,6 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseClassDeclaration(ClassDeclaration object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Superclass</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Superclass</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseSuperclass(Superclass object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Mixins</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Mixins</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseMixins(Mixins object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Interfaces</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Interfaces</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseInterfaces(Interfaces object)
   {
     return null;
   }
@@ -1792,6 +1744,38 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseStaticFinalDeclaration(StaticFinalDeclaration object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Getter Signature</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Getter Signature</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseGetterSignature(GetterSignature object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Setter Signature</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Setter Signature</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseSetterSignature(SetterSignature object)
   {
     return null;
   }
@@ -1989,17 +1973,49 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Mixin Declaration</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Superclass</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Mixin Declaration</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Superclass</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseMixinDeclaration(MixinDeclaration object)
+  public T caseSuperclass(Superclass object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Mixins</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Mixins</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseMixins(Mixins object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Interfaces</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Interfaces</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseInterfaces(Interfaces object)
   {
     return null;
   }
@@ -2016,6 +2032,22 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseMixinApplicationClass(MixinApplicationClass object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Mixin Declaration</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Mixin Declaration</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseMixinDeclaration(MixinDeclaration object)
   {
     return null;
   }
@@ -2069,22 +2101,6 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Type Parameters</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Type Parameters</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseTypeParameters(TypeParameters object)
-  {
-    return null;
-  }
-
-  /**
    * Returns the result of interpreting the object as an instance of '<em>Type Parameter</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -2096,6 +2112,22 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseTypeParameter(TypeParameter object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Type Parameters</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Type Parameters</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseTypeParameters(TypeParameters object)
   {
     return null;
   }
@@ -2117,161 +2149,33 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Arguments</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>String Literal</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Arguments</em>'.
+   * @return the result of interpreting the object as an instance of '<em>String Literal</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseArguments(Arguments object)
+  public T caseStringLiteral(StringLiteral object)
   {
     return null;
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Argument List</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Symbol Literal</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Argument List</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Symbol Literal</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseArgumentList(ArgumentList object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Named Argument</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Named Argument</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseNamedArgument(NamedArgument object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Throw Expression</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Throw Expression</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseThrowExpression(ThrowExpression object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Cascade Section</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Cascade Section</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseCascadeSection(CascadeSection object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Cascade Selector Part</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Cascade Selector Part</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseCascadeSelectorPart(CascadeSelectorPart object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Cascade Assignment</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Cascade Assignment</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseCascadeAssignment(CascadeAssignment object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Function Expression</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Function Expression</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseFunctionExpression(FunctionExpression object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Function Expression Body</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Function Expression Body</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseFunctionExpressionBody(FunctionExpressionBody object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Throw Expression Without Cascade</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Throw Expression Without Cascade</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseThrowExpressionWithoutCascade(ThrowExpressionWithoutCascade object)
+  public T caseSymbolLiteral(SymbolLiteral object)
   {
     return null;
   }
@@ -2373,33 +2277,161 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>String Literal</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Throw Expression</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>String Literal</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Throw Expression</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseStringLiteral(StringLiteral object)
+  public T caseThrowExpression(ThrowExpression object)
   {
     return null;
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Symbol Literal</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Throw Expression Without Cascade</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Symbol Literal</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Throw Expression Without Cascade</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseSymbolLiteral(SymbolLiteral object)
+  public T caseThrowExpressionWithoutCascade(ThrowExpressionWithoutCascade object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Function Expression</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Function Expression</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseFunctionExpression(FunctionExpression object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Function Expression Body</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Function Expression Body</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseFunctionExpressionBody(FunctionExpressionBody object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Arguments</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Arguments</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseArguments(Arguments object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Argument List</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Argument List</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseArgumentList(ArgumentList object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Named Argument</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Named Argument</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseNamedArgument(NamedArgument object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Cascade Section</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Cascade Section</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseCascadeSection(CascadeSection object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Cascade Selector Part</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Cascade Selector Part</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseCascadeSelectorPart(CascadeSelectorPart object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Cascade Assignment</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Cascade Assignment</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseCascadeAssignment(CascadeAssignment object)
   {
     return null;
   }
@@ -2421,22 +2453,6 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Label</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Label</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseLabel(Label object)
-  {
-    return null;
-  }
-
-  /**
    * Returns the result of interpreting the object as an instance of '<em>Non Labelled Statement</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -2453,17 +2469,17 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Block</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Expression Statement</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Block</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Expression Statement</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseBlock(Block object)
+  public T caseExpressionStatement(ExpressionStatement object)
   {
     return null;
   }
@@ -2560,22 +2576,6 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseForInLoopParts(ForInLoopParts object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Declared Identifier</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Declared Identifier</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseDeclaredIdentifier(DeclaredIdentifier object)
   {
     return null;
   }
@@ -2741,6 +2741,38 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
+   * Returns the result of interpreting the object as an instance of '<em>Return Statement</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Return Statement</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseReturnStatement(ReturnStatement object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Label</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Label</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseLabel(Label object)
+  {
+    return null;
+  }
+
+  /**
    * Returns the result of interpreting the object as an instance of '<em>Break Statement</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -2768,38 +2800,6 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseContinueStatement(ContinueStatement object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Return Statement</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Return Statement</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseReturnStatement(ReturnStatement object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Assert Statement</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Assert Statement</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseAssertStatement(AssertStatement object)
   {
     return null;
   }
@@ -2837,177 +2837,17 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Expression Statement</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Assert Statement</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Expression Statement</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Assert Statement</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseExpressionStatement(ExpressionStatement object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Library Declaration</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Library Declaration</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseLibraryDeclaration(LibraryDeclaration object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Part Declaration</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Part Declaration</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T casePartDeclaration(PartDeclaration object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Script Tag</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Script Tag</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseScriptTag(ScriptTag object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Library Name</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Library Name</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseLibraryName(LibraryName object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Import Or Export</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Import Or Export</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseImportOrExport(ImportOrExport object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Library Import</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Library Import</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseLibraryImport(LibraryImport object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Library Export</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Library Export</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseLibraryExport(LibraryExport object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Part Directive</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Part Directive</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T casePartDirective(PartDirective object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Part Header</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Part Header</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T casePartHeader(PartHeader object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Combinator</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Combinator</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseCombinator(Combinator object)
+  public T caseAssertStatement(AssertStatement object)
   {
     return null;
   }
@@ -3093,6 +2933,166 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
+   * Returns the result of interpreting the object as an instance of '<em>Library Declaration</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Library Declaration</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseLibraryDeclaration(LibraryDeclaration object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Script Tag</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Script Tag</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseScriptTag(ScriptTag object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Library Name</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Library Name</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseLibraryName(LibraryName object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Import Or Export</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Import Or Export</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseImportOrExport(ImportOrExport object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Library Import</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Library Import</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseLibraryImport(LibraryImport object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Library Export</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Library Export</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseLibraryExport(LibraryExport object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Combinator</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Combinator</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseCombinator(Combinator object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Part Directive</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Part Directive</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T casePartDirective(PartDirective object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Part Header</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Part Header</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T casePartHeader(PartHeader object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Part Declaration</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Part Declaration</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T casePartDeclaration(PartDeclaration object)
+  {
+    return null;
+  }
+
+  /**
    * Returns the result of interpreting the object as an instance of '<em>Configurable Uri</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -3141,22 +3141,6 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Type Alias</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Type Alias</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseTypeAlias(TypeAlias object)
-  {
-    return null;
-  }
-
-  /**
    * Returns the result of interpreting the object as an instance of '<em>Type</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -3168,38 +3152,6 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseType(Type object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Function Type</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Function Type</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseFunctionType(FunctionType object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Function Type Tail</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Function Type Tail</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseFunctionTypeTail(FunctionTypeTail object)
   {
     return null;
   }
@@ -3232,6 +3184,54 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseTypeName(TypeName object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Type Arguments</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Type Arguments</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseTypeArguments(TypeArguments object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Function Type</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Function Type</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseFunctionType(FunctionType object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Function Type Tail</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Function Type Tail</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseFunctionTypeTail(FunctionTypeTail object)
   {
     return null;
   }
@@ -3333,17 +3333,209 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Type Arguments</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Type Alias</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Type Arguments</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Type Alias</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseTypeArguments(TypeArguments object)
+  public T caseTypeAlias(TypeAlias object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>This Expression</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>This Expression</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseThisExpression(ThisExpression object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Super Expression</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Super Expression</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseSuperExpression(SuperExpression object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Null Literal</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Null Literal</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseNullLiteral(NullLiteral object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Boolean Literal</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Boolean Literal</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseBooleanLiteral(BooleanLiteral object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>New Expression</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>New Expression</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseNewExpression(NewExpression object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Const Expression</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Const Expression</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseConstExpression(ConstExpression object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>List Literal</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>List Literal</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseListLiteral(ListLiteral object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Set Or Map Literal</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Set Or Map Literal</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseSetOrMapLiteral(SetOrMapLiteral object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Constructor Invocation</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Constructor Invocation</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseConstructorInvocation(ConstructorInvocation object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Identifier Ref</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Identifier Ref</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseIdentifierRef(IdentifierRef object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Parenthesized Expression</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Parenthesized Expression</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseParenthesizedExpression(ParenthesizedExpression object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Number Literal</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Number Literal</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseNumberLiteral(NumberLiteral object)
   {
     return null;
   }
@@ -3733,22 +3925,6 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Super Expression</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Super Expression</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseSuperExpression(SuperExpression object)
-  {
-    return null;
-  }
-
-  /**
    * Returns the result of interpreting the object as an instance of '<em>Method Invocation</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -3888,182 +4064,6 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T casePostfix(Postfix object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>This Expression</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>This Expression</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseThisExpression(ThisExpression object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Null Literal</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Null Literal</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseNullLiteral(NullLiteral object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Boolean Literal</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Boolean Literal</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseBooleanLiteral(BooleanLiteral object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>New Expression</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>New Expression</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseNewExpression(NewExpression object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Const Expression</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Const Expression</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseConstExpression(ConstExpression object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>List Literal</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>List Literal</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseListLiteral(ListLiteral object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Set Or Map Literal</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Set Or Map Literal</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseSetOrMapLiteral(SetOrMapLiteral object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Constructor Invocation</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Constructor Invocation</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseConstructorInvocation(ConstructorInvocation object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Identifier Ref</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Identifier Ref</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseIdentifierRef(IdentifierRef object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Parenthesized Expression</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Parenthesized Expression</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseParenthesizedExpression(ParenthesizedExpression object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Number Literal</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Number Literal</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseNumberLiteral(NumberLiteral object)
   {
     return null;
   }

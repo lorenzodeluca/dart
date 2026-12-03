@@ -72,16 +72,24 @@ FunctionDeclaration:
         (returnType=Type)? name=Identifier signature=FormalParameterPart body=FunctionBody
     );
 
-// Spec §10.3: <getterSignature> ::= <type>? get <identifier>
-GetterSignature:
-    (returnType=Type)? 'get' name=Identifier;
-
-// Spec §10.4: <setterSignature> ::= <type>? set <identifier> <formalParameterList>
-SetterSignature:
-    (returnType=Type)? 'set' name=Identifier parameters=FormalParameterList;
-
 FormalParameterPart:
     (typeParameters=TypeParameters)? parameters=FormalParameterList;
+
+/*
+ * Spec §9.3
+ * <functionBody> ::= async? '=>' <expression> ';'
+ * | (async '*'? | sync '*')? <block>
+ *
+ * Flag combinations:
+ * async* => isAsync + isStar
+ * sync*  => isSync + isStar
+ */
+FunctionBody:
+    (isAsync?='async')? '=>' expression=Expression ';' |
+    (isAsync?='async' (isStar?='*')? | isSync?='sync' isStar?='*')? block=Block;
+
+Block:
+    {Block} '{' (statements+=Statement)* '}';
 
 /*
  * Spec §9.2
@@ -99,19 +107,17 @@ FormalParameterList:
     )?
     ')';
 
+OptionalOrNamedFormalParameters:
+    OptionalPositionalFormalParameters | NamedFormalParameters;
+
+OptionalPositionalFormalParameters:
+    {OptionalPositionalFormalParameters} '[' (parameters+=DefaultFormalParameter (',' parameters+=DefaultFormalParameter)* ','?)? ']';
+
+NamedFormalParameters:
+    {NamedFormalParameters} '{' (parameters+=DefaultNamedParameter (',' parameters+=DefaultNamedParameter)* ','?)? '}';
+
 NormalFormalParameter:
     FieldFormalParameter | FunctionFormalParameter | SimpleFormalParameter;
-
-// Spec §9.2.1: <fieldFormalParameter> ::= <finalConstVarOrType>? this '.' <identifier> (<formalParameterPart> '?'?)?
-FieldFormalParameter:
-    (metadata+=Metadata)*
-    (
-        (isLate?='late')? isFinal?='final' (type=Type)? |
-        isConst?='const' (type=Type)? |
-        (isLate?='late')? (isVar?='var' | type=Type)
-    )?
-    'this' '.' name=Identifier
-    (signature=FormalParameterPart (isNullable?='?')?)?;
 
 // Spec §9.2.1: <functionFormalParameter> ::= covariant? <type>? <identifier> <formalParameterPart> '?'?
 FunctionFormalParameter:
@@ -131,33 +137,30 @@ SimpleFormalParameter:
         name=Identifier
     );
 
-OptionalOrNamedFormalParameters:
-    OptionalPositionalFormalParameters | NamedFormalParameters;
+// Spec §9.2.1: <declaredIdentifier> ::= covariant? <finalConstVarOrType> <identifier>
+DeclaredIdentifier:
+    (isCovariant?='covariant')? (
+        (isLate?='late')? isFinal?='final' (type=Type)? |
+        isConst?='const' (type=Type)? |
+        (isLate?='late')? (isVar?='var' | type=Type)
+    ) name=Identifier;
 
-OptionalPositionalFormalParameters:
-    {OptionalPositionalFormalParameters} '[' (parameters+=DefaultFormalParameter (',' parameters+=DefaultFormalParameter)* ','?)? ']';
-
-NamedFormalParameters:
-    {NamedFormalParameters} '{' (parameters+=DefaultNamedParameter (',' parameters+=DefaultNamedParameter)* ','?)? '}';
+// Spec §9.2.1: <fieldFormalParameter> ::= <finalConstVarOrType>? this '.' <identifier> (<formalParameterPart> '?'?)?
+FieldFormalParameter:
+    (metadata+=Metadata)*
+    (
+        (isLate?='late')? isFinal?='final' (type=Type)? |
+        isConst?='const' (type=Type)? |
+        (isLate?='late')? (isVar?='var' | type=Type)
+    )?
+    'this' '.' name=Identifier
+    (signature=FormalParameterPart (isNullable?='?')?)?;
 
 DefaultFormalParameter:
     parameter=NormalFormalParameter ('=' defaultValue=Expression)?;
 
 DefaultNamedParameter:
     (metadata+=Metadata)* (isRequired?='required')? parameter=NormalFormalParameter (('=' | ':') defaultValue=Expression)?;
-
-/*
- * Spec §9.3
- * <functionBody> ::= async? '=>' <expression> ';'
- * | (async '*'? | sync '*')? <block>
- *
- * Flag combinations:
- * async* => isAsync + isStar
- * sync*  => isSync + isStar
- */
-FunctionBody:
-    (isAsync?='async')? '=>' expression=Expression ';' |
-    (isAsync?='async' (isStar?='*')? | isSync?='sync' isStar?='*')? block=Block;
 
 /* =========================================================================
  * 10. CLASSES
@@ -176,17 +179,6 @@ ClassDeclaration:
     (metadata+=Metadata)* (isAbstract?='abstract')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)?
     (superclass=Superclass)? (interfaces=Interfaces)?
     '{' (members+=MemberDeclaration)* '}';
-
-// Spec §10.9: <superclass> ::= extends <typeNotVoid> <mixins>? | <mixins>
-Superclass:
-    'extends' type=TypeNotVoid (mixins=Mixins)? |
-    mixins=Mixins;
-
-Mixins:
-    'with' types+=TypeNotVoid (',' types+=TypeNotVoid)*;
-
-Interfaces:
-    'implements' types+=TypeNotVoid (',' types+=TypeNotVoid)*;
 
 /*
  * Spec §10
@@ -296,6 +288,14 @@ StaticFinalDeclaration:
 Operator:
     '~' | '==' | '[' ']' '=' | '[' ']' | '*' | '/' | '%' | '~/' | '+' | '-' | '<<' | '>' '>' '>' | '>' '>' | '&' | '^' | '|' | '>=' | '>' | '<=' | '<';
 
+// Spec §10.3: <getterSignature> ::= <type>? get <identifier>
+GetterSignature:
+    (returnType=Type)? 'get' name=Identifier;
+
+// Spec §10.4: <setterSignature> ::= <type>? set <identifier> <formalParameterList>
+SetterSignature:
+    (returnType=Type)? 'set' name=Identifier parameters=FormalParameterList;
+
 // Spec §10.7.1 / §10.7.3
 ConstructorSignature:
     (isConst?='const')? name=ConstructorName parameters=FormalParameterList;
@@ -340,9 +340,30 @@ ConstructorDesignation:
     name=QualifiedName |
     name=TypeIdentifier;
 
+// Spec §10.9: <superclass> ::= extends <typeNotVoid> <mixins>? | <mixins>
+Superclass:
+    'extends' type=TypeNotVoid (mixins=Mixins)? |
+    mixins=Mixins;
+
+Mixins:
+    'with' types+=TypeNotVoid (',' types+=TypeNotVoid)*;
+
+// Spec §10.10
+Interfaces:
+    'implements' types+=TypeNotVoid (',' types+=TypeNotVoid)*;
+
 /* =========================================================================
  * 12. MIXINS
  * ========================================================================= */
+
+/*
+ * Spec §12.3
+ * <mixinApplicationClass> ::= abstract? class <identifier> <typeParameters>? '=' <mixinApplication> ';'
+ * <mixinApplication> ::= <typeNotVoid> <mixins> <interfaces>?
+ */
+MixinApplicationClass:
+    (metadata+=Metadata)* (isAbstract?='abstract')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)? '='
+    type=TypeNotVoid mixins=Mixins (interfaces=Interfaces)? ';';
 
 /*
  * Spec §12.2
@@ -355,15 +376,6 @@ MixinDeclaration:
     ('on' onTypes+=TypeNotVoid (',' onTypes+=TypeNotVoid)*)?
     (interfaces=Interfaces)?
     '{' (members+=MemberDeclaration)* '}';
-
-/*
- * Spec §12.3
- * <mixinApplicationClass> ::= abstract? class <identifier> <typeParameters>? '=' <mixinApplication> ';'
- * <mixinApplication> ::= <typeNotVoid> <mixins> <interfaces>?
- */
-MixinApplicationClass:
-    (metadata+=Metadata)* (isAbstract?='abstract')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)? '='
-    type=TypeNotVoid mixins=Mixins (interfaces=Interfaces)? ';';
 
 /* =========================================================================
  * 13. EXTENSIONS
@@ -396,11 +408,11 @@ EnumEntry:
  * 15. GENERICS
  * ========================================================================= */
 
-TypeParameters:
-    '<' parameters+=TypeParameter (',' parameters+=TypeParameter)* '>';
-
 TypeParameter:
     (metadata+=Metadata)* name=Identifier ('extends' bound=TypeNotVoid)?;
+
+TypeParameters:
+    '<' parameters+=TypeParameter (',' parameters+=TypeParameter)* '>';
 
 /* =========================================================================
  * 16. METADATA
@@ -418,12 +430,120 @@ Metadata:
         name=Identifier
     );
 
+/* =========================================================================
+ * 17. EXPRESSIONS
+ * ========================================================================= */
+
+Expression:
+    ThrowExpression |
+    AssignmentExpression |
+    CascadeExpression;
+
+ExpressionWithoutCascade returns Expression:
+    ThrowExpressionWithoutCascade |
+    AssignmentExpressionWithoutCascade |
+    ConditionalExpression;
+
 /*
- * Spec §17.38
- * <qualifiedName> ::= <typeIdentifier> '.' <identifier> | <typeIdentifier> '.' <typeIdentifier> '.' <identifier>
+ * Spec §17
+ * <primary> ::= <thisExpression>
+ * | super <unconditionalAssignableSelector>
+ * | super <argumentPart>
+ * | <functionExpression>
+ * | <literal>
+ * | <identifier>
+ * | <newExpression>
+ * | <constObjectExpression>
+ * | <constructorInvocation>
+ * | '(' <expression> ')'
  */
-QualifiedName:
-    TypeIdentifier '.' Identifier ('.' Identifier)?;
+PrimaryExpression returns Expression:
+    {ThisExpression} 'this' |
+    {SuperExpression} 'super' (
+        '.' property=Identifier |
+        '[' index=Expression ']' |
+        (typeArguments=TypeArguments)? args=Arguments
+    ) |
+    {NullLiteral} 'null' |
+    {BooleanLiteral} boolValue=('true' | 'false') |
+    NumericLiteral |
+    StringLiteral |
+    {FunctionExpression} functionExpr=FunctionExpression |
+    {NewExpression} 'new' designation=ConstructorDesignation args=Arguments |
+    {ConstExpression} 'const' designation=ConstructorDesignation args=Arguments |
+    // List literal - const? <type>? [ elements ]
+    {ListLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '[' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
+    {SetOrMapLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '{' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
+    {ConstructorInvocation} =>(typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier) args=Arguments |
+    {IdentifierRef} name=Identifier |
+    {ParenthesizedExpression} '(' expression=Expression ')' |
+    {SymbolLiteral} symbol=SymbolLiteral;
+
+// Spec §17.5: Numbers
+NumericLiteral returns Expression:
+    {NumberLiteral} (
+        intValue=INT (decimalPart=DOT_NUMBER)? |
+        doubleValue=DOT_NUMBER |
+        expValue=EXP_NUMBER |
+        hexValue=HEX_NUMBER
+    );
+
+/*
+ * Spec §17.7 Strings
+ * <stringLiteral> ::= (<multilineString> | <singleLineString>)+
+ * Note: ANTLR 3 does not support stateful lexer modes for nested ${...} quotes,
+ * so single-line, multi-line, raw, and adjacent strings are tokenized as string parts.
+ */
+StringLiteral:
+    {StringLiteral} (parts+=(STRING | MULTI_LINE_STRING | RAW_SINGLE_LINE_STRING | RAW_MULTI_LINE_STRING))+;
+
+/*
+ * Spec §17.8
+ * <symbolLiteral> ::= '#' (<identifier> ('.' <identifier>)* | <operator> | void)
+ */
+SymbolLiteral:
+    '#' (name=DottedIdentifierList | operator=Operator | isVoid?='void');
+
+/*
+ * Spec §17.9 Collection Literals
+ * If ':' is present it is a map entry; otherwise it is a set or list element
+ */
+CollectionElement:
+    IfElement |
+    ForElement |
+    SpreadElement |
+    MapElement |
+    ExpressionElement;
+
+ExpressionElement:
+    {ExpressionElement} expression=Expression;
+
+MapElement:
+    {MapElement} key=Expression ':' value=Expression;
+
+SpreadElement:
+    {SpreadElement} (isNullAware?='...?' | '...') expression=Expression;
+
+IfElement:
+    {IfElement} 'if' '(' condition=Expression ')' thenElement=CollectionElement ('else' elseElement=CollectionElement)?;
+
+ForElement:
+    {ForElement} isAwait?='await'? 'for' '(' forLoopParts=ForLoopParts ')' element=CollectionElement;
+
+// Spec §17.10: Throw
+ThrowExpression:
+    {ThrowExpression} 'throw' expression=Expression;
+
+ThrowExpressionWithoutCascade:
+    {ThrowExpression} 'throw' expression=ExpressionWithoutCascade;
+
+// Spec §17.11: Function Expressions
+FunctionExpression:
+    signature=FormalParameterPart body=FunctionExpressionBody;
+
+FunctionExpressionBody:
+    (isAsync?='async')? '=>' expression=Expression |
+    (isAsync?='async' (isStar?='*')? | isSync?='sync' isStar?='*')? block=Block;
 
 /*
  * Spec §17.15.1
@@ -445,18 +565,7 @@ ArgumentList:
 NamedArgument:
     name=Identifier ':' value=Expression;
 
-/* =========================================================================
- * 17. EXPRESSIONS
- * ========================================================================= */
-
-Expression:
-    ThrowExpression |
-    AssignmentExpression |
-    CascadeExpression;
-
-ThrowExpression:
-    {ThrowExpression} 'throw' expression=Expression;
-
+// Spec §17.21.2: Cascades
 CascadeExpression returns Expression:
     ConditionalExpression (
         {Cascade.receiver=current}
@@ -487,16 +596,12 @@ CascadeSelectorPart:
 CascadeAssignment:
     operator=AssignmentOperator expression=ExpressionWithoutCascade;
 
+// Spec §17.23: Assignment
 AssignmentExpression returns Expression:
     {Assignment} left=AssignableExpression operator=AssignmentOperator right=Expression;
 
-// Spec §17.11: Function Expressions
-FunctionExpression:
-    signature=FormalParameterPart body=FunctionExpressionBody;
-
-FunctionExpressionBody:
-    (isAsync?='async')? '=>' expression=Expression |
-    (isAsync?='async' (isStar?='*')? | isSync?='sync' isStar?='*')? block=Block;
+AssignmentExpressionWithoutCascade returns Expression:
+    {Assignment} left=AssignableExpression operator=AssignmentOperator right=ExpressionWithoutCascade;
 
 /*
  * Spec §17.23
@@ -506,29 +611,22 @@ FunctionExpressionBody:
 AssignmentOperator:
     '=' | '*=' | '/=' | '~/=' | '%=' | '+=' | '-=' | '<<=' | '>' '>' '>=' | '>' '>=' | '&=' | '^=' | '|=' | '??=';
 
+// Spec §17.24: Conditional
 ConditionalExpression returns Expression:
     IfNullExpression ({Conditional.condition=current} '?' thenExpr=ExpressionWithoutCascade ':' elseExpr=ExpressionWithoutCascade)?;
 
-ExpressionWithoutCascade returns Expression:
-    ThrowExpressionWithoutCascade |
-    AssignmentExpressionWithoutCascade |
-    ConditionalExpression;
-
-AssignmentExpressionWithoutCascade returns Expression:
-    {Assignment} left=AssignableExpression operator=AssignmentOperator right=ExpressionWithoutCascade;
-
-ThrowExpressionWithoutCascade:
-    {ThrowExpression} 'throw' expression=ExpressionWithoutCascade;
-
+// Spec §17.25: If-null
 IfNullExpression returns Expression:
     LogicalOrExpression ({IfNull.left=current} '??' right=LogicalOrExpression)*;
 
+// Spec §17.26: Logical Boolean
 LogicalOrExpression returns Expression:
     LogicalAndExpression ({LogicalOr.left=current} '||' right=LogicalAndExpression)*;
 
 LogicalAndExpression returns Expression:
     EqualityExpression ({LogicalAnd.left=current} '&&' right=EqualityExpression)*;
 
+// Spec §17.27: Equality
 EqualityExpression returns Expression:
     (SuperTarget {Equality.left=current} operator=('==' | '!=') right=RelationalExpression) |
     RelationalExpression ({Equality.left=current} operator=('==' | '!=') right=RelationalExpression)?;
@@ -546,16 +644,7 @@ RelationalExpression returns Expression:
         ({TypeCheck.left=current} operator=TypeCheckOperator type=TypeNotVoid)
     )?;
 
-/*
- * Spec §17.39 and Spec §17.40
- * <typeTest> ::= <isOperator> <typeNotVoid>
- * <isOperator> ::= is '!'?
- * <typeCast> ::= <asOperator> <typeNotVoid>
- * <asOperator> ::= as
- */
-TypeCheckOperator:
-    'as' | 'is' ('!')?;
-
+// Spec §17.29: Bitwise
 BitwiseOrExpression returns Expression:
     (SuperTarget ({BitwiseOr.left=current} '|' right=BitwiseXorExpression)+) |
     BitwiseXorExpression ({BitwiseOr.left=current} '|' right=BitwiseXorExpression)*;
@@ -568,6 +657,7 @@ BitwiseAndExpression returns Expression:
     (SuperTarget ({BitwiseAnd.left=current} '&' right=ShiftExpression)+) |
     ShiftExpression ({BitwiseAnd.left=current} '&' right=ShiftExpression)*;
 
+// Spec §17.30: Shift
 ShiftExpression returns Expression:
     (SuperTarget ({Shift.left=current} operator=ShiftOperator right=AdditiveExpression)+) |
     AdditiveExpression ({Shift.left=current} operator=ShiftOperator right=AdditiveExpression)*;
@@ -575,10 +665,12 @@ ShiftExpression returns Expression:
 ShiftOperator:
     '<<' | '>' '>' '>' | '>' '>';
 
+// Spec §17.31: Additive
 AdditiveExpression returns Expression:
     (SuperTarget ({Additive.left=current} operator=('+' | '-') right=MultiplicativeExpression)+) |
     MultiplicativeExpression ({Additive.left=current} operator=('+' | '-') right=MultiplicativeExpression)*;
 
+// Spec §17.32: Multiplicative
 MultiplicativeExpression returns Expression:
     (SuperTarget ({Multiplicative.left=current} operator=('*' | '/' | '%' | '~/') right=UnaryExpression)+) |
     UnaryExpression ({Multiplicative.left=current} operator=('*' | '/' | '%' | '~/') right=UnaryExpression)*;
@@ -634,89 +726,44 @@ PostfixExpression returns Expression:
 AssignableExpression returns Expression:
     PostfixExpression;
 
-/*
- * Spec §17
- * <primary> ::= <thisExpression>
- * | super <unconditionalAssignableSelector>
- * | super <argumentPart>
- * | <functionExpression>
- * | <literal>
- * | <identifier>
- * | <newExpression>
- * | <constObjectExpression>
- * | <constructorInvocation>
- * | '(' <expression> ')'
- */
-PrimaryExpression returns Expression:
-    {ThisExpression} 'this' |
-    {SuperExpression} 'super' (
-        '.' property=Identifier |
-        '[' index=Expression ']' |
-        (typeArguments=TypeArguments)? args=Arguments
-    ) |
-    {NullLiteral} 'null' |
-    {BooleanLiteral} boolValue=('true' | 'false') |
-    NumericLiteral |
-    StringLiteral |
-    {FunctionExpression} functionExpr=FunctionExpression |
-    {NewExpression} 'new' designation=ConstructorDesignation args=Arguments |
-    {ConstExpression} 'const' designation=ConstructorDesignation args=Arguments |
-    // List literal - const? <type>? [ elements ]
-    {ListLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '[' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
-    {SetOrMapLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '{' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
-    {ConstructorInvocation} =>(typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier) args=Arguments |
-    {IdentifierRef} name=Identifier |
-    {ParenthesizedExpression} '(' expression=Expression ')' |
-    {SymbolLiteral} symbol=SymbolLiteral;
+// Spec §17.38: Identifier Reference
+Identifier:
+    ID | BuiltInIdentifier | OtherIdentifier;
 
-NumericLiteral returns Expression:
-    {NumberLiteral} (
-        intValue=INT (decimalPart=DOT_NUMBER)? |
-        doubleValue=DOT_NUMBER |
-        expValue=EXP_NUMBER |
-        hexValue=HEX_NUMBER
-    );
+TypeIdentifierNotType:
+    ID | OtherIdentifierNotType | 'dynamic';
+
+TypeIdentifier:
+    TypeIdentifierNotType | 'type';
 
 /*
- * If ':' is present it is a map entry; otherwise it is a set or list element
+ * Spec §17.38
+ * <qualifiedName> ::= <typeIdentifier> '.' <identifier> | <typeIdentifier> '.' <typeIdentifier> '.' <identifier>
  */
-CollectionElement:
-    IfElement |
-    ForElement |
-    SpreadElement |
-    MapElement |
-    ExpressionElement;
+QualifiedName:
+    TypeIdentifier '.' Identifier ('.' Identifier)?;
 
-ExpressionElement:
-    {ExpressionElement} expression=Expression;
+BuiltInIdentifier:
+    'abstract' | 'as' | 'covariant' | 'deferred' |
+    'dynamic' | 'export' | 'external' | 'extension' | 'factory' | 'Function' | 'get' |
+    'implements' | 'import' | 'interface' | 'late' | 'library' | 'mixin' | 'operator' |
+    'part' | 'required' | 'set' | 'static' | 'typedef';
 
-MapElement:
-    {MapElement} key=Expression ':' value=Expression;
+OtherIdentifierNotType:
+    'async' | 'hide' | 'of' | 'on' | 'show' | 'sync' | 'await' | 'yield';
 
-SpreadElement:
-    {SpreadElement} (isNullAware?='...?' | '...') expression=Expression;
-
-IfElement:
-    {IfElement} 'if' '(' condition=Expression ')' thenElement=CollectionElement ('else' elseElement=CollectionElement)?;
-
-ForElement:
-    {ForElement} isAwait?='await'? 'for' '(' forLoopParts=ForLoopParts ')' element=CollectionElement;
+OtherIdentifier:
+    OtherIdentifierNotType | 'type';
 
 /*
- * Spec §17.7 Strings
- * <stringLiteral> ::= (<multilineString> | <singleLineString>)+
- * Note: ANTLR 3 does not support stateful lexer modes for nested ${...} quotes,
- * so single-line, multi-line, raw, and adjacent strings are tokenized as string parts.
+ * Spec §17.39 and Spec §17.40
+ * <typeTest> ::= <isOperator> <typeNotVoid>
+ * <isOperator> ::= is '!'?
+ * <typeCast> ::= <asOperator> <typeNotVoid>
+ * <asOperator> ::= as
  */
-StringLiteral:
-    {StringLiteral} (parts+=(STRING | MULTI_LINE_STRING | RAW_SINGLE_LINE_STRING | RAW_MULTI_LINE_STRING))+;
-
-/*
- * Spec §17.8
- * <symbolLiteral> ::= '#' (<identifier> ('.' <identifier>)* | <operator> | void)
- */
-SymbolLiteral:
-    '#' (name=DottedIdentifierList | operator=Operator | isVoid?='void');
+TypeCheckOperator:
+    'as' | 'is' ('!')?;
 
 /* =========================================================================
  * 18. STATEMENTS
@@ -728,9 +775,6 @@ SymbolLiteral:
  */
 Statement:
     (labels+=Label)* statement=NonLabelledStatement;
-
-Label:
-    name=Identifier ':';
 
 /*
  * <nonLabelledStatement> ::= <block> | <localVariableDeclaration> | <forStatement> | <whileStatement>
@@ -757,8 +801,9 @@ NonLabelledStatement:
     =>LocalFunctionDeclaration |
     ExpressionStatement;
 
-Block:
-    {Block} '{' (statements+=Statement)* '}';
+// Spec §18.2: <expressionStatement> ::= <expression>? ';'
+ExpressionStatement:
+    {ExpressionStatement} (expression=Expression)? ';';
 
 LocalVariableDeclaration:
     variable=VariableDeclaration ';';
@@ -784,13 +829,6 @@ ForLoopParts:
 ForInLoopParts:
     (metadata+=Metadata)*
     (declaredId=DeclaredIdentifier | name=Identifier);
-
-DeclaredIdentifier:
-    (isCovariant?='covariant')? (
-        (isLate?='late')? isFinal?='final' (type=Type)? |
-        isConst?='const' (type=Type)? |
-        (isLate?='late')? (isVar?='var' | type=Type)
-    ) name=Identifier;
 
 ForInitializerStatement:
     {ForInitializerStatement}
@@ -828,22 +866,17 @@ CatchClause:
 FinallyClause:
     'finally' block=Block;
 
+ReturnStatement:
+    {ReturnStatement} 'return' expression=Expression? ';';
+
+Label:
+    name=Identifier ':';
+
 BreakStatement:
     {BreakStatement} 'break' label=Identifier? ';';
 
 ContinueStatement:
     {ContinueStatement} 'continue' label=Identifier? ';';
-
-ReturnStatement:
-    {ReturnStatement} 'return' expression=Expression? ';';
-
-/*
- * Spec §18.18
- * <assertStatement> ::= <assertion> ';'
- * <assertion> ::= assert '(' <expression> (',' <expression> )? ','? ')'
- */
-AssertStatement:
-    {AssertStatement} 'assert' '(' condition=Expression (',' message=Expression)? ','? ')' ';';
 
 // Spec §18.16: <yieldStatement> ::= yield <expression> ';'
 YieldStatement:
@@ -853,55 +886,17 @@ YieldStatement:
 YieldEachStatement:
     {YieldEachStatement} 'yield' '*' expression=Expression ';';
 
-// Spec §18.2: <expressionStatement> ::= <expression>? ';'
-ExpressionStatement:
-    {ExpressionStatement} (expression=Expression)? ';';
+/*
+ * Spec §18.18
+ * <assertStatement> ::= <assertion> ';'
+ * <assertion> ::= assert '(' <expression> (',' <expression> )? ','? ')'
+ */
+AssertStatement:
+    {AssertStatement} 'assert' '(' condition=Expression (',' message=Expression)? ','? ')' ';';
 
 /* =========================================================================
  * 19. LIBRARIES AND SCRIPTS
  * ========================================================================= */
-
-LibraryDeclaration:
-    {LibraryDeclaration}
-    (scriptTag=ScriptTag)?
-    (libraryName=LibraryName)?
-    (directives+=ImportOrExport)*
-    (partDirectives+=PartDirective)*
-    (declarations+=TopLevelDeclaration)*;
-
-PartDeclaration:
-    partHeader=PartHeader
-    (declarations+=TopLevelDeclaration)*;
-
-ScriptTag:
-    content=SCRIPT_TAG;
-
-LibraryName:
-    (metadata+=Metadata)* 'library' name=DottedIdentifierList ';';
-
-ImportOrExport:
-    LibraryImport | LibraryExport;
-
-LibraryImport:
-    (metadata+=Metadata)* 'import' importURI=ConfigurableUri
-    ((isDeferred?='deferred')? 'as' prefix=TypeIdentifier)?
-    (combinators+=Combinator)* ';';
-
-LibraryExport:
-    (metadata+=Metadata)* 'export' exportURI=ConfigurableUri
-    (combinators+=Combinator)* ';';
-
-PartDirective:
-    (metadata+=Metadata)* 'part' partURI=StringLiteral ';';
-
-PartHeader:
-    (metadata+=Metadata)* 'part' 'of' (name=DottedIdentifierList | uri=StringLiteral) ';';
-
-Combinator:
-    ('show' | 'hide') identifiers+=Identifier (',' identifiers+=Identifier)*;
-
-DottedIdentifierList:
-    Identifier ('.' Identifier)*;
 
 /*
  * Spec §19
@@ -950,6 +945,48 @@ ExternalGetter:
 ExternalSetter:
     (metadata+=Metadata)* 'external' signature=SetterSignature ';';
 
+LibraryDeclaration:
+    {LibraryDeclaration}
+    (scriptTag=ScriptTag)?
+    (libraryName=LibraryName)?
+    (directives+=ImportOrExport)*
+    (partDirectives+=PartDirective)*
+    (declarations+=TopLevelDeclaration)*;
+
+ScriptTag:
+    content=SCRIPT_TAG;
+
+LibraryName:
+    (metadata+=Metadata)* 'library' name=DottedIdentifierList ';';
+
+ImportOrExport:
+    LibraryImport | LibraryExport;
+
+DottedIdentifierList:
+    Identifier ('.' Identifier)*;
+
+LibraryImport:
+    (metadata+=Metadata)* 'import' importURI=ConfigurableUri
+    ((isDeferred?='deferred')? 'as' prefix=TypeIdentifier)?
+    (combinators+=Combinator)* ';';
+
+LibraryExport:
+    (metadata+=Metadata)* 'export' exportURI=ConfigurableUri
+    (combinators+=Combinator)* ';';
+
+Combinator:
+    ('show' | 'hide') identifiers+=Identifier (',' identifiers+=Identifier)*;
+
+PartDirective:
+    (metadata+=Metadata)* 'part' partURI=StringLiteral ';';
+
+PartHeader:
+    (metadata+=Metadata)* 'part' 'of' (name=DottedIdentifierList | uri=StringLiteral) ';';
+
+PartDeclaration:
+    partHeader=PartHeader
+    (declarations+=TopLevelDeclaration)*;
+
 /*
  * Spec §19.7
  * <uri> ::= <stringLiteral>
@@ -971,19 +1008,6 @@ UriTest:
  * ========================================================================= */
 
 /*
- * Spec §20.3
- * <typeAlias> ::= typedef <typeIdentifier> <typeParameters>? '=' <type> ';' | typedef <functionTypeAlias>
- */
-TypeAlias:
-    (metadata+=Metadata)* 'typedef'
-    (
-        // New style: typedef Name<T> = SomeType;
-        name=TypeIdentifier (typeParameters=TypeParameters)? '=' type=Type ';' |
-        // Old style: typedef ReturnType Name(params);
-        (returnType=Type)? name=Identifier signature=FormalParameterPart ';'
-    );
-
-/*
  * Spec §20.1 Static Types
  *
  * <type> ::= <functionType> '?'? | <typeNotFunction>
@@ -998,12 +1022,6 @@ Type:
 
 TypeNotVoid returns Type:
     FunctionType | TypeNotVoidNotFunction;
-
-FunctionType:
-    base=TypeNotFunction? tails+=FunctionTypeTail+;
-
-FunctionTypeTail:
-    'Function' (typeParameters=TypeParameters)? parameters=ParameterTypeList (isNullable?='?')?;
 
 TypeNotFunction:
     isVoid?='void' |
@@ -1020,6 +1038,15 @@ TypeName:
 
 TypeNameString:
     TypeIdentifier ('.' TypeIdentifier)?;
+
+TypeArguments:
+    '<' types+=Type (',' types+=Type)* '>';
+
+FunctionType:
+    base=TypeNotFunction? tails+=FunctionTypeTail+;
+
+FunctionTypeTail:
+    'Function' (typeParameters=TypeParameters)? parameters=ParameterTypeList (isNullable?='?')?;
 
 // Parameter types for function types
 ParameterTypeList:
@@ -1050,33 +1077,22 @@ NormalParameterType:
 NamedParameterType:
     (metadata+=Metadata)* (isRequired?='required')? type=Type name=Identifier;
 
-TypeArguments:
-    '<' types+=Type (',' types+=Type)* '>';
+/*
+ * Spec §20.3
+ * <typeAlias> ::= typedef <typeIdentifier> <typeParameters>? '=' <type> ';' | typedef <functionTypeAlias>
+ */
+TypeAlias:
+    (metadata+=Metadata)* 'typedef'
+    (
+        // New style: typedef Name<T> = SomeType;
+        name=TypeIdentifier (typeParameters=TypeParameters)? '=' type=Type ';' |
+        // Old style: typedef ReturnType Name(params);
+        (returnType=Type)? name=Identifier signature=FormalParameterPart ';'
+    );
 
 /* =========================================================================
- * 17.38 / 21. LEXICAL RULES AND IDENTIFIERS
+ * 21. LEXICAL RULES
  * ========================================================================= */
-
-Identifier:
-    ID | BuiltInIdentifier | OtherIdentifier;
-
-TypeIdentifierNotType:
-    ID | OtherIdentifierNotType | 'dynamic';
-
-TypeIdentifier:
-    TypeIdentifierNotType | 'type';
-
-BuiltInIdentifier:
-    'abstract' | 'as' | 'covariant' | 'deferred' |
-    'dynamic' | 'export' | 'external' | 'extension' | 'factory' | 'Function' | 'get' |
-    'implements' | 'import' | 'interface' | 'late' | 'library' | 'mixin' | 'operator' |
-    'part' | 'required' | 'set' | 'static' | 'typedef';
-
-OtherIdentifierNotType:
-    'async' | 'hide' | 'of' | 'on' | 'show' | 'sync' | 'await' | 'yield';
-
-OtherIdentifier:
-    OtherIdentifierNotType | 'type';
 
 @Override
 terminal ID:
