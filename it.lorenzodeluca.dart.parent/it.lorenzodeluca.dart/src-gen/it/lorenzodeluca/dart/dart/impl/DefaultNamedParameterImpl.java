@@ -6,16 +6,24 @@ package it.lorenzodeluca.dart.dart.impl;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.DefaultNamedParameter;
 import it.lorenzodeluca.dart.dart.Expression;
+import it.lorenzodeluca.dart.dart.Metadata;
 import it.lorenzodeluca.dart.dart.NormalFormalParameter;
+
+import java.util.Collection;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
+
+import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+
+import org.eclipse.emf.ecore.util.EObjectContainmentEList;
+import org.eclipse.emf.ecore.util.InternalEList;
 
 /**
  * <!-- begin-user-doc -->
@@ -25,6 +33,7 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.DefaultNamedParameterImpl#getMetadata <em>Metadata</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DefaultNamedParameterImpl#isIsRequired <em>Is Required</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DefaultNamedParameterImpl#getParameter <em>Parameter</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DefaultNamedParameterImpl#getDefaultValue <em>Default Value</em>}</li>
@@ -34,6 +43,16 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  */
 public class DefaultNamedParameterImpl extends MinimalEObjectImpl.Container implements DefaultNamedParameter
 {
+  /**
+   * The cached value of the '{@link #getMetadata() <em>Metadata</em>}' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getMetadata()
+   * @generated
+   * @ordered
+   */
+  protected EList<Metadata> metadata;
+
   /**
    * The default value of the '{@link #isIsRequired() <em>Is Required</em>}' attribute.
    * <!-- begin-user-doc -->
@@ -93,6 +112,21 @@ public class DefaultNamedParameterImpl extends MinimalEObjectImpl.Container impl
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getDefaultNamedParameter();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EList<Metadata> getMetadata()
+  {
+    if (metadata == null)
+    {
+      metadata = new EObjectContainmentEList<Metadata>(Metadata.class, this, DartPackage.DEFAULT_NAMED_PARAMETER__METADATA);
+    }
+    return metadata;
   }
 
   /**
@@ -230,6 +264,8 @@ public class DefaultNamedParameterImpl extends MinimalEObjectImpl.Container impl
   {
     switch (featureID)
     {
+      case DartPackage.DEFAULT_NAMED_PARAMETER__METADATA:
+        return ((InternalEList<?>)getMetadata()).basicRemove(otherEnd, msgs);
       case DartPackage.DEFAULT_NAMED_PARAMETER__PARAMETER:
         return basicSetParameter(null, msgs);
       case DartPackage.DEFAULT_NAMED_PARAMETER__DEFAULT_VALUE:
@@ -248,6 +284,8 @@ public class DefaultNamedParameterImpl extends MinimalEObjectImpl.Container impl
   {
     switch (featureID)
     {
+      case DartPackage.DEFAULT_NAMED_PARAMETER__METADATA:
+        return getMetadata();
       case DartPackage.DEFAULT_NAMED_PARAMETER__IS_REQUIRED:
         return isIsRequired();
       case DartPackage.DEFAULT_NAMED_PARAMETER__PARAMETER:
@@ -263,11 +301,16 @@ public class DefaultNamedParameterImpl extends MinimalEObjectImpl.Container impl
    * <!-- end-user-doc -->
    * @generated
    */
+  @SuppressWarnings("unchecked")
   @Override
   public void eSet(int featureID, Object newValue)
   {
     switch (featureID)
     {
+      case DartPackage.DEFAULT_NAMED_PARAMETER__METADATA:
+        getMetadata().clear();
+        getMetadata().addAll((Collection<? extends Metadata>)newValue);
+        return;
       case DartPackage.DEFAULT_NAMED_PARAMETER__IS_REQUIRED:
         setIsRequired((Boolean)newValue);
         return;
@@ -291,6 +334,9 @@ public class DefaultNamedParameterImpl extends MinimalEObjectImpl.Container impl
   {
     switch (featureID)
     {
+      case DartPackage.DEFAULT_NAMED_PARAMETER__METADATA:
+        getMetadata().clear();
+        return;
       case DartPackage.DEFAULT_NAMED_PARAMETER__IS_REQUIRED:
         setIsRequired(IS_REQUIRED_EDEFAULT);
         return;
@@ -314,6 +360,8 @@ public class DefaultNamedParameterImpl extends MinimalEObjectImpl.Container impl
   {
     switch (featureID)
     {
+      case DartPackage.DEFAULT_NAMED_PARAMETER__METADATA:
+        return metadata != null && !metadata.isEmpty();
       case DartPackage.DEFAULT_NAMED_PARAMETER__IS_REQUIRED:
         return isRequired != IS_REQUIRED_EDEFAULT;
       case DartPackage.DEFAULT_NAMED_PARAMETER__PARAMETER:

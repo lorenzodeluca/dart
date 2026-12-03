@@ -51,12 +51,12 @@ public interface FunctionExpression extends Expression
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @return the value of the '<em>Body</em>' containment reference.
-   * @see #setBody(FunctionBody)
+   * @see #setBody(FunctionExpressionBody)
    * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionExpression_Body()
    * @model containment="true"
    * @generated
    */
-  FunctionBody getBody();
+  FunctionExpressionBody getBody();
 
   /**
    * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FunctionExpression#getBody <em>Body</em>}' containment reference.
@@ -66,7 +66,7 @@ public interface FunctionExpression extends Expression
    * @see #getBody()
    * @generated
    */
-  void setBody(FunctionBody value);
+  void setBody(FunctionExpressionBody value);
 
   /**
    * Returns the value of the '<em><b>Function Expr</b></em>' containment reference.

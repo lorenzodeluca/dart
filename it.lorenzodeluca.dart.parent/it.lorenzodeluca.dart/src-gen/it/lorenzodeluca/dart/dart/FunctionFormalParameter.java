@@ -14,7 +14,6 @@ package it.lorenzodeluca.dart.dart;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionFormalParameter#isIsCovariant <em>Is Covariant</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.FunctionFormalParameter#getType <em>Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionFormalParameter#getSignature <em>Signature</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionFormalParameter#isIsNullable <em>Is Nullable</em>}</li>
  * </ul>
@@ -46,28 +45,6 @@ public interface FunctionFormalParameter extends NormalFormalParameter
    * @generated
    */
   void setIsCovariant(boolean value);
-
-  /**
-   * Returns the value of the '<em><b>Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Type</em>' containment reference.
-   * @see #setType(Type)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionFormalParameter_Type()
-   * @model containment="true"
-   * @generated
-   */
-  Type getType();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FunctionFormalParameter#getType <em>Type</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Type</em>' containment reference.
-   * @see #getType()
-   * @generated
-   */
-  void setType(Type value);
 
   /**
    * Returns the value of the '<em><b>Signature</b></em>' containment reference.

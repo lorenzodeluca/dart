@@ -32,24 +32,14 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.FormalParameterListImpl#getNormalParameters <em>Normal Parameters</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FormalParameterListImpl#getOptionalParameters <em>Optional Parameters</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.FormalParameterListImpl#getNormalParameters <em>Normal Parameters</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class FormalParameterListImpl extends MinimalEObjectImpl.Container implements FormalParameterList
 {
-  /**
-   * The cached value of the '{@link #getNormalParameters() <em>Normal Parameters</em>}' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getNormalParameters()
-   * @generated
-   * @ordered
-   */
-  protected EList<NormalFormalParameter> normalParameters;
-
   /**
    * The cached value of the '{@link #getOptionalParameters() <em>Optional Parameters</em>}' containment reference.
    * <!-- begin-user-doc -->
@@ -59,6 +49,16 @@ public class FormalParameterListImpl extends MinimalEObjectImpl.Container implem
    * @ordered
    */
   protected OptionalOrNamedFormalParameters optionalParameters;
+
+  /**
+   * The cached value of the '{@link #getNormalParameters() <em>Normal Parameters</em>}' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getNormalParameters()
+   * @generated
+   * @ordered
+   */
+  protected EList<NormalFormalParameter> normalParameters;
 
   /**
    * <!-- begin-user-doc -->
@@ -79,21 +79,6 @@ public class FormalParameterListImpl extends MinimalEObjectImpl.Container implem
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getFormalParameterList();
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EList<NormalFormalParameter> getNormalParameters()
-  {
-    if (normalParameters == null)
-    {
-      normalParameters = new EObjectContainmentEList<NormalFormalParameter>(NormalFormalParameter.class, this, DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS);
-    }
-    return normalParameters;
   }
 
   /**
@@ -152,14 +137,29 @@ public class FormalParameterListImpl extends MinimalEObjectImpl.Container implem
    * @generated
    */
   @Override
+  public EList<NormalFormalParameter> getNormalParameters()
+  {
+    if (normalParameters == null)
+    {
+      normalParameters = new EObjectContainmentEList<NormalFormalParameter>(NormalFormalParameter.class, this, DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS);
+    }
+    return normalParameters;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
     {
-      case DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS:
-        return ((InternalEList<?>)getNormalParameters()).basicRemove(otherEnd, msgs);
       case DartPackage.FORMAL_PARAMETER_LIST__OPTIONAL_PARAMETERS:
         return basicSetOptionalParameters(null, msgs);
+      case DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS:
+        return ((InternalEList<?>)getNormalParameters()).basicRemove(otherEnd, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -174,10 +174,10 @@ public class FormalParameterListImpl extends MinimalEObjectImpl.Container implem
   {
     switch (featureID)
     {
-      case DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS:
-        return getNormalParameters();
       case DartPackage.FORMAL_PARAMETER_LIST__OPTIONAL_PARAMETERS:
         return getOptionalParameters();
+      case DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS:
+        return getNormalParameters();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -193,12 +193,12 @@ public class FormalParameterListImpl extends MinimalEObjectImpl.Container implem
   {
     switch (featureID)
     {
+      case DartPackage.FORMAL_PARAMETER_LIST__OPTIONAL_PARAMETERS:
+        setOptionalParameters((OptionalOrNamedFormalParameters)newValue);
+        return;
       case DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS:
         getNormalParameters().clear();
         getNormalParameters().addAll((Collection<? extends NormalFormalParameter>)newValue);
-        return;
-      case DartPackage.FORMAL_PARAMETER_LIST__OPTIONAL_PARAMETERS:
-        setOptionalParameters((OptionalOrNamedFormalParameters)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -214,11 +214,11 @@ public class FormalParameterListImpl extends MinimalEObjectImpl.Container implem
   {
     switch (featureID)
     {
-      case DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS:
-        getNormalParameters().clear();
-        return;
       case DartPackage.FORMAL_PARAMETER_LIST__OPTIONAL_PARAMETERS:
         setOptionalParameters((OptionalOrNamedFormalParameters)null);
+        return;
+      case DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS:
+        getNormalParameters().clear();
         return;
     }
     super.eUnset(featureID);
@@ -234,10 +234,10 @@ public class FormalParameterListImpl extends MinimalEObjectImpl.Container implem
   {
     switch (featureID)
     {
-      case DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS:
-        return normalParameters != null && !normalParameters.isEmpty();
       case DartPackage.FORMAL_PARAMETER_LIST__OPTIONAL_PARAMETERS:
         return optionalParameters != null;
+      case DartPackage.FORMAL_PARAMETER_LIST__NORMAL_PARAMETERS:
+        return normalParameters != null && !normalParameters.isEmpty();
     }
     return super.eIsSet(featureID);
   }

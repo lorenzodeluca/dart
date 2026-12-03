@@ -14,6 +14,7 @@ import org.eclipse.emf.ecore.EObject;
  * The following features are supported:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ConstructorSignature#isIsConst <em>Is Const</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ConstructorSignature#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ConstructorSignature#getParameters <em>Parameters</em>}</li>
  * </ul>
@@ -24,6 +25,28 @@ import org.eclipse.emf.ecore.EObject;
  */
 public interface ConstructorSignature extends EObject
 {
+  /**
+   * Returns the value of the '<em><b>Is Const</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Const</em>' attribute.
+   * @see #setIsConst(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getConstructorSignature_IsConst()
+   * @model
+   * @generated
+   */
+  boolean isIsConst();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ConstructorSignature#isIsConst <em>Is Const</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Const</em>' attribute.
+   * @see #isIsConst()
+   * @generated
+   */
+  void setIsConst(boolean value);
+
   /**
    * Returns the value of the '<em><b>Name</b></em>' containment reference.
    * <!-- begin-user-doc -->

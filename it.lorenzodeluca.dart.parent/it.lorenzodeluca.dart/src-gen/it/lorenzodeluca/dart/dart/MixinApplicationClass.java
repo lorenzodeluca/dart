@@ -13,63 +13,16 @@ package it.lorenzodeluca.dart.dart;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getName <em>Name</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getTypeParameters <em>Type Parameters</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getType <em>Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getMixins <em>Mixins</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getInterfaces <em>Interfaces</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getMixinApplicationClass()
  * @model
  * @generated
  */
-public interface MixinApplicationClass extends TopLevelDeclaration
+public interface MixinApplicationClass extends ClassDeclaration
 {
-  /**
-   * Returns the value of the '<em><b>Name</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Name</em>' attribute.
-   * @see #setName(String)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getMixinApplicationClass_Name()
-   * @model
-   * @generated
-   */
-  String getName();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getName <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Name</em>' attribute.
-   * @see #getName()
-   * @generated
-   */
-  void setName(String value);
-
-  /**
-   * Returns the value of the '<em><b>Type Parameters</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Type Parameters</em>' containment reference.
-   * @see #setTypeParameters(TypeParameters)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getMixinApplicationClass_TypeParameters()
-   * @model containment="true"
-   * @generated
-   */
-  TypeParameters getTypeParameters();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getTypeParameters <em>Type Parameters</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Type Parameters</em>' containment reference.
-   * @see #getTypeParameters()
-   * @generated
-   */
-  void setTypeParameters(TypeParameters value);
-
   /**
    * Returns the value of the '<em><b>Type</b></em>' containment reference.
    * <!-- begin-user-doc -->
@@ -113,27 +66,5 @@ public interface MixinApplicationClass extends TopLevelDeclaration
    * @generated
    */
   void setMixins(Mixins value);
-
-  /**
-   * Returns the value of the '<em><b>Interfaces</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Interfaces</em>' containment reference.
-   * @see #setInterfaces(Interfaces)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getMixinApplicationClass_Interfaces()
-   * @model containment="true"
-   * @generated
-   */
-  Interfaces getInterfaces();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MixinApplicationClass#getInterfaces <em>Interfaces</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Interfaces</em>' containment reference.
-   * @see #getInterfaces()
-   * @generated
-   */
-  void setInterfaces(Interfaces value);
 
 } // MixinApplicationClass

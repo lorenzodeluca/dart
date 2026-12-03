@@ -7,6 +7,7 @@ import it.lorenzodeluca.dart.dart.Arguments;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.Expression;
 import it.lorenzodeluca.dart.dart.FunctionCall;
+import it.lorenzodeluca.dart.dart.TypeArguments;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -25,6 +26,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionCallImpl#getReceiver <em>Receiver</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionCallImpl#getTypeArguments <em>Type Arguments</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionCallImpl#getArgs <em>Args</em>}</li>
  * </ul>
  *
@@ -41,6 +43,16 @@ public class FunctionCallImpl extends ExpressionImpl implements FunctionCall
    * @ordered
    */
   protected Expression receiver;
+
+  /**
+   * The cached value of the '{@link #getTypeArguments() <em>Type Arguments</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getTypeArguments()
+   * @generated
+   * @ordered
+   */
+  protected TypeArguments typeArguments;
 
   /**
    * The cached value of the '{@link #getArgs() <em>Args</em>}' containment reference.
@@ -129,6 +141,56 @@ public class FunctionCallImpl extends ExpressionImpl implements FunctionCall
    * @generated
    */
   @Override
+  public TypeArguments getTypeArguments()
+  {
+    return typeArguments;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetTypeArguments(TypeArguments newTypeArguments, NotificationChain msgs)
+  {
+    TypeArguments oldTypeArguments = typeArguments;
+    typeArguments = newTypeArguments;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_CALL__TYPE_ARGUMENTS, oldTypeArguments, newTypeArguments);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setTypeArguments(TypeArguments newTypeArguments)
+  {
+    if (newTypeArguments != typeArguments)
+    {
+      NotificationChain msgs = null;
+      if (typeArguments != null)
+        msgs = ((InternalEObject)typeArguments).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_CALL__TYPE_ARGUMENTS, null, msgs);
+      if (newTypeArguments != null)
+        msgs = ((InternalEObject)newTypeArguments).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_CALL__TYPE_ARGUMENTS, null, msgs);
+      msgs = basicSetTypeArguments(newTypeArguments, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_CALL__TYPE_ARGUMENTS, newTypeArguments, newTypeArguments));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public Arguments getArgs()
   {
     return args;
@@ -185,6 +247,8 @@ public class FunctionCallImpl extends ExpressionImpl implements FunctionCall
     {
       case DartPackage.FUNCTION_CALL__RECEIVER:
         return basicSetReceiver(null, msgs);
+      case DartPackage.FUNCTION_CALL__TYPE_ARGUMENTS:
+        return basicSetTypeArguments(null, msgs);
       case DartPackage.FUNCTION_CALL__ARGS:
         return basicSetArgs(null, msgs);
     }
@@ -203,6 +267,8 @@ public class FunctionCallImpl extends ExpressionImpl implements FunctionCall
     {
       case DartPackage.FUNCTION_CALL__RECEIVER:
         return getReceiver();
+      case DartPackage.FUNCTION_CALL__TYPE_ARGUMENTS:
+        return getTypeArguments();
       case DartPackage.FUNCTION_CALL__ARGS:
         return getArgs();
     }
@@ -221,6 +287,9 @@ public class FunctionCallImpl extends ExpressionImpl implements FunctionCall
     {
       case DartPackage.FUNCTION_CALL__RECEIVER:
         setReceiver((Expression)newValue);
+        return;
+      case DartPackage.FUNCTION_CALL__TYPE_ARGUMENTS:
+        setTypeArguments((TypeArguments)newValue);
         return;
       case DartPackage.FUNCTION_CALL__ARGS:
         setArgs((Arguments)newValue);
@@ -242,6 +311,9 @@ public class FunctionCallImpl extends ExpressionImpl implements FunctionCall
       case DartPackage.FUNCTION_CALL__RECEIVER:
         setReceiver((Expression)null);
         return;
+      case DartPackage.FUNCTION_CALL__TYPE_ARGUMENTS:
+        setTypeArguments((TypeArguments)null);
+        return;
       case DartPackage.FUNCTION_CALL__ARGS:
         setArgs((Arguments)null);
         return;
@@ -261,6 +333,8 @@ public class FunctionCallImpl extends ExpressionImpl implements FunctionCall
     {
       case DartPackage.FUNCTION_CALL__RECEIVER:
         return receiver != null;
+      case DartPackage.FUNCTION_CALL__TYPE_ARGUMENTS:
+        return typeArguments != null;
       case DartPackage.FUNCTION_CALL__ARGS:
         return args != null;
     }

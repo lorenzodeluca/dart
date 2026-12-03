@@ -13,7 +13,10 @@ package it.lorenzodeluca.dart.dart;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#getType <em>Type</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsLate <em>Is Late</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsFinal <em>Is Final</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsConst <em>Is Const</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsVar <em>Is Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#getSignature <em>Signature</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsNullable <em>Is Nullable</em>}</li>
  * </ul>
@@ -25,26 +28,92 @@ package it.lorenzodeluca.dart.dart;
 public interface FieldFormalParameter extends NormalFormalParameter
 {
   /**
-   * Returns the value of the '<em><b>Type</b></em>' containment reference.
+   * Returns the value of the '<em><b>Is Late</b></em>' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Type</em>' containment reference.
-   * @see #setType(FinalConstVarOrType)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getFieldFormalParameter_Type()
-   * @model containment="true"
+   * @return the value of the '<em>Is Late</em>' attribute.
+   * @see #setIsLate(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getFieldFormalParameter_IsLate()
+   * @model
    * @generated
    */
-  FinalConstVarOrType getType();
+  boolean isIsLate();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#getType <em>Type</em>}' containment reference.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsLate <em>Is Late</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Type</em>' containment reference.
-   * @see #getType()
+   * @param value the new value of the '<em>Is Late</em>' attribute.
+   * @see #isIsLate()
    * @generated
    */
-  void setType(FinalConstVarOrType value);
+  void setIsLate(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Is Final</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Final</em>' attribute.
+   * @see #setIsFinal(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getFieldFormalParameter_IsFinal()
+   * @model
+   * @generated
+   */
+  boolean isIsFinal();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsFinal <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Final</em>' attribute.
+   * @see #isIsFinal()
+   * @generated
+   */
+  void setIsFinal(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Is Const</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Const</em>' attribute.
+   * @see #setIsConst(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getFieldFormalParameter_IsConst()
+   * @model
+   * @generated
+   */
+  boolean isIsConst();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsConst <em>Is Const</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Const</em>' attribute.
+   * @see #isIsConst()
+   * @generated
+   */
+  void setIsConst(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Is Var</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Var</em>' attribute.
+   * @see #setIsVar(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getFieldFormalParameter_IsVar()
+   * @model
+   * @generated
+   */
+  boolean isIsVar();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FieldFormalParameter#isIsVar <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Var</em>' attribute.
+   * @see #isIsVar()
+   * @generated
+   */
+  void setIsVar(boolean value);
 
   /**
    * Returns the value of the '<em><b>Signature</b></em>' containment reference.

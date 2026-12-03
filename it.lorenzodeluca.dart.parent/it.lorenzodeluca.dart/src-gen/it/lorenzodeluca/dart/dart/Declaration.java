@@ -17,10 +17,13 @@ import org.eclipse.emf.ecore.EObject;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#isIsExternal <em>Is External</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#getFactory <em>Factory</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#getConstructor <em>Constructor</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#isIsStatic <em>Is Static</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#getGetter <em>Getter</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#getSetter <em>Setter</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#getFunctionSig <em>Function Sig</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#getReturnType <em>Return Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#isIsOperator <em>Is Operator</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#getOperator <em>Operator</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.Declaration#getParameters <em>Parameters</em>}</li>
@@ -61,6 +64,50 @@ public interface Declaration extends EObject
    * @generated
    */
   void setIsExternal(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Factory</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Factory</em>' containment reference.
+   * @see #setFactory(FactoryConstructorSignature)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getDeclaration_Factory()
+   * @model containment="true"
+   * @generated
+   */
+  FactoryConstructorSignature getFactory();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.Declaration#getFactory <em>Factory</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Factory</em>' containment reference.
+   * @see #getFactory()
+   * @generated
+   */
+  void setFactory(FactoryConstructorSignature value);
+
+  /**
+   * Returns the value of the '<em><b>Constructor</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Constructor</em>' containment reference.
+   * @see #setConstructor(ConstructorSignature)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getDeclaration_Constructor()
+   * @model containment="true"
+   * @generated
+   */
+  ConstructorSignature getConstructor();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.Declaration#getConstructor <em>Constructor</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Constructor</em>' containment reference.
+   * @see #getConstructor()
+   * @generated
+   */
+  void setConstructor(ConstructorSignature value);
 
   /**
    * Returns the value of the '<em><b>Is Static</b></em>' attribute.
@@ -149,6 +196,28 @@ public interface Declaration extends EObject
    * @generated
    */
   void setFunctionSig(FunctionSignatureInDecl value);
+
+  /**
+   * Returns the value of the '<em><b>Return Type</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Return Type</em>' containment reference.
+   * @see #setReturnType(Type)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getDeclaration_ReturnType()
+   * @model containment="true"
+   * @generated
+   */
+  Type getReturnType();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.Declaration#getReturnType <em>Return Type</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Return Type</em>' containment reference.
+   * @see #getReturnType()
+   * @generated
+   */
+  void setReturnType(Type value);
 
   /**
    * Returns the value of the '<em><b>Is Operator</b></em>' attribute.

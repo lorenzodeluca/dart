@@ -39,25 +39,25 @@ public interface PartDirective extends EObject
   EList<Metadata> getMetadata();
 
   /**
-   * Returns the value of the '<em><b>Part URI</b></em>' attribute.
+   * Returns the value of the '<em><b>Part URI</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Part URI</em>' attribute.
-   * @see #setPartURI(String)
+   * @return the value of the '<em>Part URI</em>' containment reference.
+   * @see #setPartURI(StringLiteral)
    * @see it.lorenzodeluca.dart.dart.DartPackage#getPartDirective_PartURI()
-   * @model
+   * @model containment="true"
    * @generated
    */
-  String getPartURI();
+  StringLiteral getPartURI();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.PartDirective#getPartURI <em>Part URI</em>}' attribute.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.PartDirective#getPartURI <em>Part URI</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Part URI</em>' attribute.
+   * @param value the new value of the '<em>Part URI</em>' containment reference.
    * @see #getPartURI()
    * @generated
    */
-  void setPartURI(String value);
+  void setPartURI(StringLiteral value);
 
 } // PartDirective

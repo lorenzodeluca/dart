@@ -14,6 +14,10 @@ package it.lorenzodeluca.dart.dart;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.NumberLiteral#getIntValue <em>Int Value</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.NumberLiteral#getDecimalPart <em>Decimal Part</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.NumberLiteral#getDoubleValue <em>Double Value</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.NumberLiteral#getExpValue <em>Exp Value</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.NumberLiteral#getHexValue <em>Hex Value</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getNumberLiteral()
@@ -43,5 +47,93 @@ public interface NumberLiteral extends Expression
    * @generated
    */
   void setIntValue(int value);
+
+  /**
+   * Returns the value of the '<em><b>Decimal Part</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Decimal Part</em>' attribute.
+   * @see #setDecimalPart(String)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getNumberLiteral_DecimalPart()
+   * @model
+   * @generated
+   */
+  String getDecimalPart();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getDecimalPart <em>Decimal Part</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Decimal Part</em>' attribute.
+   * @see #getDecimalPart()
+   * @generated
+   */
+  void setDecimalPart(String value);
+
+  /**
+   * Returns the value of the '<em><b>Double Value</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Double Value</em>' attribute.
+   * @see #setDoubleValue(String)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getNumberLiteral_DoubleValue()
+   * @model
+   * @generated
+   */
+  String getDoubleValue();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getDoubleValue <em>Double Value</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Double Value</em>' attribute.
+   * @see #getDoubleValue()
+   * @generated
+   */
+  void setDoubleValue(String value);
+
+  /**
+   * Returns the value of the '<em><b>Exp Value</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Exp Value</em>' attribute.
+   * @see #setExpValue(String)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getNumberLiteral_ExpValue()
+   * @model
+   * @generated
+   */
+  String getExpValue();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getExpValue <em>Exp Value</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Exp Value</em>' attribute.
+   * @see #getExpValue()
+   * @generated
+   */
+  void setExpValue(String value);
+
+  /**
+   * Returns the value of the '<em><b>Hex Value</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Hex Value</em>' attribute.
+   * @see #setHexValue(String)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getNumberLiteral_HexValue()
+   * @model
+   * @generated
+   */
+  String getHexValue();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.NumberLiteral#getHexValue <em>Hex Value</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Hex Value</em>' attribute.
+   * @see #getHexValue()
+   * @generated
+   */
+  void setHexValue(String value);
 
 } // NumberLiteral

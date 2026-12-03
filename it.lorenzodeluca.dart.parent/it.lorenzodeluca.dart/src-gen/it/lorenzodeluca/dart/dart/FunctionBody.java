@@ -15,9 +15,9 @@ import org.eclipse.emf.ecore.EObject;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsAsync <em>Is Async</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsSync <em>Is Sync</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsStar <em>Is Star</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionBody#getExpression <em>Expression</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsStar <em>Is Star</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsSync <em>Is Sync</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionBody#getBlock <em>Block</em>}</li>
  * </ul>
  *
@@ -50,26 +50,26 @@ public interface FunctionBody extends EObject
   void setIsAsync(boolean value);
 
   /**
-   * Returns the value of the '<em><b>Is Sync</b></em>' attribute.
+   * Returns the value of the '<em><b>Expression</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Is Sync</em>' attribute.
-   * @see #setIsSync(boolean)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionBody_IsSync()
-   * @model
+   * @return the value of the '<em>Expression</em>' containment reference.
+   * @see #setExpression(Expression)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionBody_Expression()
+   * @model containment="true"
    * @generated
    */
-  boolean isIsSync();
+  Expression getExpression();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsSync <em>Is Sync</em>}' attribute.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FunctionBody#getExpression <em>Expression</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Is Sync</em>' attribute.
-   * @see #isIsSync()
+   * @param value the new value of the '<em>Expression</em>' containment reference.
+   * @see #getExpression()
    * @generated
    */
-  void setIsSync(boolean value);
+  void setExpression(Expression value);
 
   /**
    * Returns the value of the '<em><b>Is Star</b></em>' attribute.
@@ -94,26 +94,26 @@ public interface FunctionBody extends EObject
   void setIsStar(boolean value);
 
   /**
-   * Returns the value of the '<em><b>Expression</b></em>' containment reference.
+   * Returns the value of the '<em><b>Is Sync</b></em>' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Expression</em>' containment reference.
-   * @see #setExpression(Expression)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionBody_Expression()
-   * @model containment="true"
+   * @return the value of the '<em>Is Sync</em>' attribute.
+   * @see #setIsSync(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionBody_IsSync()
+   * @model
    * @generated
    */
-  Expression getExpression();
+  boolean isIsSync();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FunctionBody#getExpression <em>Expression</em>}' containment reference.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FunctionBody#isIsSync <em>Is Sync</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Expression</em>' containment reference.
-   * @see #getExpression()
+   * @param value the new value of the '<em>Is Sync</em>' attribute.
+   * @see #isIsSync()
    * @generated
    */
-  void setExpression(Expression value);
+  void setIsSync(boolean value);
 
   /**
    * Returns the value of the '<em><b>Block</b></em>' containment reference.

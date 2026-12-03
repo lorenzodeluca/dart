@@ -14,8 +14,8 @@ package it.lorenzodeluca.dart.dart;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.SimpleFormalParameter#isIsCovariant <em>Is Covariant</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.SimpleFormalParameter#isIsLate <em>Is Late</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.SimpleFormalParameter#isIsFinal <em>Is Final</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.SimpleFormalParameter#getType <em>Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.SimpleFormalParameter#isIsConst <em>Is Const</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.SimpleFormalParameter#isIsVar <em>Is Var</em>}</li>
  * </ul>
@@ -49,6 +49,28 @@ public interface SimpleFormalParameter extends NormalFormalParameter
   void setIsCovariant(boolean value);
 
   /**
+   * Returns the value of the '<em><b>Is Late</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Late</em>' attribute.
+   * @see #setIsLate(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getSimpleFormalParameter_IsLate()
+   * @model
+   * @generated
+   */
+  boolean isIsLate();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.SimpleFormalParameter#isIsLate <em>Is Late</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Late</em>' attribute.
+   * @see #isIsLate()
+   * @generated
+   */
+  void setIsLate(boolean value);
+
+  /**
    * Returns the value of the '<em><b>Is Final</b></em>' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -69,28 +91,6 @@ public interface SimpleFormalParameter extends NormalFormalParameter
    * @generated
    */
   void setIsFinal(boolean value);
-
-  /**
-   * Returns the value of the '<em><b>Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Type</em>' containment reference.
-   * @see #setType(Type)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getSimpleFormalParameter_Type()
-   * @model containment="true"
-   * @generated
-   */
-  Type getType();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.SimpleFormalParameter#getType <em>Type</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Type</em>' containment reference.
-   * @see #getType()
-   * @generated
-   */
-  void setType(Type value);
 
   /**
    * Returns the value of the '<em><b>Is Const</b></em>' attribute.

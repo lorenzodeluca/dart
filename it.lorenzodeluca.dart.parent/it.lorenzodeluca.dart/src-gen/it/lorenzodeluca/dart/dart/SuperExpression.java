@@ -9,6 +9,15 @@ package it.lorenzodeluca.dart.dart;
  * A representation of the model object '<em><b>Super Expression</b></em>'.
  * <!-- end-user-doc -->
  *
+ * <p>
+ * The following features are supported:
+ * </p>
+ * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.SuperExpression#getProperty <em>Property</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.SuperExpression#getIndex <em>Index</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.SuperExpression#getTypeArguments <em>Type Arguments</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.SuperExpression#getArgs <em>Args</em>}</li>
+ * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getSuperExpression()
  * @model
@@ -16,4 +25,92 @@ package it.lorenzodeluca.dart.dart;
  */
 public interface SuperExpression extends Expression
 {
+  /**
+   * Returns the value of the '<em><b>Property</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Property</em>' attribute.
+   * @see #setProperty(String)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getSuperExpression_Property()
+   * @model
+   * @generated
+   */
+  String getProperty();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.SuperExpression#getProperty <em>Property</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Property</em>' attribute.
+   * @see #getProperty()
+   * @generated
+   */
+  void setProperty(String value);
+
+  /**
+   * Returns the value of the '<em><b>Index</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Index</em>' containment reference.
+   * @see #setIndex(Expression)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getSuperExpression_Index()
+   * @model containment="true"
+   * @generated
+   */
+  Expression getIndex();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.SuperExpression#getIndex <em>Index</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Index</em>' containment reference.
+   * @see #getIndex()
+   * @generated
+   */
+  void setIndex(Expression value);
+
+  /**
+   * Returns the value of the '<em><b>Type Arguments</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Type Arguments</em>' containment reference.
+   * @see #setTypeArguments(TypeArguments)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getSuperExpression_TypeArguments()
+   * @model containment="true"
+   * @generated
+   */
+  TypeArguments getTypeArguments();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.SuperExpression#getTypeArguments <em>Type Arguments</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Type Arguments</em>' containment reference.
+   * @see #getTypeArguments()
+   * @generated
+   */
+  void setTypeArguments(TypeArguments value);
+
+  /**
+   * Returns the value of the '<em><b>Args</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Args</em>' containment reference.
+   * @see #setArgs(Arguments)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getSuperExpression_Args()
+   * @model containment="true"
+   * @generated
+   */
+  Arguments getArgs();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.SuperExpression#getArgs <em>Args</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Args</em>' containment reference.
+   * @see #getArgs()
+   * @generated
+   */
+  void setArgs(Arguments value);
+
 } // SuperExpression

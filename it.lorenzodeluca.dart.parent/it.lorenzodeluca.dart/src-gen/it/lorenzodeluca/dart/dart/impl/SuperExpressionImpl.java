@@ -3,20 +3,88 @@
  */
 package it.lorenzodeluca.dart.dart.impl;
 
+import it.lorenzodeluca.dart.dart.Arguments;
 import it.lorenzodeluca.dart.dart.DartPackage;
+import it.lorenzodeluca.dart.dart.Expression;
 import it.lorenzodeluca.dart.dart.SuperExpression;
+import it.lorenzodeluca.dart.dart.TypeArguments;
+
+import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.notify.NotificationChain;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.InternalEObject;
+
+import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
 /**
  * <!-- begin-user-doc -->
  * An implementation of the model object '<em><b>Super Expression</b></em>'.
  * <!-- end-user-doc -->
+ * <p>
+ * The following features are implemented:
+ * </p>
+ * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.SuperExpressionImpl#getProperty <em>Property</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.SuperExpressionImpl#getIndex <em>Index</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.SuperExpressionImpl#getTypeArguments <em>Type Arguments</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.SuperExpressionImpl#getArgs <em>Args</em>}</li>
+ * </ul>
  *
  * @generated
  */
 public class SuperExpressionImpl extends ExpressionImpl implements SuperExpression
 {
+  /**
+   * The default value of the '{@link #getProperty() <em>Property</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getProperty()
+   * @generated
+   * @ordered
+   */
+  protected static final String PROPERTY_EDEFAULT = null;
+
+  /**
+   * The cached value of the '{@link #getProperty() <em>Property</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getProperty()
+   * @generated
+   * @ordered
+   */
+  protected String property = PROPERTY_EDEFAULT;
+
+  /**
+   * The cached value of the '{@link #getIndex() <em>Index</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getIndex()
+   * @generated
+   * @ordered
+   */
+  protected Expression index;
+
+  /**
+   * The cached value of the '{@link #getTypeArguments() <em>Type Arguments</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getTypeArguments()
+   * @generated
+   * @ordered
+   */
+  protected TypeArguments typeArguments;
+
+  /**
+   * The cached value of the '{@link #getArgs() <em>Args</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getArgs()
+   * @generated
+   * @ordered
+   */
+  protected Arguments args;
+
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -36,6 +104,314 @@ public class SuperExpressionImpl extends ExpressionImpl implements SuperExpressi
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getSuperExpression();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public String getProperty()
+  {
+    return property;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setProperty(String newProperty)
+  {
+    String oldProperty = property;
+    property = newProperty;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.SUPER_EXPRESSION__PROPERTY, oldProperty, property));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Expression getIndex()
+  {
+    return index;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetIndex(Expression newIndex, NotificationChain msgs)
+  {
+    Expression oldIndex = index;
+    index = newIndex;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.SUPER_EXPRESSION__INDEX, oldIndex, newIndex);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIndex(Expression newIndex)
+  {
+    if (newIndex != index)
+    {
+      NotificationChain msgs = null;
+      if (index != null)
+        msgs = ((InternalEObject)index).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.SUPER_EXPRESSION__INDEX, null, msgs);
+      if (newIndex != null)
+        msgs = ((InternalEObject)newIndex).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.SUPER_EXPRESSION__INDEX, null, msgs);
+      msgs = basicSetIndex(newIndex, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.SUPER_EXPRESSION__INDEX, newIndex, newIndex));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public TypeArguments getTypeArguments()
+  {
+    return typeArguments;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetTypeArguments(TypeArguments newTypeArguments, NotificationChain msgs)
+  {
+    TypeArguments oldTypeArguments = typeArguments;
+    typeArguments = newTypeArguments;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.SUPER_EXPRESSION__TYPE_ARGUMENTS, oldTypeArguments, newTypeArguments);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setTypeArguments(TypeArguments newTypeArguments)
+  {
+    if (newTypeArguments != typeArguments)
+    {
+      NotificationChain msgs = null;
+      if (typeArguments != null)
+        msgs = ((InternalEObject)typeArguments).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.SUPER_EXPRESSION__TYPE_ARGUMENTS, null, msgs);
+      if (newTypeArguments != null)
+        msgs = ((InternalEObject)newTypeArguments).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.SUPER_EXPRESSION__TYPE_ARGUMENTS, null, msgs);
+      msgs = basicSetTypeArguments(newTypeArguments, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.SUPER_EXPRESSION__TYPE_ARGUMENTS, newTypeArguments, newTypeArguments));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Arguments getArgs()
+  {
+    return args;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetArgs(Arguments newArgs, NotificationChain msgs)
+  {
+    Arguments oldArgs = args;
+    args = newArgs;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.SUPER_EXPRESSION__ARGS, oldArgs, newArgs);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setArgs(Arguments newArgs)
+  {
+    if (newArgs != args)
+    {
+      NotificationChain msgs = null;
+      if (args != null)
+        msgs = ((InternalEObject)args).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.SUPER_EXPRESSION__ARGS, null, msgs);
+      if (newArgs != null)
+        msgs = ((InternalEObject)newArgs).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.SUPER_EXPRESSION__ARGS, null, msgs);
+      msgs = basicSetArgs(newArgs, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.SUPER_EXPRESSION__ARGS, newArgs, newArgs));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
+  {
+    switch (featureID)
+    {
+      case DartPackage.SUPER_EXPRESSION__INDEX:
+        return basicSetIndex(null, msgs);
+      case DartPackage.SUPER_EXPRESSION__TYPE_ARGUMENTS:
+        return basicSetTypeArguments(null, msgs);
+      case DartPackage.SUPER_EXPRESSION__ARGS:
+        return basicSetArgs(null, msgs);
+    }
+    return super.eInverseRemove(otherEnd, featureID, msgs);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Object eGet(int featureID, boolean resolve, boolean coreType)
+  {
+    switch (featureID)
+    {
+      case DartPackage.SUPER_EXPRESSION__PROPERTY:
+        return getProperty();
+      case DartPackage.SUPER_EXPRESSION__INDEX:
+        return getIndex();
+      case DartPackage.SUPER_EXPRESSION__TYPE_ARGUMENTS:
+        return getTypeArguments();
+      case DartPackage.SUPER_EXPRESSION__ARGS:
+        return getArgs();
+    }
+    return super.eGet(featureID, resolve, coreType);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void eSet(int featureID, Object newValue)
+  {
+    switch (featureID)
+    {
+      case DartPackage.SUPER_EXPRESSION__PROPERTY:
+        setProperty((String)newValue);
+        return;
+      case DartPackage.SUPER_EXPRESSION__INDEX:
+        setIndex((Expression)newValue);
+        return;
+      case DartPackage.SUPER_EXPRESSION__TYPE_ARGUMENTS:
+        setTypeArguments((TypeArguments)newValue);
+        return;
+      case DartPackage.SUPER_EXPRESSION__ARGS:
+        setArgs((Arguments)newValue);
+        return;
+    }
+    super.eSet(featureID, newValue);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void eUnset(int featureID)
+  {
+    switch (featureID)
+    {
+      case DartPackage.SUPER_EXPRESSION__PROPERTY:
+        setProperty(PROPERTY_EDEFAULT);
+        return;
+      case DartPackage.SUPER_EXPRESSION__INDEX:
+        setIndex((Expression)null);
+        return;
+      case DartPackage.SUPER_EXPRESSION__TYPE_ARGUMENTS:
+        setTypeArguments((TypeArguments)null);
+        return;
+      case DartPackage.SUPER_EXPRESSION__ARGS:
+        setArgs((Arguments)null);
+        return;
+    }
+    super.eUnset(featureID);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean eIsSet(int featureID)
+  {
+    switch (featureID)
+    {
+      case DartPackage.SUPER_EXPRESSION__PROPERTY:
+        return PROPERTY_EDEFAULT == null ? property != null : !PROPERTY_EDEFAULT.equals(property);
+      case DartPackage.SUPER_EXPRESSION__INDEX:
+        return index != null;
+      case DartPackage.SUPER_EXPRESSION__TYPE_ARGUMENTS:
+        return typeArguments != null;
+      case DartPackage.SUPER_EXPRESSION__ARGS:
+        return args != null;
+    }
+    return super.eIsSet(featureID);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public String toString()
+  {
+    if (eIsProxy()) return super.toString();
+
+    StringBuilder result = new StringBuilder(super.toString());
+    result.append(" (property: ");
+    result.append(property);
+    result.append(')');
+    return result.toString();
   }
 
 } //SuperExpressionImpl

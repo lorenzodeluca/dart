@@ -3,12 +3,15 @@
  */
 package it.lorenzodeluca.dart.dart.impl;
 
+import it.lorenzodeluca.dart.dart.ConfigurableUri;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.LibraryImport;
 
 import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.notify.NotificationChain;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
@@ -30,24 +33,14 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
 public class LibraryImportImpl extends ImportOrExportImpl implements LibraryImport
 {
   /**
-   * The default value of the '{@link #getImportURI() <em>Import URI</em>}' attribute.
+   * The cached value of the '{@link #getImportURI() <em>Import URI</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @see #getImportURI()
    * @generated
    * @ordered
    */
-  protected static final String IMPORT_URI_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getImportURI() <em>Import URI</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getImportURI()
-   * @generated
-   * @ordered
-   */
-  protected String importURI = IMPORT_URI_EDEFAULT;
+  protected ConfigurableUri importURI;
 
   /**
    * The default value of the '{@link #isIsDeferred() <em>Is Deferred</em>}' attribute.
@@ -116,7 +109,7 @@ public class LibraryImportImpl extends ImportOrExportImpl implements LibraryImpo
    * @generated
    */
   @Override
-  public String getImportURI()
+  public ConfigurableUri getImportURI()
   {
     return importURI;
   }
@@ -126,13 +119,38 @@ public class LibraryImportImpl extends ImportOrExportImpl implements LibraryImpo
    * <!-- end-user-doc -->
    * @generated
    */
-  @Override
-  public void setImportURI(String newImportURI)
+  public NotificationChain basicSetImportURI(ConfigurableUri newImportURI, NotificationChain msgs)
   {
-    String oldImportURI = importURI;
+    ConfigurableUri oldImportURI = importURI;
     importURI = newImportURI;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.LIBRARY_IMPORT__IMPORT_URI, oldImportURI, importURI));
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.LIBRARY_IMPORT__IMPORT_URI, oldImportURI, newImportURI);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setImportURI(ConfigurableUri newImportURI)
+  {
+    if (newImportURI != importURI)
+    {
+      NotificationChain msgs = null;
+      if (importURI != null)
+        msgs = ((InternalEObject)importURI).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.LIBRARY_IMPORT__IMPORT_URI, null, msgs);
+      if (newImportURI != null)
+        msgs = ((InternalEObject)newImportURI).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.LIBRARY_IMPORT__IMPORT_URI, null, msgs);
+      msgs = basicSetImportURI(newImportURI, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.LIBRARY_IMPORT__IMPORT_URI, newImportURI, newImportURI));
   }
 
   /**
@@ -191,6 +209,22 @@ public class LibraryImportImpl extends ImportOrExportImpl implements LibraryImpo
    * @generated
    */
   @Override
+  public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
+  {
+    switch (featureID)
+    {
+      case DartPackage.LIBRARY_IMPORT__IMPORT_URI:
+        return basicSetImportURI(null, msgs);
+    }
+    return super.eInverseRemove(otherEnd, featureID, msgs);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public Object eGet(int featureID, boolean resolve, boolean coreType)
   {
     switch (featureID)
@@ -216,7 +250,7 @@ public class LibraryImportImpl extends ImportOrExportImpl implements LibraryImpo
     switch (featureID)
     {
       case DartPackage.LIBRARY_IMPORT__IMPORT_URI:
-        setImportURI((String)newValue);
+        setImportURI((ConfigurableUri)newValue);
         return;
       case DartPackage.LIBRARY_IMPORT__IS_DEFERRED:
         setIsDeferred((Boolean)newValue);
@@ -239,7 +273,7 @@ public class LibraryImportImpl extends ImportOrExportImpl implements LibraryImpo
     switch (featureID)
     {
       case DartPackage.LIBRARY_IMPORT__IMPORT_URI:
-        setImportURI(IMPORT_URI_EDEFAULT);
+        setImportURI((ConfigurableUri)null);
         return;
       case DartPackage.LIBRARY_IMPORT__IS_DEFERRED:
         setIsDeferred(IS_DEFERRED_EDEFAULT);
@@ -262,7 +296,7 @@ public class LibraryImportImpl extends ImportOrExportImpl implements LibraryImpo
     switch (featureID)
     {
       case DartPackage.LIBRARY_IMPORT__IMPORT_URI:
-        return IMPORT_URI_EDEFAULT == null ? importURI != null : !IMPORT_URI_EDEFAULT.equals(importURI);
+        return importURI != null;
       case DartPackage.LIBRARY_IMPORT__IS_DEFERRED:
         return isDeferred != IS_DEFERRED_EDEFAULT;
       case DartPackage.LIBRARY_IMPORT__PREFIX:
@@ -282,9 +316,7 @@ public class LibraryImportImpl extends ImportOrExportImpl implements LibraryImpo
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (importURI: ");
-    result.append(importURI);
-    result.append(", isDeferred: ");
+    result.append(" (isDeferred: ");
     result.append(isDeferred);
     result.append(", prefix: ");
     result.append(prefix);

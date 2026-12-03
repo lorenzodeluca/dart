@@ -14,6 +14,7 @@ package it.lorenzodeluca.dart.dart;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionCall#getReceiver <em>Receiver</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.FunctionCall#getTypeArguments <em>Type Arguments</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionCall#getArgs <em>Args</em>}</li>
  * </ul>
  *
@@ -44,6 +45,28 @@ public interface FunctionCall extends Expression
    * @generated
    */
   void setReceiver(Expression value);
+
+  /**
+   * Returns the value of the '<em><b>Type Arguments</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Type Arguments</em>' containment reference.
+   * @see #setTypeArguments(TypeArguments)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionCall_TypeArguments()
+   * @model containment="true"
+   * @generated
+   */
+  TypeArguments getTypeArguments();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FunctionCall#getTypeArguments <em>Type Arguments</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Type Arguments</em>' containment reference.
+   * @see #getTypeArguments()
+   * @generated
+   */
+  void setTypeArguments(TypeArguments value);
 
   /**
    * Returns the value of the '<em><b>Args</b></em>' containment reference.

@@ -3,8 +3,10 @@
  */
 package it.lorenzodeluca.dart.dart.impl;
 
+import it.lorenzodeluca.dart.dart.ConstructorSignature;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.Declaration;
+import it.lorenzodeluca.dart.dart.FactoryConstructorSignature;
 import it.lorenzodeluca.dart.dart.FormalParameterList;
 import it.lorenzodeluca.dart.dart.FunctionSignatureInDecl;
 import it.lorenzodeluca.dart.dart.GetterSignature;
@@ -38,10 +40,13 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#isIsExternal <em>Is External</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#getFactory <em>Factory</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#getConstructor <em>Constructor</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#isIsStatic <em>Is Static</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#getGetter <em>Getter</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#getSetter <em>Setter</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#getFunctionSig <em>Function Sig</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#getReturnType <em>Return Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#isIsOperator <em>Is Operator</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#getOperator <em>Operator</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclarationImpl#getParameters <em>Parameters</em>}</li>
@@ -78,6 +83,26 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
    * @ordered
    */
   protected boolean isExternal = IS_EXTERNAL_EDEFAULT;
+
+  /**
+   * The cached value of the '{@link #getFactory() <em>Factory</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getFactory()
+   * @generated
+   * @ordered
+   */
+  protected FactoryConstructorSignature factory;
+
+  /**
+   * The cached value of the '{@link #getConstructor() <em>Constructor</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getConstructor()
+   * @generated
+   * @ordered
+   */
+  protected ConstructorSignature constructor;
 
   /**
    * The default value of the '{@link #isIsStatic() <em>Is Static</em>}' attribute.
@@ -128,6 +153,16 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
    * @ordered
    */
   protected FunctionSignatureInDecl functionSig;
+
+  /**
+   * The cached value of the '{@link #getReturnType() <em>Return Type</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getReturnType()
+   * @generated
+   * @ordered
+   */
+  protected Type returnType;
 
   /**
    * The default value of the '{@link #isIsOperator() <em>Is Operator</em>}' attribute.
@@ -361,6 +396,106 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
    * @generated
    */
   @Override
+  public FactoryConstructorSignature getFactory()
+  {
+    return factory;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetFactory(FactoryConstructorSignature newFactory, NotificationChain msgs)
+  {
+    FactoryConstructorSignature oldFactory = factory;
+    factory = newFactory;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.DECLARATION__FACTORY, oldFactory, newFactory);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setFactory(FactoryConstructorSignature newFactory)
+  {
+    if (newFactory != factory)
+    {
+      NotificationChain msgs = null;
+      if (factory != null)
+        msgs = ((InternalEObject)factory).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.DECLARATION__FACTORY, null, msgs);
+      if (newFactory != null)
+        msgs = ((InternalEObject)newFactory).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.DECLARATION__FACTORY, null, msgs);
+      msgs = basicSetFactory(newFactory, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.DECLARATION__FACTORY, newFactory, newFactory));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ConstructorSignature getConstructor()
+  {
+    return constructor;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetConstructor(ConstructorSignature newConstructor, NotificationChain msgs)
+  {
+    ConstructorSignature oldConstructor = constructor;
+    constructor = newConstructor;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.DECLARATION__CONSTRUCTOR, oldConstructor, newConstructor);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setConstructor(ConstructorSignature newConstructor)
+  {
+    if (newConstructor != constructor)
+    {
+      NotificationChain msgs = null;
+      if (constructor != null)
+        msgs = ((InternalEObject)constructor).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.DECLARATION__CONSTRUCTOR, null, msgs);
+      if (newConstructor != null)
+        msgs = ((InternalEObject)newConstructor).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.DECLARATION__CONSTRUCTOR, null, msgs);
+      msgs = basicSetConstructor(newConstructor, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.DECLARATION__CONSTRUCTOR, newConstructor, newConstructor));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public boolean isIsStatic()
   {
     return isStatic;
@@ -528,6 +663,56 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
     }
     else if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.DECLARATION__FUNCTION_SIG, newFunctionSig, newFunctionSig));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Type getReturnType()
+  {
+    return returnType;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetReturnType(Type newReturnType, NotificationChain msgs)
+  {
+    Type oldReturnType = returnType;
+    returnType = newReturnType;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.DECLARATION__RETURN_TYPE, oldReturnType, newReturnType);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setReturnType(Type newReturnType)
+  {
+    if (newReturnType != returnType)
+    {
+      NotificationChain msgs = null;
+      if (returnType != null)
+        msgs = ((InternalEObject)returnType).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.DECLARATION__RETURN_TYPE, null, msgs);
+      if (newReturnType != null)
+        msgs = ((InternalEObject)newReturnType).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.DECLARATION__RETURN_TYPE, null, msgs);
+      msgs = basicSetReturnType(newReturnType, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.DECLARATION__RETURN_TYPE, newReturnType, newReturnType));
   }
 
   /**
@@ -845,12 +1030,18 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
   {
     switch (featureID)
     {
+      case DartPackage.DECLARATION__FACTORY:
+        return basicSetFactory(null, msgs);
+      case DartPackage.DECLARATION__CONSTRUCTOR:
+        return basicSetConstructor(null, msgs);
       case DartPackage.DECLARATION__GETTER:
         return basicSetGetter(null, msgs);
       case DartPackage.DECLARATION__SETTER:
         return basicSetSetter(null, msgs);
       case DartPackage.DECLARATION__FUNCTION_SIG:
         return basicSetFunctionSig(null, msgs);
+      case DartPackage.DECLARATION__RETURN_TYPE:
+        return basicSetReturnType(null, msgs);
       case DartPackage.DECLARATION__PARAMETERS:
         return basicSetParameters(null, msgs);
       case DartPackage.DECLARATION__TYPE:
@@ -873,6 +1064,10 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
     {
       case DartPackage.DECLARATION__IS_EXTERNAL:
         return isIsExternal();
+      case DartPackage.DECLARATION__FACTORY:
+        return getFactory();
+      case DartPackage.DECLARATION__CONSTRUCTOR:
+        return getConstructor();
       case DartPackage.DECLARATION__IS_STATIC:
         return isIsStatic();
       case DartPackage.DECLARATION__GETTER:
@@ -881,6 +1076,8 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
         return getSetter();
       case DartPackage.DECLARATION__FUNCTION_SIG:
         return getFunctionSig();
+      case DartPackage.DECLARATION__RETURN_TYPE:
+        return getReturnType();
       case DartPackage.DECLARATION__IS_OPERATOR:
         return isIsOperator();
       case DartPackage.DECLARATION__OPERATOR:
@@ -921,6 +1118,12 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
       case DartPackage.DECLARATION__IS_EXTERNAL:
         setIsExternal((Boolean)newValue);
         return;
+      case DartPackage.DECLARATION__FACTORY:
+        setFactory((FactoryConstructorSignature)newValue);
+        return;
+      case DartPackage.DECLARATION__CONSTRUCTOR:
+        setConstructor((ConstructorSignature)newValue);
+        return;
       case DartPackage.DECLARATION__IS_STATIC:
         setIsStatic((Boolean)newValue);
         return;
@@ -932,6 +1135,9 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
         return;
       case DartPackage.DECLARATION__FUNCTION_SIG:
         setFunctionSig((FunctionSignatureInDecl)newValue);
+        return;
+      case DartPackage.DECLARATION__RETURN_TYPE:
+        setReturnType((Type)newValue);
         return;
       case DartPackage.DECLARATION__IS_OPERATOR:
         setIsOperator((Boolean)newValue);
@@ -985,6 +1191,12 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
       case DartPackage.DECLARATION__IS_EXTERNAL:
         setIsExternal(IS_EXTERNAL_EDEFAULT);
         return;
+      case DartPackage.DECLARATION__FACTORY:
+        setFactory((FactoryConstructorSignature)null);
+        return;
+      case DartPackage.DECLARATION__CONSTRUCTOR:
+        setConstructor((ConstructorSignature)null);
+        return;
       case DartPackage.DECLARATION__IS_STATIC:
         setIsStatic(IS_STATIC_EDEFAULT);
         return;
@@ -996,6 +1208,9 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
         return;
       case DartPackage.DECLARATION__FUNCTION_SIG:
         setFunctionSig((FunctionSignatureInDecl)null);
+        return;
+      case DartPackage.DECLARATION__RETURN_TYPE:
+        setReturnType((Type)null);
         return;
       case DartPackage.DECLARATION__IS_OPERATOR:
         setIsOperator(IS_OPERATOR_EDEFAULT);
@@ -1046,6 +1261,10 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
     {
       case DartPackage.DECLARATION__IS_EXTERNAL:
         return isExternal != IS_EXTERNAL_EDEFAULT;
+      case DartPackage.DECLARATION__FACTORY:
+        return factory != null;
+      case DartPackage.DECLARATION__CONSTRUCTOR:
+        return constructor != null;
       case DartPackage.DECLARATION__IS_STATIC:
         return isStatic != IS_STATIC_EDEFAULT;
       case DartPackage.DECLARATION__GETTER:
@@ -1054,6 +1273,8 @@ public class DeclarationImpl extends MinimalEObjectImpl.Container implements Dec
         return setter != null;
       case DartPackage.DECLARATION__FUNCTION_SIG:
         return functionSig != null;
+      case DartPackage.DECLARATION__RETURN_TYPE:
+        return returnType != null;
       case DartPackage.DECLARATION__IS_OPERATOR:
         return isOperator != IS_OPERATOR_EDEFAULT;
       case DartPackage.DECLARATION__OPERATOR:

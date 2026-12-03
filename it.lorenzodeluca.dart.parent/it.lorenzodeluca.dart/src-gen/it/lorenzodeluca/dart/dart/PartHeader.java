@@ -62,25 +62,25 @@ public interface PartHeader extends EObject
   void setName(String value);
 
   /**
-   * Returns the value of the '<em><b>Uri</b></em>' attribute.
+   * Returns the value of the '<em><b>Uri</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Uri</em>' attribute.
-   * @see #setUri(String)
+   * @return the value of the '<em>Uri</em>' containment reference.
+   * @see #setUri(StringLiteral)
    * @see it.lorenzodeluca.dart.dart.DartPackage#getPartHeader_Uri()
-   * @model
+   * @model containment="true"
    * @generated
    */
-  String getUri();
+  StringLiteral getUri();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.PartHeader#getUri <em>Uri</em>}' attribute.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.PartHeader#getUri <em>Uri</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Uri</em>' attribute.
+   * @param value the new value of the '<em>Uri</em>' containment reference.
    * @see #getUri()
    * @generated
    */
-  void setUri(String value);
+  void setUri(StringLiteral value);
 
 } // PartHeader

@@ -5,22 +5,14 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.StringLiteral;
-import it.lorenzodeluca.dart.dart.StringPart;
 
 import java.util.Collection;
-
-import org.eclipse.emf.common.notify.Notification;
-import org.eclipse.emf.common.notify.NotificationChain;
 
 import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.InternalEObject;
 
-import org.eclipse.emf.ecore.impl.ENotificationImpl;
-
-import org.eclipse.emf.ecore.util.EObjectContainmentEList;
-import org.eclipse.emf.ecore.util.InternalEList;
+import org.eclipse.emf.ecore.util.EDataTypeEList;
 
 /**
  * <!-- begin-user-doc -->
@@ -30,7 +22,6 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.StringLiteralImpl#getStringLiteral <em>String Literal</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.StringLiteralImpl#getParts <em>Parts</em>}</li>
  * </ul>
  *
@@ -39,24 +30,14 @@ import org.eclipse.emf.ecore.util.InternalEList;
 public class StringLiteralImpl extends ExpressionImpl implements StringLiteral
 {
   /**
-   * The cached value of the '{@link #getStringLiteral() <em>String Literal</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getStringLiteral()
-   * @generated
-   * @ordered
-   */
-  protected StringLiteral stringLiteral;
-
-  /**
-   * The cached value of the '{@link #getParts() <em>Parts</em>}' containment reference list.
+   * The cached value of the '{@link #getParts() <em>Parts</em>}' attribute list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @see #getParts()
    * @generated
    * @ordered
    */
-  protected EList<StringPart> parts;
+  protected EList<String> parts;
 
   /**
    * <!-- begin-user-doc -->
@@ -85,81 +66,13 @@ public class StringLiteralImpl extends ExpressionImpl implements StringLiteral
    * @generated
    */
   @Override
-  public StringLiteral getStringLiteral()
-  {
-    return stringLiteral;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetStringLiteral(StringLiteral newStringLiteral, NotificationChain msgs)
-  {
-    StringLiteral oldStringLiteral = stringLiteral;
-    stringLiteral = newStringLiteral;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.STRING_LITERAL__STRING_LITERAL, oldStringLiteral, newStringLiteral);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setStringLiteral(StringLiteral newStringLiteral)
-  {
-    if (newStringLiteral != stringLiteral)
-    {
-      NotificationChain msgs = null;
-      if (stringLiteral != null)
-        msgs = ((InternalEObject)stringLiteral).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.STRING_LITERAL__STRING_LITERAL, null, msgs);
-      if (newStringLiteral != null)
-        msgs = ((InternalEObject)newStringLiteral).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.STRING_LITERAL__STRING_LITERAL, null, msgs);
-      msgs = basicSetStringLiteral(newStringLiteral, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.STRING_LITERAL__STRING_LITERAL, newStringLiteral, newStringLiteral));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EList<StringPart> getParts()
+  public EList<String> getParts()
   {
     if (parts == null)
     {
-      parts = new EObjectContainmentEList<StringPart>(StringPart.class, this, DartPackage.STRING_LITERAL__PARTS);
+      parts = new EDataTypeEList<String>(String.class, this, DartPackage.STRING_LITERAL__PARTS);
     }
     return parts;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
-  {
-    switch (featureID)
-    {
-      case DartPackage.STRING_LITERAL__STRING_LITERAL:
-        return basicSetStringLiteral(null, msgs);
-      case DartPackage.STRING_LITERAL__PARTS:
-        return ((InternalEList<?>)getParts()).basicRemove(otherEnd, msgs);
-    }
-    return super.eInverseRemove(otherEnd, featureID, msgs);
   }
 
   /**
@@ -172,8 +85,6 @@ public class StringLiteralImpl extends ExpressionImpl implements StringLiteral
   {
     switch (featureID)
     {
-      case DartPackage.STRING_LITERAL__STRING_LITERAL:
-        return getStringLiteral();
       case DartPackage.STRING_LITERAL__PARTS:
         return getParts();
     }
@@ -191,12 +102,9 @@ public class StringLiteralImpl extends ExpressionImpl implements StringLiteral
   {
     switch (featureID)
     {
-      case DartPackage.STRING_LITERAL__STRING_LITERAL:
-        setStringLiteral((StringLiteral)newValue);
-        return;
       case DartPackage.STRING_LITERAL__PARTS:
         getParts().clear();
-        getParts().addAll((Collection<? extends StringPart>)newValue);
+        getParts().addAll((Collection<? extends String>)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -212,9 +120,6 @@ public class StringLiteralImpl extends ExpressionImpl implements StringLiteral
   {
     switch (featureID)
     {
-      case DartPackage.STRING_LITERAL__STRING_LITERAL:
-        setStringLiteral((StringLiteral)null);
-        return;
       case DartPackage.STRING_LITERAL__PARTS:
         getParts().clear();
         return;
@@ -232,12 +137,27 @@ public class StringLiteralImpl extends ExpressionImpl implements StringLiteral
   {
     switch (featureID)
     {
-      case DartPackage.STRING_LITERAL__STRING_LITERAL:
-        return stringLiteral != null;
       case DartPackage.STRING_LITERAL__PARTS:
         return parts != null && !parts.isEmpty();
     }
     return super.eIsSet(featureID);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public String toString()
+  {
+    if (eIsProxy()) return super.toString();
+
+    StringBuilder result = new StringBuilder(super.toString());
+    result.append(" (parts: ");
+    result.append(parts);
+    result.append(')');
+    return result.toString();
   }
 
 } //StringLiteralImpl

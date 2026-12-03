@@ -136,11 +136,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createSimpleFormalParameterAdapter();
       }
       @Override
-      public Adapter caseFinalConstVarOrType(FinalConstVarOrType object)
-      {
-        return createFinalConstVarOrTypeAdapter();
-      }
-      @Override
       public Adapter caseOptionalOrNamedFormalParameters(OptionalOrNamedFormalParameters object)
       {
         return createOptionalOrNamedFormalParametersAdapter();
@@ -226,6 +221,11 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createConstructorNameAdapter();
       }
       @Override
+      public Adapter caseRedirection(Redirection object)
+      {
+        return createRedirectionAdapter();
+      }
+      @Override
       public Adapter caseInitializers(Initializers object)
       {
         return createInitializersAdapter();
@@ -244,6 +244,11 @@ public class DartAdapterFactory extends AdapterFactoryImpl
       public Adapter caseFieldInitializer(FieldInitializer object)
       {
         return createFieldInitializerAdapter();
+      }
+      @Override
+      public Adapter caseExpression(Expression object)
+      {
+        return createExpressionAdapter();
       }
       @Override
       public Adapter caseAssertInitializer(AssertInitializer object)
@@ -321,11 +326,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createNamedArgumentAdapter();
       }
       @Override
-      public Adapter caseExpression(Expression object)
-      {
-        return createExpressionAdapter();
-      }
-      @Override
       public Adapter caseThrowExpression(ThrowExpression object)
       {
         return createThrowExpressionAdapter();
@@ -336,6 +336,11 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createCascadeSectionAdapter();
       }
       @Override
+      public Adapter caseCascadeSelectorPart(CascadeSelectorPart object)
+      {
+        return createCascadeSelectorPartAdapter();
+      }
+      @Override
       public Adapter caseCascadeAssignment(CascadeAssignment object)
       {
         return createCascadeAssignmentAdapter();
@@ -344,6 +349,11 @@ public class DartAdapterFactory extends AdapterFactoryImpl
       public Adapter caseFunctionExpression(FunctionExpression object)
       {
         return createFunctionExpressionAdapter();
+      }
+      @Override
+      public Adapter caseFunctionExpressionBody(FunctionExpressionBody object)
+      {
+        return createFunctionExpressionBodyAdapter();
       }
       @Override
       public Adapter caseThrowExpressionWithoutCascade(ThrowExpressionWithoutCascade object)
@@ -384,21 +394,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
       public Adapter caseStringLiteral(StringLiteral object)
       {
         return createStringLiteralAdapter();
-      }
-      @Override
-      public Adapter caseStringPart(StringPart object)
-      {
-        return createStringPartAdapter();
-      }
-      @Override
-      public Adapter casePlainStringPart(PlainStringPart object)
-      {
-        return createPlainStringPartAdapter();
-      }
-      @Override
-      public Adapter caseInterpolationPart(InterpolationPart object)
-      {
-        return createInterpolationPartAdapter();
       }
       @Override
       public Adapter caseSymbolLiteral(SymbolLiteral object)
@@ -621,6 +616,21 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createExternalSetterAdapter();
       }
       @Override
+      public Adapter caseConfigurableUri(ConfigurableUri object)
+      {
+        return createConfigurableUriAdapter();
+      }
+      @Override
+      public Adapter caseConfigurationUri(ConfigurationUri object)
+      {
+        return createConfigurationUriAdapter();
+      }
+      @Override
+      public Adapter caseUriTest(UriTest object)
+      {
+        return createUriTestAdapter();
+      }
+      @Override
       public Adapter caseTypeAlias(TypeAlias object)
       {
         return createTypeAliasAdapter();
@@ -701,6 +711,36 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createCascadeAdapter();
       }
       @Override
+      public Adapter caseNullAssertSelector(NullAssertSelector object)
+      {
+        return createNullAssertSelectorAdapter();
+      }
+      @Override
+      public Adapter caseMethodOrPropertySelector(MethodOrPropertySelector object)
+      {
+        return createMethodOrPropertySelectorAdapter();
+      }
+      @Override
+      public Adapter caseNullAwareMethodOrPropertySelector(NullAwareMethodOrPropertySelector object)
+      {
+        return createNullAwareMethodOrPropertySelectorAdapter();
+      }
+      @Override
+      public Adapter caseIndexSelector(IndexSelector object)
+      {
+        return createIndexSelectorAdapter();
+      }
+      @Override
+      public Adapter caseNullAwareIndexSelector(NullAwareIndexSelector object)
+      {
+        return createNullAwareIndexSelectorAdapter();
+      }
+      @Override
+      public Adapter caseCallSelector(CallSelector object)
+      {
+        return createCallSelectorAdapter();
+      }
+      @Override
       public Adapter caseAssignment(Assignment object)
       {
         return createAssignmentAdapter();
@@ -776,9 +816,9 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createPrefixExpressionAdapter();
       }
       @Override
-      public Adapter casePostfix(Postfix object)
+      public Adapter caseSuperExpression(SuperExpression object)
       {
-        return createPostfixAdapter();
+        return createSuperExpressionAdapter();
       }
       @Override
       public Adapter caseMethodInvocation(MethodInvocation object)
@@ -821,14 +861,14 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createNullAwarePropertyAccessAdapter();
       }
       @Override
+      public Adapter casePostfix(Postfix object)
+      {
+        return createPostfixAdapter();
+      }
+      @Override
       public Adapter caseThisExpression(ThisExpression object)
       {
         return createThisExpressionAdapter();
-      }
-      @Override
-      public Adapter caseSuperExpression(SuperExpression object)
-      {
-        return createSuperExpressionAdapter();
       }
       @Override
       public Adapter caseNullLiteral(NullLiteral object)
@@ -839,16 +879,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
       public Adapter caseBooleanLiteral(BooleanLiteral object)
       {
         return createBooleanLiteralAdapter();
-      }
-      @Override
-      public Adapter caseNumberLiteral(NumberLiteral object)
-      {
-        return createNumberLiteralAdapter();
-      }
-      @Override
-      public Adapter caseIdentifierRef(IdentifierRef object)
-      {
-        return createIdentifierRefAdapter();
       }
       @Override
       public Adapter caseNewExpression(NewExpression object)
@@ -871,9 +901,24 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createSetOrMapLiteralAdapter();
       }
       @Override
+      public Adapter caseConstructorInvocation(ConstructorInvocation object)
+      {
+        return createConstructorInvocationAdapter();
+      }
+      @Override
+      public Adapter caseIdentifierRef(IdentifierRef object)
+      {
+        return createIdentifierRefAdapter();
+      }
+      @Override
       public Adapter caseParenthesizedExpression(ParenthesizedExpression object)
       {
         return createParenthesizedExpressionAdapter();
+      }
+      @Override
+      public Adapter caseNumberLiteral(NumberLiteral object)
+      {
+        return createNumberLiteralAdapter();
       }
       @Override
       public Adapter defaultCase(EObject object)
@@ -1073,21 +1118,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createSimpleFormalParameterAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.FinalConstVarOrType <em>Final Const Var Or Type</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.FinalConstVarOrType
-   * @generated
-   */
-  public Adapter createFinalConstVarOrTypeAdapter()
   {
     return null;
   }
@@ -1348,6 +1378,21 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.Redirection <em>Redirection</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.Redirection
+   * @generated
+   */
+  public Adapter createRedirectionAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.Initializers <em>Initializers</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -1403,6 +1448,21 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createFieldInitializerAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.Expression <em>Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.Expression
+   * @generated
+   */
+  public Adapter createExpressionAdapter()
   {
     return null;
   }
@@ -1633,21 +1693,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.Expression <em>Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.Expression
-   * @generated
-   */
-  public Adapter createExpressionAdapter()
-  {
-    return null;
-  }
-
-  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ThrowExpression <em>Throw Expression</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -1678,6 +1723,21 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.CascadeSelectorPart <em>Cascade Selector Part</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.CascadeSelectorPart
+   * @generated
+   */
+  public Adapter createCascadeSelectorPartAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.CascadeAssignment <em>Cascade Assignment</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -1703,6 +1763,21 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createFunctionExpressionAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.FunctionExpressionBody <em>Function Expression Body</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.FunctionExpressionBody
+   * @generated
+   */
+  public Adapter createFunctionExpressionBodyAdapter()
   {
     return null;
   }
@@ -1823,51 +1898,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createStringLiteralAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.StringPart <em>String Part</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.StringPart
-   * @generated
-   */
-  public Adapter createStringPartAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.PlainStringPart <em>Plain String Part</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.PlainStringPart
-   * @generated
-   */
-  public Adapter createPlainStringPartAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.InterpolationPart <em>Interpolation Part</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.InterpolationPart
-   * @generated
-   */
-  public Adapter createInterpolationPartAdapter()
   {
     return null;
   }
@@ -2533,6 +2563,51 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ConfigurableUri <em>Configurable Uri</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.ConfigurableUri
+   * @generated
+   */
+  public Adapter createConfigurableUriAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ConfigurationUri <em>Configuration Uri</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.ConfigurationUri
+   * @generated
+   */
+  public Adapter createConfigurationUriAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.UriTest <em>Uri Test</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.UriTest
+   * @generated
+   */
+  public Adapter createUriTestAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.TypeAlias <em>Type Alias</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -2773,6 +2848,96 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.NullAssertSelector <em>Null Assert Selector</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.NullAssertSelector
+   * @generated
+   */
+  public Adapter createNullAssertSelectorAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.MethodOrPropertySelector <em>Method Or Property Selector</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.MethodOrPropertySelector
+   * @generated
+   */
+  public Adapter createMethodOrPropertySelectorAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.NullAwareMethodOrPropertySelector <em>Null Aware Method Or Property Selector</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.NullAwareMethodOrPropertySelector
+   * @generated
+   */
+  public Adapter createNullAwareMethodOrPropertySelectorAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.IndexSelector <em>Index Selector</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.IndexSelector
+   * @generated
+   */
+  public Adapter createIndexSelectorAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.NullAwareIndexSelector <em>Null Aware Index Selector</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.NullAwareIndexSelector
+   * @generated
+   */
+  public Adapter createNullAwareIndexSelectorAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.CallSelector <em>Call Selector</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.CallSelector
+   * @generated
+   */
+  public Adapter createCallSelectorAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.Assignment <em>Assignment</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -2998,16 +3163,16 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.Postfix <em>Postfix</em>}'.
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.SuperExpression <em>Super Expression</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
    * it's useful to ignore a case when inheritance will catch all the cases anyway.
    * <!-- end-user-doc -->
    * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.Postfix
+   * @see it.lorenzodeluca.dart.dart.SuperExpression
    * @generated
    */
-  public Adapter createPostfixAdapter()
+  public Adapter createSuperExpressionAdapter()
   {
     return null;
   }
@@ -3133,6 +3298,21 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.Postfix <em>Postfix</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.Postfix
+   * @generated
+   */
+  public Adapter createPostfixAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ThisExpression <em>This Expression</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -3143,21 +3323,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createThisExpressionAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.SuperExpression <em>Super Expression</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.SuperExpression
-   * @generated
-   */
-  public Adapter createSuperExpressionAdapter()
   {
     return null;
   }
@@ -3188,36 +3353,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createBooleanLiteralAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.NumberLiteral <em>Number Literal</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.NumberLiteral
-   * @generated
-   */
-  public Adapter createNumberLiteralAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.IdentifierRef <em>Identifier Ref</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.IdentifierRef
-   * @generated
-   */
-  public Adapter createIdentifierRefAdapter()
   {
     return null;
   }
@@ -3283,6 +3418,36 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ConstructorInvocation <em>Constructor Invocation</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.ConstructorInvocation
+   * @generated
+   */
+  public Adapter createConstructorInvocationAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.IdentifierRef <em>Identifier Ref</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.IdentifierRef
+   * @generated
+   */
+  public Adapter createIdentifierRefAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ParenthesizedExpression <em>Parenthesized Expression</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -3293,6 +3458,21 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createParenthesizedExpressionAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.NumberLiteral <em>Number Literal</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.NumberLiteral
+   * @generated
+   */
+  public Adapter createNumberLiteralAdapter()
   {
     return null;
   }

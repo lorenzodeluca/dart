@@ -32,24 +32,14 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.ParameterTypeListImpl#getNormalTypes <em>Normal Types</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ParameterTypeListImpl#getOptionalTypes <em>Optional Types</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ParameterTypeListImpl#getNormalTypes <em>Normal Types</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class ParameterTypeListImpl extends MinimalEObjectImpl.Container implements ParameterTypeList
 {
-  /**
-   * The cached value of the '{@link #getNormalTypes() <em>Normal Types</em>}' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getNormalTypes()
-   * @generated
-   * @ordered
-   */
-  protected EList<NormalParameterType> normalTypes;
-
   /**
    * The cached value of the '{@link #getOptionalTypes() <em>Optional Types</em>}' containment reference.
    * <!-- begin-user-doc -->
@@ -59,6 +49,16 @@ public class ParameterTypeListImpl extends MinimalEObjectImpl.Container implemen
    * @ordered
    */
   protected OptionalParameterTypes optionalTypes;
+
+  /**
+   * The cached value of the '{@link #getNormalTypes() <em>Normal Types</em>}' containment reference list.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getNormalTypes()
+   * @generated
+   * @ordered
+   */
+  protected EList<NormalParameterType> normalTypes;
 
   /**
    * <!-- begin-user-doc -->
@@ -79,21 +79,6 @@ public class ParameterTypeListImpl extends MinimalEObjectImpl.Container implemen
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getParameterTypeList();
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EList<NormalParameterType> getNormalTypes()
-  {
-    if (normalTypes == null)
-    {
-      normalTypes = new EObjectContainmentEList<NormalParameterType>(NormalParameterType.class, this, DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES);
-    }
-    return normalTypes;
   }
 
   /**
@@ -152,14 +137,29 @@ public class ParameterTypeListImpl extends MinimalEObjectImpl.Container implemen
    * @generated
    */
   @Override
+  public EList<NormalParameterType> getNormalTypes()
+  {
+    if (normalTypes == null)
+    {
+      normalTypes = new EObjectContainmentEList<NormalParameterType>(NormalParameterType.class, this, DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES);
+    }
+    return normalTypes;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
     {
-      case DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES:
-        return ((InternalEList<?>)getNormalTypes()).basicRemove(otherEnd, msgs);
       case DartPackage.PARAMETER_TYPE_LIST__OPTIONAL_TYPES:
         return basicSetOptionalTypes(null, msgs);
+      case DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES:
+        return ((InternalEList<?>)getNormalTypes()).basicRemove(otherEnd, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -174,10 +174,10 @@ public class ParameterTypeListImpl extends MinimalEObjectImpl.Container implemen
   {
     switch (featureID)
     {
-      case DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES:
-        return getNormalTypes();
       case DartPackage.PARAMETER_TYPE_LIST__OPTIONAL_TYPES:
         return getOptionalTypes();
+      case DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES:
+        return getNormalTypes();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -193,12 +193,12 @@ public class ParameterTypeListImpl extends MinimalEObjectImpl.Container implemen
   {
     switch (featureID)
     {
+      case DartPackage.PARAMETER_TYPE_LIST__OPTIONAL_TYPES:
+        setOptionalTypes((OptionalParameterTypes)newValue);
+        return;
       case DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES:
         getNormalTypes().clear();
         getNormalTypes().addAll((Collection<? extends NormalParameterType>)newValue);
-        return;
-      case DartPackage.PARAMETER_TYPE_LIST__OPTIONAL_TYPES:
-        setOptionalTypes((OptionalParameterTypes)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -214,11 +214,11 @@ public class ParameterTypeListImpl extends MinimalEObjectImpl.Container implemen
   {
     switch (featureID)
     {
-      case DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES:
-        getNormalTypes().clear();
-        return;
       case DartPackage.PARAMETER_TYPE_LIST__OPTIONAL_TYPES:
         setOptionalTypes((OptionalParameterTypes)null);
+        return;
+      case DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES:
+        getNormalTypes().clear();
         return;
     }
     super.eUnset(featureID);
@@ -234,10 +234,10 @@ public class ParameterTypeListImpl extends MinimalEObjectImpl.Container implemen
   {
     switch (featureID)
     {
-      case DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES:
-        return normalTypes != null && !normalTypes.isEmpty();
       case DartPackage.PARAMETER_TYPE_LIST__OPTIONAL_TYPES:
         return optionalTypes != null;
+      case DartPackage.PARAMETER_TYPE_LIST__NORMAL_TYPES:
+        return normalTypes != null && !normalTypes.isEmpty();
     }
     return super.eIsSet(featureID);
   }

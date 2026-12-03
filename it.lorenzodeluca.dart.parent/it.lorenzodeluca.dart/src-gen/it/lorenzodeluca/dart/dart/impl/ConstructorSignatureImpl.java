@@ -25,6 +25,7 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ConstructorSignatureImpl#isIsConst <em>Is Const</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ConstructorSignatureImpl#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ConstructorSignatureImpl#getParameters <em>Parameters</em>}</li>
  * </ul>
@@ -33,6 +34,26 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  */
 public class ConstructorSignatureImpl extends MinimalEObjectImpl.Container implements ConstructorSignature
 {
+  /**
+   * The default value of the '{@link #isIsConst() <em>Is Const</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsConst()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_CONST_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsConst() <em>Is Const</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsConst()
+   * @generated
+   * @ordered
+   */
+  protected boolean isConst = IS_CONST_EDEFAULT;
+
   /**
    * The cached value of the '{@link #getName() <em>Name</em>}' containment reference.
    * <!-- begin-user-doc -->
@@ -72,6 +93,31 @@ public class ConstructorSignatureImpl extends MinimalEObjectImpl.Container imple
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getConstructorSignature();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsConst()
+  {
+    return isConst;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsConst(boolean newIsConst)
+  {
+    boolean oldIsConst = isConst;
+    isConst = newIsConst;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CONSTRUCTOR_SIGNATURE__IS_CONST, oldIsConst, isConst));
   }
 
   /**
@@ -202,6 +248,8 @@ public class ConstructorSignatureImpl extends MinimalEObjectImpl.Container imple
   {
     switch (featureID)
     {
+      case DartPackage.CONSTRUCTOR_SIGNATURE__IS_CONST:
+        return isIsConst();
       case DartPackage.CONSTRUCTOR_SIGNATURE__NAME:
         return getName();
       case DartPackage.CONSTRUCTOR_SIGNATURE__PARAMETERS:
@@ -220,6 +268,9 @@ public class ConstructorSignatureImpl extends MinimalEObjectImpl.Container imple
   {
     switch (featureID)
     {
+      case DartPackage.CONSTRUCTOR_SIGNATURE__IS_CONST:
+        setIsConst((Boolean)newValue);
+        return;
       case DartPackage.CONSTRUCTOR_SIGNATURE__NAME:
         setName((ConstructorName)newValue);
         return;
@@ -240,6 +291,9 @@ public class ConstructorSignatureImpl extends MinimalEObjectImpl.Container imple
   {
     switch (featureID)
     {
+      case DartPackage.CONSTRUCTOR_SIGNATURE__IS_CONST:
+        setIsConst(IS_CONST_EDEFAULT);
+        return;
       case DartPackage.CONSTRUCTOR_SIGNATURE__NAME:
         setName((ConstructorName)null);
         return;
@@ -260,12 +314,31 @@ public class ConstructorSignatureImpl extends MinimalEObjectImpl.Container imple
   {
     switch (featureID)
     {
+      case DartPackage.CONSTRUCTOR_SIGNATURE__IS_CONST:
+        return isConst != IS_CONST_EDEFAULT;
       case DartPackage.CONSTRUCTOR_SIGNATURE__NAME:
         return name != null;
       case DartPackage.CONSTRUCTOR_SIGNATURE__PARAMETERS:
         return parameters != null;
     }
     return super.eIsSet(featureID);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public String toString()
+  {
+    if (eIsProxy()) return super.toString();
+
+    StringBuilder result = new StringBuilder(super.toString());
+    result.append(" (isConst: ");
+    result.append(isConst);
+    result.append(')');
+    return result.toString();
   }
 
 } //ConstructorSignatureImpl

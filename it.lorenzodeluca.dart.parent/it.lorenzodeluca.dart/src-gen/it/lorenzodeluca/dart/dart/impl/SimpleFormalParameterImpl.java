@@ -5,13 +5,10 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.SimpleFormalParameter;
-import it.lorenzodeluca.dart.dart.Type;
 
 import org.eclipse.emf.common.notify.Notification;
-import org.eclipse.emf.common.notify.NotificationChain;
 
 import org.eclipse.emf.ecore.EClass;
-import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
@@ -24,8 +21,8 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.SimpleFormalParameterImpl#isIsCovariant <em>Is Covariant</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.SimpleFormalParameterImpl#isIsLate <em>Is Late</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.SimpleFormalParameterImpl#isIsFinal <em>Is Final</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.SimpleFormalParameterImpl#getType <em>Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.SimpleFormalParameterImpl#isIsConst <em>Is Const</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.SimpleFormalParameterImpl#isIsVar <em>Is Var</em>}</li>
  * </ul>
@@ -55,6 +52,26 @@ public class SimpleFormalParameterImpl extends NormalFormalParameterImpl impleme
   protected boolean isCovariant = IS_COVARIANT_EDEFAULT;
 
   /**
+   * The default value of the '{@link #isIsLate() <em>Is Late</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsLate()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_LATE_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsLate() <em>Is Late</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsLate()
+   * @generated
+   * @ordered
+   */
+  protected boolean isLate = IS_LATE_EDEFAULT;
+
+  /**
    * The default value of the '{@link #isIsFinal() <em>Is Final</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -73,16 +90,6 @@ public class SimpleFormalParameterImpl extends NormalFormalParameterImpl impleme
    * @ordered
    */
   protected boolean isFinal = IS_FINAL_EDEFAULT;
-
-  /**
-   * The cached value of the '{@link #getType() <em>Type</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getType()
-   * @generated
-   * @ordered
-   */
-  protected Type type;
 
   /**
    * The default value of the '{@link #isIsConst() <em>Is Const</em>}' attribute.
@@ -176,6 +183,31 @@ public class SimpleFormalParameterImpl extends NormalFormalParameterImpl impleme
    * @generated
    */
   @Override
+  public boolean isIsLate()
+  {
+    return isLate;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsLate(boolean newIsLate)
+  {
+    boolean oldIsLate = isLate;
+    isLate = newIsLate;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.SIMPLE_FORMAL_PARAMETER__IS_LATE, oldIsLate, isLate));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public boolean isIsFinal()
   {
     return isFinal;
@@ -193,56 +225,6 @@ public class SimpleFormalParameterImpl extends NormalFormalParameterImpl impleme
     isFinal = newIsFinal;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.SIMPLE_FORMAL_PARAMETER__IS_FINAL, oldIsFinal, isFinal));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Type getType()
-  {
-    return type;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetType(Type newType, NotificationChain msgs)
-  {
-    Type oldType = type;
-    type = newType;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.SIMPLE_FORMAL_PARAMETER__TYPE, oldType, newType);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setType(Type newType)
-  {
-    if (newType != type)
-    {
-      NotificationChain msgs = null;
-      if (type != null)
-        msgs = ((InternalEObject)type).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.SIMPLE_FORMAL_PARAMETER__TYPE, null, msgs);
-      if (newType != null)
-        msgs = ((InternalEObject)newType).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.SIMPLE_FORMAL_PARAMETER__TYPE, null, msgs);
-      msgs = basicSetType(newType, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.SIMPLE_FORMAL_PARAMETER__TYPE, newType, newType));
   }
 
   /**
@@ -301,32 +283,16 @@ public class SimpleFormalParameterImpl extends NormalFormalParameterImpl impleme
    * @generated
    */
   @Override
-  public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
-  {
-    switch (featureID)
-    {
-      case DartPackage.SIMPLE_FORMAL_PARAMETER__TYPE:
-        return basicSetType(null, msgs);
-    }
-    return super.eInverseRemove(otherEnd, featureID, msgs);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public Object eGet(int featureID, boolean resolve, boolean coreType)
   {
     switch (featureID)
     {
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_COVARIANT:
         return isIsCovariant();
+      case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_LATE:
+        return isIsLate();
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_FINAL:
         return isIsFinal();
-      case DartPackage.SIMPLE_FORMAL_PARAMETER__TYPE:
-        return getType();
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_CONST:
         return isIsConst();
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_VAR:
@@ -348,11 +314,11 @@ public class SimpleFormalParameterImpl extends NormalFormalParameterImpl impleme
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_COVARIANT:
         setIsCovariant((Boolean)newValue);
         return;
+      case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_LATE:
+        setIsLate((Boolean)newValue);
+        return;
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_FINAL:
         setIsFinal((Boolean)newValue);
-        return;
-      case DartPackage.SIMPLE_FORMAL_PARAMETER__TYPE:
-        setType((Type)newValue);
         return;
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_CONST:
         setIsConst((Boolean)newValue);
@@ -377,11 +343,11 @@ public class SimpleFormalParameterImpl extends NormalFormalParameterImpl impleme
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_COVARIANT:
         setIsCovariant(IS_COVARIANT_EDEFAULT);
         return;
+      case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_LATE:
+        setIsLate(IS_LATE_EDEFAULT);
+        return;
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_FINAL:
         setIsFinal(IS_FINAL_EDEFAULT);
-        return;
-      case DartPackage.SIMPLE_FORMAL_PARAMETER__TYPE:
-        setType((Type)null);
         return;
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_CONST:
         setIsConst(IS_CONST_EDEFAULT);
@@ -405,10 +371,10 @@ public class SimpleFormalParameterImpl extends NormalFormalParameterImpl impleme
     {
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_COVARIANT:
         return isCovariant != IS_COVARIANT_EDEFAULT;
+      case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_LATE:
+        return isLate != IS_LATE_EDEFAULT;
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_FINAL:
         return isFinal != IS_FINAL_EDEFAULT;
-      case DartPackage.SIMPLE_FORMAL_PARAMETER__TYPE:
-        return type != null;
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_CONST:
         return isConst != IS_CONST_EDEFAULT;
       case DartPackage.SIMPLE_FORMAL_PARAMETER__IS_VAR:
@@ -430,6 +396,8 @@ public class SimpleFormalParameterImpl extends NormalFormalParameterImpl impleme
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (isCovariant: ");
     result.append(isCovariant);
+    result.append(", isLate: ");
+    result.append(isLate);
     result.append(", isFinal: ");
     result.append(isFinal);
     result.append(", isConst: ");

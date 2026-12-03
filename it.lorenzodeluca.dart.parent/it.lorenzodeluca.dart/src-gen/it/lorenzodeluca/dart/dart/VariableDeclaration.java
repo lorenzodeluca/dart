@@ -14,12 +14,11 @@ import org.eclipse.emf.common.util.EList;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.VariableDeclaration#getMetadata <em>Metadata</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.VariableDeclaration#isLate <em>Late</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.VariableDeclaration#isIsVar <em>Is Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.VariableDeclaration#isIsFinal <em>Is Final</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.VariableDeclaration#getType <em>Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.VariableDeclaration#isIsConst <em>Is Const</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.VariableDeclaration#isIsVar <em>Is Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.VariableDeclaration#getVariables <em>Variables</em>}</li>
  * </ul>
  *
@@ -29,18 +28,6 @@ import org.eclipse.emf.common.util.EList;
  */
 public interface VariableDeclaration extends TopLevelDeclaration
 {
-  /**
-   * Returns the value of the '<em><b>Metadata</b></em>' containment reference list.
-   * The list contents are of type {@link it.lorenzodeluca.dart.dart.Metadata}.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Metadata</em>' containment reference list.
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getVariableDeclaration_Metadata()
-   * @model containment="true"
-   * @generated
-   */
-  EList<Metadata> getMetadata();
-
   /**
    * Returns the value of the '<em><b>Late</b></em>' attribute.
    * <!-- begin-user-doc -->
@@ -62,28 +49,6 @@ public interface VariableDeclaration extends TopLevelDeclaration
    * @generated
    */
   void setLate(boolean value);
-
-  /**
-   * Returns the value of the '<em><b>Is Var</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Is Var</em>' attribute.
-   * @see #setIsVar(boolean)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getVariableDeclaration_IsVar()
-   * @model
-   * @generated
-   */
-  boolean isIsVar();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.VariableDeclaration#isIsVar <em>Is Var</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Is Var</em>' attribute.
-   * @see #isIsVar()
-   * @generated
-   */
-  void setIsVar(boolean value);
 
   /**
    * Returns the value of the '<em><b>Is Final</b></em>' attribute.
@@ -150,6 +115,28 @@ public interface VariableDeclaration extends TopLevelDeclaration
    * @generated
    */
   void setIsConst(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Is Var</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Var</em>' attribute.
+   * @see #setIsVar(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getVariableDeclaration_IsVar()
+   * @model
+   * @generated
+   */
+  boolean isIsVar();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.VariableDeclaration#isIsVar <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Var</em>' attribute.
+   * @see #isIsVar()
+   * @generated
+   */
+  void setIsVar(boolean value);
 
   /**
    * Returns the value of the '<em><b>Variables</b></em>' containment reference list.

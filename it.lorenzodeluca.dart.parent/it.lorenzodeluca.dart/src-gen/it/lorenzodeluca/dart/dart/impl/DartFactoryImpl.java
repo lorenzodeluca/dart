@@ -77,7 +77,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.FIELD_FORMAL_PARAMETER: return createFieldFormalParameter();
       case DartPackage.FUNCTION_FORMAL_PARAMETER: return createFunctionFormalParameter();
       case DartPackage.SIMPLE_FORMAL_PARAMETER: return createSimpleFormalParameter();
-      case DartPackage.FINAL_CONST_VAR_OR_TYPE: return createFinalConstVarOrType();
       case DartPackage.OPTIONAL_OR_NAMED_FORMAL_PARAMETERS: return createOptionalOrNamedFormalParameters();
       case DartPackage.OPTIONAL_POSITIONAL_FORMAL_PARAMETERS: return createOptionalPositionalFormalParameters();
       case DartPackage.NAMED_FORMAL_PARAMETERS: return createNamedFormalParameters();
@@ -95,10 +94,12 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.STATIC_FINAL_DECLARATION: return createStaticFinalDeclaration();
       case DartPackage.CONSTRUCTOR_SIGNATURE: return createConstructorSignature();
       case DartPackage.CONSTRUCTOR_NAME: return createConstructorName();
+      case DartPackage.REDIRECTION: return createRedirection();
       case DartPackage.INITIALIZERS: return createInitializers();
       case DartPackage.INITIALIZER_ENTRY: return createInitializerEntry();
       case DartPackage.SUPER_INITIALIZER: return createSuperInitializer();
       case DartPackage.FIELD_INITIALIZER: return createFieldInitializer();
+      case DartPackage.EXPRESSION: return createExpression();
       case DartPackage.ASSERT_INITIALIZER: return createAssertInitializer();
       case DartPackage.FACTORY_CONSTRUCTOR_SIGNATURE: return createFactoryConstructorSignature();
       case DartPackage.REDIRECTING_FACTORY_CONSTRUCTOR_SIGNATURE: return createRedirectingFactoryConstructorSignature();
@@ -114,11 +115,12 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.ARGUMENTS: return createArguments();
       case DartPackage.ARGUMENT_LIST: return createArgumentList();
       case DartPackage.NAMED_ARGUMENT: return createNamedArgument();
-      case DartPackage.EXPRESSION: return createExpression();
       case DartPackage.THROW_EXPRESSION: return createThrowExpression();
       case DartPackage.CASCADE_SECTION: return createCascadeSection();
+      case DartPackage.CASCADE_SELECTOR_PART: return createCascadeSelectorPart();
       case DartPackage.CASCADE_ASSIGNMENT: return createCascadeAssignment();
       case DartPackage.FUNCTION_EXPRESSION: return createFunctionExpression();
+      case DartPackage.FUNCTION_EXPRESSION_BODY: return createFunctionExpressionBody();
       case DartPackage.THROW_EXPRESSION_WITHOUT_CASCADE: return createThrowExpressionWithoutCascade();
       case DartPackage.COLLECTION_ELEMENT: return createCollectionElement();
       case DartPackage.EXPRESSION_ELEMENT: return createExpressionElement();
@@ -127,9 +129,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.IF_ELEMENT: return createIfElement();
       case DartPackage.FOR_ELEMENT: return createForElement();
       case DartPackage.STRING_LITERAL: return createStringLiteral();
-      case DartPackage.STRING_PART: return createStringPart();
-      case DartPackage.PLAIN_STRING_PART: return createPlainStringPart();
-      case DartPackage.INTERPOLATION_PART: return createInterpolationPart();
       case DartPackage.SYMBOL_LITERAL: return createSymbolLiteral();
       case DartPackage.STATEMENT: return createStatement();
       case DartPackage.LABEL: return createLabel();
@@ -174,6 +173,9 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.TOP_LEVEL_SETTER: return createTopLevelSetter();
       case DartPackage.EXTERNAL_GETTER: return createExternalGetter();
       case DartPackage.EXTERNAL_SETTER: return createExternalSetter();
+      case DartPackage.CONFIGURABLE_URI: return createConfigurableUri();
+      case DartPackage.CONFIGURATION_URI: return createConfigurationUri();
+      case DartPackage.URI_TEST: return createUriTest();
       case DartPackage.TYPE_ALIAS: return createTypeAlias();
       case DartPackage.TYPE: return createType();
       case DartPackage.FUNCTION_TYPE: return createFunctionType();
@@ -190,6 +192,12 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.ARGUMENT_LIST_NAMED_ONLY: return createArgumentListNamedOnly();
       case DartPackage.ARGUMENT_LIST_POSITIONAL_THEN_NAMED: return createArgumentListPositionalThenNamed();
       case DartPackage.CASCADE: return createCascade();
+      case DartPackage.NULL_ASSERT_SELECTOR: return createNullAssertSelector();
+      case DartPackage.METHOD_OR_PROPERTY_SELECTOR: return createMethodOrPropertySelector();
+      case DartPackage.NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR: return createNullAwareMethodOrPropertySelector();
+      case DartPackage.INDEX_SELECTOR: return createIndexSelector();
+      case DartPackage.NULL_AWARE_INDEX_SELECTOR: return createNullAwareIndexSelector();
+      case DartPackage.CALL_SELECTOR: return createCallSelector();
       case DartPackage.ASSIGNMENT: return createAssignment();
       case DartPackage.CONDITIONAL: return createConditional();
       case DartPackage.IF_NULL: return createIfNull();
@@ -205,7 +213,7 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.ADDITIVE: return createAdditive();
       case DartPackage.MULTIPLICATIVE: return createMultiplicative();
       case DartPackage.PREFIX_EXPRESSION: return createPrefixExpression();
-      case DartPackage.POSTFIX: return createPostfix();
+      case DartPackage.SUPER_EXPRESSION: return createSuperExpression();
       case DartPackage.METHOD_INVOCATION: return createMethodInvocation();
       case DartPackage.NULL_AWARE_METHOD_INVOCATION: return createNullAwareMethodInvocation();
       case DartPackage.FUNCTION_CALL: return createFunctionCall();
@@ -214,17 +222,18 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.NULL_ASSERT: return createNullAssert();
       case DartPackage.PROPERTY_ACCESS: return createPropertyAccess();
       case DartPackage.NULL_AWARE_PROPERTY_ACCESS: return createNullAwarePropertyAccess();
+      case DartPackage.POSTFIX: return createPostfix();
       case DartPackage.THIS_EXPRESSION: return createThisExpression();
-      case DartPackage.SUPER_EXPRESSION: return createSuperExpression();
       case DartPackage.NULL_LITERAL: return createNullLiteral();
       case DartPackage.BOOLEAN_LITERAL: return createBooleanLiteral();
-      case DartPackage.NUMBER_LITERAL: return createNumberLiteral();
-      case DartPackage.IDENTIFIER_REF: return createIdentifierRef();
       case DartPackage.NEW_EXPRESSION: return createNewExpression();
       case DartPackage.CONST_EXPRESSION: return createConstExpression();
       case DartPackage.LIST_LITERAL: return createListLiteral();
       case DartPackage.SET_OR_MAP_LITERAL: return createSetOrMapLiteral();
+      case DartPackage.CONSTRUCTOR_INVOCATION: return createConstructorInvocation();
+      case DartPackage.IDENTIFIER_REF: return createIdentifierRef();
       case DartPackage.PARENTHESIZED_EXPRESSION: return createParenthesizedExpression();
+      case DartPackage.NUMBER_LITERAL: return createNumberLiteral();
       default:
         throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
     }
@@ -372,18 +381,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     SimpleFormalParameterImpl simpleFormalParameter = new SimpleFormalParameterImpl();
     return simpleFormalParameter;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public FinalConstVarOrType createFinalConstVarOrType()
-  {
-    FinalConstVarOrTypeImpl finalConstVarOrType = new FinalConstVarOrTypeImpl();
-    return finalConstVarOrType;
   }
 
   /**
@@ -596,6 +593,18 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public Redirection createRedirection()
+  {
+    RedirectionImpl redirection = new RedirectionImpl();
+    return redirection;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public Initializers createInitializers()
   {
     InitializersImpl initializers = new InitializersImpl();
@@ -636,6 +645,18 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     FieldInitializerImpl fieldInitializer = new FieldInitializerImpl();
     return fieldInitializer;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Expression createExpression()
+  {
+    ExpressionImpl expression = new ExpressionImpl();
+    return expression;
   }
 
   /**
@@ -824,18 +845,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public Expression createExpression()
-  {
-    ExpressionImpl expression = new ExpressionImpl();
-    return expression;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public ThrowExpression createThrowExpression()
   {
     ThrowExpressionImpl throwExpression = new ThrowExpressionImpl();
@@ -860,6 +869,18 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public CascadeSelectorPart createCascadeSelectorPart()
+  {
+    CascadeSelectorPartImpl cascadeSelectorPart = new CascadeSelectorPartImpl();
+    return cascadeSelectorPart;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public CascadeAssignment createCascadeAssignment()
   {
     CascadeAssignmentImpl cascadeAssignment = new CascadeAssignmentImpl();
@@ -876,6 +897,18 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     FunctionExpressionImpl functionExpression = new FunctionExpressionImpl();
     return functionExpression;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FunctionExpressionBody createFunctionExpressionBody()
+  {
+    FunctionExpressionBodyImpl functionExpressionBody = new FunctionExpressionBodyImpl();
+    return functionExpressionBody;
   }
 
   /**
@@ -972,42 +1005,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     StringLiteralImpl stringLiteral = new StringLiteralImpl();
     return stringLiteral;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public StringPart createStringPart()
-  {
-    StringPartImpl stringPart = new StringPartImpl();
-    return stringPart;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public PlainStringPart createPlainStringPart()
-  {
-    PlainStringPartImpl plainStringPart = new PlainStringPartImpl();
-    return plainStringPart;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public InterpolationPart createInterpolationPart()
-  {
-    InterpolationPartImpl interpolationPart = new InterpolationPartImpl();
-    return interpolationPart;
   }
 
   /**
@@ -1544,6 +1541,42 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public ConfigurableUri createConfigurableUri()
+  {
+    ConfigurableUriImpl configurableUri = new ConfigurableUriImpl();
+    return configurableUri;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ConfigurationUri createConfigurationUri()
+  {
+    ConfigurationUriImpl configurationUri = new ConfigurationUriImpl();
+    return configurationUri;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public UriTest createUriTest()
+  {
+    UriTestImpl uriTest = new UriTestImpl();
+    return uriTest;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public TypeAlias createTypeAlias()
   {
     TypeAliasImpl typeAlias = new TypeAliasImpl();
@@ -1736,6 +1769,78 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public NullAssertSelector createNullAssertSelector()
+  {
+    NullAssertSelectorImpl nullAssertSelector = new NullAssertSelectorImpl();
+    return nullAssertSelector;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public MethodOrPropertySelector createMethodOrPropertySelector()
+  {
+    MethodOrPropertySelectorImpl methodOrPropertySelector = new MethodOrPropertySelectorImpl();
+    return methodOrPropertySelector;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NullAwareMethodOrPropertySelector createNullAwareMethodOrPropertySelector()
+  {
+    NullAwareMethodOrPropertySelectorImpl nullAwareMethodOrPropertySelector = new NullAwareMethodOrPropertySelectorImpl();
+    return nullAwareMethodOrPropertySelector;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public IndexSelector createIndexSelector()
+  {
+    IndexSelectorImpl indexSelector = new IndexSelectorImpl();
+    return indexSelector;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NullAwareIndexSelector createNullAwareIndexSelector()
+  {
+    NullAwareIndexSelectorImpl nullAwareIndexSelector = new NullAwareIndexSelectorImpl();
+    return nullAwareIndexSelector;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public CallSelector createCallSelector()
+  {
+    CallSelectorImpl callSelector = new CallSelectorImpl();
+    return callSelector;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public Assignment createAssignment()
   {
     AssignmentImpl assignment = new AssignmentImpl();
@@ -1916,10 +2021,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public Postfix createPostfix()
+  public SuperExpression createSuperExpression()
   {
-    PostfixImpl postfix = new PostfixImpl();
-    return postfix;
+    SuperExpressionImpl superExpression = new SuperExpressionImpl();
+    return superExpression;
   }
 
   /**
@@ -2024,10 +2129,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public ThisExpression createThisExpression()
+  public Postfix createPostfix()
   {
-    ThisExpressionImpl thisExpression = new ThisExpressionImpl();
-    return thisExpression;
+    PostfixImpl postfix = new PostfixImpl();
+    return postfix;
   }
 
   /**
@@ -2036,10 +2141,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public SuperExpression createSuperExpression()
+  public ThisExpression createThisExpression()
   {
-    SuperExpressionImpl superExpression = new SuperExpressionImpl();
-    return superExpression;
+    ThisExpressionImpl thisExpression = new ThisExpressionImpl();
+    return thisExpression;
   }
 
   /**
@@ -2064,30 +2169,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     BooleanLiteralImpl booleanLiteral = new BooleanLiteralImpl();
     return booleanLiteral;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public NumberLiteral createNumberLiteral()
-  {
-    NumberLiteralImpl numberLiteral = new NumberLiteralImpl();
-    return numberLiteral;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public IdentifierRef createIdentifierRef()
-  {
-    IdentifierRefImpl identifierRef = new IdentifierRefImpl();
-    return identifierRef;
   }
 
   /**
@@ -2144,10 +2225,46 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public ConstructorInvocation createConstructorInvocation()
+  {
+    ConstructorInvocationImpl constructorInvocation = new ConstructorInvocationImpl();
+    return constructorInvocation;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public IdentifierRef createIdentifierRef()
+  {
+    IdentifierRefImpl identifierRef = new IdentifierRefImpl();
+    return identifierRef;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public ParenthesizedExpression createParenthesizedExpression()
   {
     ParenthesizedExpressionImpl parenthesizedExpression = new ParenthesizedExpressionImpl();
     return parenthesizedExpression;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NumberLiteral createNumberLiteral()
+  {
+    NumberLiteralImpl numberLiteral = new NumberLiteralImpl();
+    return numberLiteral;
   }
 
   /**

@@ -3,12 +3,15 @@
  */
 package it.lorenzodeluca.dart.dart.impl;
 
+import it.lorenzodeluca.dart.dart.ConfigurableUri;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.LibraryExport;
 
 import org.eclipse.emf.common.notify.Notification;
+import org.eclipse.emf.common.notify.NotificationChain;
 
 import org.eclipse.emf.ecore.EClass;
+import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 
@@ -28,24 +31,14 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
 public class LibraryExportImpl extends ImportOrExportImpl implements LibraryExport
 {
   /**
-   * The default value of the '{@link #getExportURI() <em>Export URI</em>}' attribute.
+   * The cached value of the '{@link #getExportURI() <em>Export URI</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @see #getExportURI()
    * @generated
    * @ordered
    */
-  protected static final String EXPORT_URI_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getExportURI() <em>Export URI</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getExportURI()
-   * @generated
-   * @ordered
-   */
-  protected String exportURI = EXPORT_URI_EDEFAULT;
+  protected ConfigurableUri exportURI;
 
   /**
    * <!-- begin-user-doc -->
@@ -74,7 +67,7 @@ public class LibraryExportImpl extends ImportOrExportImpl implements LibraryExpo
    * @generated
    */
   @Override
-  public String getExportURI()
+  public ConfigurableUri getExportURI()
   {
     return exportURI;
   }
@@ -84,13 +77,54 @@ public class LibraryExportImpl extends ImportOrExportImpl implements LibraryExpo
    * <!-- end-user-doc -->
    * @generated
    */
-  @Override
-  public void setExportURI(String newExportURI)
+  public NotificationChain basicSetExportURI(ConfigurableUri newExportURI, NotificationChain msgs)
   {
-    String oldExportURI = exportURI;
+    ConfigurableUri oldExportURI = exportURI;
     exportURI = newExportURI;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.LIBRARY_EXPORT__EXPORT_URI, oldExportURI, exportURI));
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.LIBRARY_EXPORT__EXPORT_URI, oldExportURI, newExportURI);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setExportURI(ConfigurableUri newExportURI)
+  {
+    if (newExportURI != exportURI)
+    {
+      NotificationChain msgs = null;
+      if (exportURI != null)
+        msgs = ((InternalEObject)exportURI).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.LIBRARY_EXPORT__EXPORT_URI, null, msgs);
+      if (newExportURI != null)
+        msgs = ((InternalEObject)newExportURI).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.LIBRARY_EXPORT__EXPORT_URI, null, msgs);
+      msgs = basicSetExportURI(newExportURI, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.LIBRARY_EXPORT__EXPORT_URI, newExportURI, newExportURI));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
+  {
+    switch (featureID)
+    {
+      case DartPackage.LIBRARY_EXPORT__EXPORT_URI:
+        return basicSetExportURI(null, msgs);
+    }
+    return super.eInverseRemove(otherEnd, featureID, msgs);
   }
 
   /**
@@ -120,7 +154,7 @@ public class LibraryExportImpl extends ImportOrExportImpl implements LibraryExpo
     switch (featureID)
     {
       case DartPackage.LIBRARY_EXPORT__EXPORT_URI:
-        setExportURI((String)newValue);
+        setExportURI((ConfigurableUri)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -137,7 +171,7 @@ public class LibraryExportImpl extends ImportOrExportImpl implements LibraryExpo
     switch (featureID)
     {
       case DartPackage.LIBRARY_EXPORT__EXPORT_URI:
-        setExportURI(EXPORT_URI_EDEFAULT);
+        setExportURI((ConfigurableUri)null);
         return;
     }
     super.eUnset(featureID);
@@ -154,26 +188,9 @@ public class LibraryExportImpl extends ImportOrExportImpl implements LibraryExpo
     switch (featureID)
     {
       case DartPackage.LIBRARY_EXPORT__EXPORT_URI:
-        return EXPORT_URI_EDEFAULT == null ? exportURI != null : !EXPORT_URI_EDEFAULT.equals(exportURI);
+        return exportURI != null;
     }
     return super.eIsSet(featureID);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String toString()
-  {
-    if (eIsProxy()) return super.toString();
-
-    StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (exportURI: ");
-    result.append(exportURI);
-    result.append(')');
-    return result.toString();
   }
 
 } //LibraryExportImpl

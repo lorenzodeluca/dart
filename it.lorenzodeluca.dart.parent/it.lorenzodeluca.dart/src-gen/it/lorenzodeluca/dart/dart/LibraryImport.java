@@ -25,26 +25,26 @@ package it.lorenzodeluca.dart.dart;
 public interface LibraryImport extends ImportOrExport
 {
   /**
-   * Returns the value of the '<em><b>Import URI</b></em>' attribute.
+   * Returns the value of the '<em><b>Import URI</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Import URI</em>' attribute.
-   * @see #setImportURI(String)
+   * @return the value of the '<em>Import URI</em>' containment reference.
+   * @see #setImportURI(ConfigurableUri)
    * @see it.lorenzodeluca.dart.dart.DartPackage#getLibraryImport_ImportURI()
-   * @model
+   * @model containment="true"
    * @generated
    */
-  String getImportURI();
+  ConfigurableUri getImportURI();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.LibraryImport#getImportURI <em>Import URI</em>}' attribute.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.LibraryImport#getImportURI <em>Import URI</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Import URI</em>' attribute.
+   * @param value the new value of the '<em>Import URI</em>' containment reference.
    * @see #getImportURI()
    * @generated
    */
-  void setImportURI(String value);
+  void setImportURI(ConfigurableUri value);
 
   /**
    * Returns the value of the '<em><b>Is Deferred</b></em>' attribute.

@@ -14,14 +14,15 @@ import org.eclipse.emf.ecore.EObject;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#isIsStatic <em>Is Static</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#getReturnType <em>Return Type</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#isIsOperator <em>Is Operator</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#getOperator <em>Operator</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#getParameters <em>Parameters</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#isIsStatic <em>Is Static</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#isIsGetter <em>Is Getter</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#isIsSetter <em>Is Setter</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#getParameters <em>Parameters</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#isIsOperator <em>Is Operator</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#getOperator <em>Operator</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.MethodSignature#getSignature <em>Signature</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getMethodSignature()
@@ -30,28 +31,6 @@ import org.eclipse.emf.ecore.EObject;
  */
 public interface MethodSignature extends EObject
 {
-  /**
-   * Returns the value of the '<em><b>Is Static</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Is Static</em>' attribute.
-   * @see #setIsStatic(boolean)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getMethodSignature_IsStatic()
-   * @model
-   * @generated
-   */
-  boolean isIsStatic();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MethodSignature#isIsStatic <em>Is Static</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Is Static</em>' attribute.
-   * @see #isIsStatic()
-   * @generated
-   */
-  void setIsStatic(boolean value);
-
   /**
    * Returns the value of the '<em><b>Return Type</b></em>' containment reference.
    * <!-- begin-user-doc -->
@@ -73,6 +52,94 @@ public interface MethodSignature extends EObject
    * @generated
    */
   void setReturnType(Type value);
+
+  /**
+   * Returns the value of the '<em><b>Is Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Operator</em>' attribute.
+   * @see #setIsOperator(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getMethodSignature_IsOperator()
+   * @model
+   * @generated
+   */
+  boolean isIsOperator();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MethodSignature#isIsOperator <em>Is Operator</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Operator</em>' attribute.
+   * @see #isIsOperator()
+   * @generated
+   */
+  void setIsOperator(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Operator</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Operator</em>' attribute.
+   * @see #setOperator(String)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getMethodSignature_Operator()
+   * @model
+   * @generated
+   */
+  String getOperator();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MethodSignature#getOperator <em>Operator</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Operator</em>' attribute.
+   * @see #getOperator()
+   * @generated
+   */
+  void setOperator(String value);
+
+  /**
+   * Returns the value of the '<em><b>Parameters</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Parameters</em>' containment reference.
+   * @see #setParameters(FormalParameterList)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getMethodSignature_Parameters()
+   * @model containment="true"
+   * @generated
+   */
+  FormalParameterList getParameters();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MethodSignature#getParameters <em>Parameters</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Parameters</em>' containment reference.
+   * @see #getParameters()
+   * @generated
+   */
+  void setParameters(FormalParameterList value);
+
+  /**
+   * Returns the value of the '<em><b>Is Static</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Static</em>' attribute.
+   * @see #setIsStatic(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getMethodSignature_IsStatic()
+   * @model
+   * @generated
+   */
+  boolean isIsStatic();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MethodSignature#isIsStatic <em>Is Static</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Static</em>' attribute.
+   * @see #isIsStatic()
+   * @generated
+   */
+  void setIsStatic(boolean value);
 
   /**
    * Returns the value of the '<em><b>Is Getter</b></em>' attribute.
@@ -141,69 +208,25 @@ public interface MethodSignature extends EObject
   void setIsSetter(boolean value);
 
   /**
-   * Returns the value of the '<em><b>Parameters</b></em>' containment reference.
+   * Returns the value of the '<em><b>Signature</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Parameters</em>' containment reference.
-   * @see #setParameters(FormalParameterList)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getMethodSignature_Parameters()
+   * @return the value of the '<em>Signature</em>' containment reference.
+   * @see #setSignature(FormalParameterPart)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getMethodSignature_Signature()
    * @model containment="true"
    * @generated
    */
-  FormalParameterList getParameters();
+  FormalParameterPart getSignature();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MethodSignature#getParameters <em>Parameters</em>}' containment reference.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MethodSignature#getSignature <em>Signature</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Parameters</em>' containment reference.
-   * @see #getParameters()
+   * @param value the new value of the '<em>Signature</em>' containment reference.
+   * @see #getSignature()
    * @generated
    */
-  void setParameters(FormalParameterList value);
-
-  /**
-   * Returns the value of the '<em><b>Is Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Is Operator</em>' attribute.
-   * @see #setIsOperator(boolean)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getMethodSignature_IsOperator()
-   * @model
-   * @generated
-   */
-  boolean isIsOperator();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MethodSignature#isIsOperator <em>Is Operator</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Is Operator</em>' attribute.
-   * @see #isIsOperator()
-   * @generated
-   */
-  void setIsOperator(boolean value);
-
-  /**
-   * Returns the value of the '<em><b>Operator</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Operator</em>' attribute.
-   * @see #setOperator(String)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getMethodSignature_Operator()
-   * @model
-   * @generated
-   */
-  String getOperator();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MethodSignature#getOperator <em>Operator</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Operator</em>' attribute.
-   * @see #getOperator()
-   * @generated
-   */
-  void setOperator(String value);
+  void setSignature(FormalParameterPart value);
 
 } // MethodSignature

@@ -26,9 +26,9 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl#isIsAsync <em>Is Async</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl#isIsSync <em>Is Sync</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl#isIsStar <em>Is Star</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl#getExpression <em>Expression</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl#isIsStar <em>Is Star</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl#isIsSync <em>Is Sync</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionBodyImpl#getBlock <em>Block</em>}</li>
  * </ul>
  *
@@ -57,24 +57,14 @@ public class FunctionBodyImpl extends MinimalEObjectImpl.Container implements Fu
   protected boolean isAsync = IS_ASYNC_EDEFAULT;
 
   /**
-   * The default value of the '{@link #isIsSync() <em>Is Sync</em>}' attribute.
+   * The cached value of the '{@link #getExpression() <em>Expression</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #isIsSync()
+   * @see #getExpression()
    * @generated
    * @ordered
    */
-  protected static final boolean IS_SYNC_EDEFAULT = false;
-
-  /**
-   * The cached value of the '{@link #isIsSync() <em>Is Sync</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #isIsSync()
-   * @generated
-   * @ordered
-   */
-  protected boolean isSync = IS_SYNC_EDEFAULT;
+  protected Expression expression;
 
   /**
    * The default value of the '{@link #isIsStar() <em>Is Star</em>}' attribute.
@@ -97,14 +87,24 @@ public class FunctionBodyImpl extends MinimalEObjectImpl.Container implements Fu
   protected boolean isStar = IS_STAR_EDEFAULT;
 
   /**
-   * The cached value of the '{@link #getExpression() <em>Expression</em>}' containment reference.
+   * The default value of the '{@link #isIsSync() <em>Is Sync</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getExpression()
+   * @see #isIsSync()
    * @generated
    * @ordered
    */
-  protected Expression expression;
+  protected static final boolean IS_SYNC_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsSync() <em>Is Sync</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsSync()
+   * @generated
+   * @ordered
+   */
+  protected boolean isSync = IS_SYNC_EDEFAULT;
 
   /**
    * The cached value of the '{@link #getBlock() <em>Block</em>}' containment reference.
@@ -168,56 +168,6 @@ public class FunctionBodyImpl extends MinimalEObjectImpl.Container implements Fu
    * @generated
    */
   @Override
-  public boolean isIsSync()
-  {
-    return isSync;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setIsSync(boolean newIsSync)
-  {
-    boolean oldIsSync = isSync;
-    isSync = newIsSync;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_BODY__IS_SYNC, oldIsSync, isSync));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public boolean isIsStar()
-  {
-    return isStar;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setIsStar(boolean newIsStar)
-  {
-    boolean oldIsStar = isStar;
-    isStar = newIsStar;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_BODY__IS_STAR, oldIsStar, isStar));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public Expression getExpression()
   {
     return expression;
@@ -260,6 +210,56 @@ public class FunctionBodyImpl extends MinimalEObjectImpl.Container implements Fu
     }
     else if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_BODY__EXPRESSION, newExpression, newExpression));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsStar()
+  {
+    return isStar;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsStar(boolean newIsStar)
+  {
+    boolean oldIsStar = isStar;
+    isStar = newIsStar;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_BODY__IS_STAR, oldIsStar, isStar));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsSync()
+  {
+    return isSync;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsSync(boolean newIsSync)
+  {
+    boolean oldIsSync = isSync;
+    isSync = newIsSync;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_BODY__IS_SYNC, oldIsSync, isSync));
   }
 
   /**
@@ -342,12 +342,12 @@ public class FunctionBodyImpl extends MinimalEObjectImpl.Container implements Fu
     {
       case DartPackage.FUNCTION_BODY__IS_ASYNC:
         return isIsAsync();
-      case DartPackage.FUNCTION_BODY__IS_SYNC:
-        return isIsSync();
-      case DartPackage.FUNCTION_BODY__IS_STAR:
-        return isIsStar();
       case DartPackage.FUNCTION_BODY__EXPRESSION:
         return getExpression();
+      case DartPackage.FUNCTION_BODY__IS_STAR:
+        return isIsStar();
+      case DartPackage.FUNCTION_BODY__IS_SYNC:
+        return isIsSync();
       case DartPackage.FUNCTION_BODY__BLOCK:
         return getBlock();
     }
@@ -367,14 +367,14 @@ public class FunctionBodyImpl extends MinimalEObjectImpl.Container implements Fu
       case DartPackage.FUNCTION_BODY__IS_ASYNC:
         setIsAsync((Boolean)newValue);
         return;
-      case DartPackage.FUNCTION_BODY__IS_SYNC:
-        setIsSync((Boolean)newValue);
+      case DartPackage.FUNCTION_BODY__EXPRESSION:
+        setExpression((Expression)newValue);
         return;
       case DartPackage.FUNCTION_BODY__IS_STAR:
         setIsStar((Boolean)newValue);
         return;
-      case DartPackage.FUNCTION_BODY__EXPRESSION:
-        setExpression((Expression)newValue);
+      case DartPackage.FUNCTION_BODY__IS_SYNC:
+        setIsSync((Boolean)newValue);
         return;
       case DartPackage.FUNCTION_BODY__BLOCK:
         setBlock((Block)newValue);
@@ -396,14 +396,14 @@ public class FunctionBodyImpl extends MinimalEObjectImpl.Container implements Fu
       case DartPackage.FUNCTION_BODY__IS_ASYNC:
         setIsAsync(IS_ASYNC_EDEFAULT);
         return;
-      case DartPackage.FUNCTION_BODY__IS_SYNC:
-        setIsSync(IS_SYNC_EDEFAULT);
+      case DartPackage.FUNCTION_BODY__EXPRESSION:
+        setExpression((Expression)null);
         return;
       case DartPackage.FUNCTION_BODY__IS_STAR:
         setIsStar(IS_STAR_EDEFAULT);
         return;
-      case DartPackage.FUNCTION_BODY__EXPRESSION:
-        setExpression((Expression)null);
+      case DartPackage.FUNCTION_BODY__IS_SYNC:
+        setIsSync(IS_SYNC_EDEFAULT);
         return;
       case DartPackage.FUNCTION_BODY__BLOCK:
         setBlock((Block)null);
@@ -424,12 +424,12 @@ public class FunctionBodyImpl extends MinimalEObjectImpl.Container implements Fu
     {
       case DartPackage.FUNCTION_BODY__IS_ASYNC:
         return isAsync != IS_ASYNC_EDEFAULT;
-      case DartPackage.FUNCTION_BODY__IS_SYNC:
-        return isSync != IS_SYNC_EDEFAULT;
-      case DartPackage.FUNCTION_BODY__IS_STAR:
-        return isStar != IS_STAR_EDEFAULT;
       case DartPackage.FUNCTION_BODY__EXPRESSION:
         return expression != null;
+      case DartPackage.FUNCTION_BODY__IS_STAR:
+        return isStar != IS_STAR_EDEFAULT;
+      case DartPackage.FUNCTION_BODY__IS_SYNC:
+        return isSync != IS_SYNC_EDEFAULT;
       case DartPackage.FUNCTION_BODY__BLOCK:
         return block != null;
     }
@@ -449,10 +449,10 @@ public class FunctionBodyImpl extends MinimalEObjectImpl.Container implements Fu
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (isAsync: ");
     result.append(isAsync);
-    result.append(", isSync: ");
-    result.append(isSync);
     result.append(", isStar: ");
     result.append(isStar);
+    result.append(", isSync: ");
+    result.append(isSync);
     result.append(')');
     return result.toString();
   }

@@ -132,15 +132,6 @@ public interface DartFactory extends EFactory
   SimpleFormalParameter createSimpleFormalParameter();
 
   /**
-   * Returns a new object of class '<em>Final Const Var Or Type</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Final Const Var Or Type</em>'.
-   * @generated
-   */
-  FinalConstVarOrType createFinalConstVarOrType();
-
-  /**
    * Returns a new object of class '<em>Optional Or Named Formal Parameters</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -294,6 +285,15 @@ public interface DartFactory extends EFactory
   ConstructorName createConstructorName();
 
   /**
+   * Returns a new object of class '<em>Redirection</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Redirection</em>'.
+   * @generated
+   */
+  Redirection createRedirection();
+
+  /**
    * Returns a new object of class '<em>Initializers</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -328,6 +328,15 @@ public interface DartFactory extends EFactory
    * @generated
    */
   FieldInitializer createFieldInitializer();
+
+  /**
+   * Returns a new object of class '<em>Expression</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Expression</em>'.
+   * @generated
+   */
+  Expression createExpression();
 
   /**
    * Returns a new object of class '<em>Assert Initializer</em>'.
@@ -465,15 +474,6 @@ public interface DartFactory extends EFactory
   NamedArgument createNamedArgument();
 
   /**
-   * Returns a new object of class '<em>Expression</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Expression</em>'.
-   * @generated
-   */
-  Expression createExpression();
-
-  /**
    * Returns a new object of class '<em>Throw Expression</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -492,6 +492,15 @@ public interface DartFactory extends EFactory
   CascadeSection createCascadeSection();
 
   /**
+   * Returns a new object of class '<em>Cascade Selector Part</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Cascade Selector Part</em>'.
+   * @generated
+   */
+  CascadeSelectorPart createCascadeSelectorPart();
+
+  /**
    * Returns a new object of class '<em>Cascade Assignment</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -508,6 +517,15 @@ public interface DartFactory extends EFactory
    * @generated
    */
   FunctionExpression createFunctionExpression();
+
+  /**
+   * Returns a new object of class '<em>Function Expression Body</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Function Expression Body</em>'.
+   * @generated
+   */
+  FunctionExpressionBody createFunctionExpressionBody();
 
   /**
    * Returns a new object of class '<em>Throw Expression Without Cascade</em>'.
@@ -580,33 +598,6 @@ public interface DartFactory extends EFactory
    * @generated
    */
   StringLiteral createStringLiteral();
-
-  /**
-   * Returns a new object of class '<em>String Part</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>String Part</em>'.
-   * @generated
-   */
-  StringPart createStringPart();
-
-  /**
-   * Returns a new object of class '<em>Plain String Part</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Plain String Part</em>'.
-   * @generated
-   */
-  PlainStringPart createPlainStringPart();
-
-  /**
-   * Returns a new object of class '<em>Interpolation Part</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Interpolation Part</em>'.
-   * @generated
-   */
-  InterpolationPart createInterpolationPart();
 
   /**
    * Returns a new object of class '<em>Symbol Literal</em>'.
@@ -1005,6 +996,33 @@ public interface DartFactory extends EFactory
   ExternalSetter createExternalSetter();
 
   /**
+   * Returns a new object of class '<em>Configurable Uri</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Configurable Uri</em>'.
+   * @generated
+   */
+  ConfigurableUri createConfigurableUri();
+
+  /**
+   * Returns a new object of class '<em>Configuration Uri</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Configuration Uri</em>'.
+   * @generated
+   */
+  ConfigurationUri createConfigurationUri();
+
+  /**
+   * Returns a new object of class '<em>Uri Test</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Uri Test</em>'.
+   * @generated
+   */
+  UriTest createUriTest();
+
+  /**
    * Returns a new object of class '<em>Type Alias</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -1149,6 +1167,60 @@ public interface DartFactory extends EFactory
   Cascade createCascade();
 
   /**
+   * Returns a new object of class '<em>Null Assert Selector</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Null Assert Selector</em>'.
+   * @generated
+   */
+  NullAssertSelector createNullAssertSelector();
+
+  /**
+   * Returns a new object of class '<em>Method Or Property Selector</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Method Or Property Selector</em>'.
+   * @generated
+   */
+  MethodOrPropertySelector createMethodOrPropertySelector();
+
+  /**
+   * Returns a new object of class '<em>Null Aware Method Or Property Selector</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Null Aware Method Or Property Selector</em>'.
+   * @generated
+   */
+  NullAwareMethodOrPropertySelector createNullAwareMethodOrPropertySelector();
+
+  /**
+   * Returns a new object of class '<em>Index Selector</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Index Selector</em>'.
+   * @generated
+   */
+  IndexSelector createIndexSelector();
+
+  /**
+   * Returns a new object of class '<em>Null Aware Index Selector</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Null Aware Index Selector</em>'.
+   * @generated
+   */
+  NullAwareIndexSelector createNullAwareIndexSelector();
+
+  /**
+   * Returns a new object of class '<em>Call Selector</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Call Selector</em>'.
+   * @generated
+   */
+  CallSelector createCallSelector();
+
+  /**
    * Returns a new object of class '<em>Assignment</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -1284,13 +1356,13 @@ public interface DartFactory extends EFactory
   PrefixExpression createPrefixExpression();
 
   /**
-   * Returns a new object of class '<em>Postfix</em>'.
+   * Returns a new object of class '<em>Super Expression</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return a new object of class '<em>Postfix</em>'.
+   * @return a new object of class '<em>Super Expression</em>'.
    * @generated
    */
-  Postfix createPostfix();
+  SuperExpression createSuperExpression();
 
   /**
    * Returns a new object of class '<em>Method Invocation</em>'.
@@ -1365,6 +1437,15 @@ public interface DartFactory extends EFactory
   NullAwarePropertyAccess createNullAwarePropertyAccess();
 
   /**
+   * Returns a new object of class '<em>Postfix</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Postfix</em>'.
+   * @generated
+   */
+  Postfix createPostfix();
+
+  /**
    * Returns a new object of class '<em>This Expression</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -1372,15 +1453,6 @@ public interface DartFactory extends EFactory
    * @generated
    */
   ThisExpression createThisExpression();
-
-  /**
-   * Returns a new object of class '<em>Super Expression</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Super Expression</em>'.
-   * @generated
-   */
-  SuperExpression createSuperExpression();
 
   /**
    * Returns a new object of class '<em>Null Literal</em>'.
@@ -1399,24 +1471,6 @@ public interface DartFactory extends EFactory
    * @generated
    */
   BooleanLiteral createBooleanLiteral();
-
-  /**
-   * Returns a new object of class '<em>Number Literal</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Number Literal</em>'.
-   * @generated
-   */
-  NumberLiteral createNumberLiteral();
-
-  /**
-   * Returns a new object of class '<em>Identifier Ref</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Identifier Ref</em>'.
-   * @generated
-   */
-  IdentifierRef createIdentifierRef();
 
   /**
    * Returns a new object of class '<em>New Expression</em>'.
@@ -1455,6 +1509,24 @@ public interface DartFactory extends EFactory
   SetOrMapLiteral createSetOrMapLiteral();
 
   /**
+   * Returns a new object of class '<em>Constructor Invocation</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Constructor Invocation</em>'.
+   * @generated
+   */
+  ConstructorInvocation createConstructorInvocation();
+
+  /**
+   * Returns a new object of class '<em>Identifier Ref</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Identifier Ref</em>'.
+   * @generated
+   */
+  IdentifierRef createIdentifierRef();
+
+  /**
    * Returns a new object of class '<em>Parenthesized Expression</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -1462,6 +1534,15 @@ public interface DartFactory extends EFactory
    * @generated
    */
   ParenthesizedExpression createParenthesizedExpression();
+
+  /**
+   * Returns a new object of class '<em>Number Literal</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Number Literal</em>'.
+   * @generated
+   */
+  NumberLiteral createNumberLiteral();
 
   /**
    * Returns the package supported by this factory.

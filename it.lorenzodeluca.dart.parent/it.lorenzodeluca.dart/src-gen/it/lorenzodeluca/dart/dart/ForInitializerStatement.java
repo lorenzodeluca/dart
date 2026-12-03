@@ -3,6 +3,7 @@
  */
 package it.lorenzodeluca.dart.dart;
 
+import org.eclipse.emf.common.util.EList;
 
 /**
  * <!-- begin-user-doc -->
@@ -14,7 +15,7 @@ package it.lorenzodeluca.dart.dart;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getCond <em>Cond</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getUpdate <em>Update</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getUpdates <em>Updates</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getLocalVar <em>Local Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getExpr <em>Expr</em>}</li>
  * </ul>
@@ -48,26 +49,16 @@ public interface ForInitializerStatement extends ForLoopParts
   void setCond(Expression value);
 
   /**
-   * Returns the value of the '<em><b>Update</b></em>' containment reference.
+   * Returns the value of the '<em><b>Updates</b></em>' containment reference list.
+   * The list contents are of type {@link it.lorenzodeluca.dart.dart.Expression}.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Update</em>' containment reference.
-   * @see #setUpdate(Expression)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getForInitializerStatement_Update()
+   * @return the value of the '<em>Updates</em>' containment reference list.
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getForInitializerStatement_Updates()
    * @model containment="true"
    * @generated
    */
-  Expression getUpdate();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getUpdate <em>Update</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Update</em>' containment reference.
-   * @see #getUpdate()
-   * @generated
-   */
-  void setUpdate(Expression value);
+  EList<Expression> getUpdates();
 
   /**
    * Returns the value of the '<em><b>Local Var</b></em>' containment reference.

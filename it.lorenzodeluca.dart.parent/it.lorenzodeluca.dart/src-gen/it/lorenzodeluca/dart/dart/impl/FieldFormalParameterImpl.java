@@ -5,7 +5,6 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.FieldFormalParameter;
-import it.lorenzodeluca.dart.dart.FinalConstVarOrType;
 import it.lorenzodeluca.dart.dart.FormalParameterPart;
 
 import org.eclipse.emf.common.notify.Notification;
@@ -24,7 +23,10 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.FieldFormalParameterImpl#getType <em>Type</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.FieldFormalParameterImpl#isIsLate <em>Is Late</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.FieldFormalParameterImpl#isIsFinal <em>Is Final</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.FieldFormalParameterImpl#isIsConst <em>Is Const</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.FieldFormalParameterImpl#isIsVar <em>Is Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FieldFormalParameterImpl#getSignature <em>Signature</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FieldFormalParameterImpl#isIsNullable <em>Is Nullable</em>}</li>
  * </ul>
@@ -34,14 +36,84 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
 public class FieldFormalParameterImpl extends NormalFormalParameterImpl implements FieldFormalParameter
 {
   /**
-   * The cached value of the '{@link #getType() <em>Type</em>}' containment reference.
+   * The default value of the '{@link #isIsLate() <em>Is Late</em>}' attribute.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getType()
+   * @see #isIsLate()
    * @generated
    * @ordered
    */
-  protected FinalConstVarOrType type;
+  protected static final boolean IS_LATE_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsLate() <em>Is Late</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsLate()
+   * @generated
+   * @ordered
+   */
+  protected boolean isLate = IS_LATE_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsFinal() <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsFinal()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_FINAL_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsFinal() <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsFinal()
+   * @generated
+   * @ordered
+   */
+  protected boolean isFinal = IS_FINAL_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsConst() <em>Is Const</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsConst()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_CONST_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsConst() <em>Is Const</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsConst()
+   * @generated
+   * @ordered
+   */
+  protected boolean isConst = IS_CONST_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsVar() <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsVar()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_VAR_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsVar() <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsVar()
+   * @generated
+   * @ordered
+   */
+  protected boolean isVar = IS_VAR_EDEFAULT;
 
   /**
    * The cached value of the '{@link #getSignature() <em>Signature</em>}' containment reference.
@@ -100,26 +172,9 @@ public class FieldFormalParameterImpl extends NormalFormalParameterImpl implemen
    * @generated
    */
   @Override
-  public FinalConstVarOrType getType()
+  public boolean isIsLate()
   {
-    return type;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetType(FinalConstVarOrType newType, NotificationChain msgs)
-  {
-    FinalConstVarOrType oldType = type;
-    type = newType;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.FIELD_FORMAL_PARAMETER__TYPE, oldType, newType);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
+    return isLate;
   }
 
   /**
@@ -128,20 +183,87 @@ public class FieldFormalParameterImpl extends NormalFormalParameterImpl implemen
    * @generated
    */
   @Override
-  public void setType(FinalConstVarOrType newType)
+  public void setIsLate(boolean newIsLate)
   {
-    if (newType != type)
-    {
-      NotificationChain msgs = null;
-      if (type != null)
-        msgs = ((InternalEObject)type).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.FIELD_FORMAL_PARAMETER__TYPE, null, msgs);
-      if (newType != null)
-        msgs = ((InternalEObject)newType).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.FIELD_FORMAL_PARAMETER__TYPE, null, msgs);
-      msgs = basicSetType(newType, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FIELD_FORMAL_PARAMETER__TYPE, newType, newType));
+    boolean oldIsLate = isLate;
+    isLate = newIsLate;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FIELD_FORMAL_PARAMETER__IS_LATE, oldIsLate, isLate));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsFinal()
+  {
+    return isFinal;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsFinal(boolean newIsFinal)
+  {
+    boolean oldIsFinal = isFinal;
+    isFinal = newIsFinal;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FIELD_FORMAL_PARAMETER__IS_FINAL, oldIsFinal, isFinal));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsConst()
+  {
+    return isConst;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsConst(boolean newIsConst)
+  {
+    boolean oldIsConst = isConst;
+    isConst = newIsConst;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FIELD_FORMAL_PARAMETER__IS_CONST, oldIsConst, isConst));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsVar()
+  {
+    return isVar;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsVar(boolean newIsVar)
+  {
+    boolean oldIsVar = isVar;
+    isVar = newIsVar;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FIELD_FORMAL_PARAMETER__IS_VAR, oldIsVar, isVar));
   }
 
   /**
@@ -229,8 +351,6 @@ public class FieldFormalParameterImpl extends NormalFormalParameterImpl implemen
   {
     switch (featureID)
     {
-      case DartPackage.FIELD_FORMAL_PARAMETER__TYPE:
-        return basicSetType(null, msgs);
       case DartPackage.FIELD_FORMAL_PARAMETER__SIGNATURE:
         return basicSetSignature(null, msgs);
     }
@@ -247,8 +367,14 @@ public class FieldFormalParameterImpl extends NormalFormalParameterImpl implemen
   {
     switch (featureID)
     {
-      case DartPackage.FIELD_FORMAL_PARAMETER__TYPE:
-        return getType();
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_LATE:
+        return isIsLate();
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_FINAL:
+        return isIsFinal();
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_CONST:
+        return isIsConst();
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_VAR:
+        return isIsVar();
       case DartPackage.FIELD_FORMAL_PARAMETER__SIGNATURE:
         return getSignature();
       case DartPackage.FIELD_FORMAL_PARAMETER__IS_NULLABLE:
@@ -267,8 +393,17 @@ public class FieldFormalParameterImpl extends NormalFormalParameterImpl implemen
   {
     switch (featureID)
     {
-      case DartPackage.FIELD_FORMAL_PARAMETER__TYPE:
-        setType((FinalConstVarOrType)newValue);
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_LATE:
+        setIsLate((Boolean)newValue);
+        return;
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_FINAL:
+        setIsFinal((Boolean)newValue);
+        return;
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_CONST:
+        setIsConst((Boolean)newValue);
+        return;
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_VAR:
+        setIsVar((Boolean)newValue);
         return;
       case DartPackage.FIELD_FORMAL_PARAMETER__SIGNATURE:
         setSignature((FormalParameterPart)newValue);
@@ -290,8 +425,17 @@ public class FieldFormalParameterImpl extends NormalFormalParameterImpl implemen
   {
     switch (featureID)
     {
-      case DartPackage.FIELD_FORMAL_PARAMETER__TYPE:
-        setType((FinalConstVarOrType)null);
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_LATE:
+        setIsLate(IS_LATE_EDEFAULT);
+        return;
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_FINAL:
+        setIsFinal(IS_FINAL_EDEFAULT);
+        return;
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_CONST:
+        setIsConst(IS_CONST_EDEFAULT);
+        return;
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_VAR:
+        setIsVar(IS_VAR_EDEFAULT);
         return;
       case DartPackage.FIELD_FORMAL_PARAMETER__SIGNATURE:
         setSignature((FormalParameterPart)null);
@@ -313,8 +457,14 @@ public class FieldFormalParameterImpl extends NormalFormalParameterImpl implemen
   {
     switch (featureID)
     {
-      case DartPackage.FIELD_FORMAL_PARAMETER__TYPE:
-        return type != null;
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_LATE:
+        return isLate != IS_LATE_EDEFAULT;
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_FINAL:
+        return isFinal != IS_FINAL_EDEFAULT;
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_CONST:
+        return isConst != IS_CONST_EDEFAULT;
+      case DartPackage.FIELD_FORMAL_PARAMETER__IS_VAR:
+        return isVar != IS_VAR_EDEFAULT;
       case DartPackage.FIELD_FORMAL_PARAMETER__SIGNATURE:
         return signature != null;
       case DartPackage.FIELD_FORMAL_PARAMETER__IS_NULLABLE:
@@ -334,7 +484,15 @@ public class FieldFormalParameterImpl extends NormalFormalParameterImpl implemen
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (isNullable: ");
+    result.append(" (isLate: ");
+    result.append(isLate);
+    result.append(", isFinal: ");
+    result.append(isFinal);
+    result.append(", isConst: ");
+    result.append(isConst);
+    result.append(", isVar: ");
+    result.append(isVar);
+    result.append(", isNullable: ");
     result.append(isNullable);
     result.append(')');
     return result.toString();

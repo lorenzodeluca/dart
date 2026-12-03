@@ -18,6 +18,7 @@ import org.eclipse.emf.ecore.EObject;
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.MemberDeclaration#getMetadata <em>Metadata</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MemberDeclaration#getConstructor <em>Constructor</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.MemberDeclaration#getRedirection <em>Redirection</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MemberDeclaration#getInitializers <em>Initializers</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MemberDeclaration#getBody <em>Body</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MemberDeclaration#getFactory <em>Factory</em>}</li>
@@ -65,6 +66,28 @@ public interface MemberDeclaration extends EObject
    * @generated
    */
   void setConstructor(ConstructorSignature value);
+
+  /**
+   * Returns the value of the '<em><b>Redirection</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Redirection</em>' containment reference.
+   * @see #setRedirection(Redirection)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getMemberDeclaration_Redirection()
+   * @model containment="true"
+   * @generated
+   */
+  Redirection getRedirection();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MemberDeclaration#getRedirection <em>Redirection</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Redirection</em>' containment reference.
+   * @see #getRedirection()
+   * @generated
+   */
+  void setRedirection(Redirection value);
 
   /**
    * Returns the value of the '<em><b>Initializers</b></em>' containment reference.

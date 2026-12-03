@@ -5,23 +5,15 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.ExternalSetter;
-import it.lorenzodeluca.dart.dart.Metadata;
 import it.lorenzodeluca.dart.dart.SetterSignature;
-
-import java.util.Collection;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
-
-import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
-
-import org.eclipse.emf.ecore.util.EObjectContainmentEList;
-import org.eclipse.emf.ecore.util.InternalEList;
 
 /**
  * <!-- begin-user-doc -->
@@ -31,7 +23,6 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.ExternalSetterImpl#getMetadata <em>Metadata</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ExternalSetterImpl#getSignature <em>Signature</em>}</li>
  * </ul>
  *
@@ -39,16 +30,6 @@ import org.eclipse.emf.ecore.util.InternalEList;
  */
 public class ExternalSetterImpl extends TopLevelDeclarationImpl implements ExternalSetter
 {
-  /**
-   * The cached value of the '{@link #getMetadata() <em>Metadata</em>}' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getMetadata()
-   * @generated
-   * @ordered
-   */
-  protected EList<Metadata> metadata;
-
   /**
    * The cached value of the '{@link #getSignature() <em>Signature</em>}' containment reference.
    * <!-- begin-user-doc -->
@@ -78,21 +59,6 @@ public class ExternalSetterImpl extends TopLevelDeclarationImpl implements Exter
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getExternalSetter();
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EList<Metadata> getMetadata()
-  {
-    if (metadata == null)
-    {
-      metadata = new EObjectContainmentEList<Metadata>(Metadata.class, this, DartPackage.EXTERNAL_SETTER__METADATA);
-    }
-    return metadata;
   }
 
   /**
@@ -155,8 +121,6 @@ public class ExternalSetterImpl extends TopLevelDeclarationImpl implements Exter
   {
     switch (featureID)
     {
-      case DartPackage.EXTERNAL_SETTER__METADATA:
-        return ((InternalEList<?>)getMetadata()).basicRemove(otherEnd, msgs);
       case DartPackage.EXTERNAL_SETTER__SIGNATURE:
         return basicSetSignature(null, msgs);
     }
@@ -173,8 +137,6 @@ public class ExternalSetterImpl extends TopLevelDeclarationImpl implements Exter
   {
     switch (featureID)
     {
-      case DartPackage.EXTERNAL_SETTER__METADATA:
-        return getMetadata();
       case DartPackage.EXTERNAL_SETTER__SIGNATURE:
         return getSignature();
     }
@@ -186,16 +148,11 @@ public class ExternalSetterImpl extends TopLevelDeclarationImpl implements Exter
    * <!-- end-user-doc -->
    * @generated
    */
-  @SuppressWarnings("unchecked")
   @Override
   public void eSet(int featureID, Object newValue)
   {
     switch (featureID)
     {
-      case DartPackage.EXTERNAL_SETTER__METADATA:
-        getMetadata().clear();
-        getMetadata().addAll((Collection<? extends Metadata>)newValue);
-        return;
       case DartPackage.EXTERNAL_SETTER__SIGNATURE:
         setSignature((SetterSignature)newValue);
         return;
@@ -213,9 +170,6 @@ public class ExternalSetterImpl extends TopLevelDeclarationImpl implements Exter
   {
     switch (featureID)
     {
-      case DartPackage.EXTERNAL_SETTER__METADATA:
-        getMetadata().clear();
-        return;
       case DartPackage.EXTERNAL_SETTER__SIGNATURE:
         setSignature((SetterSignature)null);
         return;
@@ -233,8 +187,6 @@ public class ExternalSetterImpl extends TopLevelDeclarationImpl implements Exter
   {
     switch (featureID)
     {
-      case DartPackage.EXTERNAL_SETTER__METADATA:
-        return metadata != null && !metadata.isEmpty();
       case DartPackage.EXTERNAL_SETTER__SIGNATURE:
         return signature != null;
     }

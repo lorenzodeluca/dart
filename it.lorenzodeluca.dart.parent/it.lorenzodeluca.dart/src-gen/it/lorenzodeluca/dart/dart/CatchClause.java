@@ -14,10 +14,10 @@ import org.eclipse.emf.ecore.EObject;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.CatchClause#getType <em>Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.CatchClause#getException <em>Exception</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.CatchClause#getStackTrace <em>Stack Trace</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.CatchClause#getBlock <em>Block</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.CatchClause#getType <em>Type</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getCatchClause()
@@ -26,28 +26,6 @@ import org.eclipse.emf.ecore.EObject;
  */
 public interface CatchClause extends EObject
 {
-  /**
-   * Returns the value of the '<em><b>Type</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Type</em>' containment reference.
-   * @see #setType(Type)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getCatchClause_Type()
-   * @model containment="true"
-   * @generated
-   */
-  Type getType();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.CatchClause#getType <em>Type</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Type</em>' containment reference.
-   * @see #getType()
-   * @generated
-   */
-  void setType(Type value);
-
   /**
    * Returns the value of the '<em><b>Exception</b></em>' attribute.
    * <!-- begin-user-doc -->
@@ -113,5 +91,27 @@ public interface CatchClause extends EObject
    * @generated
    */
   void setBlock(Block value);
+
+  /**
+   * Returns the value of the '<em><b>Type</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Type</em>' containment reference.
+   * @see #setType(Type)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getCatchClause_Type()
+   * @model containment="true"
+   * @generated
+   */
+  Type getType();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.CatchClause#getType <em>Type</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Type</em>' containment reference.
+   * @see #getType()
+   * @generated
+   */
+  void setType(Type value);
 
 } // CatchClause

@@ -14,9 +14,11 @@ package it.lorenzodeluca.dart.dart;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.TypeNotFunction#isIsVoid <em>Is Void</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.TypeNotFunction#isIsNullable <em>Is Nullable</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.TypeNotFunction#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.TypeNotFunction#getTypeArguments <em>Type Arguments</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.TypeNotFunction#getPrefix <em>Prefix</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.TypeNotFunction#isIsFunction <em>Is Function</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.TypeNotFunction#isIsNullable <em>Is Nullable</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getTypeNotFunction()
@@ -46,28 +48,6 @@ public interface TypeNotFunction extends Type
    * @generated
    */
   void setIsVoid(boolean value);
-
-  /**
-   * Returns the value of the '<em><b>Is Nullable</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Is Nullable</em>' attribute.
-   * @see #setIsNullable(boolean)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getTypeNotFunction_IsNullable()
-   * @model
-   * @generated
-   */
-  boolean isIsNullable();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.TypeNotFunction#isIsNullable <em>Is Nullable</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Is Nullable</em>' attribute.
-   * @see #isIsNullable()
-   * @generated
-   */
-  void setIsNullable(boolean value);
 
   /**
    * Returns the value of the '<em><b>Name</b></em>' containment reference.
@@ -112,5 +92,71 @@ public interface TypeNotFunction extends Type
    * @generated
    */
   void setTypeArguments(TypeArguments value);
+
+  /**
+   * Returns the value of the '<em><b>Prefix</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Prefix</em>' attribute.
+   * @see #setPrefix(String)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getTypeNotFunction_Prefix()
+   * @model
+   * @generated
+   */
+  String getPrefix();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.TypeNotFunction#getPrefix <em>Prefix</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Prefix</em>' attribute.
+   * @see #getPrefix()
+   * @generated
+   */
+  void setPrefix(String value);
+
+  /**
+   * Returns the value of the '<em><b>Is Function</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Function</em>' attribute.
+   * @see #setIsFunction(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getTypeNotFunction_IsFunction()
+   * @model
+   * @generated
+   */
+  boolean isIsFunction();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.TypeNotFunction#isIsFunction <em>Is Function</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Function</em>' attribute.
+   * @see #isIsFunction()
+   * @generated
+   */
+  void setIsFunction(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Is Nullable</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Nullable</em>' attribute.
+   * @see #setIsNullable(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getTypeNotFunction_IsNullable()
+   * @model
+   * @generated
+   */
+  boolean isIsNullable();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.TypeNotFunction#isIsNullable <em>Is Nullable</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Nullable</em>' attribute.
+   * @see #isIsNullable()
+   * @generated
+   */
+  void setIsNullable(boolean value);
 
 } // TypeNotFunction

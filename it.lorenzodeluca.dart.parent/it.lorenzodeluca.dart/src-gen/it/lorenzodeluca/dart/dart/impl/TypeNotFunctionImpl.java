@@ -25,9 +25,11 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.TypeNotFunctionImpl#isIsVoid <em>Is Void</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.TypeNotFunctionImpl#isIsNullable <em>Is Nullable</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.TypeNotFunctionImpl#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.TypeNotFunctionImpl#getTypeArguments <em>Type Arguments</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.TypeNotFunctionImpl#getPrefix <em>Prefix</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.TypeNotFunctionImpl#isIsFunction <em>Is Function</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.TypeNotFunctionImpl#isIsNullable <em>Is Nullable</em>}</li>
  * </ul>
  *
  * @generated
@@ -55,26 +57,6 @@ public class TypeNotFunctionImpl extends TypeImpl implements TypeNotFunction
   protected boolean isVoid = IS_VOID_EDEFAULT;
 
   /**
-   * The default value of the '{@link #isIsNullable() <em>Is Nullable</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #isIsNullable()
-   * @generated
-   * @ordered
-   */
-  protected static final boolean IS_NULLABLE_EDEFAULT = false;
-
-  /**
-   * The cached value of the '{@link #isIsNullable() <em>Is Nullable</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #isIsNullable()
-   * @generated
-   * @ordered
-   */
-  protected boolean isNullable = IS_NULLABLE_EDEFAULT;
-
-  /**
    * The cached value of the '{@link #getName() <em>Name</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -93,6 +75,66 @@ public class TypeNotFunctionImpl extends TypeImpl implements TypeNotFunction
    * @ordered
    */
   protected TypeArguments typeArguments;
+
+  /**
+   * The default value of the '{@link #getPrefix() <em>Prefix</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getPrefix()
+   * @generated
+   * @ordered
+   */
+  protected static final String PREFIX_EDEFAULT = null;
+
+  /**
+   * The cached value of the '{@link #getPrefix() <em>Prefix</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getPrefix()
+   * @generated
+   * @ordered
+   */
+  protected String prefix = PREFIX_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsFunction() <em>Is Function</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsFunction()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_FUNCTION_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsFunction() <em>Is Function</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsFunction()
+   * @generated
+   * @ordered
+   */
+  protected boolean isFunction = IS_FUNCTION_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsNullable() <em>Is Nullable</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsNullable()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_NULLABLE_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsNullable() <em>Is Nullable</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsNullable()
+   * @generated
+   * @ordered
+   */
+  protected boolean isNullable = IS_NULLABLE_EDEFAULT;
 
   /**
    * <!-- begin-user-doc -->
@@ -138,31 +180,6 @@ public class TypeNotFunctionImpl extends TypeImpl implements TypeNotFunction
     isVoid = newIsVoid;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.TYPE_NOT_FUNCTION__IS_VOID, oldIsVoid, isVoid));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public boolean isIsNullable()
-  {
-    return isNullable;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setIsNullable(boolean newIsNullable)
-  {
-    boolean oldIsNullable = isNullable;
-    isNullable = newIsNullable;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.TYPE_NOT_FUNCTION__IS_NULLABLE, oldIsNullable, isNullable));
   }
 
   /**
@@ -271,6 +288,81 @@ public class TypeNotFunctionImpl extends TypeImpl implements TypeNotFunction
    * @generated
    */
   @Override
+  public String getPrefix()
+  {
+    return prefix;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setPrefix(String newPrefix)
+  {
+    String oldPrefix = prefix;
+    prefix = newPrefix;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.TYPE_NOT_FUNCTION__PREFIX, oldPrefix, prefix));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsFunction()
+  {
+    return isFunction;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsFunction(boolean newIsFunction)
+  {
+    boolean oldIsFunction = isFunction;
+    isFunction = newIsFunction;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.TYPE_NOT_FUNCTION__IS_FUNCTION, oldIsFunction, isFunction));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsNullable()
+  {
+    return isNullable;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsNullable(boolean newIsNullable)
+  {
+    boolean oldIsNullable = isNullable;
+    isNullable = newIsNullable;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.TYPE_NOT_FUNCTION__IS_NULLABLE, oldIsNullable, isNullable));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
@@ -295,12 +387,16 @@ public class TypeNotFunctionImpl extends TypeImpl implements TypeNotFunction
     {
       case DartPackage.TYPE_NOT_FUNCTION__IS_VOID:
         return isIsVoid();
-      case DartPackage.TYPE_NOT_FUNCTION__IS_NULLABLE:
-        return isIsNullable();
       case DartPackage.TYPE_NOT_FUNCTION__NAME:
         return getName();
       case DartPackage.TYPE_NOT_FUNCTION__TYPE_ARGUMENTS:
         return getTypeArguments();
+      case DartPackage.TYPE_NOT_FUNCTION__PREFIX:
+        return getPrefix();
+      case DartPackage.TYPE_NOT_FUNCTION__IS_FUNCTION:
+        return isIsFunction();
+      case DartPackage.TYPE_NOT_FUNCTION__IS_NULLABLE:
+        return isIsNullable();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -318,14 +414,20 @@ public class TypeNotFunctionImpl extends TypeImpl implements TypeNotFunction
       case DartPackage.TYPE_NOT_FUNCTION__IS_VOID:
         setIsVoid((Boolean)newValue);
         return;
-      case DartPackage.TYPE_NOT_FUNCTION__IS_NULLABLE:
-        setIsNullable((Boolean)newValue);
-        return;
       case DartPackage.TYPE_NOT_FUNCTION__NAME:
         setName((TypeName)newValue);
         return;
       case DartPackage.TYPE_NOT_FUNCTION__TYPE_ARGUMENTS:
         setTypeArguments((TypeArguments)newValue);
+        return;
+      case DartPackage.TYPE_NOT_FUNCTION__PREFIX:
+        setPrefix((String)newValue);
+        return;
+      case DartPackage.TYPE_NOT_FUNCTION__IS_FUNCTION:
+        setIsFunction((Boolean)newValue);
+        return;
+      case DartPackage.TYPE_NOT_FUNCTION__IS_NULLABLE:
+        setIsNullable((Boolean)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -344,14 +446,20 @@ public class TypeNotFunctionImpl extends TypeImpl implements TypeNotFunction
       case DartPackage.TYPE_NOT_FUNCTION__IS_VOID:
         setIsVoid(IS_VOID_EDEFAULT);
         return;
-      case DartPackage.TYPE_NOT_FUNCTION__IS_NULLABLE:
-        setIsNullable(IS_NULLABLE_EDEFAULT);
-        return;
       case DartPackage.TYPE_NOT_FUNCTION__NAME:
         setName((TypeName)null);
         return;
       case DartPackage.TYPE_NOT_FUNCTION__TYPE_ARGUMENTS:
         setTypeArguments((TypeArguments)null);
+        return;
+      case DartPackage.TYPE_NOT_FUNCTION__PREFIX:
+        setPrefix(PREFIX_EDEFAULT);
+        return;
+      case DartPackage.TYPE_NOT_FUNCTION__IS_FUNCTION:
+        setIsFunction(IS_FUNCTION_EDEFAULT);
+        return;
+      case DartPackage.TYPE_NOT_FUNCTION__IS_NULLABLE:
+        setIsNullable(IS_NULLABLE_EDEFAULT);
         return;
     }
     super.eUnset(featureID);
@@ -369,12 +477,16 @@ public class TypeNotFunctionImpl extends TypeImpl implements TypeNotFunction
     {
       case DartPackage.TYPE_NOT_FUNCTION__IS_VOID:
         return isVoid != IS_VOID_EDEFAULT;
-      case DartPackage.TYPE_NOT_FUNCTION__IS_NULLABLE:
-        return isNullable != IS_NULLABLE_EDEFAULT;
       case DartPackage.TYPE_NOT_FUNCTION__NAME:
         return name != null;
       case DartPackage.TYPE_NOT_FUNCTION__TYPE_ARGUMENTS:
         return typeArguments != null;
+      case DartPackage.TYPE_NOT_FUNCTION__PREFIX:
+        return PREFIX_EDEFAULT == null ? prefix != null : !PREFIX_EDEFAULT.equals(prefix);
+      case DartPackage.TYPE_NOT_FUNCTION__IS_FUNCTION:
+        return isFunction != IS_FUNCTION_EDEFAULT;
+      case DartPackage.TYPE_NOT_FUNCTION__IS_NULLABLE:
+        return isNullable != IS_NULLABLE_EDEFAULT;
     }
     return super.eIsSet(featureID);
   }
@@ -392,6 +504,10 @@ public class TypeNotFunctionImpl extends TypeImpl implements TypeNotFunction
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (isVoid: ");
     result.append(isVoid);
+    result.append(", prefix: ");
+    result.append(prefix);
+    result.append(", isFunction: ");
+    result.append(isFunction);
     result.append(", isNullable: ");
     result.append(isNullable);
     result.append(')');

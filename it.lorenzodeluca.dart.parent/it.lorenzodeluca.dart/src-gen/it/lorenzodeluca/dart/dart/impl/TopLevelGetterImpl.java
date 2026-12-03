@@ -6,23 +6,15 @@ package it.lorenzodeluca.dart.dart.impl;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.FunctionBody;
 import it.lorenzodeluca.dart.dart.GetterSignature;
-import it.lorenzodeluca.dart.dart.Metadata;
 import it.lorenzodeluca.dart.dart.TopLevelGetter;
-
-import java.util.Collection;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
-
-import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
-
-import org.eclipse.emf.ecore.util.EObjectContainmentEList;
-import org.eclipse.emf.ecore.util.InternalEList;
 
 /**
  * <!-- begin-user-doc -->
@@ -32,7 +24,6 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.TopLevelGetterImpl#getMetadata <em>Metadata</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.TopLevelGetterImpl#getSignature <em>Signature</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.TopLevelGetterImpl#getBody <em>Body</em>}</li>
  * </ul>
@@ -41,16 +32,6 @@ import org.eclipse.emf.ecore.util.InternalEList;
  */
 public class TopLevelGetterImpl extends TopLevelDeclarationImpl implements TopLevelGetter
 {
-  /**
-   * The cached value of the '{@link #getMetadata() <em>Metadata</em>}' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getMetadata()
-   * @generated
-   * @ordered
-   */
-  protected EList<Metadata> metadata;
-
   /**
    * The cached value of the '{@link #getSignature() <em>Signature</em>}' containment reference.
    * <!-- begin-user-doc -->
@@ -90,21 +71,6 @@ public class TopLevelGetterImpl extends TopLevelDeclarationImpl implements TopLe
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getTopLevelGetter();
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EList<Metadata> getMetadata()
-  {
-    if (metadata == null)
-    {
-      metadata = new EObjectContainmentEList<Metadata>(Metadata.class, this, DartPackage.TOP_LEVEL_GETTER__METADATA);
-    }
-    return metadata;
   }
 
   /**
@@ -217,8 +183,6 @@ public class TopLevelGetterImpl extends TopLevelDeclarationImpl implements TopLe
   {
     switch (featureID)
     {
-      case DartPackage.TOP_LEVEL_GETTER__METADATA:
-        return ((InternalEList<?>)getMetadata()).basicRemove(otherEnd, msgs);
       case DartPackage.TOP_LEVEL_GETTER__SIGNATURE:
         return basicSetSignature(null, msgs);
       case DartPackage.TOP_LEVEL_GETTER__BODY:
@@ -237,8 +201,6 @@ public class TopLevelGetterImpl extends TopLevelDeclarationImpl implements TopLe
   {
     switch (featureID)
     {
-      case DartPackage.TOP_LEVEL_GETTER__METADATA:
-        return getMetadata();
       case DartPackage.TOP_LEVEL_GETTER__SIGNATURE:
         return getSignature();
       case DartPackage.TOP_LEVEL_GETTER__BODY:
@@ -252,16 +214,11 @@ public class TopLevelGetterImpl extends TopLevelDeclarationImpl implements TopLe
    * <!-- end-user-doc -->
    * @generated
    */
-  @SuppressWarnings("unchecked")
   @Override
   public void eSet(int featureID, Object newValue)
   {
     switch (featureID)
     {
-      case DartPackage.TOP_LEVEL_GETTER__METADATA:
-        getMetadata().clear();
-        getMetadata().addAll((Collection<? extends Metadata>)newValue);
-        return;
       case DartPackage.TOP_LEVEL_GETTER__SIGNATURE:
         setSignature((GetterSignature)newValue);
         return;
@@ -282,9 +239,6 @@ public class TopLevelGetterImpl extends TopLevelDeclarationImpl implements TopLe
   {
     switch (featureID)
     {
-      case DartPackage.TOP_LEVEL_GETTER__METADATA:
-        getMetadata().clear();
-        return;
       case DartPackage.TOP_LEVEL_GETTER__SIGNATURE:
         setSignature((GetterSignature)null);
         return;
@@ -305,8 +259,6 @@ public class TopLevelGetterImpl extends TopLevelDeclarationImpl implements TopLe
   {
     switch (featureID)
     {
-      case DartPackage.TOP_LEVEL_GETTER__METADATA:
-        return metadata != null && !metadata.isEmpty();
       case DartPackage.TOP_LEVEL_GETTER__SIGNATURE:
         return signature != null;
       case DartPackage.TOP_LEVEL_GETTER__BODY:

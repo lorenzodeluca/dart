@@ -5,7 +5,6 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.InitializedIdentifier;
-import it.lorenzodeluca.dart.dart.Metadata;
 import it.lorenzodeluca.dart.dart.Type;
 import it.lorenzodeluca.dart.dart.VariableDeclaration;
 
@@ -32,12 +31,11 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.VariableDeclarationImpl#getMetadata <em>Metadata</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.VariableDeclarationImpl#isLate <em>Late</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.VariableDeclarationImpl#isIsVar <em>Is Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.VariableDeclarationImpl#isIsFinal <em>Is Final</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.VariableDeclarationImpl#getType <em>Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.VariableDeclarationImpl#isIsConst <em>Is Const</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.VariableDeclarationImpl#isIsVar <em>Is Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.VariableDeclarationImpl#getVariables <em>Variables</em>}</li>
  * </ul>
  *
@@ -45,16 +43,6 @@ import org.eclipse.emf.ecore.util.InternalEList;
  */
 public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements VariableDeclaration
 {
-  /**
-   * The cached value of the '{@link #getMetadata() <em>Metadata</em>}' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getMetadata()
-   * @generated
-   * @ordered
-   */
-  protected EList<Metadata> metadata;
-
   /**
    * The default value of the '{@link #isLate() <em>Late</em>}' attribute.
    * <!-- begin-user-doc -->
@@ -74,26 +62,6 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
    * @ordered
    */
   protected boolean late = LATE_EDEFAULT;
-
-  /**
-   * The default value of the '{@link #isIsVar() <em>Is Var</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #isIsVar()
-   * @generated
-   * @ordered
-   */
-  protected static final boolean IS_VAR_EDEFAULT = false;
-
-  /**
-   * The cached value of the '{@link #isIsVar() <em>Is Var</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #isIsVar()
-   * @generated
-   * @ordered
-   */
-  protected boolean isVar = IS_VAR_EDEFAULT;
 
   /**
    * The default value of the '{@link #isIsFinal() <em>Is Final</em>}' attribute.
@@ -146,6 +114,26 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
   protected boolean isConst = IS_CONST_EDEFAULT;
 
   /**
+   * The default value of the '{@link #isIsVar() <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsVar()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_VAR_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsVar() <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsVar()
+   * @generated
+   * @ordered
+   */
+  protected boolean isVar = IS_VAR_EDEFAULT;
+
+  /**
    * The cached value of the '{@link #getVariables() <em>Variables</em>}' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -182,21 +170,6 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
    * @generated
    */
   @Override
-  public EList<Metadata> getMetadata()
-  {
-    if (metadata == null)
-    {
-      metadata = new EObjectContainmentEList<Metadata>(Metadata.class, this, DartPackage.VARIABLE_DECLARATION__METADATA);
-    }
-    return metadata;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public boolean isLate()
   {
     return late;
@@ -214,31 +187,6 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
     late = newLate;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.VARIABLE_DECLARATION__LATE, oldLate, late));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public boolean isIsVar()
-  {
-    return isVar;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setIsVar(boolean newIsVar)
-  {
-    boolean oldIsVar = isVar;
-    isVar = newIsVar;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.VARIABLE_DECLARATION__IS_VAR, oldIsVar, isVar));
   }
 
   /**
@@ -347,6 +295,31 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
    * @generated
    */
   @Override
+  public boolean isIsVar()
+  {
+    return isVar;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsVar(boolean newIsVar)
+  {
+    boolean oldIsVar = isVar;
+    isVar = newIsVar;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.VARIABLE_DECLARATION__IS_VAR, oldIsVar, isVar));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EList<InitializedIdentifier> getVariables()
   {
     if (variables == null)
@@ -366,8 +339,6 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
   {
     switch (featureID)
     {
-      case DartPackage.VARIABLE_DECLARATION__METADATA:
-        return ((InternalEList<?>)getMetadata()).basicRemove(otherEnd, msgs);
       case DartPackage.VARIABLE_DECLARATION__TYPE:
         return basicSetType(null, msgs);
       case DartPackage.VARIABLE_DECLARATION__VARIABLES:
@@ -386,18 +357,16 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
   {
     switch (featureID)
     {
-      case DartPackage.VARIABLE_DECLARATION__METADATA:
-        return getMetadata();
       case DartPackage.VARIABLE_DECLARATION__LATE:
         return isLate();
-      case DartPackage.VARIABLE_DECLARATION__IS_VAR:
-        return isIsVar();
       case DartPackage.VARIABLE_DECLARATION__IS_FINAL:
         return isIsFinal();
       case DartPackage.VARIABLE_DECLARATION__TYPE:
         return getType();
       case DartPackage.VARIABLE_DECLARATION__IS_CONST:
         return isIsConst();
+      case DartPackage.VARIABLE_DECLARATION__IS_VAR:
+        return isIsVar();
       case DartPackage.VARIABLE_DECLARATION__VARIABLES:
         return getVariables();
     }
@@ -415,15 +384,8 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
   {
     switch (featureID)
     {
-      case DartPackage.VARIABLE_DECLARATION__METADATA:
-        getMetadata().clear();
-        getMetadata().addAll((Collection<? extends Metadata>)newValue);
-        return;
       case DartPackage.VARIABLE_DECLARATION__LATE:
         setLate((Boolean)newValue);
-        return;
-      case DartPackage.VARIABLE_DECLARATION__IS_VAR:
-        setIsVar((Boolean)newValue);
         return;
       case DartPackage.VARIABLE_DECLARATION__IS_FINAL:
         setIsFinal((Boolean)newValue);
@@ -433,6 +395,9 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
         return;
       case DartPackage.VARIABLE_DECLARATION__IS_CONST:
         setIsConst((Boolean)newValue);
+        return;
+      case DartPackage.VARIABLE_DECLARATION__IS_VAR:
+        setIsVar((Boolean)newValue);
         return;
       case DartPackage.VARIABLE_DECLARATION__VARIABLES:
         getVariables().clear();
@@ -452,14 +417,8 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
   {
     switch (featureID)
     {
-      case DartPackage.VARIABLE_DECLARATION__METADATA:
-        getMetadata().clear();
-        return;
       case DartPackage.VARIABLE_DECLARATION__LATE:
         setLate(LATE_EDEFAULT);
-        return;
-      case DartPackage.VARIABLE_DECLARATION__IS_VAR:
-        setIsVar(IS_VAR_EDEFAULT);
         return;
       case DartPackage.VARIABLE_DECLARATION__IS_FINAL:
         setIsFinal(IS_FINAL_EDEFAULT);
@@ -469,6 +428,9 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
         return;
       case DartPackage.VARIABLE_DECLARATION__IS_CONST:
         setIsConst(IS_CONST_EDEFAULT);
+        return;
+      case DartPackage.VARIABLE_DECLARATION__IS_VAR:
+        setIsVar(IS_VAR_EDEFAULT);
         return;
       case DartPackage.VARIABLE_DECLARATION__VARIABLES:
         getVariables().clear();
@@ -487,18 +449,16 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
   {
     switch (featureID)
     {
-      case DartPackage.VARIABLE_DECLARATION__METADATA:
-        return metadata != null && !metadata.isEmpty();
       case DartPackage.VARIABLE_DECLARATION__LATE:
         return late != LATE_EDEFAULT;
-      case DartPackage.VARIABLE_DECLARATION__IS_VAR:
-        return isVar != IS_VAR_EDEFAULT;
       case DartPackage.VARIABLE_DECLARATION__IS_FINAL:
         return isFinal != IS_FINAL_EDEFAULT;
       case DartPackage.VARIABLE_DECLARATION__TYPE:
         return type != null;
       case DartPackage.VARIABLE_DECLARATION__IS_CONST:
         return isConst != IS_CONST_EDEFAULT;
+      case DartPackage.VARIABLE_DECLARATION__IS_VAR:
+        return isVar != IS_VAR_EDEFAULT;
       case DartPackage.VARIABLE_DECLARATION__VARIABLES:
         return variables != null && !variables.isEmpty();
     }
@@ -518,12 +478,12 @@ public class VariableDeclarationImpl extends TopLevelDeclarationImpl implements 
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (late: ");
     result.append(late);
-    result.append(", isVar: ");
-    result.append(isVar);
     result.append(", isFinal: ");
     result.append(isFinal);
     result.append(", isConst: ");
     result.append(isConst);
+    result.append(", isVar: ");
+    result.append(isVar);
     result.append(')');
     return result.toString();
   }

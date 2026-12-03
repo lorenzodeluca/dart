@@ -5,7 +5,7 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.DeclaredIdentifier;
-import it.lorenzodeluca.dart.dart.FinalConstVarOrType;
+import it.lorenzodeluca.dart.dart.Type;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -25,7 +25,11 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl#isIsCovariant <em>Is Covariant</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl#isIsLate <em>Is Late</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl#isIsFinal <em>Is Final</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl#getType <em>Type</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl#isIsConst <em>Is Const</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl#isIsVar <em>Is Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.DeclaredIdentifierImpl#getName <em>Name</em>}</li>
  * </ul>
  *
@@ -54,6 +58,46 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
   protected boolean isCovariant = IS_COVARIANT_EDEFAULT;
 
   /**
+   * The default value of the '{@link #isIsLate() <em>Is Late</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsLate()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_LATE_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsLate() <em>Is Late</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsLate()
+   * @generated
+   * @ordered
+   */
+  protected boolean isLate = IS_LATE_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsFinal() <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsFinal()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_FINAL_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsFinal() <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsFinal()
+   * @generated
+   * @ordered
+   */
+  protected boolean isFinal = IS_FINAL_EDEFAULT;
+
+  /**
    * The cached value of the '{@link #getType() <em>Type</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -61,7 +105,47 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
    * @generated
    * @ordered
    */
-  protected FinalConstVarOrType type;
+  protected Type type;
+
+  /**
+   * The default value of the '{@link #isIsConst() <em>Is Const</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsConst()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_CONST_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsConst() <em>Is Const</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsConst()
+   * @generated
+   * @ordered
+   */
+  protected boolean isConst = IS_CONST_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsVar() <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsVar()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_VAR_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsVar() <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsVar()
+   * @generated
+   * @ordered
+   */
+  protected boolean isVar = IS_VAR_EDEFAULT;
 
   /**
    * The default value of the '{@link #getName() <em>Name</em>}' attribute.
@@ -135,7 +219,57 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
    * @generated
    */
   @Override
-  public FinalConstVarOrType getType()
+  public boolean isIsLate()
+  {
+    return isLate;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsLate(boolean newIsLate)
+  {
+    boolean oldIsLate = isLate;
+    isLate = newIsLate;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.DECLARED_IDENTIFIER__IS_LATE, oldIsLate, isLate));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsFinal()
+  {
+    return isFinal;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsFinal(boolean newIsFinal)
+  {
+    boolean oldIsFinal = isFinal;
+    isFinal = newIsFinal;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.DECLARED_IDENTIFIER__IS_FINAL, oldIsFinal, isFinal));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Type getType()
   {
     return type;
   }
@@ -145,9 +279,9 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
    * <!-- end-user-doc -->
    * @generated
    */
-  public NotificationChain basicSetType(FinalConstVarOrType newType, NotificationChain msgs)
+  public NotificationChain basicSetType(Type newType, NotificationChain msgs)
   {
-    FinalConstVarOrType oldType = type;
+    Type oldType = type;
     type = newType;
     if (eNotificationRequired())
     {
@@ -163,7 +297,7 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
    * @generated
    */
   @Override
-  public void setType(FinalConstVarOrType newType)
+  public void setType(Type newType)
   {
     if (newType != type)
     {
@@ -177,6 +311,56 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
     }
     else if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.DECLARED_IDENTIFIER__TYPE, newType, newType));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsConst()
+  {
+    return isConst;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsConst(boolean newIsConst)
+  {
+    boolean oldIsConst = isConst;
+    isConst = newIsConst;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.DECLARED_IDENTIFIER__IS_CONST, oldIsConst, isConst));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsVar()
+  {
+    return isVar;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsVar(boolean newIsVar)
+  {
+    boolean oldIsVar = isVar;
+    isVar = newIsVar;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.DECLARED_IDENTIFIER__IS_VAR, oldIsVar, isVar));
   }
 
   /**
@@ -232,8 +416,16 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
     {
       case DartPackage.DECLARED_IDENTIFIER__IS_COVARIANT:
         return isIsCovariant();
+      case DartPackage.DECLARED_IDENTIFIER__IS_LATE:
+        return isIsLate();
+      case DartPackage.DECLARED_IDENTIFIER__IS_FINAL:
+        return isIsFinal();
       case DartPackage.DECLARED_IDENTIFIER__TYPE:
         return getType();
+      case DartPackage.DECLARED_IDENTIFIER__IS_CONST:
+        return isIsConst();
+      case DartPackage.DECLARED_IDENTIFIER__IS_VAR:
+        return isIsVar();
       case DartPackage.DECLARED_IDENTIFIER__NAME:
         return getName();
     }
@@ -253,8 +445,20 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
       case DartPackage.DECLARED_IDENTIFIER__IS_COVARIANT:
         setIsCovariant((Boolean)newValue);
         return;
+      case DartPackage.DECLARED_IDENTIFIER__IS_LATE:
+        setIsLate((Boolean)newValue);
+        return;
+      case DartPackage.DECLARED_IDENTIFIER__IS_FINAL:
+        setIsFinal((Boolean)newValue);
+        return;
       case DartPackage.DECLARED_IDENTIFIER__TYPE:
-        setType((FinalConstVarOrType)newValue);
+        setType((Type)newValue);
+        return;
+      case DartPackage.DECLARED_IDENTIFIER__IS_CONST:
+        setIsConst((Boolean)newValue);
+        return;
+      case DartPackage.DECLARED_IDENTIFIER__IS_VAR:
+        setIsVar((Boolean)newValue);
         return;
       case DartPackage.DECLARED_IDENTIFIER__NAME:
         setName((String)newValue);
@@ -276,8 +480,20 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
       case DartPackage.DECLARED_IDENTIFIER__IS_COVARIANT:
         setIsCovariant(IS_COVARIANT_EDEFAULT);
         return;
+      case DartPackage.DECLARED_IDENTIFIER__IS_LATE:
+        setIsLate(IS_LATE_EDEFAULT);
+        return;
+      case DartPackage.DECLARED_IDENTIFIER__IS_FINAL:
+        setIsFinal(IS_FINAL_EDEFAULT);
+        return;
       case DartPackage.DECLARED_IDENTIFIER__TYPE:
-        setType((FinalConstVarOrType)null);
+        setType((Type)null);
+        return;
+      case DartPackage.DECLARED_IDENTIFIER__IS_CONST:
+        setIsConst(IS_CONST_EDEFAULT);
+        return;
+      case DartPackage.DECLARED_IDENTIFIER__IS_VAR:
+        setIsVar(IS_VAR_EDEFAULT);
         return;
       case DartPackage.DECLARED_IDENTIFIER__NAME:
         setName(NAME_EDEFAULT);
@@ -298,8 +514,16 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
     {
       case DartPackage.DECLARED_IDENTIFIER__IS_COVARIANT:
         return isCovariant != IS_COVARIANT_EDEFAULT;
+      case DartPackage.DECLARED_IDENTIFIER__IS_LATE:
+        return isLate != IS_LATE_EDEFAULT;
+      case DartPackage.DECLARED_IDENTIFIER__IS_FINAL:
+        return isFinal != IS_FINAL_EDEFAULT;
       case DartPackage.DECLARED_IDENTIFIER__TYPE:
         return type != null;
+      case DartPackage.DECLARED_IDENTIFIER__IS_CONST:
+        return isConst != IS_CONST_EDEFAULT;
+      case DartPackage.DECLARED_IDENTIFIER__IS_VAR:
+        return isVar != IS_VAR_EDEFAULT;
       case DartPackage.DECLARED_IDENTIFIER__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
     }
@@ -319,6 +543,14 @@ public class DeclaredIdentifierImpl extends MinimalEObjectImpl.Container impleme
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (isCovariant: ");
     result.append(isCovariant);
+    result.append(", isLate: ");
+    result.append(isLate);
+    result.append(", isFinal: ");
+    result.append(isFinal);
+    result.append(", isConst: ");
+    result.append(isConst);
+    result.append(", isVar: ");
+    result.append(isVar);
     result.append(", name: ");
     result.append(name);
     result.append(')');

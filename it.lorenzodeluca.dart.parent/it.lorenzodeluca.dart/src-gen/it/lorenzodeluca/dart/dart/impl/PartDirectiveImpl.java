@@ -6,6 +6,7 @@ package it.lorenzodeluca.dart.dart.impl;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.Metadata;
 import it.lorenzodeluca.dart.dart.PartDirective;
+import it.lorenzodeluca.dart.dart.StringLiteral;
 
 import java.util.Collection;
 
@@ -50,24 +51,14 @@ public class PartDirectiveImpl extends MinimalEObjectImpl.Container implements P
   protected EList<Metadata> metadata;
 
   /**
-   * The default value of the '{@link #getPartURI() <em>Part URI</em>}' attribute.
+   * The cached value of the '{@link #getPartURI() <em>Part URI</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @see #getPartURI()
    * @generated
    * @ordered
    */
-  protected static final String PART_URI_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getPartURI() <em>Part URI</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getPartURI()
-   * @generated
-   * @ordered
-   */
-  protected String partURI = PART_URI_EDEFAULT;
+  protected StringLiteral partURI;
 
   /**
    * <!-- begin-user-doc -->
@@ -111,7 +102,7 @@ public class PartDirectiveImpl extends MinimalEObjectImpl.Container implements P
    * @generated
    */
   @Override
-  public String getPartURI()
+  public StringLiteral getPartURI()
   {
     return partURI;
   }
@@ -121,13 +112,38 @@ public class PartDirectiveImpl extends MinimalEObjectImpl.Container implements P
    * <!-- end-user-doc -->
    * @generated
    */
-  @Override
-  public void setPartURI(String newPartURI)
+  public NotificationChain basicSetPartURI(StringLiteral newPartURI, NotificationChain msgs)
   {
-    String oldPartURI = partURI;
+    StringLiteral oldPartURI = partURI;
     partURI = newPartURI;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.PART_DIRECTIVE__PART_URI, oldPartURI, partURI));
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.PART_DIRECTIVE__PART_URI, oldPartURI, newPartURI);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setPartURI(StringLiteral newPartURI)
+  {
+    if (newPartURI != partURI)
+    {
+      NotificationChain msgs = null;
+      if (partURI != null)
+        msgs = ((InternalEObject)partURI).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.PART_DIRECTIVE__PART_URI, null, msgs);
+      if (newPartURI != null)
+        msgs = ((InternalEObject)newPartURI).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.PART_DIRECTIVE__PART_URI, null, msgs);
+      msgs = basicSetPartURI(newPartURI, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.PART_DIRECTIVE__PART_URI, newPartURI, newPartURI));
   }
 
   /**
@@ -142,6 +158,8 @@ public class PartDirectiveImpl extends MinimalEObjectImpl.Container implements P
     {
       case DartPackage.PART_DIRECTIVE__METADATA:
         return ((InternalEList<?>)getMetadata()).basicRemove(otherEnd, msgs);
+      case DartPackage.PART_DIRECTIVE__PART_URI:
+        return basicSetPartURI(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -180,7 +198,7 @@ public class PartDirectiveImpl extends MinimalEObjectImpl.Container implements P
         getMetadata().addAll((Collection<? extends Metadata>)newValue);
         return;
       case DartPackage.PART_DIRECTIVE__PART_URI:
-        setPartURI((String)newValue);
+        setPartURI((StringLiteral)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -200,7 +218,7 @@ public class PartDirectiveImpl extends MinimalEObjectImpl.Container implements P
         getMetadata().clear();
         return;
       case DartPackage.PART_DIRECTIVE__PART_URI:
-        setPartURI(PART_URI_EDEFAULT);
+        setPartURI((StringLiteral)null);
         return;
     }
     super.eUnset(featureID);
@@ -219,26 +237,9 @@ public class PartDirectiveImpl extends MinimalEObjectImpl.Container implements P
       case DartPackage.PART_DIRECTIVE__METADATA:
         return metadata != null && !metadata.isEmpty();
       case DartPackage.PART_DIRECTIVE__PART_URI:
-        return PART_URI_EDEFAULT == null ? partURI != null : !PART_URI_EDEFAULT.equals(partURI);
+        return partURI != null;
     }
     return super.eIsSet(featureID);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String toString()
-  {
-    if (eIsProxy()) return super.toString();
-
-    StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (partURI: ");
-    result.append(partURI);
-    result.append(')');
-    return result.toString();
   }
 
 } //PartDirectiveImpl

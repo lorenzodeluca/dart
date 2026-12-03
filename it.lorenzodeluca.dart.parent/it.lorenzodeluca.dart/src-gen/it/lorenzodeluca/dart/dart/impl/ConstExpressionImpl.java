@@ -5,8 +5,8 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.Arguments;
 import it.lorenzodeluca.dart.dart.ConstExpression;
+import it.lorenzodeluca.dart.dart.ConstructorDesignation;
 import it.lorenzodeluca.dart.dart.DartPackage;
-import it.lorenzodeluca.dart.dart.Type;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -24,8 +24,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.ConstExpressionImpl#getType <em>Type</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.ConstExpressionImpl#getConstructor <em>Constructor</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ConstExpressionImpl#getDesignation <em>Designation</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ConstExpressionImpl#getArgs <em>Args</em>}</li>
  * </ul>
  *
@@ -34,34 +33,14 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
 public class ConstExpressionImpl extends ExpressionImpl implements ConstExpression
 {
   /**
-   * The cached value of the '{@link #getType() <em>Type</em>}' containment reference.
+   * The cached value of the '{@link #getDesignation() <em>Designation</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getType()
+   * @see #getDesignation()
    * @generated
    * @ordered
    */
-  protected Type type;
-
-  /**
-   * The default value of the '{@link #getConstructor() <em>Constructor</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getConstructor()
-   * @generated
-   * @ordered
-   */
-  protected static final String CONSTRUCTOR_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getConstructor() <em>Constructor</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getConstructor()
-   * @generated
-   * @ordered
-   */
-  protected String constructor = CONSTRUCTOR_EDEFAULT;
+  protected ConstructorDesignation designation;
 
   /**
    * The cached value of the '{@link #getArgs() <em>Args</em>}' containment reference.
@@ -100,9 +79,9 @@ public class ConstExpressionImpl extends ExpressionImpl implements ConstExpressi
    * @generated
    */
   @Override
-  public Type getType()
+  public ConstructorDesignation getDesignation()
   {
-    return type;
+    return designation;
   }
 
   /**
@@ -110,13 +89,13 @@ public class ConstExpressionImpl extends ExpressionImpl implements ConstExpressi
    * <!-- end-user-doc -->
    * @generated
    */
-  public NotificationChain basicSetType(Type newType, NotificationChain msgs)
+  public NotificationChain basicSetDesignation(ConstructorDesignation newDesignation, NotificationChain msgs)
   {
-    Type oldType = type;
-    type = newType;
+    ConstructorDesignation oldDesignation = designation;
+    designation = newDesignation;
     if (eNotificationRequired())
     {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.CONST_EXPRESSION__TYPE, oldType, newType);
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.CONST_EXPRESSION__DESIGNATION, oldDesignation, newDesignation);
       if (msgs == null) msgs = notification; else msgs.add(notification);
     }
     return msgs;
@@ -128,45 +107,20 @@ public class ConstExpressionImpl extends ExpressionImpl implements ConstExpressi
    * @generated
    */
   @Override
-  public void setType(Type newType)
+  public void setDesignation(ConstructorDesignation newDesignation)
   {
-    if (newType != type)
+    if (newDesignation != designation)
     {
       NotificationChain msgs = null;
-      if (type != null)
-        msgs = ((InternalEObject)type).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.CONST_EXPRESSION__TYPE, null, msgs);
-      if (newType != null)
-        msgs = ((InternalEObject)newType).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.CONST_EXPRESSION__TYPE, null, msgs);
-      msgs = basicSetType(newType, msgs);
+      if (designation != null)
+        msgs = ((InternalEObject)designation).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.CONST_EXPRESSION__DESIGNATION, null, msgs);
+      if (newDesignation != null)
+        msgs = ((InternalEObject)newDesignation).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.CONST_EXPRESSION__DESIGNATION, null, msgs);
+      msgs = basicSetDesignation(newDesignation, msgs);
       if (msgs != null) msgs.dispatch();
     }
     else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CONST_EXPRESSION__TYPE, newType, newType));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getConstructor()
-  {
-    return constructor;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setConstructor(String newConstructor)
-  {
-    String oldConstructor = constructor;
-    constructor = newConstructor;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CONST_EXPRESSION__CONSTRUCTOR, oldConstructor, constructor));
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CONST_EXPRESSION__DESIGNATION, newDesignation, newDesignation));
   }
 
   /**
@@ -229,8 +183,8 @@ public class ConstExpressionImpl extends ExpressionImpl implements ConstExpressi
   {
     switch (featureID)
     {
-      case DartPackage.CONST_EXPRESSION__TYPE:
-        return basicSetType(null, msgs);
+      case DartPackage.CONST_EXPRESSION__DESIGNATION:
+        return basicSetDesignation(null, msgs);
       case DartPackage.CONST_EXPRESSION__ARGS:
         return basicSetArgs(null, msgs);
     }
@@ -247,10 +201,8 @@ public class ConstExpressionImpl extends ExpressionImpl implements ConstExpressi
   {
     switch (featureID)
     {
-      case DartPackage.CONST_EXPRESSION__TYPE:
-        return getType();
-      case DartPackage.CONST_EXPRESSION__CONSTRUCTOR:
-        return getConstructor();
+      case DartPackage.CONST_EXPRESSION__DESIGNATION:
+        return getDesignation();
       case DartPackage.CONST_EXPRESSION__ARGS:
         return getArgs();
     }
@@ -267,11 +219,8 @@ public class ConstExpressionImpl extends ExpressionImpl implements ConstExpressi
   {
     switch (featureID)
     {
-      case DartPackage.CONST_EXPRESSION__TYPE:
-        setType((Type)newValue);
-        return;
-      case DartPackage.CONST_EXPRESSION__CONSTRUCTOR:
-        setConstructor((String)newValue);
+      case DartPackage.CONST_EXPRESSION__DESIGNATION:
+        setDesignation((ConstructorDesignation)newValue);
         return;
       case DartPackage.CONST_EXPRESSION__ARGS:
         setArgs((Arguments)newValue);
@@ -290,11 +239,8 @@ public class ConstExpressionImpl extends ExpressionImpl implements ConstExpressi
   {
     switch (featureID)
     {
-      case DartPackage.CONST_EXPRESSION__TYPE:
-        setType((Type)null);
-        return;
-      case DartPackage.CONST_EXPRESSION__CONSTRUCTOR:
-        setConstructor(CONSTRUCTOR_EDEFAULT);
+      case DartPackage.CONST_EXPRESSION__DESIGNATION:
+        setDesignation((ConstructorDesignation)null);
         return;
       case DartPackage.CONST_EXPRESSION__ARGS:
         setArgs((Arguments)null);
@@ -313,31 +259,12 @@ public class ConstExpressionImpl extends ExpressionImpl implements ConstExpressi
   {
     switch (featureID)
     {
-      case DartPackage.CONST_EXPRESSION__TYPE:
-        return type != null;
-      case DartPackage.CONST_EXPRESSION__CONSTRUCTOR:
-        return CONSTRUCTOR_EDEFAULT == null ? constructor != null : !CONSTRUCTOR_EDEFAULT.equals(constructor);
+      case DartPackage.CONST_EXPRESSION__DESIGNATION:
+        return designation != null;
       case DartPackage.CONST_EXPRESSION__ARGS:
         return args != null;
     }
     return super.eIsSet(featureID);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String toString()
-  {
-    if (eIsProxy()) return super.toString();
-
-    StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (constructor: ");
-    result.append(constructor);
-    result.append(')');
-    return result.toString();
   }
 
 } //ConstExpressionImpl

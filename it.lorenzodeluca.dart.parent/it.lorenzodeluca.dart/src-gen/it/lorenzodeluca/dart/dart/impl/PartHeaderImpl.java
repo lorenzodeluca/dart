@@ -6,6 +6,7 @@ package it.lorenzodeluca.dart.dart.impl;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.Metadata;
 import it.lorenzodeluca.dart.dart.PartHeader;
+import it.lorenzodeluca.dart.dart.StringLiteral;
 
 import java.util.Collection;
 
@@ -71,24 +72,14 @@ public class PartHeaderImpl extends MinimalEObjectImpl.Container implements Part
   protected String name = NAME_EDEFAULT;
 
   /**
-   * The default value of the '{@link #getUri() <em>Uri</em>}' attribute.
+   * The cached value of the '{@link #getUri() <em>Uri</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @see #getUri()
    * @generated
    * @ordered
    */
-  protected static final String URI_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getUri() <em>Uri</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getUri()
-   * @generated
-   * @ordered
-   */
-  protected String uri = URI_EDEFAULT;
+  protected StringLiteral uri;
 
   /**
    * <!-- begin-user-doc -->
@@ -157,7 +148,7 @@ public class PartHeaderImpl extends MinimalEObjectImpl.Container implements Part
    * @generated
    */
   @Override
-  public String getUri()
+  public StringLiteral getUri()
   {
     return uri;
   }
@@ -167,13 +158,38 @@ public class PartHeaderImpl extends MinimalEObjectImpl.Container implements Part
    * <!-- end-user-doc -->
    * @generated
    */
-  @Override
-  public void setUri(String newUri)
+  public NotificationChain basicSetUri(StringLiteral newUri, NotificationChain msgs)
   {
-    String oldUri = uri;
+    StringLiteral oldUri = uri;
     uri = newUri;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.PART_HEADER__URI, oldUri, uri));
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.PART_HEADER__URI, oldUri, newUri);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setUri(StringLiteral newUri)
+  {
+    if (newUri != uri)
+    {
+      NotificationChain msgs = null;
+      if (uri != null)
+        msgs = ((InternalEObject)uri).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.PART_HEADER__URI, null, msgs);
+      if (newUri != null)
+        msgs = ((InternalEObject)newUri).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.PART_HEADER__URI, null, msgs);
+      msgs = basicSetUri(newUri, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.PART_HEADER__URI, newUri, newUri));
   }
 
   /**
@@ -188,6 +204,8 @@ public class PartHeaderImpl extends MinimalEObjectImpl.Container implements Part
     {
       case DartPackage.PART_HEADER__METADATA:
         return ((InternalEList<?>)getMetadata()).basicRemove(otherEnd, msgs);
+      case DartPackage.PART_HEADER__URI:
+        return basicSetUri(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -231,7 +249,7 @@ public class PartHeaderImpl extends MinimalEObjectImpl.Container implements Part
         setName((String)newValue);
         return;
       case DartPackage.PART_HEADER__URI:
-        setUri((String)newValue);
+        setUri((StringLiteral)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -254,7 +272,7 @@ public class PartHeaderImpl extends MinimalEObjectImpl.Container implements Part
         setName(NAME_EDEFAULT);
         return;
       case DartPackage.PART_HEADER__URI:
-        setUri(URI_EDEFAULT);
+        setUri((StringLiteral)null);
         return;
     }
     super.eUnset(featureID);
@@ -275,7 +293,7 @@ public class PartHeaderImpl extends MinimalEObjectImpl.Container implements Part
       case DartPackage.PART_HEADER__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case DartPackage.PART_HEADER__URI:
-        return URI_EDEFAULT == null ? uri != null : !URI_EDEFAULT.equals(uri);
+        return uri != null;
     }
     return super.eIsSet(featureID);
   }
@@ -293,8 +311,6 @@ public class PartHeaderImpl extends MinimalEObjectImpl.Container implements Part
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (name: ");
     result.append(name);
-    result.append(", uri: ");
-    result.append(uri);
     result.append(')');
     return result.toString();
   }

@@ -3,6 +3,8 @@
  */
 package it.lorenzodeluca.dart.dart;
 
+import org.eclipse.emf.common.util.EList;
+
 import org.eclipse.emf.ecore.EObject;
 
 /**
@@ -16,12 +18,8 @@ import org.eclipse.emf.ecore.EObject;
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.CascadeSection#getIndex <em>Index</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.CascadeSection#getName <em>Name</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.CascadeSection#getMethod <em>Method</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.CascadeSection#getTypeArguments <em>Type Arguments</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.CascadeSection#getArgs <em>Args</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.CascadeSection#getIndexExpr <em>Index Expr</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.CascadeSection#getAssignmentOp <em>Assignment Op</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.CascadeSection#getAssignmentExpr <em>Assignment Expr</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.CascadeSection#getAssignment <em>Assignment</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.CascadeSection#getSelectors <em>Selectors</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getCascadeSection()
@@ -75,135 +73,37 @@ public interface CascadeSection extends EObject
   void setName(String value);
 
   /**
-   * Returns the value of the '<em><b>Method</b></em>' attribute.
+   * Returns the value of the '<em><b>Assignment</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Method</em>' attribute.
-   * @see #setMethod(String)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getCascadeSection_Method()
-   * @model
-   * @generated
-   */
-  String getMethod();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.CascadeSection#getMethod <em>Method</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Method</em>' attribute.
-   * @see #getMethod()
-   * @generated
-   */
-  void setMethod(String value);
-
-  /**
-   * Returns the value of the '<em><b>Type Arguments</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Type Arguments</em>' containment reference.
-   * @see #setTypeArguments(TypeArguments)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getCascadeSection_TypeArguments()
+   * @return the value of the '<em>Assignment</em>' containment reference.
+   * @see #setAssignment(CascadeAssignment)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getCascadeSection_Assignment()
    * @model containment="true"
    * @generated
    */
-  TypeArguments getTypeArguments();
+  CascadeAssignment getAssignment();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.CascadeSection#getTypeArguments <em>Type Arguments</em>}' containment reference.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.CascadeSection#getAssignment <em>Assignment</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Type Arguments</em>' containment reference.
-   * @see #getTypeArguments()
+   * @param value the new value of the '<em>Assignment</em>' containment reference.
+   * @see #getAssignment()
    * @generated
    */
-  void setTypeArguments(TypeArguments value);
+  void setAssignment(CascadeAssignment value);
 
   /**
-   * Returns the value of the '<em><b>Args</b></em>' containment reference.
+   * Returns the value of the '<em><b>Selectors</b></em>' containment reference list.
+   * The list contents are of type {@link it.lorenzodeluca.dart.dart.CascadeSelectorPart}.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Args</em>' containment reference.
-   * @see #setArgs(Arguments)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getCascadeSection_Args()
+   * @return the value of the '<em>Selectors</em>' containment reference list.
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getCascadeSection_Selectors()
    * @model containment="true"
    * @generated
    */
-  Arguments getArgs();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.CascadeSection#getArgs <em>Args</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Args</em>' containment reference.
-   * @see #getArgs()
-   * @generated
-   */
-  void setArgs(Arguments value);
-
-  /**
-   * Returns the value of the '<em><b>Index Expr</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Index Expr</em>' containment reference.
-   * @see #setIndexExpr(Expression)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getCascadeSection_IndexExpr()
-   * @model containment="true"
-   * @generated
-   */
-  Expression getIndexExpr();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.CascadeSection#getIndexExpr <em>Index Expr</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Index Expr</em>' containment reference.
-   * @see #getIndexExpr()
-   * @generated
-   */
-  void setIndexExpr(Expression value);
-
-  /**
-   * Returns the value of the '<em><b>Assignment Op</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Assignment Op</em>' attribute.
-   * @see #setAssignmentOp(String)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getCascadeSection_AssignmentOp()
-   * @model
-   * @generated
-   */
-  String getAssignmentOp();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.CascadeSection#getAssignmentOp <em>Assignment Op</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Assignment Op</em>' attribute.
-   * @see #getAssignmentOp()
-   * @generated
-   */
-  void setAssignmentOp(String value);
-
-  /**
-   * Returns the value of the '<em><b>Assignment Expr</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Assignment Expr</em>' containment reference.
-   * @see #setAssignmentExpr(Expression)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getCascadeSection_AssignmentExpr()
-   * @model containment="true"
-   * @generated
-   */
-  Expression getAssignmentExpr();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.CascadeSection#getAssignmentExpr <em>Assignment Expr</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Assignment Expr</em>' containment reference.
-   * @see #getAssignmentExpr()
-   * @generated
-   */
-  void setAssignmentExpr(Expression value);
+  EList<CascadeSelectorPart> getSelectors();
 
 } // CascadeSection

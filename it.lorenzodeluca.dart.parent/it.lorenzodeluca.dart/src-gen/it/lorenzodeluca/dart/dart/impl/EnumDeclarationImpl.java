@@ -8,7 +8,6 @@ import it.lorenzodeluca.dart.dart.EnumDeclaration;
 import it.lorenzodeluca.dart.dart.EnumEntry;
 import it.lorenzodeluca.dart.dart.Interfaces;
 import it.lorenzodeluca.dart.dart.MemberDeclaration;
-import it.lorenzodeluca.dart.dart.Metadata;
 import it.lorenzodeluca.dart.dart.TypeParameters;
 
 import java.util.Collection;
@@ -34,7 +33,6 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.EnumDeclarationImpl#getMetadata <em>Metadata</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.EnumDeclarationImpl#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.EnumDeclarationImpl#getTypeParameters <em>Type Parameters</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.EnumDeclarationImpl#getInterfaces <em>Interfaces</em>}</li>
@@ -46,16 +44,6 @@ import org.eclipse.emf.ecore.util.InternalEList;
  */
 public class EnumDeclarationImpl extends TopLevelDeclarationImpl implements EnumDeclaration
 {
-  /**
-   * The cached value of the '{@link #getMetadata() <em>Metadata</em>}' containment reference list.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getMetadata()
-   * @generated
-   * @ordered
-   */
-  protected EList<Metadata> metadata;
-
   /**
    * The default value of the '{@link #getName() <em>Name</em>}' attribute.
    * <!-- begin-user-doc -->
@@ -135,21 +123,6 @@ public class EnumDeclarationImpl extends TopLevelDeclarationImpl implements Enum
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getEnumDeclaration();
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EList<Metadata> getMetadata()
-  {
-    if (metadata == null)
-    {
-      metadata = new EObjectContainmentEList<Metadata>(Metadata.class, this, DartPackage.ENUM_DECLARATION__METADATA);
-    }
-    return metadata;
   }
 
   /**
@@ -317,8 +290,6 @@ public class EnumDeclarationImpl extends TopLevelDeclarationImpl implements Enum
   {
     switch (featureID)
     {
-      case DartPackage.ENUM_DECLARATION__METADATA:
-        return ((InternalEList<?>)getMetadata()).basicRemove(otherEnd, msgs);
       case DartPackage.ENUM_DECLARATION__TYPE_PARAMETERS:
         return basicSetTypeParameters(null, msgs);
       case DartPackage.ENUM_DECLARATION__INTERFACES:
@@ -341,8 +312,6 @@ public class EnumDeclarationImpl extends TopLevelDeclarationImpl implements Enum
   {
     switch (featureID)
     {
-      case DartPackage.ENUM_DECLARATION__METADATA:
-        return getMetadata();
       case DartPackage.ENUM_DECLARATION__NAME:
         return getName();
       case DartPackage.ENUM_DECLARATION__TYPE_PARAMETERS:
@@ -368,10 +337,6 @@ public class EnumDeclarationImpl extends TopLevelDeclarationImpl implements Enum
   {
     switch (featureID)
     {
-      case DartPackage.ENUM_DECLARATION__METADATA:
-        getMetadata().clear();
-        getMetadata().addAll((Collection<? extends Metadata>)newValue);
-        return;
       case DartPackage.ENUM_DECLARATION__NAME:
         setName((String)newValue);
         return;
@@ -403,9 +368,6 @@ public class EnumDeclarationImpl extends TopLevelDeclarationImpl implements Enum
   {
     switch (featureID)
     {
-      case DartPackage.ENUM_DECLARATION__METADATA:
-        getMetadata().clear();
-        return;
       case DartPackage.ENUM_DECLARATION__NAME:
         setName(NAME_EDEFAULT);
         return;
@@ -435,8 +397,6 @@ public class EnumDeclarationImpl extends TopLevelDeclarationImpl implements Enum
   {
     switch (featureID)
     {
-      case DartPackage.ENUM_DECLARATION__METADATA:
-        return metadata != null && !metadata.isEmpty();
       case DartPackage.ENUM_DECLARATION__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case DartPackage.ENUM_DECLARATION__TYPE_PARAMETERS:

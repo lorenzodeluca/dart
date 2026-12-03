@@ -8,13 +8,20 @@ import it.lorenzodeluca.dart.dart.Expression;
 import it.lorenzodeluca.dart.dart.ForInitializerStatement;
 import it.lorenzodeluca.dart.dart.VariableDeclaration;
 
+import java.util.Collection;
+
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
+
+import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
+
+import org.eclipse.emf.ecore.util.EObjectContainmentEList;
+import org.eclipse.emf.ecore.util.InternalEList;
 
 /**
  * <!-- begin-user-doc -->
@@ -25,7 +32,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl#getCond <em>Cond</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl#getUpdate <em>Update</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl#getUpdates <em>Updates</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl#getLocalVar <em>Local Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl#getExpr <em>Expr</em>}</li>
  * </ul>
@@ -45,14 +52,14 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
   protected Expression cond;
 
   /**
-   * The cached value of the '{@link #getUpdate() <em>Update</em>}' containment reference.
+   * The cached value of the '{@link #getUpdates() <em>Updates</em>}' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getUpdate()
+   * @see #getUpdates()
    * @generated
    * @ordered
    */
-  protected Expression update;
+  protected EList<Expression> updates;
 
   /**
    * The cached value of the '{@link #getLocalVar() <em>Local Var</em>}' containment reference.
@@ -151,48 +158,13 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
    * @generated
    */
   @Override
-  public Expression getUpdate()
+  public EList<Expression> getUpdates()
   {
-    return update;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetUpdate(Expression newUpdate, NotificationChain msgs)
-  {
-    Expression oldUpdate = update;
-    update = newUpdate;
-    if (eNotificationRequired())
+    if (updates == null)
     {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.FOR_INITIALIZER_STATEMENT__UPDATE, oldUpdate, newUpdate);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
+      updates = new EObjectContainmentEList<Expression>(Expression.class, this, DartPackage.FOR_INITIALIZER_STATEMENT__UPDATES);
     }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setUpdate(Expression newUpdate)
-  {
-    if (newUpdate != update)
-    {
-      NotificationChain msgs = null;
-      if (update != null)
-        msgs = ((InternalEObject)update).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.FOR_INITIALIZER_STATEMENT__UPDATE, null, msgs);
-      if (newUpdate != null)
-        msgs = ((InternalEObject)newUpdate).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.FOR_INITIALIZER_STATEMENT__UPDATE, null, msgs);
-      msgs = basicSetUpdate(newUpdate, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FOR_INITIALIZER_STATEMENT__UPDATE, newUpdate, newUpdate));
+    return updates;
   }
 
   /**
@@ -307,8 +279,8 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
     {
       case DartPackage.FOR_INITIALIZER_STATEMENT__COND:
         return basicSetCond(null, msgs);
-      case DartPackage.FOR_INITIALIZER_STATEMENT__UPDATE:
-        return basicSetUpdate(null, msgs);
+      case DartPackage.FOR_INITIALIZER_STATEMENT__UPDATES:
+        return ((InternalEList<?>)getUpdates()).basicRemove(otherEnd, msgs);
       case DartPackage.FOR_INITIALIZER_STATEMENT__LOCAL_VAR:
         return basicSetLocalVar(null, msgs);
       case DartPackage.FOR_INITIALIZER_STATEMENT__EXPR:
@@ -329,8 +301,8 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
     {
       case DartPackage.FOR_INITIALIZER_STATEMENT__COND:
         return getCond();
-      case DartPackage.FOR_INITIALIZER_STATEMENT__UPDATE:
-        return getUpdate();
+      case DartPackage.FOR_INITIALIZER_STATEMENT__UPDATES:
+        return getUpdates();
       case DartPackage.FOR_INITIALIZER_STATEMENT__LOCAL_VAR:
         return getLocalVar();
       case DartPackage.FOR_INITIALIZER_STATEMENT__EXPR:
@@ -344,6 +316,7 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
    * <!-- end-user-doc -->
    * @generated
    */
+  @SuppressWarnings("unchecked")
   @Override
   public void eSet(int featureID, Object newValue)
   {
@@ -352,8 +325,9 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
       case DartPackage.FOR_INITIALIZER_STATEMENT__COND:
         setCond((Expression)newValue);
         return;
-      case DartPackage.FOR_INITIALIZER_STATEMENT__UPDATE:
-        setUpdate((Expression)newValue);
+      case DartPackage.FOR_INITIALIZER_STATEMENT__UPDATES:
+        getUpdates().clear();
+        getUpdates().addAll((Collection<? extends Expression>)newValue);
         return;
       case DartPackage.FOR_INITIALIZER_STATEMENT__LOCAL_VAR:
         setLocalVar((VariableDeclaration)newValue);
@@ -378,8 +352,8 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
       case DartPackage.FOR_INITIALIZER_STATEMENT__COND:
         setCond((Expression)null);
         return;
-      case DartPackage.FOR_INITIALIZER_STATEMENT__UPDATE:
-        setUpdate((Expression)null);
+      case DartPackage.FOR_INITIALIZER_STATEMENT__UPDATES:
+        getUpdates().clear();
         return;
       case DartPackage.FOR_INITIALIZER_STATEMENT__LOCAL_VAR:
         setLocalVar((VariableDeclaration)null);
@@ -403,8 +377,8 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
     {
       case DartPackage.FOR_INITIALIZER_STATEMENT__COND:
         return cond != null;
-      case DartPackage.FOR_INITIALIZER_STATEMENT__UPDATE:
-        return update != null;
+      case DartPackage.FOR_INITIALIZER_STATEMENT__UPDATES:
+        return updates != null && !updates.isEmpty();
       case DartPackage.FOR_INITIALIZER_STATEMENT__LOCAL_VAR:
         return localVar != null;
       case DartPackage.FOR_INITIALIZER_STATEMENT__EXPR:

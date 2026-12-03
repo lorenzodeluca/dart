@@ -4,6 +4,7 @@
 package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.Arguments;
+import it.lorenzodeluca.dart.dart.ConstructorDesignation;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.Metadata;
 
@@ -24,15 +25,35 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.MetadataImpl#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MetadataImpl#getConstructor <em>Constructor</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MetadataImpl#getArguments <em>Arguments</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.MetadataImpl#getName <em>Name</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class MetadataImpl extends MinimalEObjectImpl.Container implements Metadata
 {
+  /**
+   * The cached value of the '{@link #getConstructor() <em>Constructor</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getConstructor()
+   * @generated
+   * @ordered
+   */
+  protected ConstructorDesignation constructor;
+
+  /**
+   * The cached value of the '{@link #getArguments() <em>Arguments</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getArguments()
+   * @generated
+   * @ordered
+   */
+  protected Arguments arguments;
+
   /**
    * The default value of the '{@link #getName() <em>Name</em>}' attribute.
    * <!-- begin-user-doc -->
@@ -52,36 +73,6 @@ public class MetadataImpl extends MinimalEObjectImpl.Container implements Metada
    * @ordered
    */
   protected String name = NAME_EDEFAULT;
-
-  /**
-   * The default value of the '{@link #getConstructor() <em>Constructor</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getConstructor()
-   * @generated
-   * @ordered
-   */
-  protected static final String CONSTRUCTOR_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getConstructor() <em>Constructor</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getConstructor()
-   * @generated
-   * @ordered
-   */
-  protected String constructor = CONSTRUCTOR_EDEFAULT;
-
-  /**
-   * The cached value of the '{@link #getArguments() <em>Arguments</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getArguments()
-   * @generated
-   * @ordered
-   */
-  protected Arguments arguments;
 
   /**
    * <!-- begin-user-doc -->
@@ -110,32 +101,7 @@ public class MetadataImpl extends MinimalEObjectImpl.Container implements Metada
    * @generated
    */
   @Override
-  public String getName()
-  {
-    return name;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setName(String newName)
-  {
-    String oldName = name;
-    name = newName;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METADATA__NAME, oldName, name));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getConstructor()
+  public ConstructorDesignation getConstructor()
   {
     return constructor;
   }
@@ -145,13 +111,38 @@ public class MetadataImpl extends MinimalEObjectImpl.Container implements Metada
    * <!-- end-user-doc -->
    * @generated
    */
-  @Override
-  public void setConstructor(String newConstructor)
+  public NotificationChain basicSetConstructor(ConstructorDesignation newConstructor, NotificationChain msgs)
   {
-    String oldConstructor = constructor;
+    ConstructorDesignation oldConstructor = constructor;
     constructor = newConstructor;
     if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METADATA__CONSTRUCTOR, oldConstructor, constructor));
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.METADATA__CONSTRUCTOR, oldConstructor, newConstructor);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setConstructor(ConstructorDesignation newConstructor)
+  {
+    if (newConstructor != constructor)
+    {
+      NotificationChain msgs = null;
+      if (constructor != null)
+        msgs = ((InternalEObject)constructor).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.METADATA__CONSTRUCTOR, null, msgs);
+      if (newConstructor != null)
+        msgs = ((InternalEObject)newConstructor).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.METADATA__CONSTRUCTOR, null, msgs);
+      msgs = basicSetConstructor(newConstructor, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METADATA__CONSTRUCTOR, newConstructor, newConstructor));
   }
 
   /**
@@ -210,10 +201,37 @@ public class MetadataImpl extends MinimalEObjectImpl.Container implements Metada
    * @generated
    */
   @Override
+  public String getName()
+  {
+    return name;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setName(String newName)
+  {
+    String oldName = name;
+    name = newName;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METADATA__NAME, oldName, name));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
     {
+      case DartPackage.METADATA__CONSTRUCTOR:
+        return basicSetConstructor(null, msgs);
       case DartPackage.METADATA__ARGUMENTS:
         return basicSetArguments(null, msgs);
     }
@@ -230,12 +248,12 @@ public class MetadataImpl extends MinimalEObjectImpl.Container implements Metada
   {
     switch (featureID)
     {
-      case DartPackage.METADATA__NAME:
-        return getName();
       case DartPackage.METADATA__CONSTRUCTOR:
         return getConstructor();
       case DartPackage.METADATA__ARGUMENTS:
         return getArguments();
+      case DartPackage.METADATA__NAME:
+        return getName();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -250,14 +268,14 @@ public class MetadataImpl extends MinimalEObjectImpl.Container implements Metada
   {
     switch (featureID)
     {
-      case DartPackage.METADATA__NAME:
-        setName((String)newValue);
-        return;
       case DartPackage.METADATA__CONSTRUCTOR:
-        setConstructor((String)newValue);
+        setConstructor((ConstructorDesignation)newValue);
         return;
       case DartPackage.METADATA__ARGUMENTS:
         setArguments((Arguments)newValue);
+        return;
+      case DartPackage.METADATA__NAME:
+        setName((String)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -273,14 +291,14 @@ public class MetadataImpl extends MinimalEObjectImpl.Container implements Metada
   {
     switch (featureID)
     {
-      case DartPackage.METADATA__NAME:
-        setName(NAME_EDEFAULT);
-        return;
       case DartPackage.METADATA__CONSTRUCTOR:
-        setConstructor(CONSTRUCTOR_EDEFAULT);
+        setConstructor((ConstructorDesignation)null);
         return;
       case DartPackage.METADATA__ARGUMENTS:
         setArguments((Arguments)null);
+        return;
+      case DartPackage.METADATA__NAME:
+        setName(NAME_EDEFAULT);
         return;
     }
     super.eUnset(featureID);
@@ -296,12 +314,12 @@ public class MetadataImpl extends MinimalEObjectImpl.Container implements Metada
   {
     switch (featureID)
     {
-      case DartPackage.METADATA__NAME:
-        return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case DartPackage.METADATA__CONSTRUCTOR:
-        return CONSTRUCTOR_EDEFAULT == null ? constructor != null : !CONSTRUCTOR_EDEFAULT.equals(constructor);
+        return constructor != null;
       case DartPackage.METADATA__ARGUMENTS:
         return arguments != null;
+      case DartPackage.METADATA__NAME:
+        return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
     }
     return super.eIsSet(featureID);
   }
@@ -319,8 +337,6 @@ public class MetadataImpl extends MinimalEObjectImpl.Container implements Metada
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (name: ");
     result.append(name);
-    result.append(", constructor: ");
-    result.append(constructor);
     result.append(')');
     return result.toString();
   }

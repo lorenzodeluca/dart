@@ -16,8 +16,8 @@ import org.eclipse.emf.ecore.EObject;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.ParameterTypeList#getNormalTypes <em>Normal Types</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ParameterTypeList#getOptionalTypes <em>Optional Types</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ParameterTypeList#getNormalTypes <em>Normal Types</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getParameterTypeList()
@@ -26,18 +26,6 @@ import org.eclipse.emf.ecore.EObject;
  */
 public interface ParameterTypeList extends EObject
 {
-  /**
-   * Returns the value of the '<em><b>Normal Types</b></em>' containment reference list.
-   * The list contents are of type {@link it.lorenzodeluca.dart.dart.NormalParameterType}.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Normal Types</em>' containment reference list.
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getParameterTypeList_NormalTypes()
-   * @model containment="true"
-   * @generated
-   */
-  EList<NormalParameterType> getNormalTypes();
-
   /**
    * Returns the value of the '<em><b>Optional Types</b></em>' containment reference.
    * <!-- begin-user-doc -->
@@ -59,5 +47,17 @@ public interface ParameterTypeList extends EObject
    * @generated
    */
   void setOptionalTypes(OptionalParameterTypes value);
+
+  /**
+   * Returns the value of the '<em><b>Normal Types</b></em>' containment reference list.
+   * The list contents are of type {@link it.lorenzodeluca.dart.dart.NormalParameterType}.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Normal Types</em>' containment reference list.
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getParameterTypeList_NormalTypes()
+   * @model containment="true"
+   * @generated
+   */
+  EList<NormalParameterType> getNormalTypes();
 
 } // ParameterTypeList

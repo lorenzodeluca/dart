@@ -129,13 +129,6 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass finalConstVarOrTypeEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
   private EClass optionalOrNamedFormalParametersEClass = null;
 
   /**
@@ -255,6 +248,13 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * <!-- end-user-doc -->
    * @generated
    */
+  private EClass redirectionEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
   private EClass initializersEClass = null;
 
   /**
@@ -277,6 +277,13 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   private EClass fieldInitializerEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass expressionEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -388,13 +395,6 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass expressionEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
   private EClass throwExpressionEClass = null;
 
   /**
@@ -409,6 +409,13 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * <!-- end-user-doc -->
    * @generated
    */
+  private EClass cascadeSelectorPartEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
   private EClass cascadeAssignmentEClass = null;
 
   /**
@@ -417,6 +424,13 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   private EClass functionExpressionEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass functionExpressionBodyEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -473,27 +487,6 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   private EClass stringLiteralEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass stringPartEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass plainStringPartEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass interpolationPartEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -808,6 +801,27 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * <!-- end-user-doc -->
    * @generated
    */
+  private EClass configurableUriEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass configurationUriEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass uriTestEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
   private EClass typeAliasEClass = null;
 
   /**
@@ -920,6 +934,48 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * <!-- end-user-doc -->
    * @generated
    */
+  private EClass nullAssertSelectorEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass methodOrPropertySelectorEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass nullAwareMethodOrPropertySelectorEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass indexSelectorEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass nullAwareIndexSelectorEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass callSelectorEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
   private EClass assignmentEClass = null;
 
   /**
@@ -1025,7 +1081,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass postfixEClass = null;
+  private EClass superExpressionEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -1088,14 +1144,14 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass thisExpressionEClass = null;
+  private EClass postfixEClass = null;
 
   /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
    */
-  private EClass superExpressionEClass = null;
+  private EClass thisExpressionEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -1110,20 +1166,6 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   private EClass booleanLiteralEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass numberLiteralEClass = null;
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  private EClass identifierRefEClass = null;
 
   /**
    * <!-- begin-user-doc -->
@@ -1158,7 +1200,28 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * <!-- end-user-doc -->
    * @generated
    */
+  private EClass constructorInvocationEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass identifierRefEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
   private EClass parenthesizedExpressionEClass = null;
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  private EClass numberLiteralEClass = null;
 
   /**
    * Creates an instance of the model <b>Package</b>, registered with
@@ -1267,31 +1330,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getVariableDeclaration_Metadata()
-  {
-        return (EReference)getVariableDeclaration().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EAttribute getVariableDeclaration_Late()
   {
-        return (EAttribute)getVariableDeclaration().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getVariableDeclaration_IsVar()
-  {
-        return (EAttribute)getVariableDeclaration().getEStructuralFeatures().get(2);
+        return (EAttribute)getVariableDeclaration().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -1302,7 +1343,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EAttribute getVariableDeclaration_IsFinal()
   {
-        return (EAttribute)getVariableDeclaration().getEStructuralFeatures().get(3);
+        return (EAttribute)getVariableDeclaration().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -1313,7 +1354,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getVariableDeclaration_Type()
   {
-        return (EReference)getVariableDeclaration().getEStructuralFeatures().get(4);
+        return (EReference)getVariableDeclaration().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -1324,7 +1365,18 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EAttribute getVariableDeclaration_IsConst()
   {
-        return (EAttribute)getVariableDeclaration().getEStructuralFeatures().get(5);
+        return (EAttribute)getVariableDeclaration().getEStructuralFeatures().get(3);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getVariableDeclaration_IsVar()
+  {
+        return (EAttribute)getVariableDeclaration().getEStructuralFeatures().get(4);
   }
 
   /**
@@ -1335,7 +1387,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getVariableDeclaration_Variables()
   {
-        return (EReference)getVariableDeclaration().getEStructuralFeatures().get(6);
+        return (EReference)getVariableDeclaration().getEStructuralFeatures().get(5);
   }
 
   /**
@@ -1396,20 +1448,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getFunctionDeclaration_Metadata()
-  {
-        return (EReference)getFunctionDeclaration().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EAttribute getFunctionDeclaration_IsExternal()
   {
-        return (EAttribute)getFunctionDeclaration().getEStructuralFeatures().get(1);
+        return (EAttribute)getFunctionDeclaration().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -1420,7 +1461,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getFunctionDeclaration_ReturnType()
   {
-        return (EReference)getFunctionDeclaration().getEStructuralFeatures().get(2);
+        return (EReference)getFunctionDeclaration().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -1431,7 +1472,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EAttribute getFunctionDeclaration_Name()
   {
-        return (EAttribute)getFunctionDeclaration().getEStructuralFeatures().get(3);
+        return (EAttribute)getFunctionDeclaration().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -1442,7 +1483,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getFunctionDeclaration_Signature()
   {
-        return (EReference)getFunctionDeclaration().getEStructuralFeatures().get(4);
+        return (EReference)getFunctionDeclaration().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -1453,7 +1494,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getFunctionDeclaration_Body()
   {
-        return (EReference)getFunctionDeclaration().getEStructuralFeatures().get(5);
+        return (EReference)getFunctionDeclaration().getEStructuralFeatures().get(4);
   }
 
   /**
@@ -1599,7 +1640,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getFormalParameterList_NormalParameters()
+  public EReference getFormalParameterList_OptionalParameters()
   {
         return (EReference)getFormalParameterList().getEStructuralFeatures().get(0);
   }
@@ -1610,7 +1651,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getFormalParameterList_OptionalParameters()
+  public EReference getFormalParameterList_NormalParameters()
   {
         return (EReference)getFormalParameterList().getEStructuralFeatures().get(1);
   }
@@ -1647,9 +1688,20 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
+  public EReference getNormalFormalParameter_Type()
+  {
+        return (EReference)getNormalFormalParameter().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EAttribute getNormalFormalParameter_Name()
   {
-        return (EAttribute)getNormalFormalParameter().getEStructuralFeatures().get(1);
+        return (EAttribute)getNormalFormalParameter().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -1673,9 +1725,42 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getFieldFormalParameter_Type()
+  public EAttribute getFieldFormalParameter_IsLate()
   {
-        return (EReference)getFieldFormalParameter().getEStructuralFeatures().get(0);
+        return (EAttribute)getFieldFormalParameter().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getFieldFormalParameter_IsFinal()
+  {
+        return (EAttribute)getFieldFormalParameter().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getFieldFormalParameter_IsConst()
+  {
+        return (EAttribute)getFieldFormalParameter().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getFieldFormalParameter_IsVar()
+  {
+        return (EAttribute)getFieldFormalParameter().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -1686,7 +1771,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getFieldFormalParameter_Signature()
   {
-        return (EReference)getFieldFormalParameter().getEStructuralFeatures().get(1);
+        return (EReference)getFieldFormalParameter().getEStructuralFeatures().get(4);
   }
 
   /**
@@ -1697,7 +1782,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EAttribute getFieldFormalParameter_IsNullable()
   {
-        return (EAttribute)getFieldFormalParameter().getEStructuralFeatures().get(2);
+        return (EAttribute)getFieldFormalParameter().getEStructuralFeatures().get(5);
   }
 
   /**
@@ -1732,7 +1817,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getFunctionFormalParameter_Type()
+  public EReference getFunctionFormalParameter_Signature()
   {
         return (EReference)getFunctionFormalParameter().getEStructuralFeatures().get(1);
   }
@@ -1743,20 +1828,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getFunctionFormalParameter_Signature()
-  {
-        return (EReference)getFunctionFormalParameter().getEStructuralFeatures().get(2);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EAttribute getFunctionFormalParameter_IsNullable()
   {
-        return (EAttribute)getFunctionFormalParameter().getEStructuralFeatures().get(3);
+        return (EAttribute)getFunctionFormalParameter().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -1791,7 +1865,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getSimpleFormalParameter_IsFinal()
+  public EAttribute getSimpleFormalParameter_IsLate()
   {
         return (EAttribute)getSimpleFormalParameter().getEStructuralFeatures().get(1);
   }
@@ -1802,9 +1876,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getSimpleFormalParameter_Type()
+  public EAttribute getSimpleFormalParameter_IsFinal()
   {
-        return (EReference)getSimpleFormalParameter().getEStructuralFeatures().get(2);
+        return (EAttribute)getSimpleFormalParameter().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -1835,59 +1909,11 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EClass getFinalConstVarOrType()
-  {
-    if (finalConstVarOrTypeEClass == null)
-    {
-      finalConstVarOrTypeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(12);
-    }
-    return finalConstVarOrTypeEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getFinalConstVarOrType_IsLate()
-  {
-        return (EAttribute)getFinalConstVarOrType().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getFinalConstVarOrType_IsVar()
-  {
-        return (EAttribute)getFinalConstVarOrType().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getFinalConstVarOrType_Type()
-  {
-        return (EReference)getFinalConstVarOrType().getEStructuralFeatures().get(2);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EClass getOptionalOrNamedFormalParameters()
   {
     if (optionalOrNamedFormalParametersEClass == null)
     {
-      optionalOrNamedFormalParametersEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(13);
+      optionalOrNamedFormalParametersEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(12);
     }
     return optionalOrNamedFormalParametersEClass;
   }
@@ -1902,7 +1928,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (optionalPositionalFormalParametersEClass == null)
     {
-      optionalPositionalFormalParametersEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(14);
+      optionalPositionalFormalParametersEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(13);
     }
     return optionalPositionalFormalParametersEClass;
   }
@@ -1928,7 +1954,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (namedFormalParametersEClass == null)
     {
-      namedFormalParametersEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(15);
+      namedFormalParametersEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(14);
     }
     return namedFormalParametersEClass;
   }
@@ -1954,7 +1980,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (defaultFormalParameterEClass == null)
     {
-      defaultFormalParameterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(16);
+      defaultFormalParameterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(15);
     }
     return defaultFormalParameterEClass;
   }
@@ -1991,7 +2017,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (defaultNamedParameterEClass == null)
     {
-      defaultNamedParameterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(17);
+      defaultNamedParameterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(16);
     }
     return defaultNamedParameterEClass;
   }
@@ -2002,9 +2028,20 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
+  public EReference getDefaultNamedParameter_Metadata()
+  {
+        return (EReference)getDefaultNamedParameter().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EAttribute getDefaultNamedParameter_IsRequired()
   {
-        return (EAttribute)getDefaultNamedParameter().getEStructuralFeatures().get(0);
+        return (EAttribute)getDefaultNamedParameter().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -2015,7 +2052,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getDefaultNamedParameter_Parameter()
   {
-        return (EReference)getDefaultNamedParameter().getEStructuralFeatures().get(1);
+        return (EReference)getDefaultNamedParameter().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -2026,7 +2063,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getDefaultNamedParameter_DefaultValue()
   {
-        return (EReference)getDefaultNamedParameter().getEStructuralFeatures().get(2);
+        return (EReference)getDefaultNamedParameter().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -2039,7 +2076,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (functionBodyEClass == null)
     {
-      functionBodyEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(18);
+      functionBodyEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(17);
     }
     return functionBodyEClass;
   }
@@ -2061,9 +2098,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getFunctionBody_IsSync()
+  public EReference getFunctionBody_Expression()
   {
-        return (EAttribute)getFunctionBody().getEStructuralFeatures().get(1);
+        return (EReference)getFunctionBody().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -2083,9 +2120,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getFunctionBody_Expression()
+  public EAttribute getFunctionBody_IsSync()
   {
-        return (EReference)getFunctionBody().getEStructuralFeatures().get(3);
+        return (EAttribute)getFunctionBody().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -2109,7 +2146,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (classDeclarationEClass == null)
     {
-      classDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(19);
+      classDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(18);
     }
     return classDeclarationEClass;
   }
@@ -2120,20 +2157,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getClassDeclaration_Metadata()
-  {
-        return (EReference)getClassDeclaration().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EAttribute getClassDeclaration_IsAbstract()
   {
-        return (EAttribute)getClassDeclaration().getEStructuralFeatures().get(1);
+        return (EAttribute)getClassDeclaration().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -2144,7 +2170,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EAttribute getClassDeclaration_Name()
   {
-        return (EAttribute)getClassDeclaration().getEStructuralFeatures().get(2);
+        return (EAttribute)getClassDeclaration().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -2155,7 +2181,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getClassDeclaration_TypeParameters()
   {
-        return (EReference)getClassDeclaration().getEStructuralFeatures().get(3);
+        return (EReference)getClassDeclaration().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -2166,7 +2192,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getClassDeclaration_Superclass()
   {
-        return (EReference)getClassDeclaration().getEStructuralFeatures().get(4);
+        return (EReference)getClassDeclaration().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -2177,7 +2203,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getClassDeclaration_Interfaces()
   {
-        return (EReference)getClassDeclaration().getEStructuralFeatures().get(5);
+        return (EReference)getClassDeclaration().getEStructuralFeatures().get(4);
   }
 
   /**
@@ -2188,7 +2214,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getClassDeclaration_Members()
   {
-        return (EReference)getClassDeclaration().getEStructuralFeatures().get(6);
+        return (EReference)getClassDeclaration().getEStructuralFeatures().get(5);
   }
 
   /**
@@ -2201,7 +2227,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (superclassEClass == null)
     {
-      superclassEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(20);
+      superclassEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(19);
     }
     return superclassEClass;
   }
@@ -2238,7 +2264,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (mixinsEClass == null)
     {
-      mixinsEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(21);
+      mixinsEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(20);
     }
     return mixinsEClass;
   }
@@ -2264,7 +2290,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (interfacesEClass == null)
     {
-      interfacesEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(22);
+      interfacesEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(21);
     }
     return interfacesEClass;
   }
@@ -2290,7 +2316,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (memberDeclarationEClass == null)
     {
-      memberDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(23);
+      memberDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(22);
     }
     return memberDeclarationEClass;
   }
@@ -2323,7 +2349,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getMemberDeclaration_Initializers()
+  public EReference getMemberDeclaration_Redirection()
   {
         return (EReference)getMemberDeclaration().getEStructuralFeatures().get(2);
   }
@@ -2334,7 +2360,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getMemberDeclaration_Body()
+  public EReference getMemberDeclaration_Initializers()
   {
         return (EReference)getMemberDeclaration().getEStructuralFeatures().get(3);
   }
@@ -2345,7 +2371,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getMemberDeclaration_Factory()
+  public EReference getMemberDeclaration_Body()
   {
         return (EReference)getMemberDeclaration().getEStructuralFeatures().get(4);
   }
@@ -2356,7 +2382,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getMemberDeclaration_RedirectingFactory()
+  public EReference getMemberDeclaration_Factory()
   {
         return (EReference)getMemberDeclaration().getEStructuralFeatures().get(5);
   }
@@ -2367,7 +2393,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getMemberDeclaration_Method()
+  public EReference getMemberDeclaration_RedirectingFactory()
   {
         return (EReference)getMemberDeclaration().getEStructuralFeatures().get(6);
   }
@@ -2378,9 +2404,20 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getMemberDeclaration_Declaration()
+  public EReference getMemberDeclaration_Method()
   {
         return (EReference)getMemberDeclaration().getEStructuralFeatures().get(7);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getMemberDeclaration_Declaration()
+  {
+        return (EReference)getMemberDeclaration().getEStructuralFeatures().get(8);
   }
 
   /**
@@ -2393,7 +2430,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (methodSignatureEClass == null)
     {
-      methodSignatureEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(24);
+      methodSignatureEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(23);
     }
     return methodSignatureEClass;
   }
@@ -2404,64 +2441,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getMethodSignature_IsStatic()
-  {
-        return (EAttribute)getMethodSignature().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getMethodSignature_ReturnType()
   {
-        return (EReference)getMethodSignature().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getMethodSignature_IsGetter()
-  {
-        return (EAttribute)getMethodSignature().getEStructuralFeatures().get(2);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getMethodSignature_Name()
-  {
-        return (EAttribute)getMethodSignature().getEStructuralFeatures().get(3);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getMethodSignature_IsSetter()
-  {
-        return (EAttribute)getMethodSignature().getEStructuralFeatures().get(4);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getMethodSignature_Parameters()
-  {
-        return (EReference)getMethodSignature().getEStructuralFeatures().get(5);
+        return (EReference)getMethodSignature().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -2472,7 +2454,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EAttribute getMethodSignature_IsOperator()
   {
-        return (EAttribute)getMethodSignature().getEStructuralFeatures().get(6);
+        return (EAttribute)getMethodSignature().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -2483,7 +2465,73 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EAttribute getMethodSignature_Operator()
   {
+        return (EAttribute)getMethodSignature().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getMethodSignature_Parameters()
+  {
+        return (EReference)getMethodSignature().getEStructuralFeatures().get(3);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getMethodSignature_IsStatic()
+  {
+        return (EAttribute)getMethodSignature().getEStructuralFeatures().get(4);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getMethodSignature_IsGetter()
+  {
+        return (EAttribute)getMethodSignature().getEStructuralFeatures().get(5);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getMethodSignature_Name()
+  {
+        return (EAttribute)getMethodSignature().getEStructuralFeatures().get(6);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getMethodSignature_IsSetter()
+  {
         return (EAttribute)getMethodSignature().getEStructuralFeatures().get(7);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getMethodSignature_Signature()
+  {
+        return (EReference)getMethodSignature().getEStructuralFeatures().get(8);
   }
 
   /**
@@ -2496,7 +2544,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (declarationEClass == null)
     {
-      declarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(25);
+      declarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(24);
     }
     return declarationEClass;
   }
@@ -2518,9 +2566,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getDeclaration_IsStatic()
+  public EReference getDeclaration_Factory()
   {
-        return (EAttribute)getDeclaration().getEStructuralFeatures().get(1);
+        return (EReference)getDeclaration().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -2529,7 +2577,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getDeclaration_Getter()
+  public EReference getDeclaration_Constructor()
   {
         return (EReference)getDeclaration().getEStructuralFeatures().get(2);
   }
@@ -2540,9 +2588,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getDeclaration_Setter()
+  public EAttribute getDeclaration_IsStatic()
   {
-        return (EReference)getDeclaration().getEStructuralFeatures().get(3);
+        return (EAttribute)getDeclaration().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -2551,7 +2599,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getDeclaration_FunctionSig()
+  public EReference getDeclaration_Getter()
   {
         return (EReference)getDeclaration().getEStructuralFeatures().get(4);
   }
@@ -2562,9 +2610,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getDeclaration_IsOperator()
+  public EReference getDeclaration_Setter()
   {
-        return (EAttribute)getDeclaration().getEStructuralFeatures().get(5);
+        return (EReference)getDeclaration().getEStructuralFeatures().get(5);
   }
 
   /**
@@ -2573,9 +2621,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getDeclaration_Operator()
+  public EReference getDeclaration_FunctionSig()
   {
-        return (EAttribute)getDeclaration().getEStructuralFeatures().get(6);
+        return (EReference)getDeclaration().getEStructuralFeatures().get(6);
   }
 
   /**
@@ -2584,7 +2632,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getDeclaration_Parameters()
+  public EReference getDeclaration_ReturnType()
   {
         return (EReference)getDeclaration().getEStructuralFeatures().get(7);
   }
@@ -2595,7 +2643,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getDeclaration_IsConst()
+  public EAttribute getDeclaration_IsOperator()
   {
         return (EAttribute)getDeclaration().getEStructuralFeatures().get(8);
   }
@@ -2606,9 +2654,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getDeclaration_Type()
+  public EAttribute getDeclaration_Operator()
   {
-        return (EReference)getDeclaration().getEStructuralFeatures().get(9);
+        return (EAttribute)getDeclaration().getEStructuralFeatures().get(9);
   }
 
   /**
@@ -2617,7 +2665,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getDeclaration_Variables()
+  public EReference getDeclaration_Parameters()
   {
         return (EReference)getDeclaration().getEStructuralFeatures().get(10);
   }
@@ -2628,7 +2676,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getDeclaration_IsFinal()
+  public EAttribute getDeclaration_IsConst()
   {
         return (EAttribute)getDeclaration().getEStructuralFeatures().get(11);
   }
@@ -2639,9 +2687,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getDeclaration_IsLate()
+  public EReference getDeclaration_Type()
   {
-        return (EAttribute)getDeclaration().getEStructuralFeatures().get(12);
+        return (EReference)getDeclaration().getEStructuralFeatures().get(12);
   }
 
   /**
@@ -2650,9 +2698,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getDeclaration_IsVar()
+  public EReference getDeclaration_Variables()
   {
-        return (EAttribute)getDeclaration().getEStructuralFeatures().get(13);
+        return (EReference)getDeclaration().getEStructuralFeatures().get(13);
   }
 
   /**
@@ -2661,7 +2709,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getDeclaration_IsCovariant()
+  public EAttribute getDeclaration_IsFinal()
   {
         return (EAttribute)getDeclaration().getEStructuralFeatures().get(14);
   }
@@ -2672,9 +2720,42 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getDeclaration_PlainVars()
+  public EAttribute getDeclaration_IsLate()
   {
         return (EAttribute)getDeclaration().getEStructuralFeatures().get(15);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getDeclaration_IsVar()
+  {
+        return (EAttribute)getDeclaration().getEStructuralFeatures().get(16);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getDeclaration_IsCovariant()
+  {
+        return (EAttribute)getDeclaration().getEStructuralFeatures().get(17);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getDeclaration_PlainVars()
+  {
+        return (EAttribute)getDeclaration().getEStructuralFeatures().get(18);
   }
 
   /**
@@ -2687,7 +2768,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (functionSignatureInDeclEClass == null)
     {
-      functionSignatureInDeclEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(26);
+      functionSignatureInDeclEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(25);
     }
     return functionSignatureInDeclEClass;
   }
@@ -2735,7 +2816,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (staticFinalDeclarationEClass == null)
     {
-      staticFinalDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(27);
+      staticFinalDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(26);
     }
     return staticFinalDeclarationEClass;
   }
@@ -2772,7 +2853,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (constructorSignatureEClass == null)
     {
-      constructorSignatureEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(28);
+      constructorSignatureEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(27);
     }
     return constructorSignatureEClass;
   }
@@ -2783,9 +2864,20 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
+  public EAttribute getConstructorSignature_IsConst()
+  {
+        return (EAttribute)getConstructorSignature().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EReference getConstructorSignature_Name()
   {
-        return (EReference)getConstructorSignature().getEStructuralFeatures().get(0);
+        return (EReference)getConstructorSignature().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -2796,7 +2888,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getConstructorSignature_Parameters()
   {
-        return (EReference)getConstructorSignature().getEStructuralFeatures().get(1);
+        return (EReference)getConstructorSignature().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -2809,7 +2901,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (constructorNameEClass == null)
     {
-      constructorNameEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(29);
+      constructorNameEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(28);
     }
     return constructorNameEClass;
   }
@@ -2834,6 +2926,43 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   public EAttribute getConstructorName_ConstructorId()
   {
         return (EAttribute)getConstructorName().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getRedirection()
+  {
+    if (redirectionEClass == null)
+    {
+      redirectionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(29);
+    }
+    return redirectionEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getRedirection_ConstructorId()
+  {
+        return (EAttribute)getRedirection().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getRedirection_Args()
+  {
+        return (EReference)getRedirection().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -2957,11 +3086,26 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
+  public EClass getExpression()
+  {
+    if (expressionEClass == null)
+    {
+      expressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(34);
+    }
+    return expressionEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EClass getAssertInitializer()
   {
     if (assertInitializerEClass == null)
     {
-      assertInitializerEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(34);
+      assertInitializerEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(35);
     }
     return assertInitializerEClass;
   }
@@ -2998,7 +3142,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (factoryConstructorSignatureEClass == null)
     {
-      factoryConstructorSignatureEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(35);
+      factoryConstructorSignatureEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(36);
     }
     return factoryConstructorSignatureEClass;
   }
@@ -3046,7 +3190,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (redirectingFactoryConstructorSignatureEClass == null)
     {
-      redirectingFactoryConstructorSignatureEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(36);
+      redirectingFactoryConstructorSignatureEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(37);
     }
     return redirectingFactoryConstructorSignatureEClass;
   }
@@ -3105,7 +3249,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (constructorDesignationEClass == null)
     {
-      constructorDesignationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(37);
+      constructorDesignationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(38);
     }
     return constructorDesignationEClass;
   }
@@ -3153,7 +3297,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (mixinDeclarationEClass == null)
     {
-      mixinDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(38);
+      mixinDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(39);
     }
     return mixinDeclarationEClass;
   }
@@ -3164,20 +3308,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getMixinDeclaration_Metadata()
-  {
-        return (EReference)getMixinDeclaration().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EAttribute getMixinDeclaration_Name()
   {
-        return (EAttribute)getMixinDeclaration().getEStructuralFeatures().get(1);
+        return (EAttribute)getMixinDeclaration().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -3188,7 +3321,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getMixinDeclaration_TypeParameters()
   {
-        return (EReference)getMixinDeclaration().getEStructuralFeatures().get(2);
+        return (EReference)getMixinDeclaration().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -3199,7 +3332,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getMixinDeclaration_OnTypes()
   {
-        return (EReference)getMixinDeclaration().getEStructuralFeatures().get(3);
+        return (EReference)getMixinDeclaration().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -3210,7 +3343,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getMixinDeclaration_Interfaces()
   {
-        return (EReference)getMixinDeclaration().getEStructuralFeatures().get(4);
+        return (EReference)getMixinDeclaration().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -3221,7 +3354,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getMixinDeclaration_Members()
   {
-        return (EReference)getMixinDeclaration().getEStructuralFeatures().get(5);
+        return (EReference)getMixinDeclaration().getEStructuralFeatures().get(4);
   }
 
   /**
@@ -3234,7 +3367,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (mixinApplicationClassEClass == null)
     {
-      mixinApplicationClassEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(39);
+      mixinApplicationClassEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(40);
     }
     return mixinApplicationClassEClass;
   }
@@ -3245,31 +3378,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getMixinApplicationClass_Name()
-  {
-        return (EAttribute)getMixinApplicationClass().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getMixinApplicationClass_TypeParameters()
-  {
-        return (EReference)getMixinApplicationClass().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getMixinApplicationClass_Type()
   {
-        return (EReference)getMixinApplicationClass().getEStructuralFeatures().get(2);
+        return (EReference)getMixinApplicationClass().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -3280,18 +3391,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getMixinApplicationClass_Mixins()
   {
-        return (EReference)getMixinApplicationClass().getEStructuralFeatures().get(3);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getMixinApplicationClass_Interfaces()
-  {
-        return (EReference)getMixinApplicationClass().getEStructuralFeatures().get(4);
+        return (EReference)getMixinApplicationClass().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -3304,7 +3404,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (extensionDeclarationEClass == null)
     {
-      extensionDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(40);
+      extensionDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(41);
     }
     return extensionDeclarationEClass;
   }
@@ -3315,20 +3415,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getExtensionDeclaration_Metadata()
-  {
-        return (EReference)getExtensionDeclaration().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EAttribute getExtensionDeclaration_Name()
   {
-        return (EAttribute)getExtensionDeclaration().getEStructuralFeatures().get(1);
+        return (EAttribute)getExtensionDeclaration().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -3339,7 +3428,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getExtensionDeclaration_TypeParameters()
   {
-        return (EReference)getExtensionDeclaration().getEStructuralFeatures().get(2);
+        return (EReference)getExtensionDeclaration().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -3350,7 +3439,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getExtensionDeclaration_OnType()
   {
-        return (EReference)getExtensionDeclaration().getEStructuralFeatures().get(3);
+        return (EReference)getExtensionDeclaration().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -3361,7 +3450,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getExtensionDeclaration_Members()
   {
-        return (EReference)getExtensionDeclaration().getEStructuralFeatures().get(4);
+        return (EReference)getExtensionDeclaration().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -3374,7 +3463,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (enumDeclarationEClass == null)
     {
-      enumDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(41);
+      enumDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(42);
     }
     return enumDeclarationEClass;
   }
@@ -3385,20 +3474,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getEnumDeclaration_Metadata()
-  {
-        return (EReference)getEnumDeclaration().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EAttribute getEnumDeclaration_Name()
   {
-        return (EAttribute)getEnumDeclaration().getEStructuralFeatures().get(1);
+        return (EAttribute)getEnumDeclaration().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -3409,7 +3487,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getEnumDeclaration_TypeParameters()
   {
-        return (EReference)getEnumDeclaration().getEStructuralFeatures().get(2);
+        return (EReference)getEnumDeclaration().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -3420,7 +3498,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getEnumDeclaration_Interfaces()
   {
-        return (EReference)getEnumDeclaration().getEStructuralFeatures().get(3);
+        return (EReference)getEnumDeclaration().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -3431,7 +3509,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getEnumDeclaration_Entries()
   {
-        return (EReference)getEnumDeclaration().getEStructuralFeatures().get(4);
+        return (EReference)getEnumDeclaration().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -3442,7 +3520,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getEnumDeclaration_Members()
   {
-        return (EReference)getEnumDeclaration().getEStructuralFeatures().get(5);
+        return (EReference)getEnumDeclaration().getEStructuralFeatures().get(4);
   }
 
   /**
@@ -3455,7 +3533,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (enumEntryEClass == null)
     {
-      enumEntryEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(42);
+      enumEntryEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(43);
     }
     return enumEntryEClass;
   }
@@ -3525,7 +3603,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (typeParametersEClass == null)
     {
-      typeParametersEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(43);
+      typeParametersEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(44);
     }
     return typeParametersEClass;
   }
@@ -3551,7 +3629,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (typeParameterEClass == null)
     {
-      typeParameterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(44);
+      typeParameterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(45);
     }
     return typeParameterEClass;
   }
@@ -3599,7 +3677,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (metadataEClass == null)
     {
-      metadataEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(45);
+      metadataEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(46);
     }
     return metadataEClass;
   }
@@ -3610,20 +3688,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getMetadata_Name()
+  public EReference getMetadata_Constructor()
   {
-        return (EAttribute)getMetadata().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getMetadata_Constructor()
-  {
-        return (EAttribute)getMetadata().getEStructuralFeatures().get(1);
+        return (EReference)getMetadata().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -3634,7 +3701,18 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getMetadata_Arguments()
   {
-        return (EReference)getMetadata().getEStructuralFeatures().get(2);
+        return (EReference)getMetadata().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getMetadata_Name()
+  {
+        return (EAttribute)getMetadata().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -3647,7 +3725,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (argumentsEClass == null)
     {
-      argumentsEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(46);
+      argumentsEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(47);
     }
     return argumentsEClass;
   }
@@ -3673,7 +3751,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (argumentListEClass == null)
     {
-      argumentListEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(47);
+      argumentListEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(48);
     }
     return argumentListEClass;
   }
@@ -3699,7 +3777,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (namedArgumentEClass == null)
     {
-      namedArgumentEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(48);
+      namedArgumentEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(49);
     }
     return namedArgumentEClass;
   }
@@ -3724,21 +3802,6 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   public EReference getNamedArgument_Value()
   {
         return (EReference)getNamedArgument().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getExpression()
-  {
-    if (expressionEClass == null)
-    {
-      expressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(49);
-    }
-    return expressionEClass;
   }
 
   /**
@@ -3810,9 +3873,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getCascadeSection_Method()
+  public EReference getCascadeSection_Assignment()
   {
-        return (EAttribute)getCascadeSection().getEStructuralFeatures().get(2);
+        return (EReference)getCascadeSection().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -3821,7 +3884,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getCascadeSection_TypeArguments()
+  public EReference getCascadeSection_Selectors()
   {
         return (EReference)getCascadeSection().getEStructuralFeatures().get(3);
   }
@@ -3832,42 +3895,13 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getCascadeSection_Args()
+  public EClass getCascadeSelectorPart()
   {
-        return (EReference)getCascadeSection().getEStructuralFeatures().get(4);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getCascadeSection_IndexExpr()
-  {
-        return (EReference)getCascadeSection().getEStructuralFeatures().get(5);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getCascadeSection_AssignmentOp()
-  {
-        return (EAttribute)getCascadeSection().getEStructuralFeatures().get(6);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getCascadeSection_AssignmentExpr()
-  {
-        return (EReference)getCascadeSection().getEStructuralFeatures().get(7);
+    if (cascadeSelectorPartEClass == null)
+    {
+      cascadeSelectorPartEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(52);
+    }
+    return cascadeSelectorPartEClass;
   }
 
   /**
@@ -3880,7 +3914,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (cascadeAssignmentEClass == null)
     {
-      cascadeAssignmentEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(52);
+      cascadeAssignmentEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(53);
     }
     return cascadeAssignmentEClass;
   }
@@ -3917,7 +3951,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (functionExpressionEClass == null)
     {
-      functionExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(53);
+      functionExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(54);
     }
     return functionExpressionEClass;
   }
@@ -3961,11 +3995,81 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
+  public EClass getFunctionExpressionBody()
+  {
+    if (functionExpressionBodyEClass == null)
+    {
+      functionExpressionBodyEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(55);
+    }
+    return functionExpressionBodyEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getFunctionExpressionBody_IsAsync()
+  {
+        return (EAttribute)getFunctionExpressionBody().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getFunctionExpressionBody_Expression()
+  {
+        return (EReference)getFunctionExpressionBody().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getFunctionExpressionBody_IsStar()
+  {
+        return (EAttribute)getFunctionExpressionBody().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getFunctionExpressionBody_IsSync()
+  {
+        return (EAttribute)getFunctionExpressionBody().getEStructuralFeatures().get(3);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getFunctionExpressionBody_Block()
+  {
+        return (EReference)getFunctionExpressionBody().getEStructuralFeatures().get(4);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EClass getThrowExpressionWithoutCascade()
   {
     if (throwExpressionWithoutCascadeEClass == null)
     {
-      throwExpressionWithoutCascadeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(54);
+      throwExpressionWithoutCascadeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(56);
     }
     return throwExpressionWithoutCascadeEClass;
   }
@@ -3980,7 +4084,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (collectionElementEClass == null)
     {
-      collectionElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(55);
+      collectionElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(57);
     }
     return collectionElementEClass;
   }
@@ -3995,7 +4099,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (expressionElementEClass == null)
     {
-      expressionElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(56);
+      expressionElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(58);
     }
     return expressionElementEClass;
   }
@@ -4021,7 +4125,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (mapElementEClass == null)
     {
-      mapElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(57);
+      mapElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(59);
     }
     return mapElementEClass;
   }
@@ -4058,7 +4162,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (spreadElementEClass == null)
     {
-      spreadElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(58);
+      spreadElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(60);
     }
     return spreadElementEClass;
   }
@@ -4095,7 +4199,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (ifElementEClass == null)
     {
-      ifElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(59);
+      ifElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(61);
     }
     return ifElementEClass;
   }
@@ -4143,7 +4247,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (forElementEClass == null)
     {
-      forElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(60);
+      forElementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(62);
     }
     return forElementEClass;
   }
@@ -4191,7 +4295,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (stringLiteralEClass == null)
     {
-      stringLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(61);
+      stringLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(63);
     }
     return stringLiteralEClass;
   }
@@ -4202,98 +4306,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getStringLiteral_StringLiteral()
+  public EAttribute getStringLiteral_Parts()
   {
-        return (EReference)getStringLiteral().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getStringLiteral_Parts()
-  {
-        return (EReference)getStringLiteral().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getStringPart()
-  {
-    if (stringPartEClass == null)
-    {
-      stringPartEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(62);
-    }
-    return stringPartEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getPlainStringPart()
-  {
-    if (plainStringPartEClass == null)
-    {
-      plainStringPartEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(63);
-    }
-    return plainStringPartEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getPlainStringPart_Value()
-  {
-        return (EAttribute)getPlainStringPart().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getInterpolationPart()
-  {
-    if (interpolationPartEClass == null)
-    {
-      interpolationPartEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(64);
-    }
-    return interpolationPartEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getInterpolationPart_Name()
-  {
-        return (EAttribute)getInterpolationPart().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EReference getInterpolationPart_Expression()
-  {
-        return (EReference)getInterpolationPart().getEStructuralFeatures().get(1);
+        return (EAttribute)getStringLiteral().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -4306,7 +4321,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (symbolLiteralEClass == null)
     {
-      symbolLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(65);
+      symbolLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(64);
     }
     return symbolLiteralEClass;
   }
@@ -4365,7 +4380,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (statementEClass == null)
     {
-      statementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(66);
+      statementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(65);
     }
     return statementEClass;
   }
@@ -4402,7 +4417,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (labelEClass == null)
     {
-      labelEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(67);
+      labelEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(66);
     }
     return labelEClass;
   }
@@ -4428,7 +4443,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (nonLabelledStatementEClass == null)
     {
-      nonLabelledStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(68);
+      nonLabelledStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(67);
     }
     return nonLabelledStatementEClass;
   }
@@ -4443,7 +4458,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (blockEClass == null)
     {
-      blockEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(69);
+      blockEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(68);
     }
     return blockEClass;
   }
@@ -4469,7 +4484,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (localVariableDeclarationEClass == null)
     {
-      localVariableDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(70);
+      localVariableDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(69);
     }
     return localVariableDeclarationEClass;
   }
@@ -4495,7 +4510,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (localFunctionDeclarationEClass == null)
     {
-      localFunctionDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(71);
+      localFunctionDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(70);
     }
     return localFunctionDeclarationEClass;
   }
@@ -4565,7 +4580,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (ifStatementEClass == null)
     {
-      ifStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(72);
+      ifStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(71);
     }
     return ifStatementEClass;
   }
@@ -4613,7 +4628,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (forStatementEClass == null)
     {
-      forStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(73);
+      forStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(72);
     }
     return forStatementEClass;
   }
@@ -4661,7 +4676,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (forLoopPartsEClass == null)
     {
-      forLoopPartsEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(74);
+      forLoopPartsEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(73);
     }
     return forLoopPartsEClass;
   }
@@ -4676,7 +4691,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (forInLoopPartsEClass == null)
     {
-      forInLoopPartsEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(75);
+      forInLoopPartsEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(74);
     }
     return forInLoopPartsEClass;
   }
@@ -4735,7 +4750,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (declaredIdentifierEClass == null)
     {
-      declaredIdentifierEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(76);
+      declaredIdentifierEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(75);
     }
     return declaredIdentifierEClass;
   }
@@ -4757,9 +4772,53 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
+  public EAttribute getDeclaredIdentifier_IsLate()
+  {
+        return (EAttribute)getDeclaredIdentifier().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getDeclaredIdentifier_IsFinal()
+  {
+        return (EAttribute)getDeclaredIdentifier().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EReference getDeclaredIdentifier_Type()
   {
-        return (EReference)getDeclaredIdentifier().getEStructuralFeatures().get(1);
+        return (EReference)getDeclaredIdentifier().getEStructuralFeatures().get(3);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getDeclaredIdentifier_IsConst()
+  {
+        return (EAttribute)getDeclaredIdentifier().getEStructuralFeatures().get(4);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getDeclaredIdentifier_IsVar()
+  {
+        return (EAttribute)getDeclaredIdentifier().getEStructuralFeatures().get(5);
   }
 
   /**
@@ -4770,7 +4829,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EAttribute getDeclaredIdentifier_Name()
   {
-        return (EAttribute)getDeclaredIdentifier().getEStructuralFeatures().get(2);
+        return (EAttribute)getDeclaredIdentifier().getEStructuralFeatures().get(6);
   }
 
   /**
@@ -4783,7 +4842,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (forInitializerStatementEClass == null)
     {
-      forInitializerStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(77);
+      forInitializerStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(76);
     }
     return forInitializerStatementEClass;
   }
@@ -4805,7 +4864,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getForInitializerStatement_Update()
+  public EReference getForInitializerStatement_Updates()
   {
         return (EReference)getForInitializerStatement().getEStructuralFeatures().get(1);
   }
@@ -4842,7 +4901,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (whileStatementEClass == null)
     {
-      whileStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(78);
+      whileStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(77);
     }
     return whileStatementEClass;
   }
@@ -4879,7 +4938,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (doStatementEClass == null)
     {
-      doStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(79);
+      doStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(78);
     }
     return doStatementEClass;
   }
@@ -4916,7 +4975,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (switchStatementEClass == null)
     {
-      switchStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(80);
+      switchStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(79);
     }
     return switchStatementEClass;
   }
@@ -4964,7 +5023,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (switchCaseEClass == null)
     {
-      switchCaseEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(81);
+      switchCaseEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(80);
     }
     return switchCaseEClass;
   }
@@ -5012,7 +5071,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (defaultCaseEClass == null)
     {
-      defaultCaseEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(82);
+      defaultCaseEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(81);
     }
     return defaultCaseEClass;
   }
@@ -5049,7 +5108,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (rethrowStatementEClass == null)
     {
-      rethrowStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(83);
+      rethrowStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(82);
     }
     return rethrowStatementEClass;
   }
@@ -5064,7 +5123,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (tryStatementEClass == null)
     {
-      tryStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(84);
+      tryStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(83);
     }
     return tryStatementEClass;
   }
@@ -5112,7 +5171,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (catchClauseEClass == null)
     {
-      catchClauseEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(85);
+      catchClauseEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(84);
     }
     return catchClauseEClass;
   }
@@ -5123,20 +5182,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getCatchClause_Type()
-  {
-        return (EReference)getCatchClause().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EAttribute getCatchClause_Exception()
   {
-        return (EAttribute)getCatchClause().getEStructuralFeatures().get(1);
+        return (EAttribute)getCatchClause().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -5147,7 +5195,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EAttribute getCatchClause_StackTrace()
   {
-        return (EAttribute)getCatchClause().getEStructuralFeatures().get(2);
+        return (EAttribute)getCatchClause().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -5157,6 +5205,17 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    */
   @Override
   public EReference getCatchClause_Block()
+  {
+        return (EReference)getCatchClause().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getCatchClause_Type()
   {
         return (EReference)getCatchClause().getEStructuralFeatures().get(3);
   }
@@ -5171,7 +5230,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (finallyClauseEClass == null)
     {
-      finallyClauseEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(86);
+      finallyClauseEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(85);
     }
     return finallyClauseEClass;
   }
@@ -5197,7 +5256,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (breakStatementEClass == null)
     {
-      breakStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(87);
+      breakStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(86);
     }
     return breakStatementEClass;
   }
@@ -5223,7 +5282,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (continueStatementEClass == null)
     {
-      continueStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(88);
+      continueStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(87);
     }
     return continueStatementEClass;
   }
@@ -5249,7 +5308,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (returnStatementEClass == null)
     {
-      returnStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(89);
+      returnStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(88);
     }
     return returnStatementEClass;
   }
@@ -5275,7 +5334,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (assertStatementEClass == null)
     {
-      assertStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(90);
+      assertStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(89);
     }
     return assertStatementEClass;
   }
@@ -5312,7 +5371,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (yieldStatementEClass == null)
     {
-      yieldStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(91);
+      yieldStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(90);
     }
     return yieldStatementEClass;
   }
@@ -5338,7 +5397,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (yieldEachStatementEClass == null)
     {
-      yieldEachStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(92);
+      yieldEachStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(91);
     }
     return yieldEachStatementEClass;
   }
@@ -5364,7 +5423,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (expressionStatementEClass == null)
     {
-      expressionStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(93);
+      expressionStatementEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(92);
     }
     return expressionStatementEClass;
   }
@@ -5390,7 +5449,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (libraryDeclarationEClass == null)
     {
-      libraryDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(94);
+      libraryDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(93);
     }
     return libraryDeclarationEClass;
   }
@@ -5449,7 +5508,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (partDeclarationEClass == null)
     {
-      partDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(95);
+      partDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(94);
     }
     return partDeclarationEClass;
   }
@@ -5475,7 +5534,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (scriptTagEClass == null)
     {
-      scriptTagEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(96);
+      scriptTagEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(95);
     }
     return scriptTagEClass;
   }
@@ -5501,7 +5560,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (libraryNameEClass == null)
     {
-      libraryNameEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(97);
+      libraryNameEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(96);
     }
     return libraryNameEClass;
   }
@@ -5538,7 +5597,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (importOrExportEClass == null)
     {
-      importOrExportEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(98);
+      importOrExportEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(97);
     }
     return importOrExportEClass;
   }
@@ -5575,7 +5634,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (libraryImportEClass == null)
     {
-      libraryImportEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(99);
+      libraryImportEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(98);
     }
     return libraryImportEClass;
   }
@@ -5586,9 +5645,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getLibraryImport_ImportURI()
+  public EReference getLibraryImport_ImportURI()
   {
-        return (EAttribute)getLibraryImport().getEStructuralFeatures().get(0);
+        return (EReference)getLibraryImport().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -5623,7 +5682,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (libraryExportEClass == null)
     {
-      libraryExportEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(100);
+      libraryExportEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(99);
     }
     return libraryExportEClass;
   }
@@ -5634,9 +5693,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getLibraryExport_ExportURI()
+  public EReference getLibraryExport_ExportURI()
   {
-        return (EAttribute)getLibraryExport().getEStructuralFeatures().get(0);
+        return (EReference)getLibraryExport().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -5649,7 +5708,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (partDirectiveEClass == null)
     {
-      partDirectiveEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(101);
+      partDirectiveEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(100);
     }
     return partDirectiveEClass;
   }
@@ -5671,9 +5730,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getPartDirective_PartURI()
+  public EReference getPartDirective_PartURI()
   {
-        return (EAttribute)getPartDirective().getEStructuralFeatures().get(1);
+        return (EReference)getPartDirective().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -5686,7 +5745,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (partHeaderEClass == null)
     {
-      partHeaderEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(102);
+      partHeaderEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(101);
     }
     return partHeaderEClass;
   }
@@ -5719,9 +5778,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getPartHeader_Uri()
+  public EReference getPartHeader_Uri()
   {
-        return (EAttribute)getPartHeader().getEStructuralFeatures().get(2);
+        return (EReference)getPartHeader().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -5734,7 +5793,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (combinatorEClass == null)
     {
-      combinatorEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(103);
+      combinatorEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(102);
     }
     return combinatorEClass;
   }
@@ -5760,9 +5819,20 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (topLevelDeclarationEClass == null)
     {
-      topLevelDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(104);
+      topLevelDeclarationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(103);
     }
     return topLevelDeclarationEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getTopLevelDeclaration_Metadata()
+  {
+        return (EReference)getTopLevelDeclaration().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -5775,7 +5845,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (topLevelGetterEClass == null)
     {
-      topLevelGetterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(105);
+      topLevelGetterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(104);
     }
     return topLevelGetterEClass;
   }
@@ -5786,7 +5856,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getTopLevelGetter_Metadata()
+  public EReference getTopLevelGetter_Signature()
   {
         return (EReference)getTopLevelGetter().getEStructuralFeatures().get(0);
   }
@@ -5797,20 +5867,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getTopLevelGetter_Signature()
-  {
-        return (EReference)getTopLevelGetter().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getTopLevelGetter_Body()
   {
-        return (EReference)getTopLevelGetter().getEStructuralFeatures().get(2);
+        return (EReference)getTopLevelGetter().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -5823,7 +5882,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (topLevelSetterEClass == null)
     {
-      topLevelSetterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(106);
+      topLevelSetterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(105);
     }
     return topLevelSetterEClass;
   }
@@ -5834,7 +5893,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getTopLevelSetter_Metadata()
+  public EReference getTopLevelSetter_Signature()
   {
         return (EReference)getTopLevelSetter().getEStructuralFeatures().get(0);
   }
@@ -5845,20 +5904,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getTopLevelSetter_Signature()
-  {
-        return (EReference)getTopLevelSetter().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getTopLevelSetter_Body()
   {
-        return (EReference)getTopLevelSetter().getEStructuralFeatures().get(2);
+        return (EReference)getTopLevelSetter().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -5871,7 +5919,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (externalGetterEClass == null)
     {
-      externalGetterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(107);
+      externalGetterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(106);
     }
     return externalGetterEClass;
   }
@@ -5882,20 +5930,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getExternalGetter_Metadata()
-  {
-        return (EReference)getExternalGetter().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getExternalGetter_Signature()
   {
-        return (EReference)getExternalGetter().getEStructuralFeatures().get(1);
+        return (EReference)getExternalGetter().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -5908,7 +5945,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (externalSetterEClass == null)
     {
-      externalSetterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(108);
+      externalSetterEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(107);
     }
     return externalSetterEClass;
   }
@@ -5919,7 +5956,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getExternalSetter_Metadata()
+  public EReference getExternalSetter_Signature()
   {
         return (EReference)getExternalSetter().getEStructuralFeatures().get(0);
   }
@@ -5930,9 +5967,109 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getExternalSetter_Signature()
+  public EClass getConfigurableUri()
   {
-        return (EReference)getExternalSetter().getEStructuralFeatures().get(1);
+    if (configurableUriEClass == null)
+    {
+      configurableUriEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(108);
+    }
+    return configurableUriEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getConfigurableUri_Base()
+  {
+        return (EReference)getConfigurableUri().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getConfigurableUri_Configurations()
+  {
+        return (EReference)getConfigurableUri().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getConfigurationUri()
+  {
+    if (configurationUriEClass == null)
+    {
+      configurationUriEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(109);
+    }
+    return configurationUriEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getConfigurationUri_Test()
+  {
+        return (EReference)getConfigurationUri().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getConfigurationUri_Uri()
+  {
+        return (EReference)getConfigurationUri().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getUriTest()
+  {
+    if (uriTestEClass == null)
+    {
+      uriTestEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(110);
+    }
+    return uriTestEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getUriTest_Key()
+  {
+        return (EAttribute)getUriTest().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getUriTest_Value()
+  {
+        return (EReference)getUriTest().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -5945,7 +6082,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (typeAliasEClass == null)
     {
-      typeAliasEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(109);
+      typeAliasEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(111);
     }
     return typeAliasEClass;
   }
@@ -5956,20 +6093,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getTypeAlias_Metadata()
-  {
-        return (EReference)getTypeAlias().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EAttribute getTypeAlias_Name()
   {
-        return (EAttribute)getTypeAlias().getEStructuralFeatures().get(1);
+        return (EAttribute)getTypeAlias().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -5980,7 +6106,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getTypeAlias_TypeParameters()
   {
-        return (EReference)getTypeAlias().getEStructuralFeatures().get(2);
+        return (EReference)getTypeAlias().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -5991,7 +6117,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getTypeAlias_Type()
   {
-        return (EReference)getTypeAlias().getEStructuralFeatures().get(3);
+        return (EReference)getTypeAlias().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -6002,7 +6128,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getTypeAlias_ReturnType()
   {
-        return (EReference)getTypeAlias().getEStructuralFeatures().get(4);
+        return (EReference)getTypeAlias().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -6013,7 +6139,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getTypeAlias_Signature()
   {
-        return (EReference)getTypeAlias().getEStructuralFeatures().get(5);
+        return (EReference)getTypeAlias().getEStructuralFeatures().get(4);
   }
 
   /**
@@ -6026,7 +6152,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (typeEClass == null)
     {
-      typeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(110);
+      typeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(112);
     }
     return typeEClass;
   }
@@ -6041,7 +6167,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (functionTypeEClass == null)
     {
-      functionTypeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(111);
+      functionTypeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(113);
     }
     return functionTypeEClass;
   }
@@ -6078,7 +6204,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (functionTypeTailEClass == null)
     {
-      functionTypeTailEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(112);
+      functionTypeTailEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(114);
     }
     return functionTypeTailEClass;
   }
@@ -6126,7 +6252,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (typeNotFunctionEClass == null)
     {
-      typeNotFunctionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(113);
+      typeNotFunctionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(115);
     }
     return typeNotFunctionEClass;
   }
@@ -6148,20 +6274,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getTypeNotFunction_IsNullable()
-  {
-        return (EAttribute)getTypeNotFunction().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getTypeNotFunction_Name()
   {
-        return (EReference)getTypeNotFunction().getEStructuralFeatures().get(2);
+        return (EReference)getTypeNotFunction().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -6172,7 +6287,40 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   @Override
   public EReference getTypeNotFunction_TypeArguments()
   {
-        return (EReference)getTypeNotFunction().getEStructuralFeatures().get(3);
+        return (EReference)getTypeNotFunction().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getTypeNotFunction_Prefix()
+  {
+        return (EAttribute)getTypeNotFunction().getEStructuralFeatures().get(3);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getTypeNotFunction_IsFunction()
+  {
+        return (EAttribute)getTypeNotFunction().getEStructuralFeatures().get(4);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getTypeNotFunction_IsNullable()
+  {
+        return (EAttribute)getTypeNotFunction().getEStructuralFeatures().get(5);
   }
 
   /**
@@ -6185,7 +6333,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (typeNameEClass == null)
     {
-      typeNameEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(114);
+      typeNameEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(116);
     }
     return typeNameEClass;
   }
@@ -6207,22 +6355,11 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getTypeName_IsFunction()
-  {
-        return (EAttribute)getTypeName().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EClass getParameterTypeList()
   {
     if (parameterTypeListEClass == null)
     {
-      parameterTypeListEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(115);
+      parameterTypeListEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(117);
     }
     return parameterTypeListEClass;
   }
@@ -6233,7 +6370,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getParameterTypeList_NormalTypes()
+  public EReference getParameterTypeList_OptionalTypes()
   {
         return (EReference)getParameterTypeList().getEStructuralFeatures().get(0);
   }
@@ -6244,7 +6381,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getParameterTypeList_OptionalTypes()
+  public EReference getParameterTypeList_NormalTypes()
   {
         return (EReference)getParameterTypeList().getEStructuralFeatures().get(1);
   }
@@ -6259,7 +6396,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (optionalParameterTypesEClass == null)
     {
-      optionalParameterTypesEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(116);
+      optionalParameterTypesEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(118);
     }
     return optionalParameterTypesEClass;
   }
@@ -6274,7 +6411,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (optionalPositionalParameterTypesEClass == null)
     {
-      optionalPositionalParameterTypesEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(117);
+      optionalPositionalParameterTypesEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(119);
     }
     return optionalPositionalParameterTypesEClass;
   }
@@ -6300,7 +6437,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (namedParameterTypesEClass == null)
     {
-      namedParameterTypesEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(118);
+      namedParameterTypesEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(120);
     }
     return namedParameterTypesEClass;
   }
@@ -6326,7 +6463,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (normalParameterTypeEClass == null)
     {
-      normalParameterTypeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(119);
+      normalParameterTypeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(121);
     }
     return normalParameterTypeEClass;
   }
@@ -6374,7 +6511,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (namedParameterTypeEClass == null)
     {
-      namedParameterTypeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(120);
+      namedParameterTypeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(122);
     }
     return namedParameterTypeEClass;
   }
@@ -6433,7 +6570,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (typeArgumentsEClass == null)
     {
-      typeArgumentsEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(121);
+      typeArgumentsEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(123);
     }
     return typeArgumentsEClass;
   }
@@ -6459,7 +6596,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (argumentListNamedOnlyEClass == null)
     {
-      argumentListNamedOnlyEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(122);
+      argumentListNamedOnlyEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(124);
     }
     return argumentListNamedOnlyEClass;
   }
@@ -6474,7 +6611,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (argumentListPositionalThenNamedEClass == null)
     {
-      argumentListPositionalThenNamedEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(123);
+      argumentListPositionalThenNamedEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(125);
     }
     return argumentListPositionalThenNamedEClass;
   }
@@ -6500,7 +6637,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (cascadeEClass == null)
     {
-      cascadeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(124);
+      cascadeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(126);
     }
     return cascadeEClass;
   }
@@ -6544,11 +6681,211 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
+  public EClass getNullAssertSelector()
+  {
+    if (nullAssertSelectorEClass == null)
+    {
+      nullAssertSelectorEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(127);
+    }
+    return nullAssertSelectorEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getMethodOrPropertySelector()
+  {
+    if (methodOrPropertySelectorEClass == null)
+    {
+      methodOrPropertySelectorEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(128);
+    }
+    return methodOrPropertySelectorEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getMethodOrPropertySelector_Name()
+  {
+        return (EAttribute)getMethodOrPropertySelector().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getMethodOrPropertySelector_TypeArguments()
+  {
+        return (EReference)getMethodOrPropertySelector().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getMethodOrPropertySelector_Args()
+  {
+        return (EReference)getMethodOrPropertySelector().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getNullAwareMethodOrPropertySelector()
+  {
+    if (nullAwareMethodOrPropertySelectorEClass == null)
+    {
+      nullAwareMethodOrPropertySelectorEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(129);
+    }
+    return nullAwareMethodOrPropertySelectorEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getNullAwareMethodOrPropertySelector_Name()
+  {
+        return (EAttribute)getNullAwareMethodOrPropertySelector().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getNullAwareMethodOrPropertySelector_TypeArguments()
+  {
+        return (EReference)getNullAwareMethodOrPropertySelector().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getNullAwareMethodOrPropertySelector_Args()
+  {
+        return (EReference)getNullAwareMethodOrPropertySelector().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getIndexSelector()
+  {
+    if (indexSelectorEClass == null)
+    {
+      indexSelectorEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(130);
+    }
+    return indexSelectorEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getIndexSelector_Index()
+  {
+        return (EReference)getIndexSelector().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getNullAwareIndexSelector()
+  {
+    if (nullAwareIndexSelectorEClass == null)
+    {
+      nullAwareIndexSelectorEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(131);
+    }
+    return nullAwareIndexSelectorEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getNullAwareIndexSelector_Index()
+  {
+        return (EReference)getNullAwareIndexSelector().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getCallSelector()
+  {
+    if (callSelectorEClass == null)
+    {
+      callSelectorEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(132);
+    }
+    return callSelectorEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getCallSelector_TypeArguments()
+  {
+        return (EReference)getCallSelector().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getCallSelector_Args()
+  {
+        return (EReference)getCallSelector().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EClass getAssignment()
   {
     if (assignmentEClass == null)
     {
-      assignmentEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(125);
+      assignmentEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(133);
     }
     return assignmentEClass;
   }
@@ -6596,7 +6933,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (conditionalEClass == null)
     {
-      conditionalEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(126);
+      conditionalEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(134);
     }
     return conditionalEClass;
   }
@@ -6644,7 +6981,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (ifNullEClass == null)
     {
-      ifNullEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(127);
+      ifNullEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(135);
     }
     return ifNullEClass;
   }
@@ -6681,7 +7018,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (logicalOrEClass == null)
     {
-      logicalOrEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(128);
+      logicalOrEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(136);
     }
     return logicalOrEClass;
   }
@@ -6718,7 +7055,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (logicalAndEClass == null)
     {
-      logicalAndEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(129);
+      logicalAndEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(137);
     }
     return logicalAndEClass;
   }
@@ -6755,7 +7092,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (equalityEClass == null)
     {
-      equalityEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(130);
+      equalityEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(138);
     }
     return equalityEClass;
   }
@@ -6803,7 +7140,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (relationalEClass == null)
     {
-      relationalEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(131);
+      relationalEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(139);
     }
     return relationalEClass;
   }
@@ -6851,7 +7188,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (typeCheckEClass == null)
     {
-      typeCheckEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(132);
+      typeCheckEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(140);
     }
     return typeCheckEClass;
   }
@@ -6899,7 +7236,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (bitwiseOrEClass == null)
     {
-      bitwiseOrEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(133);
+      bitwiseOrEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(141);
     }
     return bitwiseOrEClass;
   }
@@ -6936,7 +7273,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (bitwiseXorEClass == null)
     {
-      bitwiseXorEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(134);
+      bitwiseXorEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(142);
     }
     return bitwiseXorEClass;
   }
@@ -6973,7 +7310,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (bitwiseAndEClass == null)
     {
-      bitwiseAndEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(135);
+      bitwiseAndEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(143);
     }
     return bitwiseAndEClass;
   }
@@ -7010,7 +7347,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (shiftEClass == null)
     {
-      shiftEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(136);
+      shiftEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(144);
     }
     return shiftEClass;
   }
@@ -7058,7 +7395,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (additiveEClass == null)
     {
-      additiveEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(137);
+      additiveEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(145);
     }
     return additiveEClass;
   }
@@ -7106,7 +7443,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (multiplicativeEClass == null)
     {
-      multiplicativeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(138);
+      multiplicativeEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(146);
     }
     return multiplicativeEClass;
   }
@@ -7154,7 +7491,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (prefixExpressionEClass == null)
     {
-      prefixExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(139);
+      prefixExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(147);
     }
     return prefixExpressionEClass;
   }
@@ -7187,13 +7524,13 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EClass getPostfix()
+  public EClass getSuperExpression()
   {
-    if (postfixEClass == null)
+    if (superExpressionEClass == null)
     {
-      postfixEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(140);
+      superExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(148);
     }
-    return postfixEClass;
+    return superExpressionEClass;
   }
 
   /**
@@ -7202,9 +7539,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getPostfix_Operand()
+  public EAttribute getSuperExpression_Property()
   {
-        return (EReference)getPostfix().getEStructuralFeatures().get(0);
+        return (EAttribute)getSuperExpression().getEStructuralFeatures().get(0);
   }
 
   /**
@@ -7213,9 +7550,31 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getPostfix_Operator()
+  public EReference getSuperExpression_Index()
   {
-        return (EAttribute)getPostfix().getEStructuralFeatures().get(1);
+        return (EReference)getSuperExpression().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getSuperExpression_TypeArguments()
+  {
+        return (EReference)getSuperExpression().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getSuperExpression_Args()
+  {
+        return (EReference)getSuperExpression().getEStructuralFeatures().get(3);
   }
 
   /**
@@ -7228,7 +7587,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (methodInvocationEClass == null)
     {
-      methodInvocationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(141);
+      methodInvocationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(149);
     }
     return methodInvocationEClass;
   }
@@ -7287,7 +7646,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (nullAwareMethodInvocationEClass == null)
     {
-      nullAwareMethodInvocationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(142);
+      nullAwareMethodInvocationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(150);
     }
     return nullAwareMethodInvocationEClass;
   }
@@ -7346,7 +7705,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (functionCallEClass == null)
     {
-      functionCallEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(143);
+      functionCallEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(151);
     }
     return functionCallEClass;
   }
@@ -7368,9 +7727,20 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getFunctionCall_Args()
+  public EReference getFunctionCall_TypeArguments()
   {
         return (EReference)getFunctionCall().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getFunctionCall_Args()
+  {
+        return (EReference)getFunctionCall().getEStructuralFeatures().get(2);
   }
 
   /**
@@ -7383,7 +7753,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (indexExpressionEClass == null)
     {
-      indexExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(144);
+      indexExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(152);
     }
     return indexExpressionEClass;
   }
@@ -7420,7 +7790,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (nullAwareIndexEClass == null)
     {
-      nullAwareIndexEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(145);
+      nullAwareIndexEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(153);
     }
     return nullAwareIndexEClass;
   }
@@ -7457,7 +7827,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (nullAssertEClass == null)
     {
-      nullAssertEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(146);
+      nullAssertEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(154);
     }
     return nullAssertEClass;
   }
@@ -7483,7 +7853,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (propertyAccessEClass == null)
     {
-      propertyAccessEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(147);
+      propertyAccessEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(155);
     }
     return propertyAccessEClass;
   }
@@ -7520,7 +7890,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (nullAwarePropertyAccessEClass == null)
     {
-      nullAwarePropertyAccessEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(148);
+      nullAwarePropertyAccessEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(156);
     }
     return nullAwarePropertyAccessEClass;
   }
@@ -7553,13 +7923,13 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EClass getThisExpression()
+  public EClass getPostfix()
   {
-    if (thisExpressionEClass == null)
+    if (postfixEClass == null)
     {
-      thisExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(149);
+      postfixEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(157);
     }
-    return thisExpressionEClass;
+    return postfixEClass;
   }
 
   /**
@@ -7568,13 +7938,35 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EClass getSuperExpression()
+  public EReference getPostfix_Operand()
   {
-    if (superExpressionEClass == null)
+        return (EReference)getPostfix().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getPostfix_Operator()
+  {
+        return (EAttribute)getPostfix().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getThisExpression()
+  {
+    if (thisExpressionEClass == null)
     {
-      superExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(150);
+      thisExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(158);
     }
-    return superExpressionEClass;
+    return thisExpressionEClass;
   }
 
   /**
@@ -7587,7 +7979,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (nullLiteralEClass == null)
     {
-      nullLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(151);
+      nullLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(159);
     }
     return nullLiteralEClass;
   }
@@ -7602,7 +7994,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (booleanLiteralEClass == null)
     {
-      booleanLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(152);
+      booleanLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(160);
     }
     return booleanLiteralEClass;
   }
@@ -7624,63 +8016,11 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EClass getNumberLiteral()
-  {
-    if (numberLiteralEClass == null)
-    {
-      numberLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(153);
-    }
-    return numberLiteralEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getNumberLiteral_IntValue()
-  {
-        return (EAttribute)getNumberLiteral().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EClass getIdentifierRef()
-  {
-    if (identifierRefEClass == null)
-    {
-      identifierRefEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(154);
-    }
-    return identifierRefEClass;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public EAttribute getIdentifierRef_Name()
-  {
-        return (EAttribute)getIdentifierRef().getEStructuralFeatures().get(0);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EClass getNewExpression()
   {
     if (newExpressionEClass == null)
     {
-      newExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(155);
+      newExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(161);
     }
     return newExpressionEClass;
   }
@@ -7691,7 +8031,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getNewExpression_Type()
+  public EReference getNewExpression_Designation()
   {
         return (EReference)getNewExpression().getEStructuralFeatures().get(0);
   }
@@ -7702,20 +8042,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getNewExpression_Constructor()
-  {
-        return (EAttribute)getNewExpression().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getNewExpression_Args()
   {
-        return (EReference)getNewExpression().getEStructuralFeatures().get(2);
+        return (EReference)getNewExpression().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -7728,7 +8057,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (constExpressionEClass == null)
     {
-      constExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(156);
+      constExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(162);
     }
     return constExpressionEClass;
   }
@@ -7739,7 +8068,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EReference getConstExpression_Type()
+  public EReference getConstExpression_Designation()
   {
         return (EReference)getConstExpression().getEStructuralFeatures().get(0);
   }
@@ -7750,20 +8079,9 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
-  public EAttribute getConstExpression_Constructor()
-  {
-        return (EAttribute)getConstExpression().getEStructuralFeatures().get(1);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public EReference getConstExpression_Args()
   {
-        return (EReference)getConstExpression().getEStructuralFeatures().get(2);
+        return (EReference)getConstExpression().getEStructuralFeatures().get(1);
   }
 
   /**
@@ -7776,7 +8094,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (listLiteralEClass == null)
     {
-      listLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(157);
+      listLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(163);
     }
     return listLiteralEClass;
   }
@@ -7824,7 +8142,7 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   {
     if (setOrMapLiteralEClass == null)
     {
-      setOrMapLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(158);
+      setOrMapLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(164);
     }
     return setOrMapLiteralEClass;
   }
@@ -7868,11 +8186,96 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
    * @generated
    */
   @Override
+  public EClass getConstructorInvocation()
+  {
+    if (constructorInvocationEClass == null)
+    {
+      constructorInvocationEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(165);
+    }
+    return constructorInvocationEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getConstructorInvocation_TypeName()
+  {
+        return (EAttribute)getConstructorInvocation().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getConstructorInvocation_TypeArguments()
+  {
+        return (EReference)getConstructorInvocation().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getConstructorInvocation_Constructor()
+  {
+        return (EAttribute)getConstructorInvocation().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EReference getConstructorInvocation_Args()
+  {
+        return (EReference)getConstructorInvocation().getEStructuralFeatures().get(3);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getIdentifierRef()
+  {
+    if (identifierRefEClass == null)
+    {
+      identifierRefEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(166);
+    }
+    return identifierRefEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getIdentifierRef_Name()
+  {
+        return (EAttribute)getIdentifierRef().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public EClass getParenthesizedExpression()
   {
     if (parenthesizedExpressionEClass == null)
     {
-      parenthesizedExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(159);
+      parenthesizedExpressionEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(167);
     }
     return parenthesizedExpressionEClass;
   }
@@ -7886,6 +8289,76 @@ public class DartPackageImpl extends EPackageImpl implements DartPackage
   public EReference getParenthesizedExpression_Expression()
   {
         return (EReference)getParenthesizedExpression().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EClass getNumberLiteral()
+  {
+    if (numberLiteralEClass == null)
+    {
+      numberLiteralEClass = (EClass)EPackage.Registry.INSTANCE.getEPackage(DartPackage.eNS_URI).getEClassifiers().get(168);
+    }
+    return numberLiteralEClass;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getNumberLiteral_IntValue()
+  {
+        return (EAttribute)getNumberLiteral().getEStructuralFeatures().get(0);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getNumberLiteral_DecimalPart()
+  {
+        return (EAttribute)getNumberLiteral().getEStructuralFeatures().get(1);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getNumberLiteral_DoubleValue()
+  {
+        return (EAttribute)getNumberLiteral().getEStructuralFeatures().get(2);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getNumberLiteral_ExpValue()
+  {
+        return (EAttribute)getNumberLiteral().getEStructuralFeatures().get(3);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public EAttribute getNumberLiteral_HexValue()
+  {
+        return (EAttribute)getNumberLiteral().getEStructuralFeatures().get(4);
   }
 
   /**

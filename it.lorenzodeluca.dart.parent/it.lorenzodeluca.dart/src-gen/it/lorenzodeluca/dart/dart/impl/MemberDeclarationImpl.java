@@ -13,6 +13,7 @@ import it.lorenzodeluca.dart.dart.MemberDeclaration;
 import it.lorenzodeluca.dart.dart.Metadata;
 import it.lorenzodeluca.dart.dart.MethodSignature;
 import it.lorenzodeluca.dart.dart.RedirectingFactoryConstructorSignature;
+import it.lorenzodeluca.dart.dart.Redirection;
 
 import java.util.Collection;
 
@@ -40,6 +41,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MemberDeclarationImpl#getMetadata <em>Metadata</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MemberDeclarationImpl#getConstructor <em>Constructor</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.MemberDeclarationImpl#getRedirection <em>Redirection</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MemberDeclarationImpl#getInitializers <em>Initializers</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MemberDeclarationImpl#getBody <em>Body</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MemberDeclarationImpl#getFactory <em>Factory</em>}</li>
@@ -71,6 +73,16 @@ public class MemberDeclarationImpl extends MinimalEObjectImpl.Container implemen
    * @ordered
    */
   protected ConstructorSignature constructor;
+
+  /**
+   * The cached value of the '{@link #getRedirection() <em>Redirection</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getRedirection()
+   * @generated
+   * @ordered
+   */
+  protected Redirection redirection;
 
   /**
    * The cached value of the '{@link #getInitializers() <em>Initializers</em>}' containment reference.
@@ -216,6 +228,56 @@ public class MemberDeclarationImpl extends MinimalEObjectImpl.Container implemen
     }
     else if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.MEMBER_DECLARATION__CONSTRUCTOR, newConstructor, newConstructor));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Redirection getRedirection()
+  {
+    return redirection;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetRedirection(Redirection newRedirection, NotificationChain msgs)
+  {
+    Redirection oldRedirection = redirection;
+    redirection = newRedirection;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.MEMBER_DECLARATION__REDIRECTION, oldRedirection, newRedirection);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setRedirection(Redirection newRedirection)
+  {
+    if (newRedirection != redirection)
+    {
+      NotificationChain msgs = null;
+      if (redirection != null)
+        msgs = ((InternalEObject)redirection).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.MEMBER_DECLARATION__REDIRECTION, null, msgs);
+      if (newRedirection != null)
+        msgs = ((InternalEObject)newRedirection).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.MEMBER_DECLARATION__REDIRECTION, null, msgs);
+      msgs = basicSetRedirection(newRedirection, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.MEMBER_DECLARATION__REDIRECTION, newRedirection, newRedirection));
   }
 
   /**
@@ -532,6 +594,8 @@ public class MemberDeclarationImpl extends MinimalEObjectImpl.Container implemen
         return ((InternalEList<?>)getMetadata()).basicRemove(otherEnd, msgs);
       case DartPackage.MEMBER_DECLARATION__CONSTRUCTOR:
         return basicSetConstructor(null, msgs);
+      case DartPackage.MEMBER_DECLARATION__REDIRECTION:
+        return basicSetRedirection(null, msgs);
       case DartPackage.MEMBER_DECLARATION__INITIALIZERS:
         return basicSetInitializers(null, msgs);
       case DartPackage.MEMBER_DECLARATION__BODY:
@@ -562,6 +626,8 @@ public class MemberDeclarationImpl extends MinimalEObjectImpl.Container implemen
         return getMetadata();
       case DartPackage.MEMBER_DECLARATION__CONSTRUCTOR:
         return getConstructor();
+      case DartPackage.MEMBER_DECLARATION__REDIRECTION:
+        return getRedirection();
       case DartPackage.MEMBER_DECLARATION__INITIALIZERS:
         return getInitializers();
       case DartPackage.MEMBER_DECLARATION__BODY:
@@ -595,6 +661,9 @@ public class MemberDeclarationImpl extends MinimalEObjectImpl.Container implemen
         return;
       case DartPackage.MEMBER_DECLARATION__CONSTRUCTOR:
         setConstructor((ConstructorSignature)newValue);
+        return;
+      case DartPackage.MEMBER_DECLARATION__REDIRECTION:
+        setRedirection((Redirection)newValue);
         return;
       case DartPackage.MEMBER_DECLARATION__INITIALIZERS:
         setInitializers((Initializers)newValue);
@@ -634,6 +703,9 @@ public class MemberDeclarationImpl extends MinimalEObjectImpl.Container implemen
       case DartPackage.MEMBER_DECLARATION__CONSTRUCTOR:
         setConstructor((ConstructorSignature)null);
         return;
+      case DartPackage.MEMBER_DECLARATION__REDIRECTION:
+        setRedirection((Redirection)null);
+        return;
       case DartPackage.MEMBER_DECLARATION__INITIALIZERS:
         setInitializers((Initializers)null);
         return;
@@ -670,6 +742,8 @@ public class MemberDeclarationImpl extends MinimalEObjectImpl.Container implemen
         return metadata != null && !metadata.isEmpty();
       case DartPackage.MEMBER_DECLARATION__CONSTRUCTOR:
         return constructor != null;
+      case DartPackage.MEMBER_DECLARATION__REDIRECTION:
+        return redirection != null;
       case DartPackage.MEMBER_DECLARATION__INITIALIZERS:
         return initializers != null;
       case DartPackage.MEMBER_DECLARATION__BODY:

@@ -21,6 +21,10 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.NumberLiteralImpl#getIntValue <em>Int Value</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.NumberLiteralImpl#getDecimalPart <em>Decimal Part</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.NumberLiteralImpl#getDoubleValue <em>Double Value</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.NumberLiteralImpl#getExpValue <em>Exp Value</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.NumberLiteralImpl#getHexValue <em>Hex Value</em>}</li>
  * </ul>
  *
  * @generated
@@ -46,6 +50,86 @@ public class NumberLiteralImpl extends ExpressionImpl implements NumberLiteral
    * @ordered
    */
   protected int intValue = INT_VALUE_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #getDecimalPart() <em>Decimal Part</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getDecimalPart()
+   * @generated
+   * @ordered
+   */
+  protected static final String DECIMAL_PART_EDEFAULT = null;
+
+  /**
+   * The cached value of the '{@link #getDecimalPart() <em>Decimal Part</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getDecimalPart()
+   * @generated
+   * @ordered
+   */
+  protected String decimalPart = DECIMAL_PART_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #getDoubleValue() <em>Double Value</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getDoubleValue()
+   * @generated
+   * @ordered
+   */
+  protected static final String DOUBLE_VALUE_EDEFAULT = null;
+
+  /**
+   * The cached value of the '{@link #getDoubleValue() <em>Double Value</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getDoubleValue()
+   * @generated
+   * @ordered
+   */
+  protected String doubleValue = DOUBLE_VALUE_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #getExpValue() <em>Exp Value</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getExpValue()
+   * @generated
+   * @ordered
+   */
+  protected static final String EXP_VALUE_EDEFAULT = null;
+
+  /**
+   * The cached value of the '{@link #getExpValue() <em>Exp Value</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getExpValue()
+   * @generated
+   * @ordered
+   */
+  protected String expValue = EXP_VALUE_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #getHexValue() <em>Hex Value</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getHexValue()
+   * @generated
+   * @ordered
+   */
+  protected static final String HEX_VALUE_EDEFAULT = null;
+
+  /**
+   * The cached value of the '{@link #getHexValue() <em>Hex Value</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getHexValue()
+   * @generated
+   * @ordered
+   */
+  protected String hexValue = HEX_VALUE_EDEFAULT;
 
   /**
    * <!-- begin-user-doc -->
@@ -99,12 +183,120 @@ public class NumberLiteralImpl extends ExpressionImpl implements NumberLiteral
    * @generated
    */
   @Override
+  public String getDecimalPart()
+  {
+    return decimalPart;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setDecimalPart(String newDecimalPart)
+  {
+    String oldDecimalPart = decimalPart;
+    decimalPart = newDecimalPart;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.NUMBER_LITERAL__DECIMAL_PART, oldDecimalPart, decimalPart));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public String getDoubleValue()
+  {
+    return doubleValue;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setDoubleValue(String newDoubleValue)
+  {
+    String oldDoubleValue = doubleValue;
+    doubleValue = newDoubleValue;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.NUMBER_LITERAL__DOUBLE_VALUE, oldDoubleValue, doubleValue));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public String getExpValue()
+  {
+    return expValue;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setExpValue(String newExpValue)
+  {
+    String oldExpValue = expValue;
+    expValue = newExpValue;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.NUMBER_LITERAL__EXP_VALUE, oldExpValue, expValue));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public String getHexValue()
+  {
+    return hexValue;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setHexValue(String newHexValue)
+  {
+    String oldHexValue = hexValue;
+    hexValue = newHexValue;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.NUMBER_LITERAL__HEX_VALUE, oldHexValue, hexValue));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public Object eGet(int featureID, boolean resolve, boolean coreType)
   {
     switch (featureID)
     {
       case DartPackage.NUMBER_LITERAL__INT_VALUE:
         return getIntValue();
+      case DartPackage.NUMBER_LITERAL__DECIMAL_PART:
+        return getDecimalPart();
+      case DartPackage.NUMBER_LITERAL__DOUBLE_VALUE:
+        return getDoubleValue();
+      case DartPackage.NUMBER_LITERAL__EXP_VALUE:
+        return getExpValue();
+      case DartPackage.NUMBER_LITERAL__HEX_VALUE:
+        return getHexValue();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -121,6 +313,18 @@ public class NumberLiteralImpl extends ExpressionImpl implements NumberLiteral
     {
       case DartPackage.NUMBER_LITERAL__INT_VALUE:
         setIntValue((Integer)newValue);
+        return;
+      case DartPackage.NUMBER_LITERAL__DECIMAL_PART:
+        setDecimalPart((String)newValue);
+        return;
+      case DartPackage.NUMBER_LITERAL__DOUBLE_VALUE:
+        setDoubleValue((String)newValue);
+        return;
+      case DartPackage.NUMBER_LITERAL__EXP_VALUE:
+        setExpValue((String)newValue);
+        return;
+      case DartPackage.NUMBER_LITERAL__HEX_VALUE:
+        setHexValue((String)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -139,6 +343,18 @@ public class NumberLiteralImpl extends ExpressionImpl implements NumberLiteral
       case DartPackage.NUMBER_LITERAL__INT_VALUE:
         setIntValue(INT_VALUE_EDEFAULT);
         return;
+      case DartPackage.NUMBER_LITERAL__DECIMAL_PART:
+        setDecimalPart(DECIMAL_PART_EDEFAULT);
+        return;
+      case DartPackage.NUMBER_LITERAL__DOUBLE_VALUE:
+        setDoubleValue(DOUBLE_VALUE_EDEFAULT);
+        return;
+      case DartPackage.NUMBER_LITERAL__EXP_VALUE:
+        setExpValue(EXP_VALUE_EDEFAULT);
+        return;
+      case DartPackage.NUMBER_LITERAL__HEX_VALUE:
+        setHexValue(HEX_VALUE_EDEFAULT);
+        return;
     }
     super.eUnset(featureID);
   }
@@ -155,6 +371,14 @@ public class NumberLiteralImpl extends ExpressionImpl implements NumberLiteral
     {
       case DartPackage.NUMBER_LITERAL__INT_VALUE:
         return intValue != INT_VALUE_EDEFAULT;
+      case DartPackage.NUMBER_LITERAL__DECIMAL_PART:
+        return DECIMAL_PART_EDEFAULT == null ? decimalPart != null : !DECIMAL_PART_EDEFAULT.equals(decimalPart);
+      case DartPackage.NUMBER_LITERAL__DOUBLE_VALUE:
+        return DOUBLE_VALUE_EDEFAULT == null ? doubleValue != null : !DOUBLE_VALUE_EDEFAULT.equals(doubleValue);
+      case DartPackage.NUMBER_LITERAL__EXP_VALUE:
+        return EXP_VALUE_EDEFAULT == null ? expValue != null : !EXP_VALUE_EDEFAULT.equals(expValue);
+      case DartPackage.NUMBER_LITERAL__HEX_VALUE:
+        return HEX_VALUE_EDEFAULT == null ? hexValue != null : !HEX_VALUE_EDEFAULT.equals(hexValue);
     }
     return super.eIsSet(featureID);
   }
@@ -172,6 +396,14 @@ public class NumberLiteralImpl extends ExpressionImpl implements NumberLiteral
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (intValue: ");
     result.append(intValue);
+    result.append(", decimalPart: ");
+    result.append(decimalPart);
+    result.append(", doubleValue: ");
+    result.append(doubleValue);
+    result.append(", expValue: ");
+    result.append(expValue);
+    result.append(", hexValue: ");
+    result.append(hexValue);
     result.append(')');
     return result.toString();
   }

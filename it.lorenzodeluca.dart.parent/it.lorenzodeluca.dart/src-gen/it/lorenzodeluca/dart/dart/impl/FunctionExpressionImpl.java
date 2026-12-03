@@ -5,8 +5,8 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.FormalParameterPart;
-import it.lorenzodeluca.dart.dart.FunctionBody;
 import it.lorenzodeluca.dart.dart.FunctionExpression;
+import it.lorenzodeluca.dart.dart.FunctionExpressionBody;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -51,7 +51,7 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
    * @generated
    * @ordered
    */
-  protected FunctionBody body;
+  protected FunctionExpressionBody body;
 
   /**
    * The cached value of the '{@link #getFunctionExpr() <em>Function Expr</em>}' containment reference.
@@ -140,7 +140,7 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
    * @generated
    */
   @Override
-  public FunctionBody getBody()
+  public FunctionExpressionBody getBody()
   {
     return body;
   }
@@ -150,9 +150,9 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
    * <!-- end-user-doc -->
    * @generated
    */
-  public NotificationChain basicSetBody(FunctionBody newBody, NotificationChain msgs)
+  public NotificationChain basicSetBody(FunctionExpressionBody newBody, NotificationChain msgs)
   {
-    FunctionBody oldBody = body;
+    FunctionExpressionBody oldBody = body;
     body = newBody;
     if (eNotificationRequired())
     {
@@ -168,7 +168,7 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
    * @generated
    */
   @Override
-  public void setBody(FunctionBody newBody)
+  public void setBody(FunctionExpressionBody newBody)
   {
     if (newBody != body)
     {
@@ -288,7 +288,7 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
         setSignature((FormalParameterPart)newValue);
         return;
       case DartPackage.FUNCTION_EXPRESSION__BODY:
-        setBody((FunctionBody)newValue);
+        setBody((FunctionExpressionBody)newValue);
         return;
       case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
         setFunctionExpr((FunctionExpression)newValue);
@@ -311,7 +311,7 @@ public class FunctionExpressionImpl extends ExpressionImpl implements FunctionEx
         setSignature((FormalParameterPart)null);
         return;
       case DartPackage.FUNCTION_EXPRESSION__BODY:
-        setBody((FunctionBody)null);
+        setBody((FunctionExpressionBody)null);
         return;
       case DartPackage.FUNCTION_EXPRESSION__FUNCTION_EXPR:
         setFunctionExpr((FunctionExpression)null);

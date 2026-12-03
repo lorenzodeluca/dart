@@ -14,9 +14,9 @@ import org.eclipse.emf.ecore.EObject;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.Metadata#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.Metadata#getConstructor <em>Constructor</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.Metadata#getArguments <em>Arguments</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.Metadata#getName <em>Name</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getMetadata()
@@ -26,48 +26,26 @@ import org.eclipse.emf.ecore.EObject;
 public interface Metadata extends EObject
 {
   /**
-   * Returns the value of the '<em><b>Name</b></em>' attribute.
+   * Returns the value of the '<em><b>Constructor</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Name</em>' attribute.
-   * @see #setName(String)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getMetadata_Name()
-   * @model
-   * @generated
-   */
-  String getName();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.Metadata#getName <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Name</em>' attribute.
-   * @see #getName()
-   * @generated
-   */
-  void setName(String value);
-
-  /**
-   * Returns the value of the '<em><b>Constructor</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Constructor</em>' attribute.
-   * @see #setConstructor(String)
+   * @return the value of the '<em>Constructor</em>' containment reference.
+   * @see #setConstructor(ConstructorDesignation)
    * @see it.lorenzodeluca.dart.dart.DartPackage#getMetadata_Constructor()
-   * @model
+   * @model containment="true"
    * @generated
    */
-  String getConstructor();
+  ConstructorDesignation getConstructor();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.Metadata#getConstructor <em>Constructor</em>}' attribute.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.Metadata#getConstructor <em>Constructor</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Constructor</em>' attribute.
+   * @param value the new value of the '<em>Constructor</em>' containment reference.
    * @see #getConstructor()
    * @generated
    */
-  void setConstructor(String value);
+  void setConstructor(ConstructorDesignation value);
 
   /**
    * Returns the value of the '<em><b>Arguments</b></em>' containment reference.
@@ -90,5 +68,27 @@ public interface Metadata extends EObject
    * @generated
    */
   void setArguments(Arguments value);
+
+  /**
+   * Returns the value of the '<em><b>Name</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Name</em>' attribute.
+   * @see #setName(String)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getMetadata_Name()
+   * @model
+   * @generated
+   */
+  String getName();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.Metadata#getName <em>Name</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Name</em>' attribute.
+   * @see #getName()
+   * @generated
+   */
+  void setName(String value);
 
 } // Metadata

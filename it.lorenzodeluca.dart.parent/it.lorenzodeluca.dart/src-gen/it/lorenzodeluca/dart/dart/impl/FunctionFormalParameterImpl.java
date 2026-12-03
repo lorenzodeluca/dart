@@ -6,7 +6,6 @@ package it.lorenzodeluca.dart.dart.impl;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.FormalParameterPart;
 import it.lorenzodeluca.dart.dart.FunctionFormalParameter;
-import it.lorenzodeluca.dart.dart.Type;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -25,7 +24,6 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionFormalParameterImpl#isIsCovariant <em>Is Covariant</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionFormalParameterImpl#getType <em>Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionFormalParameterImpl#getSignature <em>Signature</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionFormalParameterImpl#isIsNullable <em>Is Nullable</em>}</li>
  * </ul>
@@ -53,16 +51,6 @@ public class FunctionFormalParameterImpl extends NormalFormalParameterImpl imple
    * @ordered
    */
   protected boolean isCovariant = IS_COVARIANT_EDEFAULT;
-
-  /**
-   * The cached value of the '{@link #getType() <em>Type</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getType()
-   * @generated
-   * @ordered
-   */
-  protected Type type;
 
   /**
    * The cached value of the '{@link #getSignature() <em>Signature</em>}' containment reference.
@@ -138,56 +126,6 @@ public class FunctionFormalParameterImpl extends NormalFormalParameterImpl imple
     isCovariant = newIsCovariant;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_FORMAL_PARAMETER__IS_COVARIANT, oldIsCovariant, isCovariant));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Type getType()
-  {
-    return type;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetType(Type newType, NotificationChain msgs)
-  {
-    Type oldType = type;
-    type = newType;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_FORMAL_PARAMETER__TYPE, oldType, newType);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setType(Type newType)
-  {
-    if (newType != type)
-    {
-      NotificationChain msgs = null;
-      if (type != null)
-        msgs = ((InternalEObject)type).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_FORMAL_PARAMETER__TYPE, null, msgs);
-      if (newType != null)
-        msgs = ((InternalEObject)newType).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_FORMAL_PARAMETER__TYPE, null, msgs);
-      msgs = basicSetType(newType, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_FORMAL_PARAMETER__TYPE, newType, newType));
   }
 
   /**
@@ -275,8 +213,6 @@ public class FunctionFormalParameterImpl extends NormalFormalParameterImpl imple
   {
     switch (featureID)
     {
-      case DartPackage.FUNCTION_FORMAL_PARAMETER__TYPE:
-        return basicSetType(null, msgs);
       case DartPackage.FUNCTION_FORMAL_PARAMETER__SIGNATURE:
         return basicSetSignature(null, msgs);
     }
@@ -295,8 +231,6 @@ public class FunctionFormalParameterImpl extends NormalFormalParameterImpl imple
     {
       case DartPackage.FUNCTION_FORMAL_PARAMETER__IS_COVARIANT:
         return isIsCovariant();
-      case DartPackage.FUNCTION_FORMAL_PARAMETER__TYPE:
-        return getType();
       case DartPackage.FUNCTION_FORMAL_PARAMETER__SIGNATURE:
         return getSignature();
       case DartPackage.FUNCTION_FORMAL_PARAMETER__IS_NULLABLE:
@@ -317,9 +251,6 @@ public class FunctionFormalParameterImpl extends NormalFormalParameterImpl imple
     {
       case DartPackage.FUNCTION_FORMAL_PARAMETER__IS_COVARIANT:
         setIsCovariant((Boolean)newValue);
-        return;
-      case DartPackage.FUNCTION_FORMAL_PARAMETER__TYPE:
-        setType((Type)newValue);
         return;
       case DartPackage.FUNCTION_FORMAL_PARAMETER__SIGNATURE:
         setSignature((FormalParameterPart)newValue);
@@ -344,9 +275,6 @@ public class FunctionFormalParameterImpl extends NormalFormalParameterImpl imple
       case DartPackage.FUNCTION_FORMAL_PARAMETER__IS_COVARIANT:
         setIsCovariant(IS_COVARIANT_EDEFAULT);
         return;
-      case DartPackage.FUNCTION_FORMAL_PARAMETER__TYPE:
-        setType((Type)null);
-        return;
       case DartPackage.FUNCTION_FORMAL_PARAMETER__SIGNATURE:
         setSignature((FormalParameterPart)null);
         return;
@@ -369,8 +297,6 @@ public class FunctionFormalParameterImpl extends NormalFormalParameterImpl imple
     {
       case DartPackage.FUNCTION_FORMAL_PARAMETER__IS_COVARIANT:
         return isCovariant != IS_COVARIANT_EDEFAULT;
-      case DartPackage.FUNCTION_FORMAL_PARAMETER__TYPE:
-        return type != null;
       case DartPackage.FUNCTION_FORMAL_PARAMETER__SIGNATURE:
         return signature != null;
       case DartPackage.FUNCTION_FORMAL_PARAMETER__IS_NULLABLE:

@@ -23,25 +23,25 @@ package it.lorenzodeluca.dart.dart;
 public interface LibraryExport extends ImportOrExport
 {
   /**
-   * Returns the value of the '<em><b>Export URI</b></em>' attribute.
+   * Returns the value of the '<em><b>Export URI</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Export URI</em>' attribute.
-   * @see #setExportURI(String)
+   * @return the value of the '<em>Export URI</em>' containment reference.
+   * @see #setExportURI(ConfigurableUri)
    * @see it.lorenzodeluca.dart.dart.DartPackage#getLibraryExport_ExportURI()
-   * @model
+   * @model containment="true"
    * @generated
    */
-  String getExportURI();
+  ConfigurableUri getExportURI();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.LibraryExport#getExportURI <em>Export URI</em>}' attribute.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.LibraryExport#getExportURI <em>Export URI</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Export URI</em>' attribute.
+   * @param value the new value of the '<em>Export URI</em>' containment reference.
    * @see #getExportURI()
    * @generated
    */
-  void setExportURI(String value);
+  void setExportURI(ConfigurableUri value);
 
 } // LibraryExport

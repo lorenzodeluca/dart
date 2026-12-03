@@ -5,6 +5,7 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.FormalParameterList;
+import it.lorenzodeluca.dart.dart.FormalParameterPart;
 import it.lorenzodeluca.dart.dart.MethodSignature;
 import it.lorenzodeluca.dart.dart.Type;
 
@@ -25,20 +26,81 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#isIsStatic <em>Is Static</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#getReturnType <em>Return Type</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#isIsOperator <em>Is Operator</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#getOperator <em>Operator</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#getParameters <em>Parameters</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#isIsStatic <em>Is Static</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#isIsGetter <em>Is Getter</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#isIsSetter <em>Is Setter</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#getParameters <em>Parameters</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#isIsOperator <em>Is Operator</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#getOperator <em>Operator</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.MethodSignatureImpl#getSignature <em>Signature</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements MethodSignature
 {
+  /**
+   * The cached value of the '{@link #getReturnType() <em>Return Type</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getReturnType()
+   * @generated
+   * @ordered
+   */
+  protected Type returnType;
+
+  /**
+   * The default value of the '{@link #isIsOperator() <em>Is Operator</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsOperator()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_OPERATOR_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsOperator() <em>Is Operator</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsOperator()
+   * @generated
+   * @ordered
+   */
+  protected boolean isOperator = IS_OPERATOR_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #getOperator() <em>Operator</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getOperator()
+   * @generated
+   * @ordered
+   */
+  protected static final String OPERATOR_EDEFAULT = null;
+
+  /**
+   * The cached value of the '{@link #getOperator() <em>Operator</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getOperator()
+   * @generated
+   * @ordered
+   */
+  protected String operator = OPERATOR_EDEFAULT;
+
+  /**
+   * The cached value of the '{@link #getParameters() <em>Parameters</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getParameters()
+   * @generated
+   * @ordered
+   */
+  protected FormalParameterList parameters;
+
   /**
    * The default value of the '{@link #isIsStatic() <em>Is Static</em>}' attribute.
    * <!-- begin-user-doc -->
@@ -58,16 +120,6 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
    * @ordered
    */
   protected boolean isStatic = IS_STATIC_EDEFAULT;
-
-  /**
-   * The cached value of the '{@link #getReturnType() <em>Return Type</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getReturnType()
-   * @generated
-   * @ordered
-   */
-  protected Type returnType;
 
   /**
    * The default value of the '{@link #isIsGetter() <em>Is Getter</em>}' attribute.
@@ -130,54 +182,14 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
   protected boolean isSetter = IS_SETTER_EDEFAULT;
 
   /**
-   * The cached value of the '{@link #getParameters() <em>Parameters</em>}' containment reference.
+   * The cached value of the '{@link #getSignature() <em>Signature</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getParameters()
+   * @see #getSignature()
    * @generated
    * @ordered
    */
-  protected FormalParameterList parameters;
-
-  /**
-   * The default value of the '{@link #isIsOperator() <em>Is Operator</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #isIsOperator()
-   * @generated
-   * @ordered
-   */
-  protected static final boolean IS_OPERATOR_EDEFAULT = false;
-
-  /**
-   * The cached value of the '{@link #isIsOperator() <em>Is Operator</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #isIsOperator()
-   * @generated
-   * @ordered
-   */
-  protected boolean isOperator = IS_OPERATOR_EDEFAULT;
-
-  /**
-   * The default value of the '{@link #getOperator() <em>Operator</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getOperator()
-   * @generated
-   * @ordered
-   */
-  protected static final String OPERATOR_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getOperator() <em>Operator</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getOperator()
-   * @generated
-   * @ordered
-   */
-  protected String operator = OPERATOR_EDEFAULT;
+  protected FormalParameterPart signature;
 
   /**
    * <!-- begin-user-doc -->
@@ -198,31 +210,6 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getMethodSignature();
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public boolean isIsStatic()
-  {
-    return isStatic;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setIsStatic(boolean newIsStatic)
-  {
-    boolean oldIsStatic = isStatic;
-    isStatic = newIsStatic;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__IS_STATIC, oldIsStatic, isStatic));
   }
 
   /**
@@ -273,6 +260,131 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
     }
     else if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__RETURN_TYPE, newReturnType, newReturnType));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsOperator()
+  {
+    return isOperator;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsOperator(boolean newIsOperator)
+  {
+    boolean oldIsOperator = isOperator;
+    isOperator = newIsOperator;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__IS_OPERATOR, oldIsOperator, isOperator));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public String getOperator()
+  {
+    return operator;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setOperator(String newOperator)
+  {
+    String oldOperator = operator;
+    operator = newOperator;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__OPERATOR, oldOperator, operator));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FormalParameterList getParameters()
+  {
+    return parameters;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetParameters(FormalParameterList newParameters, NotificationChain msgs)
+  {
+    FormalParameterList oldParameters = parameters;
+    parameters = newParameters;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__PARAMETERS, oldParameters, newParameters);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setParameters(FormalParameterList newParameters)
+  {
+    if (newParameters != parameters)
+    {
+      NotificationChain msgs = null;
+      if (parameters != null)
+        msgs = ((InternalEObject)parameters).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.METHOD_SIGNATURE__PARAMETERS, null, msgs);
+      if (newParameters != null)
+        msgs = ((InternalEObject)newParameters).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.METHOD_SIGNATURE__PARAMETERS, null, msgs);
+      msgs = basicSetParameters(newParameters, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__PARAMETERS, newParameters, newParameters));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsStatic()
+  {
+    return isStatic;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsStatic(boolean newIsStatic)
+  {
+    boolean oldIsStatic = isStatic;
+    isStatic = newIsStatic;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__IS_STATIC, oldIsStatic, isStatic));
   }
 
   /**
@@ -356,9 +468,9 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
    * @generated
    */
   @Override
-  public FormalParameterList getParameters()
+  public FormalParameterPart getSignature()
   {
-    return parameters;
+    return signature;
   }
 
   /**
@@ -366,13 +478,13 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
    * <!-- end-user-doc -->
    * @generated
    */
-  public NotificationChain basicSetParameters(FormalParameterList newParameters, NotificationChain msgs)
+  public NotificationChain basicSetSignature(FormalParameterPart newSignature, NotificationChain msgs)
   {
-    FormalParameterList oldParameters = parameters;
-    parameters = newParameters;
+    FormalParameterPart oldSignature = signature;
+    signature = newSignature;
     if (eNotificationRequired())
     {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__PARAMETERS, oldParameters, newParameters);
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__SIGNATURE, oldSignature, newSignature);
       if (msgs == null) msgs = notification; else msgs.add(notification);
     }
     return msgs;
@@ -384,70 +496,20 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
    * @generated
    */
   @Override
-  public void setParameters(FormalParameterList newParameters)
+  public void setSignature(FormalParameterPart newSignature)
   {
-    if (newParameters != parameters)
+    if (newSignature != signature)
     {
       NotificationChain msgs = null;
-      if (parameters != null)
-        msgs = ((InternalEObject)parameters).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.METHOD_SIGNATURE__PARAMETERS, null, msgs);
-      if (newParameters != null)
-        msgs = ((InternalEObject)newParameters).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.METHOD_SIGNATURE__PARAMETERS, null, msgs);
-      msgs = basicSetParameters(newParameters, msgs);
+      if (signature != null)
+        msgs = ((InternalEObject)signature).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.METHOD_SIGNATURE__SIGNATURE, null, msgs);
+      if (newSignature != null)
+        msgs = ((InternalEObject)newSignature).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.METHOD_SIGNATURE__SIGNATURE, null, msgs);
+      msgs = basicSetSignature(newSignature, msgs);
       if (msgs != null) msgs.dispatch();
     }
     else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__PARAMETERS, newParameters, newParameters));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public boolean isIsOperator()
-  {
-    return isOperator;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setIsOperator(boolean newIsOperator)
-  {
-    boolean oldIsOperator = isOperator;
-    isOperator = newIsOperator;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__IS_OPERATOR, oldIsOperator, isOperator));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getOperator()
-  {
-    return operator;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setOperator(String newOperator)
-  {
-    String oldOperator = operator;
-    operator = newOperator;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__OPERATOR, oldOperator, operator));
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.METHOD_SIGNATURE__SIGNATURE, newSignature, newSignature));
   }
 
   /**
@@ -464,6 +526,8 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
         return basicSetReturnType(null, msgs);
       case DartPackage.METHOD_SIGNATURE__PARAMETERS:
         return basicSetParameters(null, msgs);
+      case DartPackage.METHOD_SIGNATURE__SIGNATURE:
+        return basicSetSignature(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -478,22 +542,24 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case DartPackage.METHOD_SIGNATURE__IS_STATIC:
-        return isIsStatic();
       case DartPackage.METHOD_SIGNATURE__RETURN_TYPE:
         return getReturnType();
+      case DartPackage.METHOD_SIGNATURE__IS_OPERATOR:
+        return isIsOperator();
+      case DartPackage.METHOD_SIGNATURE__OPERATOR:
+        return getOperator();
+      case DartPackage.METHOD_SIGNATURE__PARAMETERS:
+        return getParameters();
+      case DartPackage.METHOD_SIGNATURE__IS_STATIC:
+        return isIsStatic();
       case DartPackage.METHOD_SIGNATURE__IS_GETTER:
         return isIsGetter();
       case DartPackage.METHOD_SIGNATURE__NAME:
         return getName();
       case DartPackage.METHOD_SIGNATURE__IS_SETTER:
         return isIsSetter();
-      case DartPackage.METHOD_SIGNATURE__PARAMETERS:
-        return getParameters();
-      case DartPackage.METHOD_SIGNATURE__IS_OPERATOR:
-        return isIsOperator();
-      case DartPackage.METHOD_SIGNATURE__OPERATOR:
-        return getOperator();
+      case DartPackage.METHOD_SIGNATURE__SIGNATURE:
+        return getSignature();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -508,11 +574,20 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case DartPackage.METHOD_SIGNATURE__IS_STATIC:
-        setIsStatic((Boolean)newValue);
-        return;
       case DartPackage.METHOD_SIGNATURE__RETURN_TYPE:
         setReturnType((Type)newValue);
+        return;
+      case DartPackage.METHOD_SIGNATURE__IS_OPERATOR:
+        setIsOperator((Boolean)newValue);
+        return;
+      case DartPackage.METHOD_SIGNATURE__OPERATOR:
+        setOperator((String)newValue);
+        return;
+      case DartPackage.METHOD_SIGNATURE__PARAMETERS:
+        setParameters((FormalParameterList)newValue);
+        return;
+      case DartPackage.METHOD_SIGNATURE__IS_STATIC:
+        setIsStatic((Boolean)newValue);
         return;
       case DartPackage.METHOD_SIGNATURE__IS_GETTER:
         setIsGetter((Boolean)newValue);
@@ -523,14 +598,8 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
       case DartPackage.METHOD_SIGNATURE__IS_SETTER:
         setIsSetter((Boolean)newValue);
         return;
-      case DartPackage.METHOD_SIGNATURE__PARAMETERS:
-        setParameters((FormalParameterList)newValue);
-        return;
-      case DartPackage.METHOD_SIGNATURE__IS_OPERATOR:
-        setIsOperator((Boolean)newValue);
-        return;
-      case DartPackage.METHOD_SIGNATURE__OPERATOR:
-        setOperator((String)newValue);
+      case DartPackage.METHOD_SIGNATURE__SIGNATURE:
+        setSignature((FormalParameterPart)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -546,11 +615,20 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case DartPackage.METHOD_SIGNATURE__IS_STATIC:
-        setIsStatic(IS_STATIC_EDEFAULT);
-        return;
       case DartPackage.METHOD_SIGNATURE__RETURN_TYPE:
         setReturnType((Type)null);
+        return;
+      case DartPackage.METHOD_SIGNATURE__IS_OPERATOR:
+        setIsOperator(IS_OPERATOR_EDEFAULT);
+        return;
+      case DartPackage.METHOD_SIGNATURE__OPERATOR:
+        setOperator(OPERATOR_EDEFAULT);
+        return;
+      case DartPackage.METHOD_SIGNATURE__PARAMETERS:
+        setParameters((FormalParameterList)null);
+        return;
+      case DartPackage.METHOD_SIGNATURE__IS_STATIC:
+        setIsStatic(IS_STATIC_EDEFAULT);
         return;
       case DartPackage.METHOD_SIGNATURE__IS_GETTER:
         setIsGetter(IS_GETTER_EDEFAULT);
@@ -561,14 +639,8 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
       case DartPackage.METHOD_SIGNATURE__IS_SETTER:
         setIsSetter(IS_SETTER_EDEFAULT);
         return;
-      case DartPackage.METHOD_SIGNATURE__PARAMETERS:
-        setParameters((FormalParameterList)null);
-        return;
-      case DartPackage.METHOD_SIGNATURE__IS_OPERATOR:
-        setIsOperator(IS_OPERATOR_EDEFAULT);
-        return;
-      case DartPackage.METHOD_SIGNATURE__OPERATOR:
-        setOperator(OPERATOR_EDEFAULT);
+      case DartPackage.METHOD_SIGNATURE__SIGNATURE:
+        setSignature((FormalParameterPart)null);
         return;
     }
     super.eUnset(featureID);
@@ -584,22 +656,24 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
   {
     switch (featureID)
     {
-      case DartPackage.METHOD_SIGNATURE__IS_STATIC:
-        return isStatic != IS_STATIC_EDEFAULT;
       case DartPackage.METHOD_SIGNATURE__RETURN_TYPE:
         return returnType != null;
+      case DartPackage.METHOD_SIGNATURE__IS_OPERATOR:
+        return isOperator != IS_OPERATOR_EDEFAULT;
+      case DartPackage.METHOD_SIGNATURE__OPERATOR:
+        return OPERATOR_EDEFAULT == null ? operator != null : !OPERATOR_EDEFAULT.equals(operator);
+      case DartPackage.METHOD_SIGNATURE__PARAMETERS:
+        return parameters != null;
+      case DartPackage.METHOD_SIGNATURE__IS_STATIC:
+        return isStatic != IS_STATIC_EDEFAULT;
       case DartPackage.METHOD_SIGNATURE__IS_GETTER:
         return isGetter != IS_GETTER_EDEFAULT;
       case DartPackage.METHOD_SIGNATURE__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case DartPackage.METHOD_SIGNATURE__IS_SETTER:
         return isSetter != IS_SETTER_EDEFAULT;
-      case DartPackage.METHOD_SIGNATURE__PARAMETERS:
-        return parameters != null;
-      case DartPackage.METHOD_SIGNATURE__IS_OPERATOR:
-        return isOperator != IS_OPERATOR_EDEFAULT;
-      case DartPackage.METHOD_SIGNATURE__OPERATOR:
-        return OPERATOR_EDEFAULT == null ? operator != null : !OPERATOR_EDEFAULT.equals(operator);
+      case DartPackage.METHOD_SIGNATURE__SIGNATURE:
+        return signature != null;
     }
     return super.eIsSet(featureID);
   }
@@ -615,7 +689,11 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (isStatic: ");
+    result.append(" (isOperator: ");
+    result.append(isOperator);
+    result.append(", operator: ");
+    result.append(operator);
+    result.append(", isStatic: ");
     result.append(isStatic);
     result.append(", isGetter: ");
     result.append(isGetter);
@@ -623,10 +701,6 @@ public class MethodSignatureImpl extends MinimalEObjectImpl.Container implements
     result.append(name);
     result.append(", isSetter: ");
     result.append(isSetter);
-    result.append(", isOperator: ");
-    result.append(isOperator);
-    result.append(", operator: ");
-    result.append(operator);
     result.append(')');
     return result.toString();
   }

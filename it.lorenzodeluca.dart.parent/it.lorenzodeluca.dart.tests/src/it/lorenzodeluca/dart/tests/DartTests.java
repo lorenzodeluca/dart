@@ -47,7 +47,7 @@ public class DartTests {
         Assertions.assertInstanceOf(VariableDeclaration.class, decl);
         VariableDeclaration varDecl = (VariableDeclaration) decl;
         Assertions.assertEquals("foo", varDecl.getVariables().get(0).getName());
-        Assertions.assertEquals("String", ((InitializedIdentifier) varDecl.getType()).getName());
+        Assertions.assertEquals("String", ((TypeNotFunction) varDecl.getType()).getName().getName());
     }
 
     @Test
@@ -94,7 +94,7 @@ public class DartTests {
     void testNullableVariableDeclaration() throws Exception {
         LibraryDeclaration lib = parseLibrary("String? nullable;");
         VariableDeclaration varDecl = (VariableDeclaration) lib.getDeclarations().get(0);
-        Assertions.assertTrue(((FieldFormalParameter) varDecl.getType()).isIsNullable());
+        Assertions.assertTrue(((TypeNotFunction) varDecl.getType()).isIsNullable());
     }
 
     // =========================================================================
@@ -139,7 +139,7 @@ public class DartTests {
         Assertions.assertEquals(1, pos.getPositional().size());
         Assertions.assertInstanceOf(StringLiteral.class, pos.getPositional().get(0));
         Assertions.assertEquals("Hello World",
-            ((StringLiteral) pos.getPositional().get(0)));
+            ((StringLiteral) pos.getPositional().get(0)).getParts().get(0));
     }
 
     @Test
@@ -157,7 +157,7 @@ public class DartTests {
         VariableDeclaration varDecl =
             (VariableDeclaration) lib.getDeclarations().get(0);
         Assertions.assertEquals("foo", varDecl.getVariables().get(0).getName());
-        Assertions.assertEquals("String", ( (InitializedIdentifier) varDecl.getType()).getName());
+        Assertions.assertEquals("String", ((TypeNotFunction) varDecl.getType()).getName().getName());
 
         // Seconda: funzione
         Assertions.assertInstanceOf(FunctionDeclaration.class,
@@ -166,7 +166,7 @@ public class DartTests {
             (FunctionDeclaration) lib.getDeclarations().get(1);
         Assertions.assertEquals("bar", funcDecl.getName());
         Assertions.assertEquals("String",
-            ((InitializedIdentifier) funcDecl.getReturnType()).getName());
+            ((TypeNotFunction) funcDecl.getReturnType()).getName().getName());
 
         Block body = funcDecl.getBody().getBlock();
         Assertions.assertNotNull(body);
@@ -176,7 +176,7 @@ public class DartTests {
         ReturnStatement ret = (ReturnStatement) stmt;
         Assertions.assertInstanceOf(StringLiteral.class, ret.getExpression());
         Assertions.assertEquals("hello",
-            ((StringLiteral) ret.getExpression()));
+            ((StringLiteral) ret.getExpression()).getParts().get(0));
     }
 
     @Test
@@ -277,7 +277,7 @@ public class DartTests {
             (ClassDeclaration) lib.getDeclarations().get(0);
         Assertions.assertNotNull(cls.getSuperclass());
         Assertions.assertEquals("Animal",
-            ((InitializedIdentifier) cls.getSuperclass().getType()).getName());
+            ((TypeNotFunction) cls.getSuperclass().getType()).getName().getName());
     }
 
     @Test
@@ -484,7 +484,7 @@ public class DartTests {
             (MixinDeclaration) lib.getDeclarations().get(0);
         Assertions.assertEquals(1, mixin.getOnTypes().size());
         Assertions.assertEquals("Animal",
-            ((InitializedIdentifier) mixin.getOnTypes().get(0)).getName());
+            ((TypeNotFunction) mixin.getOnTypes().get(0)).getName().getName());
     }
 
     @Test
@@ -494,7 +494,7 @@ public class DartTests {
         MixinApplicationClass mac =
             (MixinApplicationClass) lib.getDeclarations().get(0);
         Assertions.assertEquals("FlyingDog", mac.getName());
-        Assertions.assertEquals("Dog", ((InitializedIdentifier) mac.getType()).getName());
+        Assertions.assertEquals("Dog", ((TypeNotFunction) mac.getType()).getName().getName());
     }
 
     // =========================================================================
@@ -511,7 +511,7 @@ public class DartTests {
             (ExtensionDeclaration) lib.getDeclarations().get(0);
         Assertions.assertEquals("StringExt", ext.getName());
         Assertions.assertEquals("String",
-            ((InitializedIdentifier) ext.getOnType()).getName());
+            ((TypeNotFunction) ext.getOnType()).getName().getName());
         Assertions.assertEquals(1, ext.getMembers().size());
     }
 
@@ -1009,5 +1009,231 @@ public class DartTests {
         Assertions.assertEquals(1, cls.getMetadata().size());
         Assertions.assertNotNull(
             cls.getMetadata().get(0).getArguments());
+    }
+
+    // =========================================================================
+    // SPEC COMPLETENESS TESTS
+    // =========================================================================
+
+    private PartDeclaration parsePart(String code) throws Exception {
+        DartFile result = parseHelper.parse(code);
+        Assertions.assertNotNull(result);
+        Assertions.assertTrue(result.eResource().getErrors().isEmpty(),
+            "Parser errors: " + result.eResource().getErrors());
+        Assertions.assertInstanceOf(PartDeclaration.class, result);
+        return (PartDeclaration) result;
+    }
+
+    private void assertParseError(String code) throws Exception {
+        DartFile result = parseHelper.parse(code);
+        Assertions.assertNotNull(result);
+        Assertions.assertFalse(result.eResource().getErrors().isEmpty(),
+            "Expected parser error for: " + code);
+    }
+
+    @Test
+    void testOptionalOnlyAndTrailingCommaParameters() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "void posOnly([int a = 1, int? b,]) {}\n" +
+            "void namedOnly({@deprecated required String name, int age: 0,}) {}\n" +
+            "void normalTrailing(int a, int b,) {}\n" +
+            "void Function([int])? optFnType;\n" +
+            "void Function({required int x,})? namedFnType;");
+        Assertions.assertEquals(5, lib.getDeclarations().size());
+    }
+
+    @Test
+    void testFieldFormalParametersWithModifiersAndFunctionSignature() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "class Point {\n" +
+            "  final int x;\n" +
+            "  final void Function(int)? cb;\n" +
+            "  const Point(final int this.x, [void this.cb(int a)?]);\n" +
+            "}");
+        Assertions.assertEquals(1, lib.getDeclarations().size());
+    }
+
+    @Test
+    void testClassWithMixinsOnlyAndAbstractAndExternalMembers() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "abstract class Service with Loggable, Serializable {\n" +
+            "  external Service();\n" +
+            "  external const Service.fixed();\n" +
+            "  external factory Service.create();\n" +
+            "  covariant late final int a, b;\n" +
+            "  int get count;\n" +
+            "  set count(int value);\n" +
+            "  void run();\n" +
+            "  T transform<T>(T Function(int) fn);\n" +
+            "  Service operator +(Service other);\n" +
+            "  external static void nativeHook();\n" +
+            "}");
+        ClassDeclaration cls = (ClassDeclaration) lib.getDeclarations().get(0);
+        Assertions.assertNotNull(cls.getSuperclass());
+        Assertions.assertNotNull(cls.getSuperclass().getMixins());
+        Assertions.assertNull(cls.getSuperclass().getType());
+        Assertions.assertEquals(10, cls.getMembers().size());
+    }
+
+    @Test
+    void testConstAndRedirectingGenerativeConstructors() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "class Vector {\n" +
+            "  final int x, y;\n" +
+            "  const Vector(this.x, this.y);\n" +
+            "  const Vector.zero() : this(0, 0);\n" +
+            "  Vector.unitX() : this(1, 0);\n" +
+            "  factory Vector.from(Vector other) = p.VectorImpl<int>.copy;\n" +
+            "}");
+        Assertions.assertEquals(1, lib.getDeclarations().size());
+    }
+
+    @Test
+    void testGenericMethodsAndNestedGenerics() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "class Repo {\n" +
+            "  Map<String, List<Set<int>>> cache = {};\n" +
+            "  T find<T extends Comparable<List<T>>>(String key) => throw 'unimpl';\n" +
+            "}\n" +
+            "void main() {\n" +
+            "  var x = 16 >> 2;\n" +
+            "  var y = 16 >>> 1;\n" +
+            "  x >>= 1;\n" +
+            "  y >>>= 1;\n" +
+            "}");
+        Assertions.assertEquals(2, lib.getDeclarations().size());
+    }
+
+    @Test
+    void testNumericAndStringLiterals() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "void main() {\n" +
+            "  var a = 3.14;\n" +
+            "  var b = .5;\n" +
+            "  var c = 1e5;\n" +
+            "  var d = 1.25e-3;\n" +
+            "  var e = 0xDEADBEEF;\n" +
+            "  var f = 1.toString();\n" +
+            "  var g = 1..abs();\n" +
+            "  var s1 = 'single' \"double\";\n" +
+            "  var s2 = '''multi\\nline 'quote' ''two'' ''';\n" +
+            "  var s3 = \"\"\"double multi\\nline\"\"\";\n" +
+            "  var s4 = r'raw \\n $notInterp';\n" +
+            "  var s5 = r'''raw multi\\nline''';\n" +
+            "  var s6 = 'interp $a and ${a + b}';\n" +
+            "}");
+        Assertions.assertNotNull(lib);
+    }
+
+    @Test
+    void testConstructorInvocationAndFunctionExpressions() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "void main() {\n" +
+            "  var list = List<int>.filled(3, 0);\n" +
+            "  var map = p.Map<String, List<int>>.from({});\n" +
+            "  var mapped = list.map((x) => x + 1);\n" +
+            "  var genFn = <T>(T v) => v;\n" +
+            "  var asyncFn = () async => 42;\n" +
+            "  var idRes = genFn<int>(10);\n" +
+            "}");
+        Assertions.assertNotNull(lib);
+    }
+
+    @Test
+    void testComplexCascadesAndCollectionElements() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "void main() {\n" +
+            "  var sb = StringBuffer()\n" +
+            "    ?..write('a')\n" +
+            "    ..prop.sub = 1\n" +
+            "    ..[0] = 2\n" +
+            "    ..fn<int>(3)\n" +
+            "    ..val!;\n" +
+            "  var assigned = sb = StringBuffer()..write('b');\n" +
+            "  var xs = [1, ...[2], ...?null, if (true) 3 else 4, for (final i in [5, 6]) i,];\n" +
+            "  var mp = {if (true) 'k': 1, for (var k in ['a', 'b']) k: 2,};\n" +
+            "}");
+        Assertions.assertNotNull(lib);
+    }
+
+    @Test
+    void testSuperExpressions() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "class Child extends Parent {\n" +
+            "  void test(dynamic other) {\n" +
+            "    var a = -super;\n" +
+            "    var b = ~super;\n" +
+            "    var c = super + 1;\n" +
+            "    var d = super * 2;\n" +
+            "    var e = super == other;\n" +
+            "    var f = super < other;\n" +
+            "    var g = super & 1;\n" +
+            "    var h = super >> 1;\n" +
+            "    super.value++;\n" +
+            "    super[0] = 42;\n" +
+            "    var r = super(1, 2);\n" +
+            "  }\n" +
+            "}");
+        Assertions.assertEquals(1, lib.getDeclarations().size());
+    }
+
+    @Test
+    void testLocalDeclarationsStatementsAndTryCatch() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "Stream<int> gen(Stream<int> input) async* {\n" +
+            "  String? nullableStr;\n" +
+            "  List<int> items = [];\n" +
+            "  void Function(int) cb = (x) {};\n" +
+            "  @deprecated T localId<T>(T x) => x;\n" +
+            "  ;\n" +
+            "  for (int i = 0, j = 10; i < j; i++, j--) {}\n" +
+            "  await for (final item in input) {\n" +
+            "    yield item;\n" +
+            "  }\n" +
+            "  try {} finally {}\n" +
+            "  try {} on FormatException {}\n" +
+            "  try {} catch (e, st) {}\n" +
+            "}");
+        Assertions.assertEquals(1, lib.getDeclarations().size());
+    }
+
+    @Test
+    void testScriptTagConfigurableUriPartsSymbolsAndContextualIdentifiers() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "#!/usr/bin/env dart\n" +
+            "library my.app;\n" +
+            "import 'a.dart' if (dart.library.io == 'true') 'b.dart' deferred as io show File hide Link;\n" +
+            "part 'sub_part.dart';\n" +
+            "void main() {\n" +
+            "  var async = 1;\n" +
+            "  var type = 2;\n" +
+            "  var interface = 3;\n" +
+            "  var $dollar = 4;\n" +
+            "  var sym1 = #single;\n" +
+            "  var sym2 = #a.b.c.d;\n" +
+            "  var sym3 = #>>;\n" +
+            "  var sym4 = #void;\n" +
+            "}");
+        Assertions.assertNotNull(lib.getScriptTag());
+        PartDeclaration part1 = parsePart("part of my.app;\nint helper() => 1;");
+        Assertions.assertEquals("my.app", part1.getPartHeader().getName());
+        PartDeclaration part2 = parsePart("part of 'main.dart';\nvoid helper2() {}");
+        Assertions.assertNotNull(part2.getPartHeader().getUri());
+    }
+
+    @Test
+    void testSpecNegativeConstraints() throws Exception {
+        // Extension cannot be named 'type' (Spec §13 / §17.38)
+        assertParseError("extension type on int {}");
+        // Built-in identifier cannot name a class (Spec §17.38)
+        assertParseError("class interface {}");
+        // Bare super is invalid as a standalone expression (Spec §17)
+        assertParseError("void main() { var x = super; }");
+        // try without on/catch or finally is invalid (Spec §18.11)
+        assertParseError("void main() { try {} }");
+        // void? is invalid (Spec §20.1)
+        assertParseError("void? x;");
+        // Null-aware cascade '?..' can only appear as the first cascade section (Spec §17.21.2)
+        assertParseError("void main() { var a = b?..x?..y; }");
     }
 }

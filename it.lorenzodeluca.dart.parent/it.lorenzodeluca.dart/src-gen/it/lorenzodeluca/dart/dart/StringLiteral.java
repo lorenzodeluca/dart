@@ -14,7 +14,6 @@ import org.eclipse.emf.common.util.EList;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.StringLiteral#getStringLiteral <em>String Literal</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.StringLiteral#getParts <em>Parts</em>}</li>
  * </ul>
  *
@@ -25,37 +24,15 @@ import org.eclipse.emf.common.util.EList;
 public interface StringLiteral extends Expression
 {
   /**
-   * Returns the value of the '<em><b>String Literal</b></em>' containment reference.
+   * Returns the value of the '<em><b>Parts</b></em>' attribute list.
+   * The list contents are of type {@link java.lang.String}.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>String Literal</em>' containment reference.
-   * @see #setStringLiteral(StringLiteral)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getStringLiteral_StringLiteral()
-   * @model containment="true"
-   * @generated
-   */
-  StringLiteral getStringLiteral();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.StringLiteral#getStringLiteral <em>String Literal</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>String Literal</em>' containment reference.
-   * @see #getStringLiteral()
-   * @generated
-   */
-  void setStringLiteral(StringLiteral value);
-
-  /**
-   * Returns the value of the '<em><b>Parts</b></em>' containment reference list.
-   * The list contents are of type {@link it.lorenzodeluca.dart.dart.StringPart}.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Parts</em>' containment reference list.
+   * @return the value of the '<em>Parts</em>' attribute list.
    * @see it.lorenzodeluca.dart.dart.DartPackage#getStringLiteral_Parts()
-   * @model containment="true"
+   * @model unique="false"
    * @generated
    */
-  EList<StringPart> getParts();
+  EList<String> getParts();
 
 } // StringLiteral

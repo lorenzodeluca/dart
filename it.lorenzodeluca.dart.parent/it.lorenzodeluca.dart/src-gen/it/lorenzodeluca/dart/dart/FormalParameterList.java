@@ -16,8 +16,8 @@ import org.eclipse.emf.ecore.EObject;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.FormalParameterList#getNormalParameters <em>Normal Parameters</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FormalParameterList#getOptionalParameters <em>Optional Parameters</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.FormalParameterList#getNormalParameters <em>Normal Parameters</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getFormalParameterList()
@@ -26,18 +26,6 @@ import org.eclipse.emf.ecore.EObject;
  */
 public interface FormalParameterList extends EObject
 {
-  /**
-   * Returns the value of the '<em><b>Normal Parameters</b></em>' containment reference list.
-   * The list contents are of type {@link it.lorenzodeluca.dart.dart.NormalFormalParameter}.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Normal Parameters</em>' containment reference list.
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getFormalParameterList_NormalParameters()
-   * @model containment="true"
-   * @generated
-   */
-  EList<NormalFormalParameter> getNormalParameters();
-
   /**
    * Returns the value of the '<em><b>Optional Parameters</b></em>' containment reference.
    * <!-- begin-user-doc -->
@@ -59,5 +47,17 @@ public interface FormalParameterList extends EObject
    * @generated
    */
   void setOptionalParameters(OptionalOrNamedFormalParameters value);
+
+  /**
+   * Returns the value of the '<em><b>Normal Parameters</b></em>' containment reference list.
+   * The list contents are of type {@link it.lorenzodeluca.dart.dart.NormalFormalParameter}.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Normal Parameters</em>' containment reference list.
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getFormalParameterList_NormalParameters()
+   * @model containment="true"
+   * @generated
+   */
+  EList<NormalFormalParameter> getNormalParameters();
 
 } // FormalParameterList

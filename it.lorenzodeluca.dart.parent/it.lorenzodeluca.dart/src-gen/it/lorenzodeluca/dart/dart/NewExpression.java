@@ -13,8 +13,7 @@ package it.lorenzodeluca.dart.dart;
  * The following features are supported:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.NewExpression#getType <em>Type</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.NewExpression#getConstructor <em>Constructor</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.NewExpression#getDesignation <em>Designation</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.NewExpression#getArgs <em>Args</em>}</li>
  * </ul>
  *
@@ -25,48 +24,26 @@ package it.lorenzodeluca.dart.dart;
 public interface NewExpression extends Expression
 {
   /**
-   * Returns the value of the '<em><b>Type</b></em>' containment reference.
+   * Returns the value of the '<em><b>Designation</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Type</em>' containment reference.
-   * @see #setType(Type)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getNewExpression_Type()
+   * @return the value of the '<em>Designation</em>' containment reference.
+   * @see #setDesignation(ConstructorDesignation)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getNewExpression_Designation()
    * @model containment="true"
    * @generated
    */
-  Type getType();
+  ConstructorDesignation getDesignation();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.NewExpression#getType <em>Type</em>}' containment reference.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.NewExpression#getDesignation <em>Designation</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Type</em>' containment reference.
-   * @see #getType()
+   * @param value the new value of the '<em>Designation</em>' containment reference.
+   * @see #getDesignation()
    * @generated
    */
-  void setType(Type value);
-
-  /**
-   * Returns the value of the '<em><b>Constructor</b></em>' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Constructor</em>' attribute.
-   * @see #setConstructor(String)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getNewExpression_Constructor()
-   * @model
-   * @generated
-   */
-  String getConstructor();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.NewExpression#getConstructor <em>Constructor</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Constructor</em>' attribute.
-   * @see #getConstructor()
-   * @generated
-   */
-  void setConstructor(String value);
+  void setDesignation(ConstructorDesignation value);
 
   /**
    * Returns the value of the '<em><b>Args</b></em>' containment reference.

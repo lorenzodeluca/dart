@@ -25,26 +25,16 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.CatchClauseImpl#getType <em>Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.CatchClauseImpl#getException <em>Exception</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.CatchClauseImpl#getStackTrace <em>Stack Trace</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.CatchClauseImpl#getBlock <em>Block</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.CatchClauseImpl#getType <em>Type</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class CatchClauseImpl extends MinimalEObjectImpl.Container implements CatchClause
 {
-  /**
-   * The cached value of the '{@link #getType() <em>Type</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getType()
-   * @generated
-   * @ordered
-   */
-  protected Type type;
-
   /**
    * The default value of the '{@link #getException() <em>Exception</em>}' attribute.
    * <!-- begin-user-doc -->
@@ -96,6 +86,16 @@ public class CatchClauseImpl extends MinimalEObjectImpl.Container implements Cat
   protected Block block;
 
   /**
+   * The cached value of the '{@link #getType() <em>Type</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getType()
+   * @generated
+   * @ordered
+   */
+  protected Type type;
+
+  /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
@@ -114,56 +114,6 @@ public class CatchClauseImpl extends MinimalEObjectImpl.Container implements Cat
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getCatchClause();
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Type getType()
-  {
-    return type;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetType(Type newType, NotificationChain msgs)
-  {
-    Type oldType = type;
-    type = newType;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.CATCH_CLAUSE__TYPE, oldType, newType);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setType(Type newType)
-  {
-    if (newType != type)
-    {
-      NotificationChain msgs = null;
-      if (type != null)
-        msgs = ((InternalEObject)type).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.CATCH_CLAUSE__TYPE, null, msgs);
-      if (newType != null)
-        msgs = ((InternalEObject)newType).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.CATCH_CLAUSE__TYPE, null, msgs);
-      msgs = basicSetType(newType, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CATCH_CLAUSE__TYPE, newType, newType));
   }
 
   /**
@@ -272,14 +222,64 @@ public class CatchClauseImpl extends MinimalEObjectImpl.Container implements Cat
    * @generated
    */
   @Override
+  public Type getType()
+  {
+    return type;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetType(Type newType, NotificationChain msgs)
+  {
+    Type oldType = type;
+    type = newType;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.CATCH_CLAUSE__TYPE, oldType, newType);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setType(Type newType)
+  {
+    if (newType != type)
+    {
+      NotificationChain msgs = null;
+      if (type != null)
+        msgs = ((InternalEObject)type).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.CATCH_CLAUSE__TYPE, null, msgs);
+      if (newType != null)
+        msgs = ((InternalEObject)newType).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.CATCH_CLAUSE__TYPE, null, msgs);
+      msgs = basicSetType(newType, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CATCH_CLAUSE__TYPE, newType, newType));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
     {
-      case DartPackage.CATCH_CLAUSE__TYPE:
-        return basicSetType(null, msgs);
       case DartPackage.CATCH_CLAUSE__BLOCK:
         return basicSetBlock(null, msgs);
+      case DartPackage.CATCH_CLAUSE__TYPE:
+        return basicSetType(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -294,14 +294,14 @@ public class CatchClauseImpl extends MinimalEObjectImpl.Container implements Cat
   {
     switch (featureID)
     {
-      case DartPackage.CATCH_CLAUSE__TYPE:
-        return getType();
       case DartPackage.CATCH_CLAUSE__EXCEPTION:
         return getException();
       case DartPackage.CATCH_CLAUSE__STACK_TRACE:
         return getStackTrace();
       case DartPackage.CATCH_CLAUSE__BLOCK:
         return getBlock();
+      case DartPackage.CATCH_CLAUSE__TYPE:
+        return getType();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -316,9 +316,6 @@ public class CatchClauseImpl extends MinimalEObjectImpl.Container implements Cat
   {
     switch (featureID)
     {
-      case DartPackage.CATCH_CLAUSE__TYPE:
-        setType((Type)newValue);
-        return;
       case DartPackage.CATCH_CLAUSE__EXCEPTION:
         setException((String)newValue);
         return;
@@ -327,6 +324,9 @@ public class CatchClauseImpl extends MinimalEObjectImpl.Container implements Cat
         return;
       case DartPackage.CATCH_CLAUSE__BLOCK:
         setBlock((Block)newValue);
+        return;
+      case DartPackage.CATCH_CLAUSE__TYPE:
+        setType((Type)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -342,9 +342,6 @@ public class CatchClauseImpl extends MinimalEObjectImpl.Container implements Cat
   {
     switch (featureID)
     {
-      case DartPackage.CATCH_CLAUSE__TYPE:
-        setType((Type)null);
-        return;
       case DartPackage.CATCH_CLAUSE__EXCEPTION:
         setException(EXCEPTION_EDEFAULT);
         return;
@@ -353,6 +350,9 @@ public class CatchClauseImpl extends MinimalEObjectImpl.Container implements Cat
         return;
       case DartPackage.CATCH_CLAUSE__BLOCK:
         setBlock((Block)null);
+        return;
+      case DartPackage.CATCH_CLAUSE__TYPE:
+        setType((Type)null);
         return;
     }
     super.eUnset(featureID);
@@ -368,14 +368,14 @@ public class CatchClauseImpl extends MinimalEObjectImpl.Container implements Cat
   {
     switch (featureID)
     {
-      case DartPackage.CATCH_CLAUSE__TYPE:
-        return type != null;
       case DartPackage.CATCH_CLAUSE__EXCEPTION:
         return EXCEPTION_EDEFAULT == null ? exception != null : !EXCEPTION_EDEFAULT.equals(exception);
       case DartPackage.CATCH_CLAUSE__STACK_TRACE:
         return STACK_TRACE_EDEFAULT == null ? stackTrace != null : !STACK_TRACE_EDEFAULT.equals(stackTrace);
       case DartPackage.CATCH_CLAUSE__BLOCK:
         return block != null;
+      case DartPackage.CATCH_CLAUSE__TYPE:
+        return type != null;
     }
     return super.eIsSet(featureID);
   }

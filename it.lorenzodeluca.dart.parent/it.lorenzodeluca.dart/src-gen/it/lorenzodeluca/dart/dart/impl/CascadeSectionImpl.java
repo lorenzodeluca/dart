@@ -3,20 +3,27 @@
  */
 package it.lorenzodeluca.dart.dart.impl;
 
-import it.lorenzodeluca.dart.dart.Arguments;
+import it.lorenzodeluca.dart.dart.CascadeAssignment;
 import it.lorenzodeluca.dart.dart.CascadeSection;
+import it.lorenzodeluca.dart.dart.CascadeSelectorPart;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.Expression;
-import it.lorenzodeluca.dart.dart.TypeArguments;
+
+import java.util.Collection;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
+
+import org.eclipse.emf.common.util.EList;
 
 import org.eclipse.emf.ecore.EClass;
 import org.eclipse.emf.ecore.InternalEObject;
 
 import org.eclipse.emf.ecore.impl.ENotificationImpl;
 import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
+
+import org.eclipse.emf.ecore.util.EObjectContainmentEList;
+import org.eclipse.emf.ecore.util.InternalEList;
 
 /**
  * <!-- begin-user-doc -->
@@ -28,12 +35,8 @@ import org.eclipse.emf.ecore.impl.MinimalEObjectImpl;
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl#getIndex <em>Index</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl#getName <em>Name</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl#getMethod <em>Method</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl#getTypeArguments <em>Type Arguments</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl#getArgs <em>Args</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl#getIndexExpr <em>Index Expr</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl#getAssignmentOp <em>Assignment Op</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl#getAssignmentExpr <em>Assignment Expr</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl#getAssignment <em>Assignment</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.CascadeSectionImpl#getSelectors <em>Selectors</em>}</li>
  * </ul>
  *
  * @generated
@@ -71,84 +74,24 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
   protected String name = NAME_EDEFAULT;
 
   /**
-   * The default value of the '{@link #getMethod() <em>Method</em>}' attribute.
+   * The cached value of the '{@link #getAssignment() <em>Assignment</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getMethod()
+   * @see #getAssignment()
    * @generated
    * @ordered
    */
-  protected static final String METHOD_EDEFAULT = null;
+  protected CascadeAssignment assignment;
 
   /**
-   * The cached value of the '{@link #getMethod() <em>Method</em>}' attribute.
+   * The cached value of the '{@link #getSelectors() <em>Selectors</em>}' containment reference list.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getMethod()
+   * @see #getSelectors()
    * @generated
    * @ordered
    */
-  protected String method = METHOD_EDEFAULT;
-
-  /**
-   * The cached value of the '{@link #getTypeArguments() <em>Type Arguments</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getTypeArguments()
-   * @generated
-   * @ordered
-   */
-  protected TypeArguments typeArguments;
-
-  /**
-   * The cached value of the '{@link #getArgs() <em>Args</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getArgs()
-   * @generated
-   * @ordered
-   */
-  protected Arguments args;
-
-  /**
-   * The cached value of the '{@link #getIndexExpr() <em>Index Expr</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getIndexExpr()
-   * @generated
-   * @ordered
-   */
-  protected Expression indexExpr;
-
-  /**
-   * The default value of the '{@link #getAssignmentOp() <em>Assignment Op</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getAssignmentOp()
-   * @generated
-   * @ordered
-   */
-  protected static final String ASSIGNMENT_OP_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getAssignmentOp() <em>Assignment Op</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getAssignmentOp()
-   * @generated
-   * @ordered
-   */
-  protected String assignmentOp = ASSIGNMENT_OP_EDEFAULT;
-
-  /**
-   * The cached value of the '{@link #getAssignmentExpr() <em>Assignment Expr</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getAssignmentExpr()
-   * @generated
-   * @ordered
-   */
-  protected Expression assignmentExpr;
+  protected EList<CascadeSelectorPart> selectors;
 
   /**
    * <!-- begin-user-doc -->
@@ -252,9 +195,9 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
    * @generated
    */
   @Override
-  public String getMethod()
+  public CascadeAssignment getAssignment()
   {
-    return method;
+    return assignment;
   }
 
   /**
@@ -262,38 +205,13 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
    * <!-- end-user-doc -->
    * @generated
    */
-  @Override
-  public void setMethod(String newMethod)
+  public NotificationChain basicSetAssignment(CascadeAssignment newAssignment, NotificationChain msgs)
   {
-    String oldMethod = method;
-    method = newMethod;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__METHOD, oldMethod, method));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public TypeArguments getTypeArguments()
-  {
-    return typeArguments;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetTypeArguments(TypeArguments newTypeArguments, NotificationChain msgs)
-  {
-    TypeArguments oldTypeArguments = typeArguments;
-    typeArguments = newTypeArguments;
+    CascadeAssignment oldAssignment = assignment;
+    assignment = newAssignment;
     if (eNotificationRequired())
     {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__TYPE_ARGUMENTS, oldTypeArguments, newTypeArguments);
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__ASSIGNMENT, oldAssignment, newAssignment);
       if (msgs == null) msgs = notification; else msgs.add(notification);
     }
     return msgs;
@@ -305,20 +223,20 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
    * @generated
    */
   @Override
-  public void setTypeArguments(TypeArguments newTypeArguments)
+  public void setAssignment(CascadeAssignment newAssignment)
   {
-    if (newTypeArguments != typeArguments)
+    if (newAssignment != assignment)
     {
       NotificationChain msgs = null;
-      if (typeArguments != null)
-        msgs = ((InternalEObject)typeArguments).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.CASCADE_SECTION__TYPE_ARGUMENTS, null, msgs);
-      if (newTypeArguments != null)
-        msgs = ((InternalEObject)newTypeArguments).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.CASCADE_SECTION__TYPE_ARGUMENTS, null, msgs);
-      msgs = basicSetTypeArguments(newTypeArguments, msgs);
+      if (assignment != null)
+        msgs = ((InternalEObject)assignment).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.CASCADE_SECTION__ASSIGNMENT, null, msgs);
+      if (newAssignment != null)
+        msgs = ((InternalEObject)newAssignment).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.CASCADE_SECTION__ASSIGNMENT, null, msgs);
+      msgs = basicSetAssignment(newAssignment, msgs);
       if (msgs != null) msgs.dispatch();
     }
     else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__TYPE_ARGUMENTS, newTypeArguments, newTypeArguments));
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__ASSIGNMENT, newAssignment, newAssignment));
   }
 
   /**
@@ -327,173 +245,13 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
    * @generated
    */
   @Override
-  public Arguments getArgs()
+  public EList<CascadeSelectorPart> getSelectors()
   {
-    return args;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetArgs(Arguments newArgs, NotificationChain msgs)
-  {
-    Arguments oldArgs = args;
-    args = newArgs;
-    if (eNotificationRequired())
+    if (selectors == null)
     {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__ARGS, oldArgs, newArgs);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
+      selectors = new EObjectContainmentEList<CascadeSelectorPart>(CascadeSelectorPart.class, this, DartPackage.CASCADE_SECTION__SELECTORS);
     }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setArgs(Arguments newArgs)
-  {
-    if (newArgs != args)
-    {
-      NotificationChain msgs = null;
-      if (args != null)
-        msgs = ((InternalEObject)args).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.CASCADE_SECTION__ARGS, null, msgs);
-      if (newArgs != null)
-        msgs = ((InternalEObject)newArgs).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.CASCADE_SECTION__ARGS, null, msgs);
-      msgs = basicSetArgs(newArgs, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__ARGS, newArgs, newArgs));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Expression getIndexExpr()
-  {
-    return indexExpr;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetIndexExpr(Expression newIndexExpr, NotificationChain msgs)
-  {
-    Expression oldIndexExpr = indexExpr;
-    indexExpr = newIndexExpr;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__INDEX_EXPR, oldIndexExpr, newIndexExpr);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setIndexExpr(Expression newIndexExpr)
-  {
-    if (newIndexExpr != indexExpr)
-    {
-      NotificationChain msgs = null;
-      if (indexExpr != null)
-        msgs = ((InternalEObject)indexExpr).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.CASCADE_SECTION__INDEX_EXPR, null, msgs);
-      if (newIndexExpr != null)
-        msgs = ((InternalEObject)newIndexExpr).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.CASCADE_SECTION__INDEX_EXPR, null, msgs);
-      msgs = basicSetIndexExpr(newIndexExpr, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__INDEX_EXPR, newIndexExpr, newIndexExpr));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getAssignmentOp()
-  {
-    return assignmentOp;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setAssignmentOp(String newAssignmentOp)
-  {
-    String oldAssignmentOp = assignmentOp;
-    assignmentOp = newAssignmentOp;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__ASSIGNMENT_OP, oldAssignmentOp, assignmentOp));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public Expression getAssignmentExpr()
-  {
-    return assignmentExpr;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetAssignmentExpr(Expression newAssignmentExpr, NotificationChain msgs)
-  {
-    Expression oldAssignmentExpr = assignmentExpr;
-    assignmentExpr = newAssignmentExpr;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__ASSIGNMENT_EXPR, oldAssignmentExpr, newAssignmentExpr);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setAssignmentExpr(Expression newAssignmentExpr)
-  {
-    if (newAssignmentExpr != assignmentExpr)
-    {
-      NotificationChain msgs = null;
-      if (assignmentExpr != null)
-        msgs = ((InternalEObject)assignmentExpr).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.CASCADE_SECTION__ASSIGNMENT_EXPR, null, msgs);
-      if (newAssignmentExpr != null)
-        msgs = ((InternalEObject)newAssignmentExpr).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.CASCADE_SECTION__ASSIGNMENT_EXPR, null, msgs);
-      msgs = basicSetAssignmentExpr(newAssignmentExpr, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CASCADE_SECTION__ASSIGNMENT_EXPR, newAssignmentExpr, newAssignmentExpr));
+    return selectors;
   }
 
   /**
@@ -508,14 +266,10 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
     {
       case DartPackage.CASCADE_SECTION__INDEX:
         return basicSetIndex(null, msgs);
-      case DartPackage.CASCADE_SECTION__TYPE_ARGUMENTS:
-        return basicSetTypeArguments(null, msgs);
-      case DartPackage.CASCADE_SECTION__ARGS:
-        return basicSetArgs(null, msgs);
-      case DartPackage.CASCADE_SECTION__INDEX_EXPR:
-        return basicSetIndexExpr(null, msgs);
-      case DartPackage.CASCADE_SECTION__ASSIGNMENT_EXPR:
-        return basicSetAssignmentExpr(null, msgs);
+      case DartPackage.CASCADE_SECTION__ASSIGNMENT:
+        return basicSetAssignment(null, msgs);
+      case DartPackage.CASCADE_SECTION__SELECTORS:
+        return ((InternalEList<?>)getSelectors()).basicRemove(otherEnd, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -534,18 +288,10 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
         return getIndex();
       case DartPackage.CASCADE_SECTION__NAME:
         return getName();
-      case DartPackage.CASCADE_SECTION__METHOD:
-        return getMethod();
-      case DartPackage.CASCADE_SECTION__TYPE_ARGUMENTS:
-        return getTypeArguments();
-      case DartPackage.CASCADE_SECTION__ARGS:
-        return getArgs();
-      case DartPackage.CASCADE_SECTION__INDEX_EXPR:
-        return getIndexExpr();
-      case DartPackage.CASCADE_SECTION__ASSIGNMENT_OP:
-        return getAssignmentOp();
-      case DartPackage.CASCADE_SECTION__ASSIGNMENT_EXPR:
-        return getAssignmentExpr();
+      case DartPackage.CASCADE_SECTION__ASSIGNMENT:
+        return getAssignment();
+      case DartPackage.CASCADE_SECTION__SELECTORS:
+        return getSelectors();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -555,6 +301,7 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
    * <!-- end-user-doc -->
    * @generated
    */
+  @SuppressWarnings("unchecked")
   @Override
   public void eSet(int featureID, Object newValue)
   {
@@ -566,23 +313,12 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
       case DartPackage.CASCADE_SECTION__NAME:
         setName((String)newValue);
         return;
-      case DartPackage.CASCADE_SECTION__METHOD:
-        setMethod((String)newValue);
+      case DartPackage.CASCADE_SECTION__ASSIGNMENT:
+        setAssignment((CascadeAssignment)newValue);
         return;
-      case DartPackage.CASCADE_SECTION__TYPE_ARGUMENTS:
-        setTypeArguments((TypeArguments)newValue);
-        return;
-      case DartPackage.CASCADE_SECTION__ARGS:
-        setArgs((Arguments)newValue);
-        return;
-      case DartPackage.CASCADE_SECTION__INDEX_EXPR:
-        setIndexExpr((Expression)newValue);
-        return;
-      case DartPackage.CASCADE_SECTION__ASSIGNMENT_OP:
-        setAssignmentOp((String)newValue);
-        return;
-      case DartPackage.CASCADE_SECTION__ASSIGNMENT_EXPR:
-        setAssignmentExpr((Expression)newValue);
+      case DartPackage.CASCADE_SECTION__SELECTORS:
+        getSelectors().clear();
+        getSelectors().addAll((Collection<? extends CascadeSelectorPart>)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -604,23 +340,11 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
       case DartPackage.CASCADE_SECTION__NAME:
         setName(NAME_EDEFAULT);
         return;
-      case DartPackage.CASCADE_SECTION__METHOD:
-        setMethod(METHOD_EDEFAULT);
+      case DartPackage.CASCADE_SECTION__ASSIGNMENT:
+        setAssignment((CascadeAssignment)null);
         return;
-      case DartPackage.CASCADE_SECTION__TYPE_ARGUMENTS:
-        setTypeArguments((TypeArguments)null);
-        return;
-      case DartPackage.CASCADE_SECTION__ARGS:
-        setArgs((Arguments)null);
-        return;
-      case DartPackage.CASCADE_SECTION__INDEX_EXPR:
-        setIndexExpr((Expression)null);
-        return;
-      case DartPackage.CASCADE_SECTION__ASSIGNMENT_OP:
-        setAssignmentOp(ASSIGNMENT_OP_EDEFAULT);
-        return;
-      case DartPackage.CASCADE_SECTION__ASSIGNMENT_EXPR:
-        setAssignmentExpr((Expression)null);
+      case DartPackage.CASCADE_SECTION__SELECTORS:
+        getSelectors().clear();
         return;
     }
     super.eUnset(featureID);
@@ -640,18 +364,10 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
         return index != null;
       case DartPackage.CASCADE_SECTION__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
-      case DartPackage.CASCADE_SECTION__METHOD:
-        return METHOD_EDEFAULT == null ? method != null : !METHOD_EDEFAULT.equals(method);
-      case DartPackage.CASCADE_SECTION__TYPE_ARGUMENTS:
-        return typeArguments != null;
-      case DartPackage.CASCADE_SECTION__ARGS:
-        return args != null;
-      case DartPackage.CASCADE_SECTION__INDEX_EXPR:
-        return indexExpr != null;
-      case DartPackage.CASCADE_SECTION__ASSIGNMENT_OP:
-        return ASSIGNMENT_OP_EDEFAULT == null ? assignmentOp != null : !ASSIGNMENT_OP_EDEFAULT.equals(assignmentOp);
-      case DartPackage.CASCADE_SECTION__ASSIGNMENT_EXPR:
-        return assignmentExpr != null;
+      case DartPackage.CASCADE_SECTION__ASSIGNMENT:
+        return assignment != null;
+      case DartPackage.CASCADE_SECTION__SELECTORS:
+        return selectors != null && !selectors.isEmpty();
     }
     return super.eIsSet(featureID);
   }
@@ -669,10 +385,6 @@ public class CascadeSectionImpl extends MinimalEObjectImpl.Container implements 
     StringBuilder result = new StringBuilder(super.toString());
     result.append(" (name: ");
     result.append(name);
-    result.append(", method: ");
-    result.append(method);
-    result.append(", assignmentOp: ");
-    result.append(assignmentOp);
     result.append(')');
     return result.toString();
   }

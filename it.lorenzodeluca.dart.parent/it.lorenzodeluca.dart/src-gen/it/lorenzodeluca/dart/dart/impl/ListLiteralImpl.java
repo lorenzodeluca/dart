@@ -3,8 +3,8 @@
  */
 package it.lorenzodeluca.dart.dart.impl;
 
+import it.lorenzodeluca.dart.dart.CollectionElement;
 import it.lorenzodeluca.dart.dart.DartPackage;
-import it.lorenzodeluca.dart.dart.Expression;
 import it.lorenzodeluca.dart.dart.ListLiteral;
 import it.lorenzodeluca.dart.dart.TypeArguments;
 
@@ -78,7 +78,7 @@ public class ListLiteralImpl extends ExpressionImpl implements ListLiteral
    * @generated
    * @ordered
    */
-  protected EList<Expression> elements;
+  protected EList<CollectionElement> elements;
 
   /**
    * <!-- begin-user-doc -->
@@ -182,11 +182,11 @@ public class ListLiteralImpl extends ExpressionImpl implements ListLiteral
    * @generated
    */
   @Override
-  public EList<Expression> getElements()
+  public EList<CollectionElement> getElements()
   {
     if (elements == null)
     {
-      elements = new EObjectContainmentEList<Expression>(Expression.class, this, DartPackage.LIST_LITERAL__ELEMENTS);
+      elements = new EObjectContainmentEList<CollectionElement>(CollectionElement.class, this, DartPackage.LIST_LITERAL__ELEMENTS);
     }
     return elements;
   }
@@ -248,7 +248,7 @@ public class ListLiteralImpl extends ExpressionImpl implements ListLiteral
         return;
       case DartPackage.LIST_LITERAL__ELEMENTS:
         getElements().clear();
-        getElements().addAll((Collection<? extends Expression>)newValue);
+        getElements().addAll((Collection<? extends CollectionElement>)newValue);
         return;
     }
     super.eSet(featureID, newValue);

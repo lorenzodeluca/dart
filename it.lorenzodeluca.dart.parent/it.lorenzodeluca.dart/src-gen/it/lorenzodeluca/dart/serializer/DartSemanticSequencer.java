@@ -17,6 +17,7 @@ import it.lorenzodeluca.dart.dart.BitwiseXor;
 import it.lorenzodeluca.dart.dart.Block;
 import it.lorenzodeluca.dart.dart.BooleanLiteral;
 import it.lorenzodeluca.dart.dart.BreakStatement;
+import it.lorenzodeluca.dart.dart.CallSelector;
 import it.lorenzodeluca.dart.dart.Cascade;
 import it.lorenzodeluca.dart.dart.CascadeAssignment;
 import it.lorenzodeluca.dart.dart.CascadeSection;
@@ -24,8 +25,11 @@ import it.lorenzodeluca.dart.dart.CatchClause;
 import it.lorenzodeluca.dart.dart.ClassDeclaration;
 import it.lorenzodeluca.dart.dart.Combinator;
 import it.lorenzodeluca.dart.dart.Conditional;
+import it.lorenzodeluca.dart.dart.ConfigurableUri;
+import it.lorenzodeluca.dart.dart.ConfigurationUri;
 import it.lorenzodeluca.dart.dart.ConstExpression;
 import it.lorenzodeluca.dart.dart.ConstructorDesignation;
+import it.lorenzodeluca.dart.dart.ConstructorInvocation;
 import it.lorenzodeluca.dart.dart.ConstructorName;
 import it.lorenzodeluca.dart.dart.ConstructorSignature;
 import it.lorenzodeluca.dart.dart.ContinueStatement;
@@ -47,7 +51,6 @@ import it.lorenzodeluca.dart.dart.ExternalSetter;
 import it.lorenzodeluca.dart.dart.FactoryConstructorSignature;
 import it.lorenzodeluca.dart.dart.FieldFormalParameter;
 import it.lorenzodeluca.dart.dart.FieldInitializer;
-import it.lorenzodeluca.dart.dart.FinalConstVarOrType;
 import it.lorenzodeluca.dart.dart.FinallyClause;
 import it.lorenzodeluca.dart.dart.ForElement;
 import it.lorenzodeluca.dart.dart.ForInLoopParts;
@@ -59,6 +62,7 @@ import it.lorenzodeluca.dart.dart.FunctionBody;
 import it.lorenzodeluca.dart.dart.FunctionCall;
 import it.lorenzodeluca.dart.dart.FunctionDeclaration;
 import it.lorenzodeluca.dart.dart.FunctionExpression;
+import it.lorenzodeluca.dart.dart.FunctionExpressionBody;
 import it.lorenzodeluca.dart.dart.FunctionFormalParameter;
 import it.lorenzodeluca.dart.dart.FunctionSignatureInDecl;
 import it.lorenzodeluca.dart.dart.FunctionType;
@@ -69,10 +73,10 @@ import it.lorenzodeluca.dart.dart.IfElement;
 import it.lorenzodeluca.dart.dart.IfNull;
 import it.lorenzodeluca.dart.dart.IfStatement;
 import it.lorenzodeluca.dart.dart.IndexExpression;
+import it.lorenzodeluca.dart.dart.IndexSelector;
 import it.lorenzodeluca.dart.dart.InitializedIdentifier;
 import it.lorenzodeluca.dart.dart.Initializers;
 import it.lorenzodeluca.dart.dart.Interfaces;
-import it.lorenzodeluca.dart.dart.InterpolationPart;
 import it.lorenzodeluca.dart.dart.Label;
 import it.lorenzodeluca.dart.dart.LibraryDeclaration;
 import it.lorenzodeluca.dart.dart.LibraryExport;
@@ -87,6 +91,7 @@ import it.lorenzodeluca.dart.dart.MapElement;
 import it.lorenzodeluca.dart.dart.MemberDeclaration;
 import it.lorenzodeluca.dart.dart.Metadata;
 import it.lorenzodeluca.dart.dart.MethodInvocation;
+import it.lorenzodeluca.dart.dart.MethodOrPropertySelector;
 import it.lorenzodeluca.dart.dart.MethodSignature;
 import it.lorenzodeluca.dart.dart.MixinApplicationClass;
 import it.lorenzodeluca.dart.dart.MixinDeclaration;
@@ -99,8 +104,11 @@ import it.lorenzodeluca.dart.dart.NamedParameterTypes;
 import it.lorenzodeluca.dart.dart.NewExpression;
 import it.lorenzodeluca.dart.dart.NormalParameterType;
 import it.lorenzodeluca.dart.dart.NullAssert;
+import it.lorenzodeluca.dart.dart.NullAssertSelector;
 import it.lorenzodeluca.dart.dart.NullAwareIndex;
+import it.lorenzodeluca.dart.dart.NullAwareIndexSelector;
 import it.lorenzodeluca.dart.dart.NullAwareMethodInvocation;
+import it.lorenzodeluca.dart.dart.NullAwareMethodOrPropertySelector;
 import it.lorenzodeluca.dart.dart.NullAwarePropertyAccess;
 import it.lorenzodeluca.dart.dart.NullLiteral;
 import it.lorenzodeluca.dart.dart.NumberLiteral;
@@ -111,11 +119,11 @@ import it.lorenzodeluca.dart.dart.ParenthesizedExpression;
 import it.lorenzodeluca.dart.dart.PartDeclaration;
 import it.lorenzodeluca.dart.dart.PartDirective;
 import it.lorenzodeluca.dart.dart.PartHeader;
-import it.lorenzodeluca.dart.dart.PlainStringPart;
 import it.lorenzodeluca.dart.dart.Postfix;
 import it.lorenzodeluca.dart.dart.PrefixExpression;
 import it.lorenzodeluca.dart.dart.PropertyAccess;
 import it.lorenzodeluca.dart.dart.RedirectingFactoryConstructorSignature;
+import it.lorenzodeluca.dart.dart.Redirection;
 import it.lorenzodeluca.dart.dart.Relational;
 import it.lorenzodeluca.dart.dart.RethrowStatement;
 import it.lorenzodeluca.dart.dart.ReturnStatement;
@@ -146,6 +154,7 @@ import it.lorenzodeluca.dart.dart.TypeName;
 import it.lorenzodeluca.dart.dart.TypeNotFunction;
 import it.lorenzodeluca.dart.dart.TypeParameter;
 import it.lorenzodeluca.dart.dart.TypeParameters;
+import it.lorenzodeluca.dart.dart.UriTest;
 import it.lorenzodeluca.dart.dart.VariableDeclaration;
 import it.lorenzodeluca.dart.dart.WhileStatement;
 import it.lorenzodeluca.dart.dart.YieldEachStatement;
@@ -177,8 +186,45 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 		if (epackage == DartPackage.eINSTANCE)
 			switch (semanticObject.eClass().getClassifierID()) {
 			case DartPackage.ADDITIVE:
-				sequence_AdditiveExpression(context, (Additive) semanticObject); 
-				return; 
+				if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getCascadeExpressionRule()
+						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
+						|| rule == grammarAccess.getConditionalExpressionRule()
+						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
+						|| rule == grammarAccess.getIfNullExpressionRule()
+						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalOrExpressionRule()
+						|| action == grammarAccess.getLogicalOrExpressionAccess().getLogicalOrLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalAndExpressionRule()
+						|| action == grammarAccess.getLogicalAndExpressionAccess().getLogicalAndLeftAction_1_0()
+						|| rule == grammarAccess.getEqualityExpressionRule()
+						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_1_0()
+						|| rule == grammarAccess.getRelationalExpressionRule()
+						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_1_0_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_1_0()
+						|| rule == grammarAccess.getBitwiseOrExpressionRule()
+						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_1_0()
+						|| rule == grammarAccess.getBitwiseXorExpressionRule()
+						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_1_0()
+						|| rule == grammarAccess.getBitwiseAndExpressionRule()
+						|| action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_1_0()
+						|| rule == grammarAccess.getShiftExpressionRule()
+						|| action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_1_1_0()
+						|| rule == grammarAccess.getAdditiveExpressionRule()) {
+					sequence_AdditiveExpression(context, (Additive) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getAdditiveExpressionAccess().getAdditiveLeftAction_0_1_0()) {
+					sequence_AdditiveExpression_Additive_0_1_0(context, (Additive) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getAdditiveExpressionAccess().getAdditiveLeftAction_1_1_0()) {
+					sequence_AdditiveExpression_Additive_1_1_0(context, (Additive) semanticObject); 
+					return; 
+				}
+				else break;
 			case DartPackage.ARGUMENT_LIST_NAMED_ONLY:
 				sequence_ArgumentList(context, (ArgumentListNamedOnly) semanticObject); 
 				return; 
@@ -195,17 +241,120 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				sequence_AssertStatement(context, (AssertStatement) semanticObject); 
 				return; 
 			case DartPackage.ASSIGNMENT:
-				sequence_AssignmentExpression(context, (Assignment) semanticObject); 
-				return; 
+				if (rule == grammarAccess.getExpressionWithoutCascadeRule()
+						|| rule == grammarAccess.getAssignmentExpressionWithoutCascadeRule()) {
+					sequence_AssignmentExpressionWithoutCascade(context, (Assignment) semanticObject); 
+					return; 
+				}
+				else if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getAssignmentExpressionRule()) {
+					sequence_AssignmentExpression(context, (Assignment) semanticObject); 
+					return; 
+				}
+				else break;
 			case DartPackage.BITWISE_AND:
-				sequence_BitwiseAndExpression(context, (BitwiseAnd) semanticObject); 
-				return; 
+				if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getCascadeExpressionRule()
+						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
+						|| rule == grammarAccess.getConditionalExpressionRule()
+						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
+						|| rule == grammarAccess.getIfNullExpressionRule()
+						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalOrExpressionRule()
+						|| action == grammarAccess.getLogicalOrExpressionAccess().getLogicalOrLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalAndExpressionRule()
+						|| action == grammarAccess.getLogicalAndExpressionAccess().getLogicalAndLeftAction_1_0()
+						|| rule == grammarAccess.getEqualityExpressionRule()
+						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_1_0()
+						|| rule == grammarAccess.getRelationalExpressionRule()
+						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_1_0_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_1_0()
+						|| rule == grammarAccess.getBitwiseOrExpressionRule()
+						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_1_0()
+						|| rule == grammarAccess.getBitwiseXorExpressionRule()
+						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_1_0()
+						|| rule == grammarAccess.getBitwiseAndExpressionRule()) {
+					sequence_BitwiseAndExpression(context, (BitwiseAnd) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_0_1_0()) {
+					sequence_BitwiseAndExpression_BitwiseAnd_0_1_0(context, (BitwiseAnd) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_1_0()) {
+					sequence_BitwiseAndExpression_BitwiseAnd_1_1_0(context, (BitwiseAnd) semanticObject); 
+					return; 
+				}
+				else break;
 			case DartPackage.BITWISE_OR:
-				sequence_BitwiseOrExpression(context, (BitwiseOr) semanticObject); 
-				return; 
+				if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getCascadeExpressionRule()
+						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
+						|| rule == grammarAccess.getConditionalExpressionRule()
+						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
+						|| rule == grammarAccess.getIfNullExpressionRule()
+						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalOrExpressionRule()
+						|| action == grammarAccess.getLogicalOrExpressionAccess().getLogicalOrLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalAndExpressionRule()
+						|| action == grammarAccess.getLogicalAndExpressionAccess().getLogicalAndLeftAction_1_0()
+						|| rule == grammarAccess.getEqualityExpressionRule()
+						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_1_0()
+						|| rule == grammarAccess.getRelationalExpressionRule()
+						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_1_0_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_1_0()
+						|| rule == grammarAccess.getBitwiseOrExpressionRule()) {
+					sequence_BitwiseOrExpression(context, (BitwiseOr) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_0_1_0()) {
+					sequence_BitwiseOrExpression_BitwiseOr_0_1_0(context, (BitwiseOr) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_1_0()) {
+					sequence_BitwiseOrExpression_BitwiseOr_1_1_0(context, (BitwiseOr) semanticObject); 
+					return; 
+				}
+				else break;
 			case DartPackage.BITWISE_XOR:
-				sequence_BitwiseXorExpression(context, (BitwiseXor) semanticObject); 
-				return; 
+				if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getCascadeExpressionRule()
+						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
+						|| rule == grammarAccess.getConditionalExpressionRule()
+						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
+						|| rule == grammarAccess.getIfNullExpressionRule()
+						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalOrExpressionRule()
+						|| action == grammarAccess.getLogicalOrExpressionAccess().getLogicalOrLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalAndExpressionRule()
+						|| action == grammarAccess.getLogicalAndExpressionAccess().getLogicalAndLeftAction_1_0()
+						|| rule == grammarAccess.getEqualityExpressionRule()
+						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_1_0()
+						|| rule == grammarAccess.getRelationalExpressionRule()
+						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_1_0_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_1_0()
+						|| rule == grammarAccess.getBitwiseOrExpressionRule()
+						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_1_0()
+						|| rule == grammarAccess.getBitwiseXorExpressionRule()) {
+					sequence_BitwiseXorExpression(context, (BitwiseXor) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_0_1_0()) {
+					sequence_BitwiseXorExpression_BitwiseXor_0_1_0(context, (BitwiseXor) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_1_0()) {
+					sequence_BitwiseXorExpression_BitwiseXor_1_1_0(context, (BitwiseXor) semanticObject); 
+					return; 
+				}
+				else break;
 			case DartPackage.BLOCK:
 				sequence_Block(context, (Block) semanticObject); 
 				return; 
@@ -214,6 +363,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				return; 
 			case DartPackage.BREAK_STATEMENT:
 				sequence_BreakStatement(context, (BreakStatement) semanticObject); 
+				return; 
+			case DartPackage.CALL_SELECTOR:
+				sequence_CascadeSelectorPart(context, (CallSelector) semanticObject); 
 				return; 
 			case DartPackage.CASCADE:
 				sequence_CascadeExpression(context, (Cascade) semanticObject); 
@@ -236,11 +388,20 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.CONDITIONAL:
 				sequence_ConditionalExpression(context, (Conditional) semanticObject); 
 				return; 
+			case DartPackage.CONFIGURABLE_URI:
+				sequence_ConfigurableUri(context, (ConfigurableUri) semanticObject); 
+				return; 
+			case DartPackage.CONFIGURATION_URI:
+				sequence_ConfigurationUri(context, (ConfigurationUri) semanticObject); 
+				return; 
 			case DartPackage.CONST_EXPRESSION:
 				sequence_PrimaryExpression(context, (ConstExpression) semanticObject); 
 				return; 
 			case DartPackage.CONSTRUCTOR_DESIGNATION:
 				sequence_ConstructorDesignation(context, (ConstructorDesignation) semanticObject); 
+				return; 
+			case DartPackage.CONSTRUCTOR_INVOCATION:
+				sequence_PrimaryExpression(context, (ConstructorInvocation) semanticObject); 
 				return; 
 			case DartPackage.CONSTRUCTOR_NAME:
 				sequence_ConstructorName(context, (ConstructorName) semanticObject); 
@@ -302,9 +463,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.FIELD_INITIALIZER:
 				sequence_FieldInitializer(context, (FieldInitializer) semanticObject); 
 				return; 
-			case DartPackage.FINAL_CONST_VAR_OR_TYPE:
-				sequence_FinalConstVarOrType(context, (FinalConstVarOrType) semanticObject); 
-				return; 
 			case DartPackage.FINALLY_CLAUSE:
 				sequence_FinallyClause(context, (FinallyClause) semanticObject); 
 				return; 
@@ -354,11 +512,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 					sequence_FunctionExpression(context, (FunctionExpression) semanticObject); 
 					return; 
 				}
-				else if (rule == grammarAccess.getExpressionRule()
+				else if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
-						|| rule == grammarAccess.getAssignmentExpressionRule()
-						|| action == grammarAccess.getAssignmentExpressionAccess().getAssignmentLeftAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
 						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
@@ -369,39 +526,42 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 						|| rule == grammarAccess.getLogicalAndExpressionRule()
 						|| action == grammarAccess.getLogicalAndExpressionAccess().getLogicalAndLeftAction_1_0()
 						|| rule == grammarAccess.getEqualityExpressionRule()
-						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_0()
+						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_1_0()
 						|| rule == grammarAccess.getRelationalExpressionRule()
-						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_0_0()
-						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_1_0_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_1_0()
 						|| rule == grammarAccess.getBitwiseOrExpressionRule()
-						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_0()
+						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_1_0()
 						|| rule == grammarAccess.getBitwiseXorExpressionRule()
-						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_0()
+						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_1_0()
 						|| rule == grammarAccess.getBitwiseAndExpressionRule()
-						|| action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_0()
+						|| action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_1_0()
 						|| rule == grammarAccess.getShiftExpressionRule()
-						|| action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_1_0()
+						|| action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_1_1_0()
 						|| rule == grammarAccess.getAdditiveExpressionRule()
-						|| action == grammarAccess.getAdditiveExpressionAccess().getAdditiveLeftAction_1_0()
+						|| action == grammarAccess.getAdditiveExpressionAccess().getAdditiveLeftAction_1_1_0()
 						|| rule == grammarAccess.getMultiplicativeExpressionRule()
-						|| action == grammarAccess.getMultiplicativeExpressionAccess().getMultiplicativeLeftAction_1_0()
+						|| action == grammarAccess.getMultiplicativeExpressionAccess().getMultiplicativeLeftAction_1_1_0()
 						|| rule == grammarAccess.getUnaryExpressionRule()
 						|| rule == grammarAccess.getPostfixExpressionRule()
-						|| action == grammarAccess.getPostfixExpressionAccess().getPostfixOperandAction_1_0_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getMethodInvocationReceiverAction_1_1_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareMethodInvocationReceiverAction_1_2_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getFunctionCallReceiverAction_1_3_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getIndexExpressionReceiverAction_1_4_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareIndexReceiverAction_1_5_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAssertOperandAction_1_6_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_7_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_8_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getMethodInvocationReceiverAction_1_0_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareMethodInvocationReceiverAction_1_1_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getFunctionCallReceiverAction_1_2_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getIndexExpressionReceiverAction_1_3_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareIndexReceiverAction_1_4_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAssertOperandAction_1_5_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_6_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_7_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getPostfixOperandAction_2_0()
 						|| rule == grammarAccess.getAssignableExpressionRule()
 						|| rule == grammarAccess.getPrimaryExpressionRule()) {
 					sequence_PrimaryExpression(context, (FunctionExpression) semanticObject); 
 					return; 
 				}
 				else break;
+			case DartPackage.FUNCTION_EXPRESSION_BODY:
+				sequence_FunctionExpressionBody(context, (FunctionExpressionBody) semanticObject); 
+				return; 
 			case DartPackage.FUNCTION_FORMAL_PARAMETER:
 				sequence_FunctionFormalParameter(context, (FunctionFormalParameter) semanticObject); 
 				return; 
@@ -432,6 +592,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.INDEX_EXPRESSION:
 				sequence_PostfixExpression(context, (IndexExpression) semanticObject); 
 				return; 
+			case DartPackage.INDEX_SELECTOR:
+				sequence_CascadeSelectorPart(context, (IndexSelector) semanticObject); 
+				return; 
 			case DartPackage.INITIALIZED_IDENTIFIER:
 				sequence_InitializedIdentifier(context, (InitializedIdentifier) semanticObject); 
 				return; 
@@ -440,9 +603,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				return; 
 			case DartPackage.INTERFACES:
 				sequence_Interfaces(context, (Interfaces) semanticObject); 
-				return; 
-			case DartPackage.INTERPOLATION_PART:
-				sequence_InterpolationPart(context, (InterpolationPart) semanticObject); 
 				return; 
 			case DartPackage.LABEL:
 				sequence_Label(context, (Label) semanticObject); 
@@ -486,6 +646,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.METHOD_INVOCATION:
 				sequence_PostfixExpression(context, (MethodInvocation) semanticObject); 
 				return; 
+			case DartPackage.METHOD_OR_PROPERTY_SELECTOR:
+				sequence_CascadeSelectorPart(context, (MethodOrPropertySelector) semanticObject); 
+				return; 
 			case DartPackage.METHOD_SIGNATURE:
 				sequence_MethodSignature(context, (MethodSignature) semanticObject); 
 				return; 
@@ -499,8 +662,47 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				sequence_Mixins(context, (Mixins) semanticObject); 
 				return; 
 			case DartPackage.MULTIPLICATIVE:
-				sequence_MultiplicativeExpression(context, (Multiplicative) semanticObject); 
-				return; 
+				if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getCascadeExpressionRule()
+						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
+						|| rule == grammarAccess.getConditionalExpressionRule()
+						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
+						|| rule == grammarAccess.getIfNullExpressionRule()
+						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalOrExpressionRule()
+						|| action == grammarAccess.getLogicalOrExpressionAccess().getLogicalOrLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalAndExpressionRule()
+						|| action == grammarAccess.getLogicalAndExpressionAccess().getLogicalAndLeftAction_1_0()
+						|| rule == grammarAccess.getEqualityExpressionRule()
+						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_1_0()
+						|| rule == grammarAccess.getRelationalExpressionRule()
+						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_1_0_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_1_0()
+						|| rule == grammarAccess.getBitwiseOrExpressionRule()
+						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_1_0()
+						|| rule == grammarAccess.getBitwiseXorExpressionRule()
+						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_1_0()
+						|| rule == grammarAccess.getBitwiseAndExpressionRule()
+						|| action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_1_0()
+						|| rule == grammarAccess.getShiftExpressionRule()
+						|| action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_1_1_0()
+						|| rule == grammarAccess.getAdditiveExpressionRule()
+						|| action == grammarAccess.getAdditiveExpressionAccess().getAdditiveLeftAction_1_1_0()
+						|| rule == grammarAccess.getMultiplicativeExpressionRule()) {
+					sequence_MultiplicativeExpression(context, (Multiplicative) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getMultiplicativeExpressionAccess().getMultiplicativeLeftAction_0_1_0()) {
+					sequence_MultiplicativeExpression_Multiplicative_0_1_0(context, (Multiplicative) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getMultiplicativeExpressionAccess().getMultiplicativeLeftAction_1_1_0()) {
+					sequence_MultiplicativeExpression_Multiplicative_1_1_0(context, (Multiplicative) semanticObject); 
+					return; 
+				}
+				else break;
 			case DartPackage.NAMED_ARGUMENT:
 				sequence_NamedArgument(context, (NamedArgument) semanticObject); 
 				return; 
@@ -522,11 +724,20 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.NULL_ASSERT:
 				sequence_PostfixExpression(context, (NullAssert) semanticObject); 
 				return; 
+			case DartPackage.NULL_ASSERT_SELECTOR:
+				sequence_CascadeSelectorPart(context, (NullAssertSelector) semanticObject); 
+				return; 
 			case DartPackage.NULL_AWARE_INDEX:
 				sequence_PostfixExpression(context, (NullAwareIndex) semanticObject); 
 				return; 
+			case DartPackage.NULL_AWARE_INDEX_SELECTOR:
+				sequence_CascadeSelectorPart(context, (NullAwareIndexSelector) semanticObject); 
+				return; 
 			case DartPackage.NULL_AWARE_METHOD_INVOCATION:
 				sequence_PostfixExpression(context, (NullAwareMethodInvocation) semanticObject); 
+				return; 
+			case DartPackage.NULL_AWARE_METHOD_OR_PROPERTY_SELECTOR:
+				sequence_CascadeSelectorPart(context, (NullAwareMethodOrPropertySelector) semanticObject); 
 				return; 
 			case DartPackage.NULL_AWARE_PROPERTY_ACCESS:
 				sequence_PostfixExpression(context, (NullAwarePropertyAccess) semanticObject); 
@@ -535,7 +746,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				sequence_PrimaryExpression(context, (NullLiteral) semanticObject); 
 				return; 
 			case DartPackage.NUMBER_LITERAL:
-				sequence_PrimaryExpression(context, (NumberLiteral) semanticObject); 
+				sequence_NumericLiteral(context, (NumberLiteral) semanticObject); 
 				return; 
 			case DartPackage.OPTIONAL_POSITIONAL_FORMAL_PARAMETERS:
 				sequence_OptionalPositionalFormalParameters(context, (OptionalPositionalFormalParameters) semanticObject); 
@@ -558,9 +769,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.PART_HEADER:
 				sequence_PartHeader(context, (PartHeader) semanticObject); 
 				return; 
-			case DartPackage.PLAIN_STRING_PART:
-				sequence_PlainStringPart(context, (PlainStringPart) semanticObject); 
-				return; 
 			case DartPackage.POSTFIX:
 				sequence_PostfixExpression(context, (Postfix) semanticObject); 
 				return; 
@@ -572,6 +780,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				return; 
 			case DartPackage.REDIRECTING_FACTORY_CONSTRUCTOR_SIGNATURE:
 				sequence_RedirectingFactoryConstructorSignature(context, (RedirectingFactoryConstructorSignature) semanticObject); 
+				return; 
+			case DartPackage.REDIRECTION:
+				sequence_Redirection(context, (Redirection) semanticObject); 
 				return; 
 			case DartPackage.RELATIONAL:
 				sequence_RelationalExpression(context, (Relational) semanticObject); 
@@ -592,8 +803,43 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				sequence_SetterSignature(context, (SetterSignature) semanticObject); 
 				return; 
 			case DartPackage.SHIFT:
-				sequence_ShiftExpression(context, (Shift) semanticObject); 
-				return; 
+				if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
+						|| rule == grammarAccess.getCascadeExpressionRule()
+						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
+						|| rule == grammarAccess.getConditionalExpressionRule()
+						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
+						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
+						|| rule == grammarAccess.getIfNullExpressionRule()
+						|| action == grammarAccess.getIfNullExpressionAccess().getIfNullLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalOrExpressionRule()
+						|| action == grammarAccess.getLogicalOrExpressionAccess().getLogicalOrLeftAction_1_0()
+						|| rule == grammarAccess.getLogicalAndExpressionRule()
+						|| action == grammarAccess.getLogicalAndExpressionAccess().getLogicalAndLeftAction_1_0()
+						|| rule == grammarAccess.getEqualityExpressionRule()
+						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_1_0()
+						|| rule == grammarAccess.getRelationalExpressionRule()
+						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_1_0_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_1_0()
+						|| rule == grammarAccess.getBitwiseOrExpressionRule()
+						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_1_0()
+						|| rule == grammarAccess.getBitwiseXorExpressionRule()
+						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_1_0()
+						|| rule == grammarAccess.getBitwiseAndExpressionRule()
+						|| action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_1_0()
+						|| rule == grammarAccess.getShiftExpressionRule()) {
+					sequence_ShiftExpression(context, (Shift) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_0_1_0()) {
+					sequence_ShiftExpression_Shift_0_1_0(context, (Shift) semanticObject); 
+					return; 
+				}
+				else if (action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_1_1_0()) {
+					sequence_ShiftExpression_Shift_1_1_0(context, (Shift) semanticObject); 
+					return; 
+				}
+				else break;
 			case DartPackage.SIMPLE_FORMAL_PARAMETER:
 				sequence_SimpleFormalParameter(context, (SimpleFormalParameter) semanticObject); 
 				return; 
@@ -607,11 +853,13 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				sequence_StaticFinalDeclaration(context, (StaticFinalDeclaration) semanticObject); 
 				return; 
 			case DartPackage.STRING_LITERAL:
-				if (rule == grammarAccess.getExpressionRule()
+				sequence_StringLiteral(context, (StringLiteral) semanticObject); 
+				return; 
+			case DartPackage.SUPER_EXPRESSION:
+				if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
-						|| rule == grammarAccess.getAssignmentExpressionRule()
-						|| action == grammarAccess.getAssignmentExpressionAccess().getAssignmentLeftAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
 						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
@@ -622,46 +870,51 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 						|| rule == grammarAccess.getLogicalAndExpressionRule()
 						|| action == grammarAccess.getLogicalAndExpressionAccess().getLogicalAndLeftAction_1_0()
 						|| rule == grammarAccess.getEqualityExpressionRule()
-						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_0()
+						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_1_0()
 						|| rule == grammarAccess.getRelationalExpressionRule()
-						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_0_0()
-						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_1_0_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_1_0()
 						|| rule == grammarAccess.getBitwiseOrExpressionRule()
-						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_0()
+						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_1_0()
 						|| rule == grammarAccess.getBitwiseXorExpressionRule()
-						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_0()
+						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_1_0()
 						|| rule == grammarAccess.getBitwiseAndExpressionRule()
-						|| action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_0()
+						|| action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_1_0()
 						|| rule == grammarAccess.getShiftExpressionRule()
-						|| action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_1_0()
+						|| action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_1_1_0()
 						|| rule == grammarAccess.getAdditiveExpressionRule()
-						|| action == grammarAccess.getAdditiveExpressionAccess().getAdditiveLeftAction_1_0()
+						|| action == grammarAccess.getAdditiveExpressionAccess().getAdditiveLeftAction_1_1_0()
 						|| rule == grammarAccess.getMultiplicativeExpressionRule()
-						|| action == grammarAccess.getMultiplicativeExpressionAccess().getMultiplicativeLeftAction_1_0()
+						|| action == grammarAccess.getMultiplicativeExpressionAccess().getMultiplicativeLeftAction_1_1_0()
 						|| rule == grammarAccess.getUnaryExpressionRule()
 						|| rule == grammarAccess.getPostfixExpressionRule()
-						|| action == grammarAccess.getPostfixExpressionAccess().getPostfixOperandAction_1_0_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getMethodInvocationReceiverAction_1_1_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareMethodInvocationReceiverAction_1_2_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getFunctionCallReceiverAction_1_3_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getIndexExpressionReceiverAction_1_4_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareIndexReceiverAction_1_5_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAssertOperandAction_1_6_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_7_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_8_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getMethodInvocationReceiverAction_1_0_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareMethodInvocationReceiverAction_1_1_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getFunctionCallReceiverAction_1_2_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getIndexExpressionReceiverAction_1_3_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareIndexReceiverAction_1_4_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAssertOperandAction_1_5_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_6_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_7_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getPostfixOperandAction_2_0()
 						|| rule == grammarAccess.getAssignableExpressionRule()
 						|| rule == grammarAccess.getPrimaryExpressionRule()) {
-					sequence_PrimaryExpression(context, (StringLiteral) semanticObject); 
+					sequence_PrimaryExpression(context, (SuperExpression) semanticObject); 
 					return; 
 				}
-				else if (rule == grammarAccess.getStringLiteralRule()) {
-					sequence_StringLiteral(context, (StringLiteral) semanticObject); 
+				else if (action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_0_1()
+						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_0_1()
+						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_0_1_0()
+						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_0_1_0()
+						|| action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_0_1_0()
+						|| action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_0_1_0()
+						|| action == grammarAccess.getAdditiveExpressionAccess().getAdditiveLeftAction_0_1_0()
+						|| action == grammarAccess.getMultiplicativeExpressionAccess().getMultiplicativeLeftAction_0_1_0()
+						|| rule == grammarAccess.getSuperTargetRule()) {
+					sequence_SuperTarget(context, (SuperExpression) semanticObject); 
 					return; 
 				}
 				else break;
-			case DartPackage.SUPER_EXPRESSION:
-				sequence_PrimaryExpression(context, (SuperExpression) semanticObject); 
-				return; 
 			case DartPackage.SUPER_INITIALIZER:
 				sequence_SuperInitializer(context, (SuperInitializer) semanticObject); 
 				return; 
@@ -675,11 +928,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				sequence_SwitchStatement(context, (SwitchStatement) semanticObject); 
 				return; 
 			case DartPackage.SYMBOL_LITERAL:
-				if (rule == grammarAccess.getExpressionRule()
+				if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
 						|| rule == grammarAccess.getCascadeExpressionRule()
 						|| action == grammarAccess.getCascadeExpressionAccess().getCascadeReceiverAction_1_0()
-						|| rule == grammarAccess.getAssignmentExpressionRule()
-						|| action == grammarAccess.getAssignmentExpressionAccess().getAssignmentLeftAction_1_0()
 						|| rule == grammarAccess.getConditionalExpressionRule()
 						|| action == grammarAccess.getConditionalExpressionAccess().getConditionalConditionAction_1_0()
 						|| rule == grammarAccess.getExpressionWithoutCascadeRule()
@@ -690,33 +942,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 						|| rule == grammarAccess.getLogicalAndExpressionRule()
 						|| action == grammarAccess.getLogicalAndExpressionAccess().getLogicalAndLeftAction_1_0()
 						|| rule == grammarAccess.getEqualityExpressionRule()
-						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_0()
+						|| action == grammarAccess.getEqualityExpressionAccess().getEqualityLeftAction_1_1_0()
 						|| rule == grammarAccess.getRelationalExpressionRule()
-						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_0_0()
-						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getRelationalLeftAction_1_1_0_0()
+						|| action == grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_1_0()
 						|| rule == grammarAccess.getBitwiseOrExpressionRule()
-						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_0()
+						|| action == grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_1_0()
 						|| rule == grammarAccess.getBitwiseXorExpressionRule()
-						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_0()
+						|| action == grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_1_0()
 						|| rule == grammarAccess.getBitwiseAndExpressionRule()
-						|| action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_0()
+						|| action == grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_1_0()
 						|| rule == grammarAccess.getShiftExpressionRule()
-						|| action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_1_0()
+						|| action == grammarAccess.getShiftExpressionAccess().getShiftLeftAction_1_1_0()
 						|| rule == grammarAccess.getAdditiveExpressionRule()
-						|| action == grammarAccess.getAdditiveExpressionAccess().getAdditiveLeftAction_1_0()
+						|| action == grammarAccess.getAdditiveExpressionAccess().getAdditiveLeftAction_1_1_0()
 						|| rule == grammarAccess.getMultiplicativeExpressionRule()
-						|| action == grammarAccess.getMultiplicativeExpressionAccess().getMultiplicativeLeftAction_1_0()
+						|| action == grammarAccess.getMultiplicativeExpressionAccess().getMultiplicativeLeftAction_1_1_0()
 						|| rule == grammarAccess.getUnaryExpressionRule()
 						|| rule == grammarAccess.getPostfixExpressionRule()
-						|| action == grammarAccess.getPostfixExpressionAccess().getPostfixOperandAction_1_0_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getMethodInvocationReceiverAction_1_1_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareMethodInvocationReceiverAction_1_2_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getFunctionCallReceiverAction_1_3_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getIndexExpressionReceiverAction_1_4_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareIndexReceiverAction_1_5_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAssertOperandAction_1_6_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_7_0()
-						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_8_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getMethodInvocationReceiverAction_1_0_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareMethodInvocationReceiverAction_1_1_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getFunctionCallReceiverAction_1_2_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getIndexExpressionReceiverAction_1_3_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwareIndexReceiverAction_1_4_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAssertOperandAction_1_5_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_6_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_7_0()
+						|| action == grammarAccess.getPostfixExpressionAccess().getPostfixOperandAction_2_0()
 						|| rule == grammarAccess.getAssignableExpressionRule()
 						|| rule == grammarAccess.getPrimaryExpressionRule()) {
 					sequence_PrimaryExpression(context, (SymbolLiteral) semanticObject); 
@@ -736,7 +988,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 					sequence_ThrowExpressionWithoutCascade(context, (ThrowExpression) semanticObject); 
 					return; 
 				}
-				else if (rule == grammarAccess.getExpressionRule()
+				else if (rule == grammarAccess.getInitializerExpressionRule()
+						|| rule == grammarAccess.getExpressionRule()
 						|| rule == grammarAccess.getThrowExpressionRule()) {
 					sequence_ThrowExpression(context, (ThrowExpression) semanticObject); 
 					return; 
@@ -764,13 +1017,25 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				sequence_TypeName(context, (TypeName) semanticObject); 
 				return; 
 			case DartPackage.TYPE_NOT_FUNCTION:
-				sequence_TypeNotFunction(context, (TypeNotFunction) semanticObject); 
-				return; 
+				if (rule == grammarAccess.getTypeRule()
+						|| rule == grammarAccess.getTypeNotFunctionRule()) {
+					sequence_TypeNotFunction_TypeNotVoidNotFunction(context, (TypeNotFunction) semanticObject); 
+					return; 
+				}
+				else if (rule == grammarAccess.getTypeNotVoidRule()
+						|| rule == grammarAccess.getTypeNotVoidNotFunctionRule()) {
+					sequence_TypeNotVoidNotFunction(context, (TypeNotFunction) semanticObject); 
+					return; 
+				}
+				else break;
 			case DartPackage.TYPE_PARAMETER:
 				sequence_TypeParameter(context, (TypeParameter) semanticObject); 
 				return; 
 			case DartPackage.TYPE_PARAMETERS:
 				sequence_TypeParameters(context, (TypeParameters) semanticObject); 
+				return; 
+			case DartPackage.URI_TEST:
+				sequence_UriTest(context, (UriTest) semanticObject); 
 				return; 
 			case DartPackage.VARIABLE_DECLARATION:
 				sequence_VariableDeclaration(context, (VariableDeclaration) semanticObject); 
@@ -792,11 +1057,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns Additive
 	 *     Expression returns Additive
 	 *     CascadeExpression returns Additive
 	 *     CascadeExpression.Cascade_1_0 returns Additive
-	 *     AssignmentExpression returns Additive
-	 *     AssignmentExpression.Assignment_1_0 returns Additive
 	 *     ConditionalExpression returns Additive
 	 *     ConditionalExpression.Conditional_1_0 returns Additive
 	 *     ExpressionWithoutCascade returns Additive
@@ -807,26 +1071,56 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns Additive
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns Additive
 	 *     EqualityExpression returns Additive
-	 *     EqualityExpression.Equality_1_0 returns Additive
+	 *     EqualityExpression.Equality_1_1_0 returns Additive
 	 *     RelationalExpression returns Additive
-	 *     RelationalExpression.Relational_1_0_0 returns Additive
-	 *     RelationalExpression.TypeCheck_1_1_0 returns Additive
+	 *     RelationalExpression.Relational_1_1_0_0 returns Additive
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns Additive
 	 *     BitwiseOrExpression returns Additive
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns Additive
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns Additive
 	 *     BitwiseXorExpression returns Additive
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns Additive
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns Additive
 	 *     BitwiseAndExpression returns Additive
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns Additive
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns Additive
 	 *     ShiftExpression returns Additive
-	 *     ShiftExpression.Shift_1_0 returns Additive
+	 *     ShiftExpression.Shift_1_1_0 returns Additive
 	 *     AdditiveExpression returns Additive
-	 *     AdditiveExpression.Additive_1_0 returns Additive
 	 *
 	 * Constraint:
-	 *     (left=AdditiveExpression_Additive_1_0 (operator='+' | operator='-') right=MultiplicativeExpression)
+	 *     (
+	 *         (left=AdditiveExpression_Additive_0_1_0 (operator='+' | operator='-') right=MultiplicativeExpression) | 
+	 *         (left=AdditiveExpression_Additive_1_1_0 (operator='+' | operator='-') right=MultiplicativeExpression)
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_AdditiveExpression(ISerializationContext context, Additive semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     AdditiveExpression.Additive_0_1_0 returns Additive
+	 *
+	 * Constraint:
+	 *     (left=AdditiveExpression_Additive_0_1_0 (operator='+' | operator='-') right=MultiplicativeExpression)
+	 * </pre>
+	 */
+	protected void sequence_AdditiveExpression_Additive_0_1_0(ISerializationContext context, Additive semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     AdditiveExpression.Additive_1_1_0 returns Additive
+	 *
+	 * Constraint:
+	 *     (left=AdditiveExpression_Additive_1_1_0 (operator='+' | operator='-') right=MultiplicativeExpression)
+	 * </pre>
+	 */
+	protected void sequence_AdditiveExpression_Additive_1_1_0(ISerializationContext context, Additive semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -906,12 +1200,39 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     Expression returns Assignment
-	 *     AssignmentExpression returns Assignment
 	 *     ExpressionWithoutCascade returns Assignment
+	 *     AssignmentExpressionWithoutCascade returns Assignment
 	 *
 	 * Constraint:
-	 *     (left=AssignmentExpression_Assignment_1_0 operator=AssignmentOperator right=AssignmentExpression)
+	 *     (left=AssignableExpression operator=AssignmentOperator right=ExpressionWithoutCascade)
+	 * </pre>
+	 */
+	protected void sequence_AssignmentExpressionWithoutCascade(ISerializationContext context, Assignment semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getAssignment_Left()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getAssignment_Left()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getAssignment_Operator()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getAssignment_Operator()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getAssignment_Right()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getAssignment_Right()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getAssignmentExpressionWithoutCascadeAccess().getLeftAssignableExpressionParserRuleCall_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getAssignmentExpressionWithoutCascadeAccess().getOperatorAssignmentOperatorParserRuleCall_2_0(), semanticObject.getOperator());
+		feeder.accept(grammarAccess.getAssignmentExpressionWithoutCascadeAccess().getRightExpressionWithoutCascadeParserRuleCall_3_0(), semanticObject.getRight());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     InitializerExpression returns Assignment
+	 *     Expression returns Assignment
+	 *     AssignmentExpression returns Assignment
+	 *
+	 * Constraint:
+	 *     (left=AssignableExpression operator=AssignmentOperator right=Expression)
 	 * </pre>
 	 */
 	protected void sequence_AssignmentExpression(ISerializationContext context, Assignment semanticObject) {
@@ -924,9 +1245,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getAssignment_Right()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getAssignmentExpressionAccess().getAssignmentLeftAction_1_0(), semanticObject.getLeft());
-		feeder.accept(grammarAccess.getAssignmentExpressionAccess().getOperatorAssignmentOperatorParserRuleCall_1_1_0(), semanticObject.getOperator());
-		feeder.accept(grammarAccess.getAssignmentExpressionAccess().getRightAssignmentExpressionParserRuleCall_1_2_0(), semanticObject.getRight());
+		feeder.accept(grammarAccess.getAssignmentExpressionAccess().getLeftAssignableExpressionParserRuleCall_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getAssignmentExpressionAccess().getOperatorAssignmentOperatorParserRuleCall_2_0(), semanticObject.getOperator());
+		feeder.accept(grammarAccess.getAssignmentExpressionAccess().getRightExpressionParserRuleCall_3_0(), semanticObject.getRight());
 		feeder.finish();
 	}
 	
@@ -934,11 +1255,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns BitwiseAnd
 	 *     Expression returns BitwiseAnd
 	 *     CascadeExpression returns BitwiseAnd
 	 *     CascadeExpression.Cascade_1_0 returns BitwiseAnd
-	 *     AssignmentExpression returns BitwiseAnd
-	 *     AssignmentExpression.Assignment_1_0 returns BitwiseAnd
 	 *     ConditionalExpression returns BitwiseAnd
 	 *     ConditionalExpression.Conditional_1_0 returns BitwiseAnd
 	 *     ExpressionWithoutCascade returns BitwiseAnd
@@ -949,22 +1269,35 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns BitwiseAnd
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns BitwiseAnd
 	 *     EqualityExpression returns BitwiseAnd
-	 *     EqualityExpression.Equality_1_0 returns BitwiseAnd
+	 *     EqualityExpression.Equality_1_1_0 returns BitwiseAnd
 	 *     RelationalExpression returns BitwiseAnd
-	 *     RelationalExpression.Relational_1_0_0 returns BitwiseAnd
-	 *     RelationalExpression.TypeCheck_1_1_0 returns BitwiseAnd
+	 *     RelationalExpression.Relational_1_1_0_0 returns BitwiseAnd
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns BitwiseAnd
 	 *     BitwiseOrExpression returns BitwiseAnd
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns BitwiseAnd
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns BitwiseAnd
 	 *     BitwiseXorExpression returns BitwiseAnd
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns BitwiseAnd
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns BitwiseAnd
 	 *     BitwiseAndExpression returns BitwiseAnd
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns BitwiseAnd
 	 *
 	 * Constraint:
-	 *     (left=BitwiseAndExpression_BitwiseAnd_1_0 right=ShiftExpression)
+	 *     ((left=BitwiseAndExpression_BitwiseAnd_0_1_0 right=ShiftExpression) | (left=BitwiseAndExpression_BitwiseAnd_1_1_0 right=ShiftExpression))
 	 * </pre>
 	 */
 	protected void sequence_BitwiseAndExpression(ISerializationContext context, BitwiseAnd semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     BitwiseAndExpression.BitwiseAnd_0_1_0 returns BitwiseAnd
+	 *
+	 * Constraint:
+	 *     (left=BitwiseAndExpression_BitwiseAnd_0_1_0 right=ShiftExpression)
+	 * </pre>
+	 */
+	protected void sequence_BitwiseAndExpression_BitwiseAnd_0_1_0(ISerializationContext context, BitwiseAnd semanticObject) {
 		if (errorAcceptor != null) {
 			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getBitwiseAnd_Left()) == ValueTransient.YES)
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseAnd_Left()));
@@ -972,8 +1305,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseAnd_Right()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_0(), semanticObject.getLeft());
-		feeder.accept(grammarAccess.getBitwiseAndExpressionAccess().getRightShiftExpressionParserRuleCall_1_2_0(), semanticObject.getRight());
+		feeder.accept(grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_0_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getBitwiseAndExpressionAccess().getRightShiftExpressionParserRuleCall_0_1_2_0(), semanticObject.getRight());
 		feeder.finish();
 	}
 	
@@ -981,11 +1314,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns BitwiseAnd
+	 *
+	 * Constraint:
+	 *     (left=BitwiseAndExpression_BitwiseAnd_1_1_0 right=ShiftExpression)
+	 * </pre>
+	 */
+	protected void sequence_BitwiseAndExpression_BitwiseAnd_1_1_0(ISerializationContext context, BitwiseAnd semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getBitwiseAnd_Left()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseAnd_Left()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getBitwiseAnd_Right()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseAnd_Right()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getBitwiseAndExpressionAccess().getBitwiseAndLeftAction_1_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getBitwiseAndExpressionAccess().getRightShiftExpressionParserRuleCall_1_1_2_0(), semanticObject.getRight());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     InitializerExpression returns BitwiseOr
 	 *     Expression returns BitwiseOr
 	 *     CascadeExpression returns BitwiseOr
 	 *     CascadeExpression.Cascade_1_0 returns BitwiseOr
-	 *     AssignmentExpression returns BitwiseOr
-	 *     AssignmentExpression.Assignment_1_0 returns BitwiseOr
 	 *     ConditionalExpression returns BitwiseOr
 	 *     ConditionalExpression.Conditional_1_0 returns BitwiseOr
 	 *     ExpressionWithoutCascade returns BitwiseOr
@@ -996,18 +1351,31 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns BitwiseOr
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns BitwiseOr
 	 *     EqualityExpression returns BitwiseOr
-	 *     EqualityExpression.Equality_1_0 returns BitwiseOr
+	 *     EqualityExpression.Equality_1_1_0 returns BitwiseOr
 	 *     RelationalExpression returns BitwiseOr
-	 *     RelationalExpression.Relational_1_0_0 returns BitwiseOr
-	 *     RelationalExpression.TypeCheck_1_1_0 returns BitwiseOr
+	 *     RelationalExpression.Relational_1_1_0_0 returns BitwiseOr
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns BitwiseOr
 	 *     BitwiseOrExpression returns BitwiseOr
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns BitwiseOr
 	 *
 	 * Constraint:
-	 *     (left=BitwiseOrExpression_BitwiseOr_1_0 right=BitwiseXorExpression)
+	 *     ((left=BitwiseOrExpression_BitwiseOr_0_1_0 right=BitwiseXorExpression) | (left=BitwiseOrExpression_BitwiseOr_1_1_0 right=BitwiseXorExpression))
 	 * </pre>
 	 */
 	protected void sequence_BitwiseOrExpression(ISerializationContext context, BitwiseOr semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     BitwiseOrExpression.BitwiseOr_0_1_0 returns BitwiseOr
+	 *
+	 * Constraint:
+	 *     (left=BitwiseOrExpression_BitwiseOr_0_1_0 right=BitwiseXorExpression)
+	 * </pre>
+	 */
+	protected void sequence_BitwiseOrExpression_BitwiseOr_0_1_0(ISerializationContext context, BitwiseOr semanticObject) {
 		if (errorAcceptor != null) {
 			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getBitwiseOr_Left()) == ValueTransient.YES)
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseOr_Left()));
@@ -1015,8 +1383,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseOr_Right()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_0(), semanticObject.getLeft());
-		feeder.accept(grammarAccess.getBitwiseOrExpressionAccess().getRightBitwiseXorExpressionParserRuleCall_1_2_0(), semanticObject.getRight());
+		feeder.accept(grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_0_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getBitwiseOrExpressionAccess().getRightBitwiseXorExpressionParserRuleCall_0_1_2_0(), semanticObject.getRight());
 		feeder.finish();
 	}
 	
@@ -1024,11 +1392,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns BitwiseOr
+	 *
+	 * Constraint:
+	 *     (left=BitwiseOrExpression_BitwiseOr_1_1_0 right=BitwiseXorExpression)
+	 * </pre>
+	 */
+	protected void sequence_BitwiseOrExpression_BitwiseOr_1_1_0(ISerializationContext context, BitwiseOr semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getBitwiseOr_Left()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseOr_Left()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getBitwiseOr_Right()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseOr_Right()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getBitwiseOrExpressionAccess().getBitwiseOrLeftAction_1_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getBitwiseOrExpressionAccess().getRightBitwiseXorExpressionParserRuleCall_1_1_2_0(), semanticObject.getRight());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     InitializerExpression returns BitwiseXor
 	 *     Expression returns BitwiseXor
 	 *     CascadeExpression returns BitwiseXor
 	 *     CascadeExpression.Cascade_1_0 returns BitwiseXor
-	 *     AssignmentExpression returns BitwiseXor
-	 *     AssignmentExpression.Assignment_1_0 returns BitwiseXor
 	 *     ConditionalExpression returns BitwiseXor
 	 *     ConditionalExpression.Conditional_1_0 returns BitwiseXor
 	 *     ExpressionWithoutCascade returns BitwiseXor
@@ -1039,20 +1429,36 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns BitwiseXor
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns BitwiseXor
 	 *     EqualityExpression returns BitwiseXor
-	 *     EqualityExpression.Equality_1_0 returns BitwiseXor
+	 *     EqualityExpression.Equality_1_1_0 returns BitwiseXor
 	 *     RelationalExpression returns BitwiseXor
-	 *     RelationalExpression.Relational_1_0_0 returns BitwiseXor
-	 *     RelationalExpression.TypeCheck_1_1_0 returns BitwiseXor
+	 *     RelationalExpression.Relational_1_1_0_0 returns BitwiseXor
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns BitwiseXor
 	 *     BitwiseOrExpression returns BitwiseXor
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns BitwiseXor
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns BitwiseXor
 	 *     BitwiseXorExpression returns BitwiseXor
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns BitwiseXor
 	 *
 	 * Constraint:
-	 *     (left=BitwiseXorExpression_BitwiseXor_1_0 right=BitwiseAndExpression)
+	 *     (
+	 *         (left=BitwiseXorExpression_BitwiseXor_0_1_0 right=BitwiseAndExpression) | 
+	 *         (left=BitwiseXorExpression_BitwiseXor_1_1_0 right=BitwiseAndExpression)
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_BitwiseXorExpression(ISerializationContext context, BitwiseXor semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     BitwiseXorExpression.BitwiseXor_0_1_0 returns BitwiseXor
+	 *
+	 * Constraint:
+	 *     (left=BitwiseXorExpression_BitwiseXor_0_1_0 right=BitwiseAndExpression)
+	 * </pre>
+	 */
+	protected void sequence_BitwiseXorExpression_BitwiseXor_0_1_0(ISerializationContext context, BitwiseXor semanticObject) {
 		if (errorAcceptor != null) {
 			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getBitwiseXor_Left()) == ValueTransient.YES)
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseXor_Left()));
@@ -1060,8 +1466,31 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseXor_Right()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_0(), semanticObject.getLeft());
-		feeder.accept(grammarAccess.getBitwiseXorExpressionAccess().getRightBitwiseAndExpressionParserRuleCall_1_2_0(), semanticObject.getRight());
+		feeder.accept(grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_0_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getBitwiseXorExpressionAccess().getRightBitwiseAndExpressionParserRuleCall_0_1_2_0(), semanticObject.getRight());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns BitwiseXor
+	 *
+	 * Constraint:
+	 *     (left=BitwiseXorExpression_BitwiseXor_1_1_0 right=BitwiseAndExpression)
+	 * </pre>
+	 */
+	protected void sequence_BitwiseXorExpression_BitwiseXor_1_1_0(ISerializationContext context, BitwiseXor semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getBitwiseXor_Left()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseXor_Left()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getBitwiseXor_Right()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getBitwiseXor_Right()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getBitwiseXorExpressionAccess().getBitwiseXorLeftAction_1_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getBitwiseXorExpressionAccess().getRightBitwiseAndExpressionParserRuleCall_1_1_2_0(), semanticObject.getRight());
 		feeder.finish();
 	}
 	
@@ -1088,7 +1517,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     BreakStatement returns BreakStatement
 	 *
 	 * Constraint:
-	 *     label=ID?
+	 *     label=Identifier?
 	 * </pre>
 	 */
 	protected void sequence_BreakStatement(ISerializationContext context, BreakStatement semanticObject) {
@@ -1122,11 +1551,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns Cascade
 	 *     Expression returns Cascade
 	 *     CascadeExpression returns Cascade
 	 *
 	 * Constraint:
-	 *     (receiver=CascadeExpression_Cascade_1_0 isNullAware?='?..'? sections+=CascadeSection+)
+	 *     (receiver=CascadeExpression_Cascade_1_0 isNullAware?='?..'? sections+=CascadeSection sections+=CascadeSection*)
 	 * </pre>
 	 */
 	protected void sequence_CascadeExpression(ISerializationContext context, Cascade semanticObject) {
@@ -1140,15 +1570,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     CascadeSection returns CascadeSection
 	 *
 	 * Constraint:
-	 *     (
-	 *         (index=Expression | name=ID) 
-	 *         args=Arguments? 
-	 *         (
-	 *             ((method=ID typeArguments=TypeArguments? args=Arguments) | (method=ID typeArguments=TypeArguments? args=Arguments) | indexExpr=Expression)? 
-	 *             args=Arguments?
-	 *         )* 
-	 *         (assignmentOp=AssignmentOperator assignmentExpr=ExpressionWithoutCascade)?
-	 *     )
+	 *     ((index=Expression | name=Identifier) (assignment=CascadeAssignment | (selectors+=CascadeSelectorPart* assignment=CascadeAssignment?))?)
 	 * </pre>
 	 */
 	protected void sequence_CascadeSection(ISerializationContext context, CascadeSection semanticObject) {
@@ -1159,10 +1581,106 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     CascadeSelectorPart returns CallSelector
+	 *
+	 * Constraint:
+	 *     (typeArguments=TypeArguments? args=Arguments)
+	 * </pre>
+	 */
+	protected void sequence_CascadeSelectorPart(ISerializationContext context, CallSelector semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     CascadeSelectorPart returns IndexSelector
+	 *
+	 * Constraint:
+	 *     index=Expression
+	 * </pre>
+	 */
+	protected void sequence_CascadeSelectorPart(ISerializationContext context, IndexSelector semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getIndexSelector_Index()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getIndexSelector_Index()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getCascadeSelectorPartAccess().getIndexExpressionParserRuleCall_3_2_0(), semanticObject.getIndex());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     CascadeSelectorPart returns MethodOrPropertySelector
+	 *
+	 * Constraint:
+	 *     (name=Identifier (typeArguments=TypeArguments? args=Arguments)?)
+	 * </pre>
+	 */
+	protected void sequence_CascadeSelectorPart(ISerializationContext context, MethodOrPropertySelector semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     CascadeSelectorPart returns NullAssertSelector
+	 *
+	 * Constraint:
+	 *     {NullAssertSelector}
+	 * </pre>
+	 */
+	protected void sequence_CascadeSelectorPart(ISerializationContext context, NullAssertSelector semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     CascadeSelectorPart returns NullAwareIndexSelector
+	 *
+	 * Constraint:
+	 *     index=Expression
+	 * </pre>
+	 */
+	protected void sequence_CascadeSelectorPart(ISerializationContext context, NullAwareIndexSelector semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getNullAwareIndexSelector_Index()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getNullAwareIndexSelector_Index()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getCascadeSelectorPartAccess().getIndexExpressionParserRuleCall_4_3_0(), semanticObject.getIndex());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     CascadeSelectorPart returns NullAwareMethodOrPropertySelector
+	 *
+	 * Constraint:
+	 *     (name=Identifier (typeArguments=TypeArguments? args=Arguments)?)
+	 * </pre>
+	 */
+	protected void sequence_CascadeSelectorPart(ISerializationContext context, NullAwareMethodOrPropertySelector semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     CatchClause returns CatchClause
 	 *
 	 * Constraint:
-	 *     (type=Type? (exception=ID stackTrace=ID?)? block=Block)
+	 *     ((exception=Identifier stackTrace=Identifier? block=Block) | (type=TypeNotVoid (exception=Identifier stackTrace=Identifier?)? block=Block))
 	 * </pre>
 	 */
 	protected void sequence_CatchClause(ISerializationContext context, CatchClause semanticObject) {
@@ -1180,7 +1698,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     (
 	 *         metadata+=Metadata* 
 	 *         isAbstract?='abstract'? 
-	 *         name=ID 
+	 *         name=TypeIdentifier 
 	 *         typeParameters=TypeParameters? 
 	 *         superclass=Superclass? 
 	 *         interfaces=Interfaces? 
@@ -1199,7 +1717,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     Combinator returns Combinator
 	 *
 	 * Constraint:
-	 *     (identifiers+=ID identifiers+=ID*)
+	 *     (identifiers+=Identifier identifiers+=Identifier*)
 	 * </pre>
 	 */
 	protected void sequence_Combinator(ISerializationContext context, Combinator semanticObject) {
@@ -1210,11 +1728,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns Conditional
 	 *     Expression returns Conditional
 	 *     CascadeExpression returns Conditional
 	 *     CascadeExpression.Cascade_1_0 returns Conditional
-	 *     AssignmentExpression returns Conditional
-	 *     AssignmentExpression.Assignment_1_0 returns Conditional
 	 *     ConditionalExpression returns Conditional
 	 *     ExpressionWithoutCascade returns Conditional
 	 *
@@ -1242,10 +1759,47 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     ConfigurableUri returns ConfigurableUri
+	 *
+	 * Constraint:
+	 *     (base=StringLiteral configurations+=ConfigurationUri*)
+	 * </pre>
+	 */
+	protected void sequence_ConfigurableUri(ISerializationContext context, ConfigurableUri semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     ConfigurationUri returns ConfigurationUri
+	 *
+	 * Constraint:
+	 *     (test=UriTest uri=StringLiteral)
+	 * </pre>
+	 */
+	protected void sequence_ConfigurationUri(ISerializationContext context, ConfigurationUri semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getConfigurationUri_Test()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConfigurationUri_Test()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getConfigurationUri_Uri()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConfigurationUri_Uri()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getConfigurationUriAccess().getTestUriTestParserRuleCall_2_0(), semanticObject.getTest());
+		feeder.accept(grammarAccess.getConfigurationUriAccess().getUriStringLiteralParserRuleCall_4_0(), semanticObject.getUri());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     ConstructorDesignation returns ConstructorDesignation
 	 *
 	 * Constraint:
-	 *     (name=QualifiedName typeArguments=TypeArguments? constructorId=ID?)
+	 *     ((name=TypeNameString typeArguments=TypeArguments constructorId=Identifier?) | name=QualifiedName | name=TypeIdentifier)
 	 * </pre>
 	 */
 	protected void sequence_ConstructorDesignation(ISerializationContext context, ConstructorDesignation semanticObject) {
@@ -1259,7 +1813,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ConstructorName returns ConstructorName
 	 *
 	 * Constraint:
-	 *     (className=ID constructorId=ID?)
+	 *     (className=TypeIdentifier constructorId=Identifier?)
 	 * </pre>
 	 */
 	protected void sequence_ConstructorName(ISerializationContext context, ConstructorName semanticObject) {
@@ -1273,20 +1827,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ConstructorSignature returns ConstructorSignature
 	 *
 	 * Constraint:
-	 *     (name=ConstructorName parameters=FormalParameterList)
+	 *     (isConst?='const'? name=ConstructorName parameters=FormalParameterList)
 	 * </pre>
 	 */
 	protected void sequence_ConstructorSignature(ISerializationContext context, ConstructorSignature semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getConstructorSignature_Name()) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConstructorSignature_Name()));
-			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getConstructorSignature_Parameters()) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConstructorSignature_Parameters()));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getConstructorSignatureAccess().getNameConstructorNameParserRuleCall_0_0(), semanticObject.getName());
-		feeder.accept(grammarAccess.getConstructorSignatureAccess().getParametersFormalParameterListParserRuleCall_1_0(), semanticObject.getParameters());
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -1297,7 +1842,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ContinueStatement returns ContinueStatement
 	 *
 	 * Constraint:
-	 *     label=ID?
+	 *     label=Identifier?
 	 * </pre>
 	 */
 	protected void sequence_ContinueStatement(ISerializationContext context, ContinueStatement semanticObject) {
@@ -1312,16 +1857,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *
 	 * Constraint:
 	 *     (
-	 *         (
-	 *             isExternal?='external' 
-	 *             isStatic?='static'? 
-	 *             (
-	 *                 getter=GetterSignature | 
-	 *                 setter=SetterSignature | 
-	 *                 functionSig=FunctionSignatureInDecl | 
-	 *                 (isOperator?='operator' operator=Operator parameters=FormalParameterList)
-	 *             )
-	 *         ) | 
+	 *         (isExternal?='external' (factory=FactoryConstructorSignature | constructor=ConstructorSignature)) | 
+	 *         (isExternal?='external'? isStatic?='static'? (getter=GetterSignature | setter=SetterSignature | functionSig=FunctionSignatureInDecl)) | 
+	 *         (isExternal?='external'? returnType=Type? isOperator?='operator' operator=Operator parameters=FormalParameterList) | 
 	 *         (isStatic?='static' isConst?='const' type=Type? variables+=StaticFinalDeclaration variables+=StaticFinalDeclaration*) | 
 	 *         (isStatic?='static' isFinal?='final' type=Type? variables+=StaticFinalDeclaration variables+=StaticFinalDeclaration*) | 
 	 *         (
@@ -1338,8 +1876,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *             isLate?='late' 
 	 *             isFinal?='final' 
 	 *             type=Type? 
-	 *             plainVars+=ID 
-	 *             plainVars+=ID*
+	 *             plainVars+=Identifier 
+	 *             plainVars+=Identifier*
 	 *         ) | 
 	 *         (isCovariant?='covariant' isLate?='late'? (isVar?='var' | type=Type) variables+=InitializedIdentifier variables+=InitializedIdentifier*) | 
 	 *         (isLate?='late'? isFinal?='final' type=Type? variables+=InitializedIdentifier variables+=InitializedIdentifier*) | 
@@ -1358,7 +1896,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     DeclaredIdentifier returns DeclaredIdentifier
 	 *
 	 * Constraint:
-	 *     (isCovariant?='covariant'? type=FinalConstVarOrType name=ID)
+	 *     (
+	 *         isCovariant?='covariant'? 
+	 *         ((isLate?='late'? isFinal?='final' type=Type?) | (isConst?='const' type=Type?) | (isLate?='late'? (isVar?='var' | type=Type))) 
+	 *         name=Identifier
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_DeclaredIdentifier(ISerializationContext context, DeclaredIdentifier semanticObject) {
@@ -1400,7 +1942,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     DefaultNamedParameter returns DefaultNamedParameter
 	 *
 	 * Constraint:
-	 *     (isRequired?='required'? parameter=NormalFormalParameter defaultValue=Expression?)
+	 *     (metadata+=Metadata* isRequired?='required'? parameter=NormalFormalParameter defaultValue=Expression?)
 	 * </pre>
 	 */
 	protected void sequence_DefaultNamedParameter(ISerializationContext context, DefaultNamedParameter semanticObject) {
@@ -1441,7 +1983,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Constraint:
 	 *     (
 	 *         metadata+=Metadata* 
-	 *         name=ID 
+	 *         name=Identifier 
 	 *         typeParameters=TypeParameters? 
 	 *         interfaces=Interfaces? 
 	 *         entries+=EnumEntry 
@@ -1461,7 +2003,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     EnumEntry returns EnumEntry
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* name=ID typeArguments=TypeArguments? constructorId=ID? args=Arguments?)
+	 *     (metadata+=Metadata* name=Identifier typeArguments=TypeArguments? constructorId=Identifier? args=Arguments?)
 	 * </pre>
 	 */
 	protected void sequence_EnumEntry(ISerializationContext context, EnumEntry semanticObject) {
@@ -1472,11 +2014,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns Equality
 	 *     Expression returns Equality
 	 *     CascadeExpression returns Equality
 	 *     CascadeExpression.Cascade_1_0 returns Equality
-	 *     AssignmentExpression returns Equality
-	 *     AssignmentExpression.Assignment_1_0 returns Equality
 	 *     ConditionalExpression returns Equality
 	 *     ConditionalExpression.Conditional_1_0 returns Equality
 	 *     ExpressionWithoutCascade returns Equality
@@ -1489,7 +2030,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     EqualityExpression returns Equality
 	 *
 	 * Constraint:
-	 *     (left=EqualityExpression_Equality_1_0 (operator='==' | operator='!=') right=RelationalExpression)
+	 *     (
+	 *         (left=EqualityExpression_Equality_0_1 (operator='==' | operator='!=') right=RelationalExpression) | 
+	 *         (left=EqualityExpression_Equality_1_1_0 (operator='==' | operator='!=') right=RelationalExpression)
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_EqualityExpression(ISerializationContext context, Equality semanticObject) {
@@ -1525,17 +2069,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ExpressionStatement returns ExpressionStatement
 	 *
 	 * Constraint:
-	 *     expression=Expression
+	 *     expression=Expression?
 	 * </pre>
 	 */
 	protected void sequence_ExpressionStatement(ISerializationContext context, ExpressionStatement semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getExpressionStatement_Expression()) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getExpressionStatement_Expression()));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getExpressionStatementAccess().getExpressionExpressionParserRuleCall_0_0(), semanticObject.getExpression());
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -1546,7 +2084,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     TopLevelDeclaration returns ExtensionDeclaration
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* name=ID? typeParameters=TypeParameters? onType=Type members+=MemberDeclaration*)
+	 *     (metadata+=Metadata* name=TypeIdentifierNotType? typeParameters=TypeParameters? onType=Type members+=MemberDeclaration*)
 	 * </pre>
 	 */
 	protected void sequence_ExtensionDeclaration(ISerializationContext context, ExtensionDeclaration semanticObject) {
@@ -1605,7 +2143,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     FieldFormalParameter returns FieldFormalParameter
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* type=FinalConstVarOrType? name=ID signature=FormalParameterPart? isNullable?='?'?)
+	 *     (
+	 *         metadata+=Metadata* 
+	 *         ((isLate?='late'? isFinal?='final' type=Type?) | (isConst?='const' type=Type?) | (isLate?='late'? (isVar?='var' | type=Type)))? 
+	 *         name=Identifier 
+	 *         (signature=FormalParameterPart isNullable?='?'?)?
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_FieldFormalParameter(ISerializationContext context, FieldFormalParameter semanticObject) {
@@ -1620,7 +2163,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     FieldInitializer returns FieldInitializer
 	 *
 	 * Constraint:
-	 *     (name=ID expression=Expression)
+	 *     (name=Identifier expression=InitializerExpression)
 	 * </pre>
 	 */
 	protected void sequence_FieldInitializer(ISerializationContext context, FieldInitializer semanticObject) {
@@ -1631,23 +2174,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getFieldInitializer_Expression()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getFieldInitializerAccess().getNameIDTerminalRuleCall_2_0(), semanticObject.getName());
-		feeder.accept(grammarAccess.getFieldInitializerAccess().getExpressionExpressionParserRuleCall_4_0(), semanticObject.getExpression());
+		feeder.accept(grammarAccess.getFieldInitializerAccess().getNameIdentifierParserRuleCall_2_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getFieldInitializerAccess().getExpressionInitializerExpressionParserRuleCall_4_0(), semanticObject.getExpression());
 		feeder.finish();
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
-	 *     FinalConstVarOrType returns FinalConstVarOrType
-	 *
-	 * Constraint:
-	 *     (isLate?='late'? (isVar?='var' | type=Type))
-	 * </pre>
-	 */
-	protected void sequence_FinalConstVarOrType(ISerializationContext context, FinalConstVarOrType semanticObject) {
-		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -1692,7 +2221,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ForInLoopParts returns ForInLoopParts
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* (declaredId=DeclaredIdentifier | name=ID))
+	 *     (metadata+=Metadata* (declaredId=DeclaredIdentifier | name=Identifier))
 	 * </pre>
 	 */
 	protected void sequence_ForInLoopParts(ISerializationContext context, ForInLoopParts semanticObject) {
@@ -1706,7 +2235,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ForLoopParts returns ForInLoopParts
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* (declaredId=DeclaredIdentifier | name=ID) iterable=Expression)
+	 *     (metadata+=Metadata* (declaredId=DeclaredIdentifier | name=Identifier) iterable=Expression)
 	 * </pre>
 	 */
 	protected void sequence_ForInLoopParts_ForLoopParts(ISerializationContext context, ForInLoopParts semanticObject) {
@@ -1734,7 +2263,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ForLoopParts returns ForInitializerStatement
 	 *
 	 * Constraint:
-	 *     ((localVar=VariableDeclaration | expr=Expression)? cond=Expression? update=Expression?)
+	 *     ((localVar=VariableDeclaration | expr=Expression)? cond=Expression? (updates+=Expression updates+=Expression*)?)
 	 * </pre>
 	 */
 	protected void sequence_ForInitializerStatement_ForLoopParts(ISerializationContext context, ForInitializerStatement semanticObject) {
@@ -1763,7 +2292,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     FormalParameterList returns FormalParameterList
 	 *
 	 * Constraint:
-	 *     ((normalParameters+=NormalFormalParameter normalParameters+=NormalFormalParameter*)? optionalParameters=OptionalOrNamedFormalParameters?)
+	 *     (
+	 *         optionalParameters=OptionalOrNamedFormalParameters | 
+	 *         (normalParameters+=NormalFormalParameter normalParameters+=NormalFormalParameter* optionalParameters=OptionalOrNamedFormalParameters?)
+	 *     )?
 	 * </pre>
 	 */
 	protected void sequence_FormalParameterList(ISerializationContext context, FormalParameterList semanticObject) {
@@ -1791,7 +2323,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     FunctionBody returns FunctionBody
 	 *
 	 * Constraint:
-	 *     ((isAsync?='async' | isSync?='sync')? isStar?='*'? (expression=Expression | block=Block))
+	 *     ((isAsync?='async'? expression=Expression) | (((isAsync?='async' isStar?='*'?) | (isSync?='sync' isStar?='*'))? block=Block))
 	 * </pre>
 	 */
 	protected void sequence_FunctionBody(ISerializationContext context, FunctionBody semanticObject) {
@@ -1808,9 +2340,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Constraint:
 	 *     (
 	 *         metadata+=Metadata* 
-	 *         isExternal?='external'? 
-	 *         ((returnType=Type name=ID signature=FormalParameterPart) | (name=ID signature=FormalParameterPart)) 
-	 *         body=FunctionBody?
+	 *         (
+	 *             (isExternal?='external' returnType=Type? name=Identifier signature=FormalParameterPart) | 
+	 *             (returnType=Type? name=Identifier signature=FormalParameterPart body=FunctionBody)
+	 *         )
 	 *     )
 	 * </pre>
 	 */
@@ -1822,10 +2355,24 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     FunctionExpressionBody returns FunctionExpressionBody
+	 *
+	 * Constraint:
+	 *     ((isAsync?='async'? expression=Expression) | (((isAsync?='async' isStar?='*'?) | (isSync?='sync' isStar?='*'))? block=Block))
+	 * </pre>
+	 */
+	protected void sequence_FunctionExpressionBody(ISerializationContext context, FunctionExpressionBody semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     FunctionExpression returns FunctionExpression
 	 *
 	 * Constraint:
-	 *     (signature=FormalParameterPart body=FunctionBody)
+	 *     (signature=FormalParameterPart body=FunctionExpressionBody)
 	 * </pre>
 	 */
 	protected void sequence_FunctionExpression(ISerializationContext context, FunctionExpression semanticObject) {
@@ -1837,7 +2384,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
 		feeder.accept(grammarAccess.getFunctionExpressionAccess().getSignatureFormalParameterPartParserRuleCall_0_0(), semanticObject.getSignature());
-		feeder.accept(grammarAccess.getFunctionExpressionAccess().getBodyFunctionBodyParserRuleCall_1_0(), semanticObject.getBody());
+		feeder.accept(grammarAccess.getFunctionExpressionAccess().getBodyFunctionExpressionBodyParserRuleCall_1_0(), semanticObject.getBody());
 		feeder.finish();
 	}
 	
@@ -1853,7 +2400,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *         metadata+=Metadata* 
 	 *         isCovariant?='covariant'? 
 	 *         type=Type? 
-	 *         name=ID 
+	 *         name=Identifier 
 	 *         signature=FormalParameterPart 
 	 *         isNullable?='?'?
 	 *     )
@@ -1870,7 +2417,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     FunctionSignatureInDecl returns FunctionSignatureInDecl
 	 *
 	 * Constraint:
-	 *     (returnType=Type? name=ID signature=FormalParameterPart)
+	 *     (returnType=Type? name=Identifier signature=FormalParameterPart)
 	 * </pre>
 	 */
 	protected void sequence_FunctionSignatureInDecl(ISerializationContext context, FunctionSignatureInDecl semanticObject) {
@@ -1896,6 +2443,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * <pre>
 	 * Contexts:
 	 *     Type returns FunctionType
+	 *     TypeNotVoid returns FunctionType
 	 *     FunctionType returns FunctionType
 	 *
 	 * Constraint:
@@ -1913,7 +2461,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     GetterSignature returns GetterSignature
 	 *
 	 * Constraint:
-	 *     (returnType=Type? name=ID)
+	 *     (returnType=Type? name=Identifier)
 	 * </pre>
 	 */
 	protected void sequence_GetterSignature(ISerializationContext context, GetterSignature semanticObject) {
@@ -1939,11 +2487,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns IfNull
 	 *     Expression returns IfNull
 	 *     CascadeExpression returns IfNull
 	 *     CascadeExpression.Cascade_1_0 returns IfNull
-	 *     AssignmentExpression returns IfNull
-	 *     AssignmentExpression.Assignment_1_0 returns IfNull
 	 *     ConditionalExpression returns IfNull
 	 *     ConditionalExpression.Conditional_1_0 returns IfNull
 	 *     ExpressionWithoutCascade returns IfNull
@@ -1989,7 +2536,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     InitializedIdentifier returns InitializedIdentifier
 	 *
 	 * Constraint:
-	 *     (name=ID initialValue=Expression?)
+	 *     (name=Identifier initialValue=Expression?)
 	 * </pre>
 	 */
 	protected void sequence_InitializedIdentifier(ISerializationContext context, InitializedIdentifier semanticObject) {
@@ -2017,7 +2564,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     Interfaces returns Interfaces
 	 *
 	 * Constraint:
-	 *     (types+=Type types+=Type*)
+	 *     (types+=TypeNotVoid types+=TypeNotVoid*)
 	 * </pre>
 	 */
 	protected void sequence_Interfaces(ISerializationContext context, Interfaces semanticObject) {
@@ -2028,25 +2575,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     StringPart returns InterpolationPart
-	 *     InterpolationPart returns InterpolationPart
-	 *
-	 * Constraint:
-	 *     (name=ID | expression=Expression)
-	 * </pre>
-	 */
-	protected void sequence_InterpolationPart(ISerializationContext context, InterpolationPart semanticObject) {
-		genericSequencer.createSequence(context, semanticObject);
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
 	 *     Label returns Label
 	 *
 	 * Constraint:
-	 *     name=ID
+	 *     name=Identifier
 	 * </pre>
 	 */
 	protected void sequence_Label(ISerializationContext context, Label semanticObject) {
@@ -2055,7 +2587,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getLabel_Name()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getLabelAccess().getNameIDTerminalRuleCall_0_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getLabelAccess().getNameIdentifierParserRuleCall_0_0(), semanticObject.getName());
 		feeder.finish();
 	}
 	
@@ -2082,7 +2614,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LibraryExport returns LibraryExport
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* exportURI=STRING combinators+=Combinator*)
+	 *     (metadata+=Metadata* exportURI=ConfigurableUri combinators+=Combinator*)
 	 * </pre>
 	 */
 	protected void sequence_LibraryExport(ISerializationContext context, LibraryExport semanticObject) {
@@ -2097,7 +2629,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LibraryImport returns LibraryImport
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* importURI=STRING (isDeferred?='deferred'? prefix=ID)? combinators+=Combinator*)
+	 *     (metadata+=Metadata* importURI=ConfigurableUri (isDeferred?='deferred'? prefix=TypeIdentifier)? combinators+=Combinator*)
 	 * </pre>
 	 */
 	protected void sequence_LibraryImport(ISerializationContext context, LibraryImport semanticObject) {
@@ -2111,7 +2643,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LibraryName returns LibraryName
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* name=QualifiedName)
+	 *     (metadata+=Metadata* name=DottedIdentifierList)
 	 * </pre>
 	 */
 	protected void sequence_LibraryName(ISerializationContext context, LibraryName semanticObject) {
@@ -2126,7 +2658,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LocalFunctionDeclaration returns LocalFunctionDeclaration
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* returnType=Type? name=ID signature=FormalParameterPart body=FunctionBody)
+	 *     (metadata+=Metadata* returnType=Type? name=Identifier signature=FormalParameterPart body=FunctionBody)
 	 * </pre>
 	 */
 	protected void sequence_LocalFunctionDeclaration(ISerializationContext context, LocalFunctionDeclaration semanticObject) {
@@ -2158,11 +2690,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns LogicalAnd
 	 *     Expression returns LogicalAnd
 	 *     CascadeExpression returns LogicalAnd
 	 *     CascadeExpression.Cascade_1_0 returns LogicalAnd
-	 *     AssignmentExpression returns LogicalAnd
-	 *     AssignmentExpression.Assignment_1_0 returns LogicalAnd
 	 *     ConditionalExpression returns LogicalAnd
 	 *     ConditionalExpression.Conditional_1_0 returns LogicalAnd
 	 *     ExpressionWithoutCascade returns LogicalAnd
@@ -2194,11 +2725,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns LogicalOr
 	 *     Expression returns LogicalOr
 	 *     CascadeExpression returns LogicalOr
 	 *     CascadeExpression.Cascade_1_0 returns LogicalOr
-	 *     AssignmentExpression returns LogicalOr
-	 *     AssignmentExpression.Assignment_1_0 returns LogicalOr
 	 *     ConditionalExpression returns LogicalOr
 	 *     ConditionalExpression.Conditional_1_0 returns LogicalOr
 	 *     ExpressionWithoutCascade returns LogicalOr
@@ -2258,7 +2788,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     (
 	 *         metadata+=Metadata* 
 	 *         (
-	 *             (constructor=ConstructorSignature initializers=Initializers? body=FunctionBody?) | 
+	 *             (constructor=ConstructorSignature (redirection=Redirection | (initializers=Initializers? body=FunctionBody?))?) | 
 	 *             (factory=FactoryConstructorSignature body=FunctionBody) | 
 	 *             redirectingFactory=RedirectingFactoryConstructorSignature | 
 	 *             (method=MethodSignature body=FunctionBody) | 
@@ -2278,7 +2808,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     Metadata returns Metadata
 	 *
 	 * Constraint:
-	 *     (name=QualifiedName constructor=ID? arguments=Arguments?)
+	 *     ((constructor=ConstructorDesignation arguments=Arguments) | name=QualifiedName | name=Identifier)
 	 * </pre>
 	 */
 	protected void sequence_Metadata(ISerializationContext context, Metadata semanticObject) {
@@ -2293,12 +2823,14 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *
 	 * Constraint:
 	 *     (
-	 *         isStatic?='static'? 
+	 *         (returnType=Type? isOperator?='operator' operator=Operator parameters=FormalParameterList) | 
 	 *         (
-	 *             (returnType=Type? isGetter?='get' name=ID) | 
-	 *             (returnType=Type? isSetter?='set' name=ID parameters=FormalParameterList) | 
-	 *             (returnType=Type? isOperator?='operator' operator=Operator parameters=FormalParameterList) | 
-	 *             (returnType=Type? name=ID parameters=FormalParameterList)
+	 *             isStatic?='static'? 
+	 *             (
+	 *                 (returnType=Type? isGetter?='get' name=Identifier) | 
+	 *                 (returnType=Type? isSetter?='set' name=Identifier parameters=FormalParameterList) | 
+	 *                 (returnType=Type? name=Identifier signature=FormalParameterPart)
+	 *             )
 	 *         )
 	 *     )
 	 * </pre>
@@ -2311,11 +2843,20 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     ClassDeclaration returns MixinApplicationClass
 	 *     MixinApplicationClass returns MixinApplicationClass
 	 *     TopLevelDeclaration returns MixinApplicationClass
 	 *
 	 * Constraint:
-	 *     (name=ID typeParameters=TypeParameters? type=Type mixins=Mixins interfaces=Interfaces?)
+	 *     (
+	 *         metadata+=Metadata* 
+	 *         isAbstract?='abstract'? 
+	 *         name=TypeIdentifier 
+	 *         typeParameters=TypeParameters? 
+	 *         type=TypeNotVoid 
+	 *         mixins=Mixins 
+	 *         interfaces=Interfaces?
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_MixinApplicationClass(ISerializationContext context, MixinApplicationClass semanticObject) {
@@ -2332,9 +2873,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Constraint:
 	 *     (
 	 *         metadata+=Metadata* 
-	 *         name=ID 
+	 *         name=TypeIdentifier 
 	 *         typeParameters=TypeParameters? 
-	 *         (onTypes+=Type onTypes+=Type*)? 
+	 *         (onTypes+=TypeNotVoid onTypes+=TypeNotVoid*)? 
 	 *         interfaces=Interfaces? 
 	 *         members+=MemberDeclaration*
 	 *     )
@@ -2351,7 +2892,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     Mixins returns Mixins
 	 *
 	 * Constraint:
-	 *     (types+=Type types+=Type*)
+	 *     (types+=TypeNotVoid types+=TypeNotVoid*)
 	 * </pre>
 	 */
 	protected void sequence_Mixins(ISerializationContext context, Mixins semanticObject) {
@@ -2362,11 +2903,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns Multiplicative
 	 *     Expression returns Multiplicative
 	 *     CascadeExpression returns Multiplicative
 	 *     CascadeExpression.Cascade_1_0 returns Multiplicative
-	 *     AssignmentExpression returns Multiplicative
-	 *     AssignmentExpression.Assignment_1_0 returns Multiplicative
 	 *     ConditionalExpression returns Multiplicative
 	 *     ConditionalExpression.Conditional_1_0 returns Multiplicative
 	 *     ExpressionWithoutCascade returns Multiplicative
@@ -2377,25 +2917,27 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns Multiplicative
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns Multiplicative
 	 *     EqualityExpression returns Multiplicative
-	 *     EqualityExpression.Equality_1_0 returns Multiplicative
+	 *     EqualityExpression.Equality_1_1_0 returns Multiplicative
 	 *     RelationalExpression returns Multiplicative
-	 *     RelationalExpression.Relational_1_0_0 returns Multiplicative
-	 *     RelationalExpression.TypeCheck_1_1_0 returns Multiplicative
+	 *     RelationalExpression.Relational_1_1_0_0 returns Multiplicative
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns Multiplicative
 	 *     BitwiseOrExpression returns Multiplicative
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns Multiplicative
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns Multiplicative
 	 *     BitwiseXorExpression returns Multiplicative
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns Multiplicative
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns Multiplicative
 	 *     BitwiseAndExpression returns Multiplicative
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns Multiplicative
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns Multiplicative
 	 *     ShiftExpression returns Multiplicative
-	 *     ShiftExpression.Shift_1_0 returns Multiplicative
+	 *     ShiftExpression.Shift_1_1_0 returns Multiplicative
 	 *     AdditiveExpression returns Multiplicative
-	 *     AdditiveExpression.Additive_1_0 returns Multiplicative
+	 *     AdditiveExpression.Additive_1_1_0 returns Multiplicative
 	 *     MultiplicativeExpression returns Multiplicative
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns Multiplicative
 	 *
 	 * Constraint:
-	 *     (left=MultiplicativeExpression_Multiplicative_1_0 (operator='*' | operator='/' | operator='%' | operator='~/') right=UnaryExpression)
+	 *     (
+	 *         (left=MultiplicativeExpression_Multiplicative_0_1_0 (operator='*' | operator='/' | operator='%' | operator='~/') right=UnaryExpression) | 
+	 *         (left=MultiplicativeExpression_Multiplicative_1_1_0 (operator='*' | operator='/' | operator='%' | operator='~/') right=UnaryExpression)
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_MultiplicativeExpression(ISerializationContext context, Multiplicative semanticObject) {
@@ -2406,10 +2948,38 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     MultiplicativeExpression.Multiplicative_0_1_0 returns Multiplicative
+	 *
+	 * Constraint:
+	 *     (left=MultiplicativeExpression_Multiplicative_0_1_0 (operator='*' | operator='/' | operator='%' | operator='~/') right=UnaryExpression)
+	 * </pre>
+	 */
+	protected void sequence_MultiplicativeExpression_Multiplicative_0_1_0(ISerializationContext context, Multiplicative semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns Multiplicative
+	 *
+	 * Constraint:
+	 *     (left=MultiplicativeExpression_Multiplicative_1_1_0 (operator='*' | operator='/' | operator='%' | operator='~/') right=UnaryExpression)
+	 * </pre>
+	 */
+	protected void sequence_MultiplicativeExpression_Multiplicative_1_1_0(ISerializationContext context, Multiplicative semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     NamedArgument returns NamedArgument
 	 *
 	 * Constraint:
-	 *     (name=ID value=Expression)
+	 *     (name=Identifier value=Expression)
 	 * </pre>
 	 */
 	protected void sequence_NamedArgument(ISerializationContext context, NamedArgument semanticObject) {
@@ -2420,7 +2990,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getNamedArgument_Value()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getNamedArgumentAccess().getNameIDTerminalRuleCall_0_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getNamedArgumentAccess().getNameIdentifierParserRuleCall_0_0(), semanticObject.getName());
 		feeder.accept(grammarAccess.getNamedArgumentAccess().getValueExpressionParserRuleCall_2_0(), semanticObject.getValue());
 		feeder.finish();
 	}
@@ -2447,7 +3017,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     NamedParameterType returns NamedParameterType
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* isRequired?='required'? type=Type name=ID)
+	 *     (metadata+=Metadata* isRequired?='required'? type=Type name=Identifier)
 	 * </pre>
 	 */
 	protected void sequence_NamedParameterType(ISerializationContext context, NamedParameterType semanticObject) {
@@ -2476,10 +3046,67 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     NormalParameterType returns NormalParameterType
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* ((type=Type name=ID) | type=Type))
+	 *     (metadata+=Metadata* ((type=Type name=Identifier) | type=Type))
 	 * </pre>
 	 */
 	protected void sequence_NormalParameterType(ISerializationContext context, NormalParameterType semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     InitializerExpression returns NumberLiteral
+	 *     Expression returns NumberLiteral
+	 *     CascadeExpression returns NumberLiteral
+	 *     CascadeExpression.Cascade_1_0 returns NumberLiteral
+	 *     ConditionalExpression returns NumberLiteral
+	 *     ConditionalExpression.Conditional_1_0 returns NumberLiteral
+	 *     ExpressionWithoutCascade returns NumberLiteral
+	 *     IfNullExpression returns NumberLiteral
+	 *     IfNullExpression.IfNull_1_0 returns NumberLiteral
+	 *     LogicalOrExpression returns NumberLiteral
+	 *     LogicalOrExpression.LogicalOr_1_0 returns NumberLiteral
+	 *     LogicalAndExpression returns NumberLiteral
+	 *     LogicalAndExpression.LogicalAnd_1_0 returns NumberLiteral
+	 *     EqualityExpression returns NumberLiteral
+	 *     EqualityExpression.Equality_1_1_0 returns NumberLiteral
+	 *     RelationalExpression returns NumberLiteral
+	 *     RelationalExpression.Relational_1_1_0_0 returns NumberLiteral
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns NumberLiteral
+	 *     BitwiseOrExpression returns NumberLiteral
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns NumberLiteral
+	 *     BitwiseXorExpression returns NumberLiteral
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns NumberLiteral
+	 *     BitwiseAndExpression returns NumberLiteral
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns NumberLiteral
+	 *     ShiftExpression returns NumberLiteral
+	 *     ShiftExpression.Shift_1_1_0 returns NumberLiteral
+	 *     AdditiveExpression returns NumberLiteral
+	 *     AdditiveExpression.Additive_1_1_0 returns NumberLiteral
+	 *     MultiplicativeExpression returns NumberLiteral
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns NumberLiteral
+	 *     UnaryExpression returns NumberLiteral
+	 *     PostfixExpression returns NumberLiteral
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns NumberLiteral
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns NumberLiteral
+	 *     PostfixExpression.FunctionCall_1_2_0 returns NumberLiteral
+	 *     PostfixExpression.IndexExpression_1_3_0 returns NumberLiteral
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns NumberLiteral
+	 *     PostfixExpression.NullAssert_1_5_0 returns NumberLiteral
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns NumberLiteral
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns NumberLiteral
+	 *     PostfixExpression.Postfix_2_0 returns NumberLiteral
+	 *     AssignableExpression returns NumberLiteral
+	 *     PrimaryExpression returns NumberLiteral
+	 *     NumericLiteral returns NumberLiteral
+	 *
+	 * Constraint:
+	 *     ((intValue=INT decimalPart=DOT_NUMBER?) | doubleValue=DOT_NUMBER | expValue=EXP_NUMBER | hexValue=HEX_NUMBER)
+	 * </pre>
+	 */
+	protected void sequence_NumericLiteral(ISerializationContext context, NumberLiteral semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -2520,7 +3147,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ParameterTypeList returns ParameterTypeList
 	 *
 	 * Constraint:
-	 *     ((normalTypes+=NormalParameterType normalTypes+=NormalParameterType*)? optionalTypes=OptionalParameterTypes?)
+	 *     (
+	 *         optionalTypes=OptionalParameterTypes | 
+	 *         (normalTypes+=NormalParameterType normalTypes+=NormalParameterType* optionalTypes=OptionalParameterTypes?)
+	 *     )?
 	 * </pre>
 	 */
 	protected void sequence_ParameterTypeList(ISerializationContext context, ParameterTypeList semanticObject) {
@@ -2549,7 +3179,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PartDirective returns PartDirective
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* partURI=STRING)
+	 *     (metadata+=Metadata* partURI=StringLiteral)
 	 * </pre>
 	 */
 	protected void sequence_PartDirective(ISerializationContext context, PartDirective semanticObject) {
@@ -2563,7 +3193,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     PartHeader returns PartHeader
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* (name=QualifiedName | uri=STRING))
+	 *     (metadata+=Metadata* (name=DottedIdentifierList | uri=StringLiteral))
 	 * </pre>
 	 */
 	protected void sequence_PartHeader(ISerializationContext context, PartHeader semanticObject) {
@@ -2574,32 +3204,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     StringPart returns PlainStringPart
-	 *     PlainStringPart returns PlainStringPart
-	 *
-	 * Constraint:
-	 *     value=STRING
-	 * </pre>
-	 */
-	protected void sequence_PlainStringPart(ISerializationContext context, PlainStringPart semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getPlainStringPart_Value()) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getPlainStringPart_Value()));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPlainStringPartAccess().getValueSTRINGTerminalRuleCall_0(), semanticObject.getValue());
-		feeder.finish();
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
+	 *     InitializerExpression returns FunctionCall
 	 *     Expression returns FunctionCall
 	 *     CascadeExpression returns FunctionCall
 	 *     CascadeExpression.Cascade_1_0 returns FunctionCall
-	 *     AssignmentExpression returns FunctionCall
-	 *     AssignmentExpression.Assignment_1_0 returns FunctionCall
 	 *     ConditionalExpression returns FunctionCall
 	 *     ConditionalExpression.Conditional_1_0 returns FunctionCall
 	 *     ExpressionWithoutCascade returns FunctionCall
@@ -2610,61 +3218,51 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns FunctionCall
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns FunctionCall
 	 *     EqualityExpression returns FunctionCall
-	 *     EqualityExpression.Equality_1_0 returns FunctionCall
+	 *     EqualityExpression.Equality_1_1_0 returns FunctionCall
 	 *     RelationalExpression returns FunctionCall
-	 *     RelationalExpression.Relational_1_0_0 returns FunctionCall
-	 *     RelationalExpression.TypeCheck_1_1_0 returns FunctionCall
+	 *     RelationalExpression.Relational_1_1_0_0 returns FunctionCall
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns FunctionCall
 	 *     BitwiseOrExpression returns FunctionCall
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns FunctionCall
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns FunctionCall
 	 *     BitwiseXorExpression returns FunctionCall
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns FunctionCall
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns FunctionCall
 	 *     BitwiseAndExpression returns FunctionCall
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns FunctionCall
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns FunctionCall
 	 *     ShiftExpression returns FunctionCall
-	 *     ShiftExpression.Shift_1_0 returns FunctionCall
+	 *     ShiftExpression.Shift_1_1_0 returns FunctionCall
 	 *     AdditiveExpression returns FunctionCall
-	 *     AdditiveExpression.Additive_1_0 returns FunctionCall
+	 *     AdditiveExpression.Additive_1_1_0 returns FunctionCall
 	 *     MultiplicativeExpression returns FunctionCall
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns FunctionCall
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns FunctionCall
 	 *     UnaryExpression returns FunctionCall
 	 *     PostfixExpression returns FunctionCall
-	 *     PostfixExpression.Postfix_1_0_0 returns FunctionCall
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns FunctionCall
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns FunctionCall
-	 *     PostfixExpression.FunctionCall_1_3_0 returns FunctionCall
-	 *     PostfixExpression.IndexExpression_1_4_0 returns FunctionCall
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns FunctionCall
-	 *     PostfixExpression.NullAssert_1_6_0 returns FunctionCall
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns FunctionCall
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns FunctionCall
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns FunctionCall
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns FunctionCall
+	 *     PostfixExpression.FunctionCall_1_2_0 returns FunctionCall
+	 *     PostfixExpression.IndexExpression_1_3_0 returns FunctionCall
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns FunctionCall
+	 *     PostfixExpression.NullAssert_1_5_0 returns FunctionCall
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns FunctionCall
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns FunctionCall
+	 *     PostfixExpression.Postfix_2_0 returns FunctionCall
 	 *     AssignableExpression returns FunctionCall
 	 *
 	 * Constraint:
-	 *     (receiver=PostfixExpression_FunctionCall_1_3_0 args=Arguments)
+	 *     (receiver=PostfixExpression_FunctionCall_1_2_0 typeArguments=TypeArguments? args=Arguments)
 	 * </pre>
 	 */
 	protected void sequence_PostfixExpression(ISerializationContext context, FunctionCall semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getFunctionCall_Receiver()) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getFunctionCall_Receiver()));
-			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getFunctionCall_Args()) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getFunctionCall_Args()));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getFunctionCallReceiverAction_1_3_0(), semanticObject.getReceiver());
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getArgsArgumentsParserRuleCall_1_3_1_0(), semanticObject.getArgs());
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns IndexExpression
 	 *     Expression returns IndexExpression
 	 *     CascadeExpression returns IndexExpression
 	 *     CascadeExpression.Cascade_1_0 returns IndexExpression
-	 *     AssignmentExpression returns IndexExpression
-	 *     AssignmentExpression.Assignment_1_0 returns IndexExpression
 	 *     ConditionalExpression returns IndexExpression
 	 *     ConditionalExpression.Conditional_1_0 returns IndexExpression
 	 *     ExpressionWithoutCascade returns IndexExpression
@@ -2675,37 +3273,37 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns IndexExpression
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns IndexExpression
 	 *     EqualityExpression returns IndexExpression
-	 *     EqualityExpression.Equality_1_0 returns IndexExpression
+	 *     EqualityExpression.Equality_1_1_0 returns IndexExpression
 	 *     RelationalExpression returns IndexExpression
-	 *     RelationalExpression.Relational_1_0_0 returns IndexExpression
-	 *     RelationalExpression.TypeCheck_1_1_0 returns IndexExpression
+	 *     RelationalExpression.Relational_1_1_0_0 returns IndexExpression
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns IndexExpression
 	 *     BitwiseOrExpression returns IndexExpression
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns IndexExpression
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns IndexExpression
 	 *     BitwiseXorExpression returns IndexExpression
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns IndexExpression
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns IndexExpression
 	 *     BitwiseAndExpression returns IndexExpression
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns IndexExpression
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns IndexExpression
 	 *     ShiftExpression returns IndexExpression
-	 *     ShiftExpression.Shift_1_0 returns IndexExpression
+	 *     ShiftExpression.Shift_1_1_0 returns IndexExpression
 	 *     AdditiveExpression returns IndexExpression
-	 *     AdditiveExpression.Additive_1_0 returns IndexExpression
+	 *     AdditiveExpression.Additive_1_1_0 returns IndexExpression
 	 *     MultiplicativeExpression returns IndexExpression
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns IndexExpression
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns IndexExpression
 	 *     UnaryExpression returns IndexExpression
 	 *     PostfixExpression returns IndexExpression
-	 *     PostfixExpression.Postfix_1_0_0 returns IndexExpression
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns IndexExpression
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns IndexExpression
-	 *     PostfixExpression.FunctionCall_1_3_0 returns IndexExpression
-	 *     PostfixExpression.IndexExpression_1_4_0 returns IndexExpression
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns IndexExpression
-	 *     PostfixExpression.NullAssert_1_6_0 returns IndexExpression
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns IndexExpression
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns IndexExpression
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns IndexExpression
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns IndexExpression
+	 *     PostfixExpression.FunctionCall_1_2_0 returns IndexExpression
+	 *     PostfixExpression.IndexExpression_1_3_0 returns IndexExpression
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns IndexExpression
+	 *     PostfixExpression.NullAssert_1_5_0 returns IndexExpression
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns IndexExpression
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns IndexExpression
+	 *     PostfixExpression.Postfix_2_0 returns IndexExpression
 	 *     AssignableExpression returns IndexExpression
 	 *
 	 * Constraint:
-	 *     (receiver=PostfixExpression_IndexExpression_1_4_0 index=Expression)
+	 *     (receiver=PostfixExpression_IndexExpression_1_3_0 index=Expression)
 	 * </pre>
 	 */
 	protected void sequence_PostfixExpression(ISerializationContext context, IndexExpression semanticObject) {
@@ -2716,8 +3314,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getIndexExpression_Index()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getIndexExpressionReceiverAction_1_4_0(), semanticObject.getReceiver());
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getIndexExpressionParserRuleCall_1_4_2_0(), semanticObject.getIndex());
+		feeder.accept(grammarAccess.getPostfixExpressionAccess().getIndexExpressionReceiverAction_1_3_0(), semanticObject.getReceiver());
+		feeder.accept(grammarAccess.getPostfixExpressionAccess().getIndexExpressionParserRuleCall_1_3_2_0(), semanticObject.getIndex());
 		feeder.finish();
 	}
 	
@@ -2725,11 +3323,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns MethodInvocation
 	 *     Expression returns MethodInvocation
 	 *     CascadeExpression returns MethodInvocation
 	 *     CascadeExpression.Cascade_1_0 returns MethodInvocation
-	 *     AssignmentExpression returns MethodInvocation
-	 *     AssignmentExpression.Assignment_1_0 returns MethodInvocation
 	 *     ConditionalExpression returns MethodInvocation
 	 *     ConditionalExpression.Conditional_1_0 returns MethodInvocation
 	 *     ExpressionWithoutCascade returns MethodInvocation
@@ -2740,37 +3337,37 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns MethodInvocation
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns MethodInvocation
 	 *     EqualityExpression returns MethodInvocation
-	 *     EqualityExpression.Equality_1_0 returns MethodInvocation
+	 *     EqualityExpression.Equality_1_1_0 returns MethodInvocation
 	 *     RelationalExpression returns MethodInvocation
-	 *     RelationalExpression.Relational_1_0_0 returns MethodInvocation
-	 *     RelationalExpression.TypeCheck_1_1_0 returns MethodInvocation
+	 *     RelationalExpression.Relational_1_1_0_0 returns MethodInvocation
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns MethodInvocation
 	 *     BitwiseOrExpression returns MethodInvocation
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns MethodInvocation
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns MethodInvocation
 	 *     BitwiseXorExpression returns MethodInvocation
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns MethodInvocation
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns MethodInvocation
 	 *     BitwiseAndExpression returns MethodInvocation
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns MethodInvocation
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns MethodInvocation
 	 *     ShiftExpression returns MethodInvocation
-	 *     ShiftExpression.Shift_1_0 returns MethodInvocation
+	 *     ShiftExpression.Shift_1_1_0 returns MethodInvocation
 	 *     AdditiveExpression returns MethodInvocation
-	 *     AdditiveExpression.Additive_1_0 returns MethodInvocation
+	 *     AdditiveExpression.Additive_1_1_0 returns MethodInvocation
 	 *     MultiplicativeExpression returns MethodInvocation
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns MethodInvocation
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns MethodInvocation
 	 *     UnaryExpression returns MethodInvocation
 	 *     PostfixExpression returns MethodInvocation
-	 *     PostfixExpression.Postfix_1_0_0 returns MethodInvocation
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns MethodInvocation
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns MethodInvocation
-	 *     PostfixExpression.FunctionCall_1_3_0 returns MethodInvocation
-	 *     PostfixExpression.IndexExpression_1_4_0 returns MethodInvocation
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns MethodInvocation
-	 *     PostfixExpression.NullAssert_1_6_0 returns MethodInvocation
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns MethodInvocation
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns MethodInvocation
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns MethodInvocation
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns MethodInvocation
+	 *     PostfixExpression.FunctionCall_1_2_0 returns MethodInvocation
+	 *     PostfixExpression.IndexExpression_1_3_0 returns MethodInvocation
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns MethodInvocation
+	 *     PostfixExpression.NullAssert_1_5_0 returns MethodInvocation
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns MethodInvocation
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns MethodInvocation
+	 *     PostfixExpression.Postfix_2_0 returns MethodInvocation
 	 *     AssignableExpression returns MethodInvocation
 	 *
 	 * Constraint:
-	 *     (receiver=PostfixExpression_MethodInvocation_1_1_0 method=ID typeArguments=TypeArguments? args=Arguments)
+	 *     (receiver=PostfixExpression_MethodInvocation_1_0_0 method=Identifier typeArguments=TypeArguments? args=Arguments)
 	 * </pre>
 	 */
 	protected void sequence_PostfixExpression(ISerializationContext context, MethodInvocation semanticObject) {
@@ -2781,11 +3378,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns NullAssert
 	 *     Expression returns NullAssert
 	 *     CascadeExpression returns NullAssert
 	 *     CascadeExpression.Cascade_1_0 returns NullAssert
-	 *     AssignmentExpression returns NullAssert
-	 *     AssignmentExpression.Assignment_1_0 returns NullAssert
 	 *     ConditionalExpression returns NullAssert
 	 *     ConditionalExpression.Conditional_1_0 returns NullAssert
 	 *     ExpressionWithoutCascade returns NullAssert
@@ -2796,37 +3392,37 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns NullAssert
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns NullAssert
 	 *     EqualityExpression returns NullAssert
-	 *     EqualityExpression.Equality_1_0 returns NullAssert
+	 *     EqualityExpression.Equality_1_1_0 returns NullAssert
 	 *     RelationalExpression returns NullAssert
-	 *     RelationalExpression.Relational_1_0_0 returns NullAssert
-	 *     RelationalExpression.TypeCheck_1_1_0 returns NullAssert
+	 *     RelationalExpression.Relational_1_1_0_0 returns NullAssert
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns NullAssert
 	 *     BitwiseOrExpression returns NullAssert
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns NullAssert
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns NullAssert
 	 *     BitwiseXorExpression returns NullAssert
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns NullAssert
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns NullAssert
 	 *     BitwiseAndExpression returns NullAssert
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns NullAssert
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns NullAssert
 	 *     ShiftExpression returns NullAssert
-	 *     ShiftExpression.Shift_1_0 returns NullAssert
+	 *     ShiftExpression.Shift_1_1_0 returns NullAssert
 	 *     AdditiveExpression returns NullAssert
-	 *     AdditiveExpression.Additive_1_0 returns NullAssert
+	 *     AdditiveExpression.Additive_1_1_0 returns NullAssert
 	 *     MultiplicativeExpression returns NullAssert
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns NullAssert
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns NullAssert
 	 *     UnaryExpression returns NullAssert
 	 *     PostfixExpression returns NullAssert
-	 *     PostfixExpression.Postfix_1_0_0 returns NullAssert
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns NullAssert
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns NullAssert
-	 *     PostfixExpression.FunctionCall_1_3_0 returns NullAssert
-	 *     PostfixExpression.IndexExpression_1_4_0 returns NullAssert
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns NullAssert
-	 *     PostfixExpression.NullAssert_1_6_0 returns NullAssert
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns NullAssert
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns NullAssert
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns NullAssert
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns NullAssert
+	 *     PostfixExpression.FunctionCall_1_2_0 returns NullAssert
+	 *     PostfixExpression.IndexExpression_1_3_0 returns NullAssert
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns NullAssert
+	 *     PostfixExpression.NullAssert_1_5_0 returns NullAssert
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns NullAssert
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns NullAssert
+	 *     PostfixExpression.Postfix_2_0 returns NullAssert
 	 *     AssignableExpression returns NullAssert
 	 *
 	 * Constraint:
-	 *     operand=PostfixExpression_NullAssert_1_6_0
+	 *     operand=PostfixExpression_NullAssert_1_5_0
 	 * </pre>
 	 */
 	protected void sequence_PostfixExpression(ISerializationContext context, NullAssert semanticObject) {
@@ -2835,7 +3431,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getNullAssert_Operand()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getNullAssertOperandAction_1_6_0(), semanticObject.getOperand());
+		feeder.accept(grammarAccess.getPostfixExpressionAccess().getNullAssertOperandAction_1_5_0(), semanticObject.getOperand());
 		feeder.finish();
 	}
 	
@@ -2843,11 +3439,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns NullAwareIndex
 	 *     Expression returns NullAwareIndex
 	 *     CascadeExpression returns NullAwareIndex
 	 *     CascadeExpression.Cascade_1_0 returns NullAwareIndex
-	 *     AssignmentExpression returns NullAwareIndex
-	 *     AssignmentExpression.Assignment_1_0 returns NullAwareIndex
 	 *     ConditionalExpression returns NullAwareIndex
 	 *     ConditionalExpression.Conditional_1_0 returns NullAwareIndex
 	 *     ExpressionWithoutCascade returns NullAwareIndex
@@ -2858,37 +3453,37 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns NullAwareIndex
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns NullAwareIndex
 	 *     EqualityExpression returns NullAwareIndex
-	 *     EqualityExpression.Equality_1_0 returns NullAwareIndex
+	 *     EqualityExpression.Equality_1_1_0 returns NullAwareIndex
 	 *     RelationalExpression returns NullAwareIndex
-	 *     RelationalExpression.Relational_1_0_0 returns NullAwareIndex
-	 *     RelationalExpression.TypeCheck_1_1_0 returns NullAwareIndex
+	 *     RelationalExpression.Relational_1_1_0_0 returns NullAwareIndex
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns NullAwareIndex
 	 *     BitwiseOrExpression returns NullAwareIndex
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns NullAwareIndex
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns NullAwareIndex
 	 *     BitwiseXorExpression returns NullAwareIndex
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns NullAwareIndex
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns NullAwareIndex
 	 *     BitwiseAndExpression returns NullAwareIndex
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns NullAwareIndex
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns NullAwareIndex
 	 *     ShiftExpression returns NullAwareIndex
-	 *     ShiftExpression.Shift_1_0 returns NullAwareIndex
+	 *     ShiftExpression.Shift_1_1_0 returns NullAwareIndex
 	 *     AdditiveExpression returns NullAwareIndex
-	 *     AdditiveExpression.Additive_1_0 returns NullAwareIndex
+	 *     AdditiveExpression.Additive_1_1_0 returns NullAwareIndex
 	 *     MultiplicativeExpression returns NullAwareIndex
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns NullAwareIndex
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns NullAwareIndex
 	 *     UnaryExpression returns NullAwareIndex
 	 *     PostfixExpression returns NullAwareIndex
-	 *     PostfixExpression.Postfix_1_0_0 returns NullAwareIndex
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns NullAwareIndex
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns NullAwareIndex
-	 *     PostfixExpression.FunctionCall_1_3_0 returns NullAwareIndex
-	 *     PostfixExpression.IndexExpression_1_4_0 returns NullAwareIndex
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns NullAwareIndex
-	 *     PostfixExpression.NullAssert_1_6_0 returns NullAwareIndex
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns NullAwareIndex
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns NullAwareIndex
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns NullAwareIndex
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns NullAwareIndex
+	 *     PostfixExpression.FunctionCall_1_2_0 returns NullAwareIndex
+	 *     PostfixExpression.IndexExpression_1_3_0 returns NullAwareIndex
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns NullAwareIndex
+	 *     PostfixExpression.NullAssert_1_5_0 returns NullAwareIndex
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns NullAwareIndex
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns NullAwareIndex
+	 *     PostfixExpression.Postfix_2_0 returns NullAwareIndex
 	 *     AssignableExpression returns NullAwareIndex
 	 *
 	 * Constraint:
-	 *     (receiver=PostfixExpression_NullAwareIndex_1_5_0 index=Expression)
+	 *     (receiver=PostfixExpression_NullAwareIndex_1_4_0 index=Expression)
 	 * </pre>
 	 */
 	protected void sequence_PostfixExpression(ISerializationContext context, NullAwareIndex semanticObject) {
@@ -2899,8 +3494,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getNullAwareIndex_Index()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getNullAwareIndexReceiverAction_1_5_0(), semanticObject.getReceiver());
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getIndexExpressionParserRuleCall_1_5_3_0(), semanticObject.getIndex());
+		feeder.accept(grammarAccess.getPostfixExpressionAccess().getNullAwareIndexReceiverAction_1_4_0(), semanticObject.getReceiver());
+		feeder.accept(grammarAccess.getPostfixExpressionAccess().getIndexExpressionParserRuleCall_1_4_3_0(), semanticObject.getIndex());
 		feeder.finish();
 	}
 	
@@ -2908,11 +3503,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns NullAwareMethodInvocation
 	 *     Expression returns NullAwareMethodInvocation
 	 *     CascadeExpression returns NullAwareMethodInvocation
 	 *     CascadeExpression.Cascade_1_0 returns NullAwareMethodInvocation
-	 *     AssignmentExpression returns NullAwareMethodInvocation
-	 *     AssignmentExpression.Assignment_1_0 returns NullAwareMethodInvocation
 	 *     ConditionalExpression returns NullAwareMethodInvocation
 	 *     ConditionalExpression.Conditional_1_0 returns NullAwareMethodInvocation
 	 *     ExpressionWithoutCascade returns NullAwareMethodInvocation
@@ -2923,37 +3517,37 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns NullAwareMethodInvocation
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns NullAwareMethodInvocation
 	 *     EqualityExpression returns NullAwareMethodInvocation
-	 *     EqualityExpression.Equality_1_0 returns NullAwareMethodInvocation
+	 *     EqualityExpression.Equality_1_1_0 returns NullAwareMethodInvocation
 	 *     RelationalExpression returns NullAwareMethodInvocation
-	 *     RelationalExpression.Relational_1_0_0 returns NullAwareMethodInvocation
-	 *     RelationalExpression.TypeCheck_1_1_0 returns NullAwareMethodInvocation
+	 *     RelationalExpression.Relational_1_1_0_0 returns NullAwareMethodInvocation
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns NullAwareMethodInvocation
 	 *     BitwiseOrExpression returns NullAwareMethodInvocation
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns NullAwareMethodInvocation
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns NullAwareMethodInvocation
 	 *     BitwiseXorExpression returns NullAwareMethodInvocation
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns NullAwareMethodInvocation
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns NullAwareMethodInvocation
 	 *     BitwiseAndExpression returns NullAwareMethodInvocation
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns NullAwareMethodInvocation
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns NullAwareMethodInvocation
 	 *     ShiftExpression returns NullAwareMethodInvocation
-	 *     ShiftExpression.Shift_1_0 returns NullAwareMethodInvocation
+	 *     ShiftExpression.Shift_1_1_0 returns NullAwareMethodInvocation
 	 *     AdditiveExpression returns NullAwareMethodInvocation
-	 *     AdditiveExpression.Additive_1_0 returns NullAwareMethodInvocation
+	 *     AdditiveExpression.Additive_1_1_0 returns NullAwareMethodInvocation
 	 *     MultiplicativeExpression returns NullAwareMethodInvocation
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns NullAwareMethodInvocation
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns NullAwareMethodInvocation
 	 *     UnaryExpression returns NullAwareMethodInvocation
 	 *     PostfixExpression returns NullAwareMethodInvocation
-	 *     PostfixExpression.Postfix_1_0_0 returns NullAwareMethodInvocation
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns NullAwareMethodInvocation
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns NullAwareMethodInvocation
-	 *     PostfixExpression.FunctionCall_1_3_0 returns NullAwareMethodInvocation
-	 *     PostfixExpression.IndexExpression_1_4_0 returns NullAwareMethodInvocation
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns NullAwareMethodInvocation
-	 *     PostfixExpression.NullAssert_1_6_0 returns NullAwareMethodInvocation
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns NullAwareMethodInvocation
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns NullAwareMethodInvocation
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns NullAwareMethodInvocation
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns NullAwareMethodInvocation
+	 *     PostfixExpression.FunctionCall_1_2_0 returns NullAwareMethodInvocation
+	 *     PostfixExpression.IndexExpression_1_3_0 returns NullAwareMethodInvocation
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns NullAwareMethodInvocation
+	 *     PostfixExpression.NullAssert_1_5_0 returns NullAwareMethodInvocation
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns NullAwareMethodInvocation
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns NullAwareMethodInvocation
+	 *     PostfixExpression.Postfix_2_0 returns NullAwareMethodInvocation
 	 *     AssignableExpression returns NullAwareMethodInvocation
 	 *
 	 * Constraint:
-	 *     (receiver=PostfixExpression_NullAwareMethodInvocation_1_2_0 method=ID typeArguments=TypeArguments? args=Arguments)
+	 *     (receiver=PostfixExpression_NullAwareMethodInvocation_1_1_0 method=Identifier typeArguments=TypeArguments? args=Arguments)
 	 * </pre>
 	 */
 	protected void sequence_PostfixExpression(ISerializationContext context, NullAwareMethodInvocation semanticObject) {
@@ -2964,11 +3558,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns NullAwarePropertyAccess
 	 *     Expression returns NullAwarePropertyAccess
 	 *     CascadeExpression returns NullAwarePropertyAccess
 	 *     CascadeExpression.Cascade_1_0 returns NullAwarePropertyAccess
-	 *     AssignmentExpression returns NullAwarePropertyAccess
-	 *     AssignmentExpression.Assignment_1_0 returns NullAwarePropertyAccess
 	 *     ConditionalExpression returns NullAwarePropertyAccess
 	 *     ConditionalExpression.Conditional_1_0 returns NullAwarePropertyAccess
 	 *     ExpressionWithoutCascade returns NullAwarePropertyAccess
@@ -2979,37 +3572,37 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns NullAwarePropertyAccess
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns NullAwarePropertyAccess
 	 *     EqualityExpression returns NullAwarePropertyAccess
-	 *     EqualityExpression.Equality_1_0 returns NullAwarePropertyAccess
+	 *     EqualityExpression.Equality_1_1_0 returns NullAwarePropertyAccess
 	 *     RelationalExpression returns NullAwarePropertyAccess
-	 *     RelationalExpression.Relational_1_0_0 returns NullAwarePropertyAccess
-	 *     RelationalExpression.TypeCheck_1_1_0 returns NullAwarePropertyAccess
+	 *     RelationalExpression.Relational_1_1_0_0 returns NullAwarePropertyAccess
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns NullAwarePropertyAccess
 	 *     BitwiseOrExpression returns NullAwarePropertyAccess
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns NullAwarePropertyAccess
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns NullAwarePropertyAccess
 	 *     BitwiseXorExpression returns NullAwarePropertyAccess
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns NullAwarePropertyAccess
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns NullAwarePropertyAccess
 	 *     BitwiseAndExpression returns NullAwarePropertyAccess
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns NullAwarePropertyAccess
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns NullAwarePropertyAccess
 	 *     ShiftExpression returns NullAwarePropertyAccess
-	 *     ShiftExpression.Shift_1_0 returns NullAwarePropertyAccess
+	 *     ShiftExpression.Shift_1_1_0 returns NullAwarePropertyAccess
 	 *     AdditiveExpression returns NullAwarePropertyAccess
-	 *     AdditiveExpression.Additive_1_0 returns NullAwarePropertyAccess
+	 *     AdditiveExpression.Additive_1_1_0 returns NullAwarePropertyAccess
 	 *     MultiplicativeExpression returns NullAwarePropertyAccess
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns NullAwarePropertyAccess
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns NullAwarePropertyAccess
 	 *     UnaryExpression returns NullAwarePropertyAccess
 	 *     PostfixExpression returns NullAwarePropertyAccess
-	 *     PostfixExpression.Postfix_1_0_0 returns NullAwarePropertyAccess
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns NullAwarePropertyAccess
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns NullAwarePropertyAccess
-	 *     PostfixExpression.FunctionCall_1_3_0 returns NullAwarePropertyAccess
-	 *     PostfixExpression.IndexExpression_1_4_0 returns NullAwarePropertyAccess
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns NullAwarePropertyAccess
-	 *     PostfixExpression.NullAssert_1_6_0 returns NullAwarePropertyAccess
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns NullAwarePropertyAccess
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns NullAwarePropertyAccess
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns NullAwarePropertyAccess
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns NullAwarePropertyAccess
+	 *     PostfixExpression.FunctionCall_1_2_0 returns NullAwarePropertyAccess
+	 *     PostfixExpression.IndexExpression_1_3_0 returns NullAwarePropertyAccess
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns NullAwarePropertyAccess
+	 *     PostfixExpression.NullAssert_1_5_0 returns NullAwarePropertyAccess
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns NullAwarePropertyAccess
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns NullAwarePropertyAccess
+	 *     PostfixExpression.Postfix_2_0 returns NullAwarePropertyAccess
 	 *     AssignableExpression returns NullAwarePropertyAccess
 	 *
 	 * Constraint:
-	 *     (receiver=PostfixExpression_NullAwarePropertyAccess_1_8_0 name=ID)
+	 *     (receiver=PostfixExpression_NullAwarePropertyAccess_1_7_0 name=Identifier)
 	 * </pre>
 	 */
 	protected void sequence_PostfixExpression(ISerializationContext context, NullAwarePropertyAccess semanticObject) {
@@ -3020,8 +3613,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getNullAwarePropertyAccess_Name()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_8_0(), semanticObject.getReceiver());
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getNameIDTerminalRuleCall_1_8_2_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getPostfixExpressionAccess().getNullAwarePropertyAccessReceiverAction_1_7_0(), semanticObject.getReceiver());
+		feeder.accept(grammarAccess.getPostfixExpressionAccess().getNameIdentifierParserRuleCall_1_7_2_0(), semanticObject.getName());
 		feeder.finish();
 	}
 	
@@ -3029,11 +3622,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns Postfix
 	 *     Expression returns Postfix
 	 *     CascadeExpression returns Postfix
 	 *     CascadeExpression.Cascade_1_0 returns Postfix
-	 *     AssignmentExpression returns Postfix
-	 *     AssignmentExpression.Assignment_1_0 returns Postfix
 	 *     ConditionalExpression returns Postfix
 	 *     ConditionalExpression.Conditional_1_0 returns Postfix
 	 *     ExpressionWithoutCascade returns Postfix
@@ -3044,37 +3636,28 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns Postfix
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns Postfix
 	 *     EqualityExpression returns Postfix
-	 *     EqualityExpression.Equality_1_0 returns Postfix
+	 *     EqualityExpression.Equality_1_1_0 returns Postfix
 	 *     RelationalExpression returns Postfix
-	 *     RelationalExpression.Relational_1_0_0 returns Postfix
-	 *     RelationalExpression.TypeCheck_1_1_0 returns Postfix
+	 *     RelationalExpression.Relational_1_1_0_0 returns Postfix
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns Postfix
 	 *     BitwiseOrExpression returns Postfix
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns Postfix
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns Postfix
 	 *     BitwiseXorExpression returns Postfix
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns Postfix
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns Postfix
 	 *     BitwiseAndExpression returns Postfix
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns Postfix
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns Postfix
 	 *     ShiftExpression returns Postfix
-	 *     ShiftExpression.Shift_1_0 returns Postfix
+	 *     ShiftExpression.Shift_1_1_0 returns Postfix
 	 *     AdditiveExpression returns Postfix
-	 *     AdditiveExpression.Additive_1_0 returns Postfix
+	 *     AdditiveExpression.Additive_1_1_0 returns Postfix
 	 *     MultiplicativeExpression returns Postfix
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns Postfix
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns Postfix
 	 *     UnaryExpression returns Postfix
 	 *     PostfixExpression returns Postfix
-	 *     PostfixExpression.Postfix_1_0_0 returns Postfix
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns Postfix
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns Postfix
-	 *     PostfixExpression.FunctionCall_1_3_0 returns Postfix
-	 *     PostfixExpression.IndexExpression_1_4_0 returns Postfix
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns Postfix
-	 *     PostfixExpression.NullAssert_1_6_0 returns Postfix
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns Postfix
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns Postfix
 	 *     AssignableExpression returns Postfix
 	 *
 	 * Constraint:
-	 *     (operand=PostfixExpression_Postfix_1_0_0 (operator='++' | operator='--'))
+	 *     (operand=PostfixExpression_Postfix_2_0 (operator='++' | operator='--'))
 	 * </pre>
 	 */
 	protected void sequence_PostfixExpression(ISerializationContext context, Postfix semanticObject) {
@@ -3085,11 +3668,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns PropertyAccess
 	 *     Expression returns PropertyAccess
 	 *     CascadeExpression returns PropertyAccess
 	 *     CascadeExpression.Cascade_1_0 returns PropertyAccess
-	 *     AssignmentExpression returns PropertyAccess
-	 *     AssignmentExpression.Assignment_1_0 returns PropertyAccess
 	 *     ConditionalExpression returns PropertyAccess
 	 *     ConditionalExpression.Conditional_1_0 returns PropertyAccess
 	 *     ExpressionWithoutCascade returns PropertyAccess
@@ -3100,37 +3682,37 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns PropertyAccess
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns PropertyAccess
 	 *     EqualityExpression returns PropertyAccess
-	 *     EqualityExpression.Equality_1_0 returns PropertyAccess
+	 *     EqualityExpression.Equality_1_1_0 returns PropertyAccess
 	 *     RelationalExpression returns PropertyAccess
-	 *     RelationalExpression.Relational_1_0_0 returns PropertyAccess
-	 *     RelationalExpression.TypeCheck_1_1_0 returns PropertyAccess
+	 *     RelationalExpression.Relational_1_1_0_0 returns PropertyAccess
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns PropertyAccess
 	 *     BitwiseOrExpression returns PropertyAccess
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns PropertyAccess
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns PropertyAccess
 	 *     BitwiseXorExpression returns PropertyAccess
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns PropertyAccess
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns PropertyAccess
 	 *     BitwiseAndExpression returns PropertyAccess
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns PropertyAccess
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns PropertyAccess
 	 *     ShiftExpression returns PropertyAccess
-	 *     ShiftExpression.Shift_1_0 returns PropertyAccess
+	 *     ShiftExpression.Shift_1_1_0 returns PropertyAccess
 	 *     AdditiveExpression returns PropertyAccess
-	 *     AdditiveExpression.Additive_1_0 returns PropertyAccess
+	 *     AdditiveExpression.Additive_1_1_0 returns PropertyAccess
 	 *     MultiplicativeExpression returns PropertyAccess
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns PropertyAccess
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns PropertyAccess
 	 *     UnaryExpression returns PropertyAccess
 	 *     PostfixExpression returns PropertyAccess
-	 *     PostfixExpression.Postfix_1_0_0 returns PropertyAccess
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns PropertyAccess
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns PropertyAccess
-	 *     PostfixExpression.FunctionCall_1_3_0 returns PropertyAccess
-	 *     PostfixExpression.IndexExpression_1_4_0 returns PropertyAccess
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns PropertyAccess
-	 *     PostfixExpression.NullAssert_1_6_0 returns PropertyAccess
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns PropertyAccess
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns PropertyAccess
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns PropertyAccess
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns PropertyAccess
+	 *     PostfixExpression.FunctionCall_1_2_0 returns PropertyAccess
+	 *     PostfixExpression.IndexExpression_1_3_0 returns PropertyAccess
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns PropertyAccess
+	 *     PostfixExpression.NullAssert_1_5_0 returns PropertyAccess
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns PropertyAccess
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns PropertyAccess
+	 *     PostfixExpression.Postfix_2_0 returns PropertyAccess
 	 *     AssignableExpression returns PropertyAccess
 	 *
 	 * Constraint:
-	 *     (receiver=PostfixExpression_PropertyAccess_1_7_0 name=ID)
+	 *     (receiver=PostfixExpression_PropertyAccess_1_6_0 name=Identifier)
 	 * </pre>
 	 */
 	protected void sequence_PostfixExpression(ISerializationContext context, PropertyAccess semanticObject) {
@@ -3141,8 +3723,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getPropertyAccess_Name()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_7_0(), semanticObject.getReceiver());
-		feeder.accept(grammarAccess.getPostfixExpressionAccess().getNameIDTerminalRuleCall_1_7_2_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getPostfixExpressionAccess().getPropertyAccessReceiverAction_1_6_0(), semanticObject.getReceiver());
+		feeder.accept(grammarAccess.getPostfixExpressionAccess().getNameIdentifierParserRuleCall_1_6_2_0(), semanticObject.getName());
 		feeder.finish();
 	}
 	
@@ -3150,11 +3732,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns BooleanLiteral
 	 *     Expression returns BooleanLiteral
 	 *     CascadeExpression returns BooleanLiteral
 	 *     CascadeExpression.Cascade_1_0 returns BooleanLiteral
-	 *     AssignmentExpression returns BooleanLiteral
-	 *     AssignmentExpression.Assignment_1_0 returns BooleanLiteral
 	 *     ConditionalExpression returns BooleanLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns BooleanLiteral
 	 *     ExpressionWithoutCascade returns BooleanLiteral
@@ -3165,33 +3746,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns BooleanLiteral
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns BooleanLiteral
 	 *     EqualityExpression returns BooleanLiteral
-	 *     EqualityExpression.Equality_1_0 returns BooleanLiteral
+	 *     EqualityExpression.Equality_1_1_0 returns BooleanLiteral
 	 *     RelationalExpression returns BooleanLiteral
-	 *     RelationalExpression.Relational_1_0_0 returns BooleanLiteral
-	 *     RelationalExpression.TypeCheck_1_1_0 returns BooleanLiteral
+	 *     RelationalExpression.Relational_1_1_0_0 returns BooleanLiteral
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns BooleanLiteral
 	 *     BitwiseOrExpression returns BooleanLiteral
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns BooleanLiteral
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns BooleanLiteral
 	 *     BitwiseXorExpression returns BooleanLiteral
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns BooleanLiteral
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns BooleanLiteral
 	 *     BitwiseAndExpression returns BooleanLiteral
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns BooleanLiteral
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns BooleanLiteral
 	 *     ShiftExpression returns BooleanLiteral
-	 *     ShiftExpression.Shift_1_0 returns BooleanLiteral
+	 *     ShiftExpression.Shift_1_1_0 returns BooleanLiteral
 	 *     AdditiveExpression returns BooleanLiteral
-	 *     AdditiveExpression.Additive_1_0 returns BooleanLiteral
+	 *     AdditiveExpression.Additive_1_1_0 returns BooleanLiteral
 	 *     MultiplicativeExpression returns BooleanLiteral
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns BooleanLiteral
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns BooleanLiteral
 	 *     UnaryExpression returns BooleanLiteral
 	 *     PostfixExpression returns BooleanLiteral
-	 *     PostfixExpression.Postfix_1_0_0 returns BooleanLiteral
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns BooleanLiteral
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns BooleanLiteral
-	 *     PostfixExpression.FunctionCall_1_3_0 returns BooleanLiteral
-	 *     PostfixExpression.IndexExpression_1_4_0 returns BooleanLiteral
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns BooleanLiteral
-	 *     PostfixExpression.NullAssert_1_6_0 returns BooleanLiteral
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns BooleanLiteral
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns BooleanLiteral
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns BooleanLiteral
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns BooleanLiteral
+	 *     PostfixExpression.FunctionCall_1_2_0 returns BooleanLiteral
+	 *     PostfixExpression.IndexExpression_1_3_0 returns BooleanLiteral
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns BooleanLiteral
+	 *     PostfixExpression.NullAssert_1_5_0 returns BooleanLiteral
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns BooleanLiteral
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns BooleanLiteral
+	 *     PostfixExpression.Postfix_2_0 returns BooleanLiteral
 	 *     AssignableExpression returns BooleanLiteral
 	 *     PrimaryExpression returns BooleanLiteral
 	 *
@@ -3207,11 +3788,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns ConstExpression
 	 *     Expression returns ConstExpression
 	 *     CascadeExpression returns ConstExpression
 	 *     CascadeExpression.Cascade_1_0 returns ConstExpression
-	 *     AssignmentExpression returns ConstExpression
-	 *     AssignmentExpression.Assignment_1_0 returns ConstExpression
 	 *     ConditionalExpression returns ConstExpression
 	 *     ConditionalExpression.Conditional_1_0 returns ConstExpression
 	 *     ExpressionWithoutCascade returns ConstExpression
@@ -3222,53 +3802,132 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns ConstExpression
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns ConstExpression
 	 *     EqualityExpression returns ConstExpression
-	 *     EqualityExpression.Equality_1_0 returns ConstExpression
+	 *     EqualityExpression.Equality_1_1_0 returns ConstExpression
 	 *     RelationalExpression returns ConstExpression
-	 *     RelationalExpression.Relational_1_0_0 returns ConstExpression
-	 *     RelationalExpression.TypeCheck_1_1_0 returns ConstExpression
+	 *     RelationalExpression.Relational_1_1_0_0 returns ConstExpression
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns ConstExpression
 	 *     BitwiseOrExpression returns ConstExpression
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns ConstExpression
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns ConstExpression
 	 *     BitwiseXorExpression returns ConstExpression
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns ConstExpression
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns ConstExpression
 	 *     BitwiseAndExpression returns ConstExpression
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns ConstExpression
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns ConstExpression
 	 *     ShiftExpression returns ConstExpression
-	 *     ShiftExpression.Shift_1_0 returns ConstExpression
+	 *     ShiftExpression.Shift_1_1_0 returns ConstExpression
 	 *     AdditiveExpression returns ConstExpression
-	 *     AdditiveExpression.Additive_1_0 returns ConstExpression
+	 *     AdditiveExpression.Additive_1_1_0 returns ConstExpression
 	 *     MultiplicativeExpression returns ConstExpression
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns ConstExpression
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns ConstExpression
 	 *     UnaryExpression returns ConstExpression
 	 *     PostfixExpression returns ConstExpression
-	 *     PostfixExpression.Postfix_1_0_0 returns ConstExpression
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns ConstExpression
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns ConstExpression
-	 *     PostfixExpression.FunctionCall_1_3_0 returns ConstExpression
-	 *     PostfixExpression.IndexExpression_1_4_0 returns ConstExpression
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns ConstExpression
-	 *     PostfixExpression.NullAssert_1_6_0 returns ConstExpression
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns ConstExpression
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns ConstExpression
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns ConstExpression
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns ConstExpression
+	 *     PostfixExpression.FunctionCall_1_2_0 returns ConstExpression
+	 *     PostfixExpression.IndexExpression_1_3_0 returns ConstExpression
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns ConstExpression
+	 *     PostfixExpression.NullAssert_1_5_0 returns ConstExpression
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns ConstExpression
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns ConstExpression
+	 *     PostfixExpression.Postfix_2_0 returns ConstExpression
 	 *     AssignableExpression returns ConstExpression
 	 *     PrimaryExpression returns ConstExpression
 	 *
 	 * Constraint:
-	 *     (type=Type constructor=ID? args=Arguments)
+	 *     (designation=ConstructorDesignation args=Arguments)
 	 * </pre>
 	 */
 	protected void sequence_PrimaryExpression(ISerializationContext context, ConstExpression semanticObject) {
-		genericSequencer.createSequence(context, semanticObject);
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getConstExpression_Designation()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConstExpression_Designation()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getConstExpression_Args()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConstExpression_Args()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getDesignationConstructorDesignationParserRuleCall_8_2_0(), semanticObject.getDesignation());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getArgsArgumentsParserRuleCall_8_3_0(), semanticObject.getArgs());
+		feeder.finish();
 	}
 	
 	
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns ConstructorInvocation
+	 *     Expression returns ConstructorInvocation
+	 *     CascadeExpression returns ConstructorInvocation
+	 *     CascadeExpression.Cascade_1_0 returns ConstructorInvocation
+	 *     ConditionalExpression returns ConstructorInvocation
+	 *     ConditionalExpression.Conditional_1_0 returns ConstructorInvocation
+	 *     ExpressionWithoutCascade returns ConstructorInvocation
+	 *     IfNullExpression returns ConstructorInvocation
+	 *     IfNullExpression.IfNull_1_0 returns ConstructorInvocation
+	 *     LogicalOrExpression returns ConstructorInvocation
+	 *     LogicalOrExpression.LogicalOr_1_0 returns ConstructorInvocation
+	 *     LogicalAndExpression returns ConstructorInvocation
+	 *     LogicalAndExpression.LogicalAnd_1_0 returns ConstructorInvocation
+	 *     EqualityExpression returns ConstructorInvocation
+	 *     EqualityExpression.Equality_1_1_0 returns ConstructorInvocation
+	 *     RelationalExpression returns ConstructorInvocation
+	 *     RelationalExpression.Relational_1_1_0_0 returns ConstructorInvocation
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns ConstructorInvocation
+	 *     BitwiseOrExpression returns ConstructorInvocation
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns ConstructorInvocation
+	 *     BitwiseXorExpression returns ConstructorInvocation
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns ConstructorInvocation
+	 *     BitwiseAndExpression returns ConstructorInvocation
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns ConstructorInvocation
+	 *     ShiftExpression returns ConstructorInvocation
+	 *     ShiftExpression.Shift_1_1_0 returns ConstructorInvocation
+	 *     AdditiveExpression returns ConstructorInvocation
+	 *     AdditiveExpression.Additive_1_1_0 returns ConstructorInvocation
+	 *     MultiplicativeExpression returns ConstructorInvocation
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns ConstructorInvocation
+	 *     UnaryExpression returns ConstructorInvocation
+	 *     PostfixExpression returns ConstructorInvocation
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns ConstructorInvocation
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns ConstructorInvocation
+	 *     PostfixExpression.FunctionCall_1_2_0 returns ConstructorInvocation
+	 *     PostfixExpression.IndexExpression_1_3_0 returns ConstructorInvocation
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns ConstructorInvocation
+	 *     PostfixExpression.NullAssert_1_5_0 returns ConstructorInvocation
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns ConstructorInvocation
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns ConstructorInvocation
+	 *     PostfixExpression.Postfix_2_0 returns ConstructorInvocation
+	 *     AssignableExpression returns ConstructorInvocation
+	 *     PrimaryExpression returns ConstructorInvocation
+	 *
+	 * Constraint:
+	 *     (typeName=TypeNameString typeArguments=TypeArguments constructor=Identifier args=Arguments)
+	 * </pre>
+	 */
+	protected void sequence_PrimaryExpression(ISerializationContext context, ConstructorInvocation semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getConstructorInvocation_TypeName()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConstructorInvocation_TypeName()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getConstructorInvocation_TypeArguments()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConstructorInvocation_TypeArguments()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getConstructorInvocation_Constructor()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConstructorInvocation_Constructor()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getConstructorInvocation_Args()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConstructorInvocation_Args()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getTypeNameTypeNameStringParserRuleCall_11_1_0_0_0(), semanticObject.getTypeName());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getTypeArgumentsTypeArgumentsParserRuleCall_11_1_0_1_0(), semanticObject.getTypeArguments());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getConstructorIdentifierParserRuleCall_11_1_0_3_0(), semanticObject.getConstructor());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getArgsArgumentsParserRuleCall_11_2_0(), semanticObject.getArgs());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     InitializerExpression returns FunctionExpression
 	 *     Expression returns FunctionExpression
 	 *     CascadeExpression returns FunctionExpression
 	 *     CascadeExpression.Cascade_1_0 returns FunctionExpression
-	 *     AssignmentExpression returns FunctionExpression
-	 *     AssignmentExpression.Assignment_1_0 returns FunctionExpression
 	 *     ConditionalExpression returns FunctionExpression
 	 *     ConditionalExpression.Conditional_1_0 returns FunctionExpression
 	 *     ExpressionWithoutCascade returns FunctionExpression
@@ -3279,33 +3938,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns FunctionExpression
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns FunctionExpression
 	 *     EqualityExpression returns FunctionExpression
-	 *     EqualityExpression.Equality_1_0 returns FunctionExpression
+	 *     EqualityExpression.Equality_1_1_0 returns FunctionExpression
 	 *     RelationalExpression returns FunctionExpression
-	 *     RelationalExpression.Relational_1_0_0 returns FunctionExpression
-	 *     RelationalExpression.TypeCheck_1_1_0 returns FunctionExpression
+	 *     RelationalExpression.Relational_1_1_0_0 returns FunctionExpression
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns FunctionExpression
 	 *     BitwiseOrExpression returns FunctionExpression
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns FunctionExpression
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns FunctionExpression
 	 *     BitwiseXorExpression returns FunctionExpression
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns FunctionExpression
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns FunctionExpression
 	 *     BitwiseAndExpression returns FunctionExpression
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns FunctionExpression
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns FunctionExpression
 	 *     ShiftExpression returns FunctionExpression
-	 *     ShiftExpression.Shift_1_0 returns FunctionExpression
+	 *     ShiftExpression.Shift_1_1_0 returns FunctionExpression
 	 *     AdditiveExpression returns FunctionExpression
-	 *     AdditiveExpression.Additive_1_0 returns FunctionExpression
+	 *     AdditiveExpression.Additive_1_1_0 returns FunctionExpression
 	 *     MultiplicativeExpression returns FunctionExpression
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns FunctionExpression
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns FunctionExpression
 	 *     UnaryExpression returns FunctionExpression
 	 *     PostfixExpression returns FunctionExpression
-	 *     PostfixExpression.Postfix_1_0_0 returns FunctionExpression
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns FunctionExpression
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns FunctionExpression
-	 *     PostfixExpression.FunctionCall_1_3_0 returns FunctionExpression
-	 *     PostfixExpression.IndexExpression_1_4_0 returns FunctionExpression
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns FunctionExpression
-	 *     PostfixExpression.NullAssert_1_6_0 returns FunctionExpression
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns FunctionExpression
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns FunctionExpression
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns FunctionExpression
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns FunctionExpression
+	 *     PostfixExpression.FunctionCall_1_2_0 returns FunctionExpression
+	 *     PostfixExpression.IndexExpression_1_3_0 returns FunctionExpression
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns FunctionExpression
+	 *     PostfixExpression.NullAssert_1_5_0 returns FunctionExpression
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns FunctionExpression
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns FunctionExpression
+	 *     PostfixExpression.Postfix_2_0 returns FunctionExpression
 	 *     AssignableExpression returns FunctionExpression
 	 *     PrimaryExpression returns FunctionExpression
 	 *
@@ -3319,7 +3978,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getFunctionExpression_FunctionExpr()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getFunctionExprFunctionExpressionParserRuleCall_12_1_0(), semanticObject.getFunctionExpr());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getFunctionExprFunctionExpressionParserRuleCall_6_1_0(), semanticObject.getFunctionExpr());
 		feeder.finish();
 	}
 	
@@ -3327,11 +3986,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns IdentifierRef
 	 *     Expression returns IdentifierRef
 	 *     CascadeExpression returns IdentifierRef
 	 *     CascadeExpression.Cascade_1_0 returns IdentifierRef
-	 *     AssignmentExpression returns IdentifierRef
-	 *     AssignmentExpression.Assignment_1_0 returns IdentifierRef
 	 *     ConditionalExpression returns IdentifierRef
 	 *     ConditionalExpression.Conditional_1_0 returns IdentifierRef
 	 *     ExpressionWithoutCascade returns IdentifierRef
@@ -3342,38 +4000,38 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns IdentifierRef
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns IdentifierRef
 	 *     EqualityExpression returns IdentifierRef
-	 *     EqualityExpression.Equality_1_0 returns IdentifierRef
+	 *     EqualityExpression.Equality_1_1_0 returns IdentifierRef
 	 *     RelationalExpression returns IdentifierRef
-	 *     RelationalExpression.Relational_1_0_0 returns IdentifierRef
-	 *     RelationalExpression.TypeCheck_1_1_0 returns IdentifierRef
+	 *     RelationalExpression.Relational_1_1_0_0 returns IdentifierRef
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns IdentifierRef
 	 *     BitwiseOrExpression returns IdentifierRef
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns IdentifierRef
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns IdentifierRef
 	 *     BitwiseXorExpression returns IdentifierRef
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns IdentifierRef
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns IdentifierRef
 	 *     BitwiseAndExpression returns IdentifierRef
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns IdentifierRef
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns IdentifierRef
 	 *     ShiftExpression returns IdentifierRef
-	 *     ShiftExpression.Shift_1_0 returns IdentifierRef
+	 *     ShiftExpression.Shift_1_1_0 returns IdentifierRef
 	 *     AdditiveExpression returns IdentifierRef
-	 *     AdditiveExpression.Additive_1_0 returns IdentifierRef
+	 *     AdditiveExpression.Additive_1_1_0 returns IdentifierRef
 	 *     MultiplicativeExpression returns IdentifierRef
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns IdentifierRef
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns IdentifierRef
 	 *     UnaryExpression returns IdentifierRef
 	 *     PostfixExpression returns IdentifierRef
-	 *     PostfixExpression.Postfix_1_0_0 returns IdentifierRef
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns IdentifierRef
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns IdentifierRef
-	 *     PostfixExpression.FunctionCall_1_3_0 returns IdentifierRef
-	 *     PostfixExpression.IndexExpression_1_4_0 returns IdentifierRef
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns IdentifierRef
-	 *     PostfixExpression.NullAssert_1_6_0 returns IdentifierRef
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns IdentifierRef
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns IdentifierRef
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns IdentifierRef
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns IdentifierRef
+	 *     PostfixExpression.FunctionCall_1_2_0 returns IdentifierRef
+	 *     PostfixExpression.IndexExpression_1_3_0 returns IdentifierRef
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns IdentifierRef
+	 *     PostfixExpression.NullAssert_1_5_0 returns IdentifierRef
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns IdentifierRef
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns IdentifierRef
+	 *     PostfixExpression.Postfix_2_0 returns IdentifierRef
 	 *     AssignableExpression returns IdentifierRef
 	 *     PrimaryExpression returns IdentifierRef
 	 *
 	 * Constraint:
-	 *     name=ID
+	 *     name=Identifier
 	 * </pre>
 	 */
 	protected void sequence_PrimaryExpression(ISerializationContext context, IdentifierRef semanticObject) {
@@ -3382,7 +4040,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getIdentifierRef_Name()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getNameIDTerminalRuleCall_6_1_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getNameIdentifierParserRuleCall_12_1_0(), semanticObject.getName());
 		feeder.finish();
 	}
 	
@@ -3390,11 +4048,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns ListLiteral
 	 *     Expression returns ListLiteral
 	 *     CascadeExpression returns ListLiteral
 	 *     CascadeExpression.Cascade_1_0 returns ListLiteral
-	 *     AssignmentExpression returns ListLiteral
-	 *     AssignmentExpression.Assignment_1_0 returns ListLiteral
 	 *     ConditionalExpression returns ListLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns ListLiteral
 	 *     ExpressionWithoutCascade returns ListLiteral
@@ -3405,38 +4062,38 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns ListLiteral
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns ListLiteral
 	 *     EqualityExpression returns ListLiteral
-	 *     EqualityExpression.Equality_1_0 returns ListLiteral
+	 *     EqualityExpression.Equality_1_1_0 returns ListLiteral
 	 *     RelationalExpression returns ListLiteral
-	 *     RelationalExpression.Relational_1_0_0 returns ListLiteral
-	 *     RelationalExpression.TypeCheck_1_1_0 returns ListLiteral
+	 *     RelationalExpression.Relational_1_1_0_0 returns ListLiteral
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns ListLiteral
 	 *     BitwiseOrExpression returns ListLiteral
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns ListLiteral
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns ListLiteral
 	 *     BitwiseXorExpression returns ListLiteral
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns ListLiteral
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns ListLiteral
 	 *     BitwiseAndExpression returns ListLiteral
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns ListLiteral
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns ListLiteral
 	 *     ShiftExpression returns ListLiteral
-	 *     ShiftExpression.Shift_1_0 returns ListLiteral
+	 *     ShiftExpression.Shift_1_1_0 returns ListLiteral
 	 *     AdditiveExpression returns ListLiteral
-	 *     AdditiveExpression.Additive_1_0 returns ListLiteral
+	 *     AdditiveExpression.Additive_1_1_0 returns ListLiteral
 	 *     MultiplicativeExpression returns ListLiteral
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns ListLiteral
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns ListLiteral
 	 *     UnaryExpression returns ListLiteral
 	 *     PostfixExpression returns ListLiteral
-	 *     PostfixExpression.Postfix_1_0_0 returns ListLiteral
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns ListLiteral
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns ListLiteral
-	 *     PostfixExpression.FunctionCall_1_3_0 returns ListLiteral
-	 *     PostfixExpression.IndexExpression_1_4_0 returns ListLiteral
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns ListLiteral
-	 *     PostfixExpression.NullAssert_1_6_0 returns ListLiteral
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns ListLiteral
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns ListLiteral
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns ListLiteral
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns ListLiteral
+	 *     PostfixExpression.FunctionCall_1_2_0 returns ListLiteral
+	 *     PostfixExpression.IndexExpression_1_3_0 returns ListLiteral
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns ListLiteral
+	 *     PostfixExpression.NullAssert_1_5_0 returns ListLiteral
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns ListLiteral
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns ListLiteral
+	 *     PostfixExpression.Postfix_2_0 returns ListLiteral
 	 *     AssignableExpression returns ListLiteral
 	 *     PrimaryExpression returns ListLiteral
 	 *
 	 * Constraint:
-	 *     (isConst?='const'? typeArguments=TypeArguments? (elements+=Expression elements+=Expression*)?)
+	 *     (isConst?='const'? typeArguments=TypeArguments? (elements+=CollectionElement elements+=CollectionElement*)?)
 	 * </pre>
 	 */
 	protected void sequence_PrimaryExpression(ISerializationContext context, ListLiteral semanticObject) {
@@ -3447,11 +4104,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns NewExpression
 	 *     Expression returns NewExpression
 	 *     CascadeExpression returns NewExpression
 	 *     CascadeExpression.Cascade_1_0 returns NewExpression
-	 *     AssignmentExpression returns NewExpression
-	 *     AssignmentExpression.Assignment_1_0 returns NewExpression
 	 *     ConditionalExpression returns NewExpression
 	 *     ConditionalExpression.Conditional_1_0 returns NewExpression
 	 *     ExpressionWithoutCascade returns NewExpression
@@ -3462,53 +4118,61 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns NewExpression
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns NewExpression
 	 *     EqualityExpression returns NewExpression
-	 *     EqualityExpression.Equality_1_0 returns NewExpression
+	 *     EqualityExpression.Equality_1_1_0 returns NewExpression
 	 *     RelationalExpression returns NewExpression
-	 *     RelationalExpression.Relational_1_0_0 returns NewExpression
-	 *     RelationalExpression.TypeCheck_1_1_0 returns NewExpression
+	 *     RelationalExpression.Relational_1_1_0_0 returns NewExpression
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns NewExpression
 	 *     BitwiseOrExpression returns NewExpression
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns NewExpression
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns NewExpression
 	 *     BitwiseXorExpression returns NewExpression
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns NewExpression
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns NewExpression
 	 *     BitwiseAndExpression returns NewExpression
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns NewExpression
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns NewExpression
 	 *     ShiftExpression returns NewExpression
-	 *     ShiftExpression.Shift_1_0 returns NewExpression
+	 *     ShiftExpression.Shift_1_1_0 returns NewExpression
 	 *     AdditiveExpression returns NewExpression
-	 *     AdditiveExpression.Additive_1_0 returns NewExpression
+	 *     AdditiveExpression.Additive_1_1_0 returns NewExpression
 	 *     MultiplicativeExpression returns NewExpression
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns NewExpression
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns NewExpression
 	 *     UnaryExpression returns NewExpression
 	 *     PostfixExpression returns NewExpression
-	 *     PostfixExpression.Postfix_1_0_0 returns NewExpression
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns NewExpression
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns NewExpression
-	 *     PostfixExpression.FunctionCall_1_3_0 returns NewExpression
-	 *     PostfixExpression.IndexExpression_1_4_0 returns NewExpression
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns NewExpression
-	 *     PostfixExpression.NullAssert_1_6_0 returns NewExpression
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns NewExpression
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns NewExpression
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns NewExpression
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns NewExpression
+	 *     PostfixExpression.FunctionCall_1_2_0 returns NewExpression
+	 *     PostfixExpression.IndexExpression_1_3_0 returns NewExpression
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns NewExpression
+	 *     PostfixExpression.NullAssert_1_5_0 returns NewExpression
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns NewExpression
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns NewExpression
+	 *     PostfixExpression.Postfix_2_0 returns NewExpression
 	 *     AssignableExpression returns NewExpression
 	 *     PrimaryExpression returns NewExpression
 	 *
 	 * Constraint:
-	 *     (type=Type constructor=ID? args=Arguments)
+	 *     (designation=ConstructorDesignation args=Arguments)
 	 * </pre>
 	 */
 	protected void sequence_PrimaryExpression(ISerializationContext context, NewExpression semanticObject) {
-		genericSequencer.createSequence(context, semanticObject);
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getNewExpression_Designation()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getNewExpression_Designation()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getNewExpression_Args()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getNewExpression_Args()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getDesignationConstructorDesignationParserRuleCall_7_2_0(), semanticObject.getDesignation());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getArgsArgumentsParserRuleCall_7_3_0(), semanticObject.getArgs());
+		feeder.finish();
 	}
 	
 	
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns NullLiteral
 	 *     Expression returns NullLiteral
 	 *     CascadeExpression returns NullLiteral
 	 *     CascadeExpression.Cascade_1_0 returns NullLiteral
-	 *     AssignmentExpression returns NullLiteral
-	 *     AssignmentExpression.Assignment_1_0 returns NullLiteral
 	 *     ConditionalExpression returns NullLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns NullLiteral
 	 *     ExpressionWithoutCascade returns NullLiteral
@@ -3519,33 +4183,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns NullLiteral
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns NullLiteral
 	 *     EqualityExpression returns NullLiteral
-	 *     EqualityExpression.Equality_1_0 returns NullLiteral
+	 *     EqualityExpression.Equality_1_1_0 returns NullLiteral
 	 *     RelationalExpression returns NullLiteral
-	 *     RelationalExpression.Relational_1_0_0 returns NullLiteral
-	 *     RelationalExpression.TypeCheck_1_1_0 returns NullLiteral
+	 *     RelationalExpression.Relational_1_1_0_0 returns NullLiteral
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns NullLiteral
 	 *     BitwiseOrExpression returns NullLiteral
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns NullLiteral
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns NullLiteral
 	 *     BitwiseXorExpression returns NullLiteral
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns NullLiteral
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns NullLiteral
 	 *     BitwiseAndExpression returns NullLiteral
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns NullLiteral
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns NullLiteral
 	 *     ShiftExpression returns NullLiteral
-	 *     ShiftExpression.Shift_1_0 returns NullLiteral
+	 *     ShiftExpression.Shift_1_1_0 returns NullLiteral
 	 *     AdditiveExpression returns NullLiteral
-	 *     AdditiveExpression.Additive_1_0 returns NullLiteral
+	 *     AdditiveExpression.Additive_1_1_0 returns NullLiteral
 	 *     MultiplicativeExpression returns NullLiteral
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns NullLiteral
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns NullLiteral
 	 *     UnaryExpression returns NullLiteral
 	 *     PostfixExpression returns NullLiteral
-	 *     PostfixExpression.Postfix_1_0_0 returns NullLiteral
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns NullLiteral
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns NullLiteral
-	 *     PostfixExpression.FunctionCall_1_3_0 returns NullLiteral
-	 *     PostfixExpression.IndexExpression_1_4_0 returns NullLiteral
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns NullLiteral
-	 *     PostfixExpression.NullAssert_1_6_0 returns NullLiteral
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns NullLiteral
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns NullLiteral
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns NullLiteral
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns NullLiteral
+	 *     PostfixExpression.FunctionCall_1_2_0 returns NullLiteral
+	 *     PostfixExpression.IndexExpression_1_3_0 returns NullLiteral
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns NullLiteral
+	 *     PostfixExpression.NullAssert_1_5_0 returns NullLiteral
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns NullLiteral
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns NullLiteral
+	 *     PostfixExpression.Postfix_2_0 returns NullLiteral
 	 *     AssignableExpression returns NullLiteral
 	 *     PrimaryExpression returns NullLiteral
 	 *
@@ -3561,74 +4225,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     Expression returns NumberLiteral
-	 *     CascadeExpression returns NumberLiteral
-	 *     CascadeExpression.Cascade_1_0 returns NumberLiteral
-	 *     AssignmentExpression returns NumberLiteral
-	 *     AssignmentExpression.Assignment_1_0 returns NumberLiteral
-	 *     ConditionalExpression returns NumberLiteral
-	 *     ConditionalExpression.Conditional_1_0 returns NumberLiteral
-	 *     ExpressionWithoutCascade returns NumberLiteral
-	 *     IfNullExpression returns NumberLiteral
-	 *     IfNullExpression.IfNull_1_0 returns NumberLiteral
-	 *     LogicalOrExpression returns NumberLiteral
-	 *     LogicalOrExpression.LogicalOr_1_0 returns NumberLiteral
-	 *     LogicalAndExpression returns NumberLiteral
-	 *     LogicalAndExpression.LogicalAnd_1_0 returns NumberLiteral
-	 *     EqualityExpression returns NumberLiteral
-	 *     EqualityExpression.Equality_1_0 returns NumberLiteral
-	 *     RelationalExpression returns NumberLiteral
-	 *     RelationalExpression.Relational_1_0_0 returns NumberLiteral
-	 *     RelationalExpression.TypeCheck_1_1_0 returns NumberLiteral
-	 *     BitwiseOrExpression returns NumberLiteral
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns NumberLiteral
-	 *     BitwiseXorExpression returns NumberLiteral
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns NumberLiteral
-	 *     BitwiseAndExpression returns NumberLiteral
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns NumberLiteral
-	 *     ShiftExpression returns NumberLiteral
-	 *     ShiftExpression.Shift_1_0 returns NumberLiteral
-	 *     AdditiveExpression returns NumberLiteral
-	 *     AdditiveExpression.Additive_1_0 returns NumberLiteral
-	 *     MultiplicativeExpression returns NumberLiteral
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns NumberLiteral
-	 *     UnaryExpression returns NumberLiteral
-	 *     PostfixExpression returns NumberLiteral
-	 *     PostfixExpression.Postfix_1_0_0 returns NumberLiteral
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns NumberLiteral
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns NumberLiteral
-	 *     PostfixExpression.FunctionCall_1_3_0 returns NumberLiteral
-	 *     PostfixExpression.IndexExpression_1_4_0 returns NumberLiteral
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns NumberLiteral
-	 *     PostfixExpression.NullAssert_1_6_0 returns NumberLiteral
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns NumberLiteral
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns NumberLiteral
-	 *     AssignableExpression returns NumberLiteral
-	 *     PrimaryExpression returns NumberLiteral
-	 *
-	 * Constraint:
-	 *     intValue=INT
-	 * </pre>
-	 */
-	protected void sequence_PrimaryExpression(ISerializationContext context, NumberLiteral semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getNumberLiteral_IntValue()) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getNumberLiteral_IntValue()));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getIntValueINTTerminalRuleCall_4_1_0(), semanticObject.getIntValue());
-		feeder.finish();
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
+	 *     InitializerExpression returns ParenthesizedExpression
 	 *     Expression returns ParenthesizedExpression
 	 *     CascadeExpression returns ParenthesizedExpression
 	 *     CascadeExpression.Cascade_1_0 returns ParenthesizedExpression
-	 *     AssignmentExpression returns ParenthesizedExpression
-	 *     AssignmentExpression.Assignment_1_0 returns ParenthesizedExpression
 	 *     ConditionalExpression returns ParenthesizedExpression
 	 *     ConditionalExpression.Conditional_1_0 returns ParenthesizedExpression
 	 *     ExpressionWithoutCascade returns ParenthesizedExpression
@@ -3639,33 +4239,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns ParenthesizedExpression
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns ParenthesizedExpression
 	 *     EqualityExpression returns ParenthesizedExpression
-	 *     EqualityExpression.Equality_1_0 returns ParenthesizedExpression
+	 *     EqualityExpression.Equality_1_1_0 returns ParenthesizedExpression
 	 *     RelationalExpression returns ParenthesizedExpression
-	 *     RelationalExpression.Relational_1_0_0 returns ParenthesizedExpression
-	 *     RelationalExpression.TypeCheck_1_1_0 returns ParenthesizedExpression
+	 *     RelationalExpression.Relational_1_1_0_0 returns ParenthesizedExpression
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns ParenthesizedExpression
 	 *     BitwiseOrExpression returns ParenthesizedExpression
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns ParenthesizedExpression
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns ParenthesizedExpression
 	 *     BitwiseXorExpression returns ParenthesizedExpression
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns ParenthesizedExpression
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns ParenthesizedExpression
 	 *     BitwiseAndExpression returns ParenthesizedExpression
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns ParenthesizedExpression
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns ParenthesizedExpression
 	 *     ShiftExpression returns ParenthesizedExpression
-	 *     ShiftExpression.Shift_1_0 returns ParenthesizedExpression
+	 *     ShiftExpression.Shift_1_1_0 returns ParenthesizedExpression
 	 *     AdditiveExpression returns ParenthesizedExpression
-	 *     AdditiveExpression.Additive_1_0 returns ParenthesizedExpression
+	 *     AdditiveExpression.Additive_1_1_0 returns ParenthesizedExpression
 	 *     MultiplicativeExpression returns ParenthesizedExpression
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns ParenthesizedExpression
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns ParenthesizedExpression
 	 *     UnaryExpression returns ParenthesizedExpression
 	 *     PostfixExpression returns ParenthesizedExpression
-	 *     PostfixExpression.Postfix_1_0_0 returns ParenthesizedExpression
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns ParenthesizedExpression
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns ParenthesizedExpression
-	 *     PostfixExpression.FunctionCall_1_3_0 returns ParenthesizedExpression
-	 *     PostfixExpression.IndexExpression_1_4_0 returns ParenthesizedExpression
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns ParenthesizedExpression
-	 *     PostfixExpression.NullAssert_1_6_0 returns ParenthesizedExpression
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns ParenthesizedExpression
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns ParenthesizedExpression
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns ParenthesizedExpression
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns ParenthesizedExpression
+	 *     PostfixExpression.FunctionCall_1_2_0 returns ParenthesizedExpression
+	 *     PostfixExpression.IndexExpression_1_3_0 returns ParenthesizedExpression
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns ParenthesizedExpression
+	 *     PostfixExpression.NullAssert_1_5_0 returns ParenthesizedExpression
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns ParenthesizedExpression
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns ParenthesizedExpression
+	 *     PostfixExpression.Postfix_2_0 returns ParenthesizedExpression
 	 *     AssignableExpression returns ParenthesizedExpression
 	 *     PrimaryExpression returns ParenthesizedExpression
 	 *
@@ -3679,7 +4279,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getParenthesizedExpression_Expression()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getExpressionExpressionParserRuleCall_11_2_0(), semanticObject.getExpression());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getExpressionExpressionParserRuleCall_13_2_0(), semanticObject.getExpression());
 		feeder.finish();
 	}
 	
@@ -3687,11 +4287,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns SetOrMapLiteral
 	 *     Expression returns SetOrMapLiteral
 	 *     CascadeExpression returns SetOrMapLiteral
 	 *     CascadeExpression.Cascade_1_0 returns SetOrMapLiteral
-	 *     AssignmentExpression returns SetOrMapLiteral
-	 *     AssignmentExpression.Assignment_1_0 returns SetOrMapLiteral
 	 *     ConditionalExpression returns SetOrMapLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns SetOrMapLiteral
 	 *     ExpressionWithoutCascade returns SetOrMapLiteral
@@ -3702,33 +4301,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns SetOrMapLiteral
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns SetOrMapLiteral
 	 *     EqualityExpression returns SetOrMapLiteral
-	 *     EqualityExpression.Equality_1_0 returns SetOrMapLiteral
+	 *     EqualityExpression.Equality_1_1_0 returns SetOrMapLiteral
 	 *     RelationalExpression returns SetOrMapLiteral
-	 *     RelationalExpression.Relational_1_0_0 returns SetOrMapLiteral
-	 *     RelationalExpression.TypeCheck_1_1_0 returns SetOrMapLiteral
+	 *     RelationalExpression.Relational_1_1_0_0 returns SetOrMapLiteral
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns SetOrMapLiteral
 	 *     BitwiseOrExpression returns SetOrMapLiteral
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns SetOrMapLiteral
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns SetOrMapLiteral
 	 *     BitwiseXorExpression returns SetOrMapLiteral
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns SetOrMapLiteral
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns SetOrMapLiteral
 	 *     BitwiseAndExpression returns SetOrMapLiteral
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns SetOrMapLiteral
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns SetOrMapLiteral
 	 *     ShiftExpression returns SetOrMapLiteral
-	 *     ShiftExpression.Shift_1_0 returns SetOrMapLiteral
+	 *     ShiftExpression.Shift_1_1_0 returns SetOrMapLiteral
 	 *     AdditiveExpression returns SetOrMapLiteral
-	 *     AdditiveExpression.Additive_1_0 returns SetOrMapLiteral
+	 *     AdditiveExpression.Additive_1_1_0 returns SetOrMapLiteral
 	 *     MultiplicativeExpression returns SetOrMapLiteral
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns SetOrMapLiteral
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns SetOrMapLiteral
 	 *     UnaryExpression returns SetOrMapLiteral
 	 *     PostfixExpression returns SetOrMapLiteral
-	 *     PostfixExpression.Postfix_1_0_0 returns SetOrMapLiteral
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns SetOrMapLiteral
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns SetOrMapLiteral
-	 *     PostfixExpression.FunctionCall_1_3_0 returns SetOrMapLiteral
-	 *     PostfixExpression.IndexExpression_1_4_0 returns SetOrMapLiteral
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns SetOrMapLiteral
-	 *     PostfixExpression.NullAssert_1_6_0 returns SetOrMapLiteral
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns SetOrMapLiteral
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns SetOrMapLiteral
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns SetOrMapLiteral
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns SetOrMapLiteral
+	 *     PostfixExpression.FunctionCall_1_2_0 returns SetOrMapLiteral
+	 *     PostfixExpression.IndexExpression_1_3_0 returns SetOrMapLiteral
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns SetOrMapLiteral
+	 *     PostfixExpression.NullAssert_1_5_0 returns SetOrMapLiteral
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns SetOrMapLiteral
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns SetOrMapLiteral
+	 *     PostfixExpression.Postfix_2_0 returns SetOrMapLiteral
 	 *     AssignableExpression returns SetOrMapLiteral
 	 *     PrimaryExpression returns SetOrMapLiteral
 	 *
@@ -3744,74 +4343,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     Expression returns StringLiteral
-	 *     CascadeExpression returns StringLiteral
-	 *     CascadeExpression.Cascade_1_0 returns StringLiteral
-	 *     AssignmentExpression returns StringLiteral
-	 *     AssignmentExpression.Assignment_1_0 returns StringLiteral
-	 *     ConditionalExpression returns StringLiteral
-	 *     ConditionalExpression.Conditional_1_0 returns StringLiteral
-	 *     ExpressionWithoutCascade returns StringLiteral
-	 *     IfNullExpression returns StringLiteral
-	 *     IfNullExpression.IfNull_1_0 returns StringLiteral
-	 *     LogicalOrExpression returns StringLiteral
-	 *     LogicalOrExpression.LogicalOr_1_0 returns StringLiteral
-	 *     LogicalAndExpression returns StringLiteral
-	 *     LogicalAndExpression.LogicalAnd_1_0 returns StringLiteral
-	 *     EqualityExpression returns StringLiteral
-	 *     EqualityExpression.Equality_1_0 returns StringLiteral
-	 *     RelationalExpression returns StringLiteral
-	 *     RelationalExpression.Relational_1_0_0 returns StringLiteral
-	 *     RelationalExpression.TypeCheck_1_1_0 returns StringLiteral
-	 *     BitwiseOrExpression returns StringLiteral
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns StringLiteral
-	 *     BitwiseXorExpression returns StringLiteral
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns StringLiteral
-	 *     BitwiseAndExpression returns StringLiteral
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns StringLiteral
-	 *     ShiftExpression returns StringLiteral
-	 *     ShiftExpression.Shift_1_0 returns StringLiteral
-	 *     AdditiveExpression returns StringLiteral
-	 *     AdditiveExpression.Additive_1_0 returns StringLiteral
-	 *     MultiplicativeExpression returns StringLiteral
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns StringLiteral
-	 *     UnaryExpression returns StringLiteral
-	 *     PostfixExpression returns StringLiteral
-	 *     PostfixExpression.Postfix_1_0_0 returns StringLiteral
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns StringLiteral
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns StringLiteral
-	 *     PostfixExpression.FunctionCall_1_3_0 returns StringLiteral
-	 *     PostfixExpression.IndexExpression_1_4_0 returns StringLiteral
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns StringLiteral
-	 *     PostfixExpression.NullAssert_1_6_0 returns StringLiteral
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns StringLiteral
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns StringLiteral
-	 *     AssignableExpression returns StringLiteral
-	 *     PrimaryExpression returns StringLiteral
-	 *
-	 * Constraint:
-	 *     stringLiteral=StringLiteral
-	 * </pre>
-	 */
-	protected void sequence_PrimaryExpression(ISerializationContext context, StringLiteral semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getStringLiteral_StringLiteral()) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getStringLiteral_StringLiteral()));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getStringLiteralStringLiteralParserRuleCall_5_1_0(), semanticObject.getStringLiteral());
-		feeder.finish();
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
+	 *     InitializerExpression returns SuperExpression
 	 *     Expression returns SuperExpression
 	 *     CascadeExpression returns SuperExpression
 	 *     CascadeExpression.Cascade_1_0 returns SuperExpression
-	 *     AssignmentExpression returns SuperExpression
-	 *     AssignmentExpression.Assignment_1_0 returns SuperExpression
 	 *     ConditionalExpression returns SuperExpression
 	 *     ConditionalExpression.Conditional_1_0 returns SuperExpression
 	 *     ExpressionWithoutCascade returns SuperExpression
@@ -3822,38 +4357,38 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns SuperExpression
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns SuperExpression
 	 *     EqualityExpression returns SuperExpression
-	 *     EqualityExpression.Equality_1_0 returns SuperExpression
+	 *     EqualityExpression.Equality_1_1_0 returns SuperExpression
 	 *     RelationalExpression returns SuperExpression
-	 *     RelationalExpression.Relational_1_0_0 returns SuperExpression
-	 *     RelationalExpression.TypeCheck_1_1_0 returns SuperExpression
+	 *     RelationalExpression.Relational_1_1_0_0 returns SuperExpression
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns SuperExpression
 	 *     BitwiseOrExpression returns SuperExpression
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns SuperExpression
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns SuperExpression
 	 *     BitwiseXorExpression returns SuperExpression
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns SuperExpression
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns SuperExpression
 	 *     BitwiseAndExpression returns SuperExpression
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns SuperExpression
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns SuperExpression
 	 *     ShiftExpression returns SuperExpression
-	 *     ShiftExpression.Shift_1_0 returns SuperExpression
+	 *     ShiftExpression.Shift_1_1_0 returns SuperExpression
 	 *     AdditiveExpression returns SuperExpression
-	 *     AdditiveExpression.Additive_1_0 returns SuperExpression
+	 *     AdditiveExpression.Additive_1_1_0 returns SuperExpression
 	 *     MultiplicativeExpression returns SuperExpression
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns SuperExpression
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns SuperExpression
 	 *     UnaryExpression returns SuperExpression
 	 *     PostfixExpression returns SuperExpression
-	 *     PostfixExpression.Postfix_1_0_0 returns SuperExpression
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns SuperExpression
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns SuperExpression
-	 *     PostfixExpression.FunctionCall_1_3_0 returns SuperExpression
-	 *     PostfixExpression.IndexExpression_1_4_0 returns SuperExpression
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns SuperExpression
-	 *     PostfixExpression.NullAssert_1_6_0 returns SuperExpression
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns SuperExpression
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns SuperExpression
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns SuperExpression
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns SuperExpression
+	 *     PostfixExpression.FunctionCall_1_2_0 returns SuperExpression
+	 *     PostfixExpression.IndexExpression_1_3_0 returns SuperExpression
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns SuperExpression
+	 *     PostfixExpression.NullAssert_1_5_0 returns SuperExpression
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns SuperExpression
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns SuperExpression
+	 *     PostfixExpression.Postfix_2_0 returns SuperExpression
 	 *     AssignableExpression returns SuperExpression
 	 *     PrimaryExpression returns SuperExpression
 	 *
 	 * Constraint:
-	 *     {SuperExpression}
+	 *     (property=Identifier | index=Expression | (typeArguments=TypeArguments? args=Arguments))
 	 * </pre>
 	 */
 	protected void sequence_PrimaryExpression(ISerializationContext context, SuperExpression semanticObject) {
@@ -3864,11 +4399,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns SymbolLiteral
 	 *     Expression returns SymbolLiteral
 	 *     CascadeExpression returns SymbolLiteral
 	 *     CascadeExpression.Cascade_1_0 returns SymbolLiteral
-	 *     AssignmentExpression returns SymbolLiteral
-	 *     AssignmentExpression.Assignment_1_0 returns SymbolLiteral
 	 *     ConditionalExpression returns SymbolLiteral
 	 *     ConditionalExpression.Conditional_1_0 returns SymbolLiteral
 	 *     ExpressionWithoutCascade returns SymbolLiteral
@@ -3879,33 +4413,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns SymbolLiteral
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns SymbolLiteral
 	 *     EqualityExpression returns SymbolLiteral
-	 *     EqualityExpression.Equality_1_0 returns SymbolLiteral
+	 *     EqualityExpression.Equality_1_1_0 returns SymbolLiteral
 	 *     RelationalExpression returns SymbolLiteral
-	 *     RelationalExpression.Relational_1_0_0 returns SymbolLiteral
-	 *     RelationalExpression.TypeCheck_1_1_0 returns SymbolLiteral
+	 *     RelationalExpression.Relational_1_1_0_0 returns SymbolLiteral
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns SymbolLiteral
 	 *     BitwiseOrExpression returns SymbolLiteral
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns SymbolLiteral
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns SymbolLiteral
 	 *     BitwiseXorExpression returns SymbolLiteral
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns SymbolLiteral
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns SymbolLiteral
 	 *     BitwiseAndExpression returns SymbolLiteral
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns SymbolLiteral
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns SymbolLiteral
 	 *     ShiftExpression returns SymbolLiteral
-	 *     ShiftExpression.Shift_1_0 returns SymbolLiteral
+	 *     ShiftExpression.Shift_1_1_0 returns SymbolLiteral
 	 *     AdditiveExpression returns SymbolLiteral
-	 *     AdditiveExpression.Additive_1_0 returns SymbolLiteral
+	 *     AdditiveExpression.Additive_1_1_0 returns SymbolLiteral
 	 *     MultiplicativeExpression returns SymbolLiteral
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns SymbolLiteral
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns SymbolLiteral
 	 *     UnaryExpression returns SymbolLiteral
 	 *     PostfixExpression returns SymbolLiteral
-	 *     PostfixExpression.Postfix_1_0_0 returns SymbolLiteral
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns SymbolLiteral
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns SymbolLiteral
-	 *     PostfixExpression.FunctionCall_1_3_0 returns SymbolLiteral
-	 *     PostfixExpression.IndexExpression_1_4_0 returns SymbolLiteral
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns SymbolLiteral
-	 *     PostfixExpression.NullAssert_1_6_0 returns SymbolLiteral
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns SymbolLiteral
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns SymbolLiteral
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns SymbolLiteral
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns SymbolLiteral
+	 *     PostfixExpression.FunctionCall_1_2_0 returns SymbolLiteral
+	 *     PostfixExpression.IndexExpression_1_3_0 returns SymbolLiteral
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns SymbolLiteral
+	 *     PostfixExpression.NullAssert_1_5_0 returns SymbolLiteral
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns SymbolLiteral
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns SymbolLiteral
+	 *     PostfixExpression.Postfix_2_0 returns SymbolLiteral
 	 *     AssignableExpression returns SymbolLiteral
 	 *     PrimaryExpression returns SymbolLiteral
 	 *
@@ -3919,7 +4453,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getSymbolLiteral_Symbol()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getSymbolSymbolLiteralParserRuleCall_13_1_0(), semanticObject.getSymbol());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getSymbolSymbolLiteralParserRuleCall_14_1_0(), semanticObject.getSymbol());
 		feeder.finish();
 	}
 	
@@ -3927,11 +4461,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns ThisExpression
 	 *     Expression returns ThisExpression
 	 *     CascadeExpression returns ThisExpression
 	 *     CascadeExpression.Cascade_1_0 returns ThisExpression
-	 *     AssignmentExpression returns ThisExpression
-	 *     AssignmentExpression.Assignment_1_0 returns ThisExpression
 	 *     ConditionalExpression returns ThisExpression
 	 *     ConditionalExpression.Conditional_1_0 returns ThisExpression
 	 *     ExpressionWithoutCascade returns ThisExpression
@@ -3942,33 +4475,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns ThisExpression
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns ThisExpression
 	 *     EqualityExpression returns ThisExpression
-	 *     EqualityExpression.Equality_1_0 returns ThisExpression
+	 *     EqualityExpression.Equality_1_1_0 returns ThisExpression
 	 *     RelationalExpression returns ThisExpression
-	 *     RelationalExpression.Relational_1_0_0 returns ThisExpression
-	 *     RelationalExpression.TypeCheck_1_1_0 returns ThisExpression
+	 *     RelationalExpression.Relational_1_1_0_0 returns ThisExpression
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns ThisExpression
 	 *     BitwiseOrExpression returns ThisExpression
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns ThisExpression
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns ThisExpression
 	 *     BitwiseXorExpression returns ThisExpression
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns ThisExpression
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns ThisExpression
 	 *     BitwiseAndExpression returns ThisExpression
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns ThisExpression
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns ThisExpression
 	 *     ShiftExpression returns ThisExpression
-	 *     ShiftExpression.Shift_1_0 returns ThisExpression
+	 *     ShiftExpression.Shift_1_1_0 returns ThisExpression
 	 *     AdditiveExpression returns ThisExpression
-	 *     AdditiveExpression.Additive_1_0 returns ThisExpression
+	 *     AdditiveExpression.Additive_1_1_0 returns ThisExpression
 	 *     MultiplicativeExpression returns ThisExpression
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns ThisExpression
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns ThisExpression
 	 *     UnaryExpression returns ThisExpression
 	 *     PostfixExpression returns ThisExpression
-	 *     PostfixExpression.Postfix_1_0_0 returns ThisExpression
-	 *     PostfixExpression.MethodInvocation_1_1_0 returns ThisExpression
-	 *     PostfixExpression.NullAwareMethodInvocation_1_2_0 returns ThisExpression
-	 *     PostfixExpression.FunctionCall_1_3_0 returns ThisExpression
-	 *     PostfixExpression.IndexExpression_1_4_0 returns ThisExpression
-	 *     PostfixExpression.NullAwareIndex_1_5_0 returns ThisExpression
-	 *     PostfixExpression.NullAssert_1_6_0 returns ThisExpression
-	 *     PostfixExpression.PropertyAccess_1_7_0 returns ThisExpression
-	 *     PostfixExpression.NullAwarePropertyAccess_1_8_0 returns ThisExpression
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns ThisExpression
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns ThisExpression
+	 *     PostfixExpression.FunctionCall_1_2_0 returns ThisExpression
+	 *     PostfixExpression.IndexExpression_1_3_0 returns ThisExpression
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns ThisExpression
+	 *     PostfixExpression.NullAssert_1_5_0 returns ThisExpression
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns ThisExpression
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns ThisExpression
+	 *     PostfixExpression.Postfix_2_0 returns ThisExpression
 	 *     AssignableExpression returns ThisExpression
 	 *     PrimaryExpression returns ThisExpression
 	 *
@@ -3998,11 +4531,24 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Redirection returns Redirection
+	 *
+	 * Constraint:
+	 *     (constructorId=Identifier? args=Arguments)
+	 * </pre>
+	 */
+	protected void sequence_Redirection(ISerializationContext context, Redirection semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     InitializerExpression returns Relational
 	 *     Expression returns Relational
 	 *     CascadeExpression returns Relational
 	 *     CascadeExpression.Cascade_1_0 returns Relational
-	 *     AssignmentExpression returns Relational
-	 *     AssignmentExpression.Assignment_1_0 returns Relational
 	 *     ConditionalExpression returns Relational
 	 *     ConditionalExpression.Conditional_1_0 returns Relational
 	 *     ExpressionWithoutCascade returns Relational
@@ -4013,11 +4559,14 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns Relational
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns Relational
 	 *     EqualityExpression returns Relational
-	 *     EqualityExpression.Equality_1_0 returns Relational
+	 *     EqualityExpression.Equality_1_1_0 returns Relational
 	 *     RelationalExpression returns Relational
 	 *
 	 * Constraint:
-	 *     (left=RelationalExpression_Relational_1_0_0 (operator='&gt;=' | operator='&gt;' | operator='&lt;=' | operator='&lt;') right=BitwiseOrExpression)
+	 *     (
+	 *         (left=RelationalExpression_Relational_0_1 (operator='&gt;=' | operator='&gt;' | operator='&lt;=' | operator='&lt;') right=BitwiseOrExpression) | 
+	 *         (left=RelationalExpression_Relational_1_1_0_0 (operator='&gt;=' | operator='&gt;' | operator='&lt;=' | operator='&lt;') right=BitwiseOrExpression)
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_RelationalExpression(ISerializationContext context, Relational semanticObject) {
@@ -4028,11 +4577,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns TypeCheck
 	 *     Expression returns TypeCheck
 	 *     CascadeExpression returns TypeCheck
 	 *     CascadeExpression.Cascade_1_0 returns TypeCheck
-	 *     AssignmentExpression returns TypeCheck
-	 *     AssignmentExpression.Assignment_1_0 returns TypeCheck
 	 *     ConditionalExpression returns TypeCheck
 	 *     ConditionalExpression.Conditional_1_0 returns TypeCheck
 	 *     ExpressionWithoutCascade returns TypeCheck
@@ -4043,11 +4591,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns TypeCheck
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns TypeCheck
 	 *     EqualityExpression returns TypeCheck
-	 *     EqualityExpression.Equality_1_0 returns TypeCheck
+	 *     EqualityExpression.Equality_1_1_0 returns TypeCheck
 	 *     RelationalExpression returns TypeCheck
 	 *
 	 * Constraint:
-	 *     (left=RelationalExpression_TypeCheck_1_1_0 operator=TypeCheckOperator type=Type)
+	 *     (left=RelationalExpression_TypeCheck_1_1_1_0 operator=TypeCheckOperator type=TypeNotVoid)
 	 * </pre>
 	 */
 	protected void sequence_RelationalExpression(ISerializationContext context, TypeCheck semanticObject) {
@@ -4060,9 +4608,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getTypeCheck_Type()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_0(), semanticObject.getLeft());
-		feeder.accept(grammarAccess.getRelationalExpressionAccess().getOperatorTypeCheckOperatorParserRuleCall_1_1_1_0(), semanticObject.getOperator());
-		feeder.accept(grammarAccess.getRelationalExpressionAccess().getTypeTypeParserRuleCall_1_1_2_0(), semanticObject.getType());
+		feeder.accept(grammarAccess.getRelationalExpressionAccess().getTypeCheckLeftAction_1_1_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getRelationalExpressionAccess().getOperatorTypeCheckOperatorParserRuleCall_1_1_1_1_0(), semanticObject.getOperator());
+		feeder.accept(grammarAccess.getRelationalExpressionAccess().getTypeTypeNotVoidParserRuleCall_1_1_1_2_0(), semanticObject.getType());
 		feeder.finish();
 	}
 	
@@ -4123,7 +4671,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     SetterSignature returns SetterSignature
 	 *
 	 * Constraint:
-	 *     (returnType=Type? name=ID parameters=FormalParameterList)
+	 *     (returnType=Type? name=Identifier parameters=FormalParameterList)
 	 * </pre>
 	 */
 	protected void sequence_SetterSignature(ISerializationContext context, SetterSignature semanticObject) {
@@ -4134,11 +4682,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns Shift
 	 *     Expression returns Shift
 	 *     CascadeExpression returns Shift
 	 *     CascadeExpression.Cascade_1_0 returns Shift
-	 *     AssignmentExpression returns Shift
-	 *     AssignmentExpression.Assignment_1_0 returns Shift
 	 *     ConditionalExpression returns Shift
 	 *     ConditionalExpression.Conditional_1_0 returns Shift
 	 *     ExpressionWithoutCascade returns Shift
@@ -4149,25 +4696,79 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns Shift
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns Shift
 	 *     EqualityExpression returns Shift
-	 *     EqualityExpression.Equality_1_0 returns Shift
+	 *     EqualityExpression.Equality_1_1_0 returns Shift
 	 *     RelationalExpression returns Shift
-	 *     RelationalExpression.Relational_1_0_0 returns Shift
-	 *     RelationalExpression.TypeCheck_1_1_0 returns Shift
+	 *     RelationalExpression.Relational_1_1_0_0 returns Shift
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns Shift
 	 *     BitwiseOrExpression returns Shift
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns Shift
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns Shift
 	 *     BitwiseXorExpression returns Shift
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns Shift
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns Shift
 	 *     BitwiseAndExpression returns Shift
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns Shift
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns Shift
 	 *     ShiftExpression returns Shift
-	 *     ShiftExpression.Shift_1_0 returns Shift
 	 *
 	 * Constraint:
-	 *     (left=ShiftExpression_Shift_1_0 (operator='&lt;&lt;' | operator='&gt;&gt;&gt;' | operator='&gt;&gt;') right=AdditiveExpression)
+	 *     (
+	 *         (left=ShiftExpression_Shift_0_1_0 operator=ShiftOperator right=AdditiveExpression) | 
+	 *         (left=ShiftExpression_Shift_1_1_0 operator=ShiftOperator right=AdditiveExpression)
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_ShiftExpression(ISerializationContext context, Shift semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     ShiftExpression.Shift_0_1_0 returns Shift
+	 *
+	 * Constraint:
+	 *     (left=ShiftExpression_Shift_0_1_0 operator=ShiftOperator right=AdditiveExpression)
+	 * </pre>
+	 */
+	protected void sequence_ShiftExpression_Shift_0_1_0(ISerializationContext context, Shift semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getShift_Left()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getShift_Left()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getShift_Operator()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getShift_Operator()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getShift_Right()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getShift_Right()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getShiftExpressionAccess().getShiftLeftAction_0_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getShiftExpressionAccess().getOperatorShiftOperatorParserRuleCall_0_1_1_0(), semanticObject.getOperator());
+		feeder.accept(grammarAccess.getShiftExpressionAccess().getRightAdditiveExpressionParserRuleCall_0_1_2_0(), semanticObject.getRight());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     ShiftExpression.Shift_1_1_0 returns Shift
+	 *
+	 * Constraint:
+	 *     (left=ShiftExpression_Shift_1_1_0 operator=ShiftOperator right=AdditiveExpression)
+	 * </pre>
+	 */
+	protected void sequence_ShiftExpression_Shift_1_1_0(ISerializationContext context, Shift semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getShift_Left()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getShift_Left()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getShift_Operator()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getShift_Operator()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getShift_Right()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getShift_Right()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getShiftExpressionAccess().getShiftLeftAction_1_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getShiftExpressionAccess().getOperatorShiftOperatorParserRuleCall_1_1_1_0(), semanticObject.getOperator());
+		feeder.accept(grammarAccess.getShiftExpressionAccess().getRightAdditiveExpressionParserRuleCall_1_1_2_0(), semanticObject.getRight());
+		feeder.finish();
 	}
 	
 	
@@ -4181,7 +4782,13 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     (
 	 *         metadata+=Metadata* 
 	 *         isCovariant?='covariant'? 
-	 *         ((isFinal?='final' type=Type? name=ID) | (isConst?='const' type=Type? name=ID) | (isVar?='var' name=ID) | (type=Type name=ID) | name=ID)
+	 *         (
+	 *             (isLate?='late'? isFinal?='final' type=Type? name=Identifier) | 
+	 *             (isConst?='const' type=Type? name=Identifier) | 
+	 *             (isLate?='late'? isVar?='var' name=Identifier) | 
+	 *             (isLate?='late'? type=Type name=Identifier) | 
+	 *             name=Identifier
+	 *         )
 	 *     )
 	 * </pre>
 	 */
@@ -4225,7 +4832,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     StaticFinalDeclaration returns StaticFinalDeclaration
 	 *
 	 * Constraint:
-	 *     (name=ID expression=Expression)
+	 *     (name=Identifier expression=Expression)
 	 * </pre>
 	 */
 	protected void sequence_StaticFinalDeclaration(ISerializationContext context, StaticFinalDeclaration semanticObject) {
@@ -4236,7 +4843,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getStaticFinalDeclaration_Expression()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getStaticFinalDeclarationAccess().getNameIDTerminalRuleCall_0_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getStaticFinalDeclarationAccess().getNameIdentifierParserRuleCall_0_0(), semanticObject.getName());
 		feeder.accept(grammarAccess.getStaticFinalDeclarationAccess().getExpressionExpressionParserRuleCall_2_0(), semanticObject.getExpression());
 		feeder.finish();
 	}
@@ -4245,10 +4852,53 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns StringLiteral
+	 *     Expression returns StringLiteral
+	 *     CascadeExpression returns StringLiteral
+	 *     CascadeExpression.Cascade_1_0 returns StringLiteral
+	 *     ConditionalExpression returns StringLiteral
+	 *     ConditionalExpression.Conditional_1_0 returns StringLiteral
+	 *     ExpressionWithoutCascade returns StringLiteral
+	 *     IfNullExpression returns StringLiteral
+	 *     IfNullExpression.IfNull_1_0 returns StringLiteral
+	 *     LogicalOrExpression returns StringLiteral
+	 *     LogicalOrExpression.LogicalOr_1_0 returns StringLiteral
+	 *     LogicalAndExpression returns StringLiteral
+	 *     LogicalAndExpression.LogicalAnd_1_0 returns StringLiteral
+	 *     EqualityExpression returns StringLiteral
+	 *     EqualityExpression.Equality_1_1_0 returns StringLiteral
+	 *     RelationalExpression returns StringLiteral
+	 *     RelationalExpression.Relational_1_1_0_0 returns StringLiteral
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns StringLiteral
+	 *     BitwiseOrExpression returns StringLiteral
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns StringLiteral
+	 *     BitwiseXorExpression returns StringLiteral
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns StringLiteral
+	 *     BitwiseAndExpression returns StringLiteral
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns StringLiteral
+	 *     ShiftExpression returns StringLiteral
+	 *     ShiftExpression.Shift_1_1_0 returns StringLiteral
+	 *     AdditiveExpression returns StringLiteral
+	 *     AdditiveExpression.Additive_1_1_0 returns StringLiteral
+	 *     MultiplicativeExpression returns StringLiteral
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns StringLiteral
+	 *     UnaryExpression returns StringLiteral
+	 *     PostfixExpression returns StringLiteral
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns StringLiteral
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns StringLiteral
+	 *     PostfixExpression.FunctionCall_1_2_0 returns StringLiteral
+	 *     PostfixExpression.IndexExpression_1_3_0 returns StringLiteral
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns StringLiteral
+	 *     PostfixExpression.NullAssert_1_5_0 returns StringLiteral
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns StringLiteral
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns StringLiteral
+	 *     PostfixExpression.Postfix_2_0 returns StringLiteral
+	 *     AssignableExpression returns StringLiteral
+	 *     PrimaryExpression returns StringLiteral
 	 *     StringLiteral returns StringLiteral
 	 *
 	 * Constraint:
-	 *     parts+=StringPart+
+	 *     (parts+=STRING | parts+=MULTI_LINE_STRING | parts+=RAW_SINGLE_LINE_STRING | parts+=RAW_MULTI_LINE_STRING)+
 	 * </pre>
 	 */
 	protected void sequence_StringLiteral(ISerializationContext context, StringLiteral semanticObject) {
@@ -4263,7 +4913,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     SuperInitializer returns SuperInitializer
 	 *
 	 * Constraint:
-	 *     (id=ID? args=Arguments)
+	 *     (id=Identifier? args=Arguments)
 	 * </pre>
 	 */
 	protected void sequence_SuperInitializer(ISerializationContext context, SuperInitializer semanticObject) {
@@ -4274,10 +4924,32 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     EqualityExpression.Equality_0_1 returns SuperExpression
+	 *     RelationalExpression.Relational_0_1 returns SuperExpression
+	 *     BitwiseOrExpression.BitwiseOr_0_1_0 returns SuperExpression
+	 *     BitwiseXorExpression.BitwiseXor_0_1_0 returns SuperExpression
+	 *     BitwiseAndExpression.BitwiseAnd_0_1_0 returns SuperExpression
+	 *     ShiftExpression.Shift_0_1_0 returns SuperExpression
+	 *     AdditiveExpression.Additive_0_1_0 returns SuperExpression
+	 *     MultiplicativeExpression.Multiplicative_0_1_0 returns SuperExpression
+	 *     SuperTarget returns SuperExpression
+	 *
+	 * Constraint:
+	 *     {SuperExpression}
+	 * </pre>
+	 */
+	protected void sequence_SuperTarget(ISerializationContext context, SuperExpression semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     Superclass returns Superclass
 	 *
 	 * Constraint:
-	 *     (type=Type mixins=Mixins?)
+	 *     ((type=TypeNotVoid mixins=Mixins?) | mixins=Mixins)
 	 * </pre>
 	 */
 	protected void sequence_Superclass(ISerializationContext context, Superclass semanticObject) {
@@ -4320,7 +4992,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     SymbolLiteral returns SymbolLiteral
 	 *
 	 * Constraint:
-	 *     (name=QualifiedName | operator=Operator | isVoid?='void')
+	 *     (name=DottedIdentifierList | operator=Operator | isVoid?='void')
 	 * </pre>
 	 */
 	protected void sequence_SymbolLiteral(ISerializationContext context, SymbolLiteral semanticObject) {
@@ -4352,6 +5024,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns ThrowExpression
 	 *     Expression returns ThrowExpression
 	 *     ThrowExpression returns ThrowExpression
 	 *
@@ -4407,7 +5080,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     TryStatement returns TryStatement
 	 *
 	 * Constraint:
-	 *     (block=Block catchClauses+=CatchClause* finallyBlock=FinallyClause?)
+	 *     (block=Block ((catchClauses+=CatchClause+ finallyBlock=FinallyClause?) | finallyBlock=FinallyClause))
 	 * </pre>
 	 */
 	protected void sequence_TryStatement(ISerializationContext context, TryStatement semanticObject) {
@@ -4422,7 +5095,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     TypeAlias returns TypeAlias
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* ((name=ID typeParameters=TypeParameters? type=Type) | (returnType=Type? name=ID signature=FormalParameterPart)))
+	 *     (
+	 *         metadata+=Metadata* 
+	 *         ((name=TypeIdentifier typeParameters=TypeParameters? type=Type) | (returnType=Type? name=Identifier signature=FormalParameterPart))
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_TypeAlias(ISerializationContext context, TypeAlias semanticObject) {
@@ -4450,11 +5126,17 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     TypeName returns TypeName
 	 *
 	 * Constraint:
-	 *     (name=QualifiedName | name='dynamic' | isFunction?='Function')
+	 *     name=TypeNameString
 	 * </pre>
 	 */
 	protected void sequence_TypeName(ISerializationContext context, TypeName semanticObject) {
-		genericSequencer.createSequence(context, semanticObject);
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getTypeName_Name()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getTypeName_Name()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getTypeNameAccess().getNameTypeNameStringParserRuleCall_0(), semanticObject.getName());
+		feeder.finish();
 	}
 	
 	
@@ -4465,10 +5147,25 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     TypeNotFunction returns TypeNotFunction
 	 *
 	 * Constraint:
-	 *     ((isVoid?='void' isNullable?='?'?) | (name=TypeName typeArguments=TypeArguments? isNullable?='?'?))
+	 *     (isVoid?='void' | (((name=TypeName typeArguments=TypeArguments?) | (prefix=TypeIdentifier? isFunction?='Function')) isNullable?='?'?))
 	 * </pre>
 	 */
-	protected void sequence_TypeNotFunction(ISerializationContext context, TypeNotFunction semanticObject) {
+	protected void sequence_TypeNotFunction_TypeNotVoidNotFunction(ISerializationContext context, TypeNotFunction semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     TypeNotVoid returns TypeNotFunction
+	 *     TypeNotVoidNotFunction returns TypeNotFunction
+	 *
+	 * Constraint:
+	 *     (((name=TypeName typeArguments=TypeArguments?) | (prefix=TypeIdentifier? isFunction?='Function')) isNullable?='?'?)
+	 * </pre>
+	 */
+	protected void sequence_TypeNotVoidNotFunction(ISerializationContext context, TypeNotFunction semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -4479,7 +5176,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     TypeParameter returns TypeParameter
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* name=ID bound=Type?)
+	 *     (metadata+=Metadata* name=Identifier bound=TypeNotVoid?)
 	 * </pre>
 	 */
 	protected void sequence_TypeParameter(ISerializationContext context, TypeParameter semanticObject) {
@@ -4504,11 +5201,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     InitializerExpression returns PrefixExpression
 	 *     Expression returns PrefixExpression
 	 *     CascadeExpression returns PrefixExpression
 	 *     CascadeExpression.Cascade_1_0 returns PrefixExpression
-	 *     AssignmentExpression returns PrefixExpression
-	 *     AssignmentExpression.Assignment_1_0 returns PrefixExpression
 	 *     ConditionalExpression returns PrefixExpression
 	 *     ConditionalExpression.Conditional_1_0 returns PrefixExpression
 	 *     ExpressionWithoutCascade returns PrefixExpression
@@ -4519,39 +5215,47 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LogicalAndExpression returns PrefixExpression
 	 *     LogicalAndExpression.LogicalAnd_1_0 returns PrefixExpression
 	 *     EqualityExpression returns PrefixExpression
-	 *     EqualityExpression.Equality_1_0 returns PrefixExpression
+	 *     EqualityExpression.Equality_1_1_0 returns PrefixExpression
 	 *     RelationalExpression returns PrefixExpression
-	 *     RelationalExpression.Relational_1_0_0 returns PrefixExpression
-	 *     RelationalExpression.TypeCheck_1_1_0 returns PrefixExpression
+	 *     RelationalExpression.Relational_1_1_0_0 returns PrefixExpression
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns PrefixExpression
 	 *     BitwiseOrExpression returns PrefixExpression
-	 *     BitwiseOrExpression.BitwiseOr_1_0 returns PrefixExpression
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns PrefixExpression
 	 *     BitwiseXorExpression returns PrefixExpression
-	 *     BitwiseXorExpression.BitwiseXor_1_0 returns PrefixExpression
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns PrefixExpression
 	 *     BitwiseAndExpression returns PrefixExpression
-	 *     BitwiseAndExpression.BitwiseAnd_1_0 returns PrefixExpression
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns PrefixExpression
 	 *     ShiftExpression returns PrefixExpression
-	 *     ShiftExpression.Shift_1_0 returns PrefixExpression
+	 *     ShiftExpression.Shift_1_1_0 returns PrefixExpression
 	 *     AdditiveExpression returns PrefixExpression
-	 *     AdditiveExpression.Additive_1_0 returns PrefixExpression
+	 *     AdditiveExpression.Additive_1_1_0 returns PrefixExpression
 	 *     MultiplicativeExpression returns PrefixExpression
-	 *     MultiplicativeExpression.Multiplicative_1_0 returns PrefixExpression
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns PrefixExpression
 	 *     UnaryExpression returns PrefixExpression
 	 *
 	 * Constraint:
 	 *     (
-	 *         (
-	 *             operator='-' | 
-	 *             operator='!' | 
-	 *             operator='~' | 
-	 *             operator='++' | 
-	 *             operator='--' | 
-	 *             operator='await'
-	 *         ) 
-	 *         operand=UnaryExpression
+	 *         ((operator='-' | operator='!' | operator='~' | operator='await') operand=UnaryExpression) | 
+	 *         ((operator='-' | operator='~') operand=SuperTarget) | 
+	 *         ((operator='++' | operator='--') operand=AssignableExpression)
 	 *     )
 	 * </pre>
 	 */
 	protected void sequence_UnaryExpression(ISerializationContext context, PrefixExpression semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     UriTest returns UriTest
+	 *
+	 * Constraint:
+	 *     (key=DottedIdentifierList value=StringLiteral?)
+	 * </pre>
+	 */
+	protected void sequence_UriTest(ISerializationContext context, UriTest semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -4565,8 +5269,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Constraint:
 	 *     (
 	 *         metadata+=Metadata* 
-	 *         late?='late'? 
-	 *         (isVar?='var' | (isFinal?='final' type=Type?) | (isConst?='const' type=Type?) | type=Type) 
+	 *         ((late?='late'? isFinal?='final' type=Type?) | (isConst?='const' type=Type?) | (late?='late'? (isVar?='var' | type=Type))) 
 	 *         variables+=InitializedIdentifier 
 	 *         variables+=InitializedIdentifier*
 	 *     )

@@ -4,11 +4,9 @@
 package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
-import it.lorenzodeluca.dart.dart.Interfaces;
 import it.lorenzodeluca.dart.dart.MixinApplicationClass;
 import it.lorenzodeluca.dart.dart.Mixins;
 import it.lorenzodeluca.dart.dart.Type;
-import it.lorenzodeluca.dart.dart.TypeParameters;
 
 import org.eclipse.emf.common.notify.Notification;
 import org.eclipse.emf.common.notify.NotificationChain;
@@ -26,47 +24,14 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * The following features are implemented:
  * </p>
  * <ul>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.MixinApplicationClassImpl#getName <em>Name</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.MixinApplicationClassImpl#getTypeParameters <em>Type Parameters</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MixinApplicationClassImpl#getType <em>Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MixinApplicationClassImpl#getMixins <em>Mixins</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.MixinApplicationClassImpl#getInterfaces <em>Interfaces</em>}</li>
  * </ul>
  *
  * @generated
  */
-public class MixinApplicationClassImpl extends TopLevelDeclarationImpl implements MixinApplicationClass
+public class MixinApplicationClassImpl extends ClassDeclarationImpl implements MixinApplicationClass
 {
-  /**
-   * The default value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected static final String NAME_EDEFAULT = null;
-
-  /**
-   * The cached value of the '{@link #getName() <em>Name</em>}' attribute.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getName()
-   * @generated
-   * @ordered
-   */
-  protected String name = NAME_EDEFAULT;
-
-  /**
-   * The cached value of the '{@link #getTypeParameters() <em>Type Parameters</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getTypeParameters()
-   * @generated
-   * @ordered
-   */
-  protected TypeParameters typeParameters;
-
   /**
    * The cached value of the '{@link #getType() <em>Type</em>}' containment reference.
    * <!-- begin-user-doc -->
@@ -88,16 +53,6 @@ public class MixinApplicationClassImpl extends TopLevelDeclarationImpl implement
   protected Mixins mixins;
 
   /**
-   * The cached value of the '{@link #getInterfaces() <em>Interfaces</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getInterfaces()
-   * @generated
-   * @ordered
-   */
-  protected Interfaces interfaces;
-
-  /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
@@ -116,81 +71,6 @@ public class MixinApplicationClassImpl extends TopLevelDeclarationImpl implement
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getMixinApplicationClass();
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String getName()
-  {
-    return name;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setName(String newName)
-  {
-    String oldName = name;
-    name = newName;
-    if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.MIXIN_APPLICATION_CLASS__NAME, oldName, name));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public TypeParameters getTypeParameters()
-  {
-    return typeParameters;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetTypeParameters(TypeParameters newTypeParameters, NotificationChain msgs)
-  {
-    TypeParameters oldTypeParameters = typeParameters;
-    typeParameters = newTypeParameters;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.MIXIN_APPLICATION_CLASS__TYPE_PARAMETERS, oldTypeParameters, newTypeParameters);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setTypeParameters(TypeParameters newTypeParameters)
-  {
-    if (newTypeParameters != typeParameters)
-    {
-      NotificationChain msgs = null;
-      if (typeParameters != null)
-        msgs = ((InternalEObject)typeParameters).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.MIXIN_APPLICATION_CLASS__TYPE_PARAMETERS, null, msgs);
-      if (newTypeParameters != null)
-        msgs = ((InternalEObject)newTypeParameters).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.MIXIN_APPLICATION_CLASS__TYPE_PARAMETERS, null, msgs);
-      msgs = basicSetTypeParameters(newTypeParameters, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.MIXIN_APPLICATION_CLASS__TYPE_PARAMETERS, newTypeParameters, newTypeParameters));
   }
 
   /**
@@ -299,68 +179,14 @@ public class MixinApplicationClassImpl extends TopLevelDeclarationImpl implement
    * @generated
    */
   @Override
-  public Interfaces getInterfaces()
-  {
-    return interfaces;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetInterfaces(Interfaces newInterfaces, NotificationChain msgs)
-  {
-    Interfaces oldInterfaces = interfaces;
-    interfaces = newInterfaces;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.MIXIN_APPLICATION_CLASS__INTERFACES, oldInterfaces, newInterfaces);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setInterfaces(Interfaces newInterfaces)
-  {
-    if (newInterfaces != interfaces)
-    {
-      NotificationChain msgs = null;
-      if (interfaces != null)
-        msgs = ((InternalEObject)interfaces).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.MIXIN_APPLICATION_CLASS__INTERFACES, null, msgs);
-      if (newInterfaces != null)
-        msgs = ((InternalEObject)newInterfaces).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.MIXIN_APPLICATION_CLASS__INTERFACES, null, msgs);
-      msgs = basicSetInterfaces(newInterfaces, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.MIXIN_APPLICATION_CLASS__INTERFACES, newInterfaces, newInterfaces));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
     {
-      case DartPackage.MIXIN_APPLICATION_CLASS__TYPE_PARAMETERS:
-        return basicSetTypeParameters(null, msgs);
       case DartPackage.MIXIN_APPLICATION_CLASS__TYPE:
         return basicSetType(null, msgs);
       case DartPackage.MIXIN_APPLICATION_CLASS__MIXINS:
         return basicSetMixins(null, msgs);
-      case DartPackage.MIXIN_APPLICATION_CLASS__INTERFACES:
-        return basicSetInterfaces(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -375,16 +201,10 @@ public class MixinApplicationClassImpl extends TopLevelDeclarationImpl implement
   {
     switch (featureID)
     {
-      case DartPackage.MIXIN_APPLICATION_CLASS__NAME:
-        return getName();
-      case DartPackage.MIXIN_APPLICATION_CLASS__TYPE_PARAMETERS:
-        return getTypeParameters();
       case DartPackage.MIXIN_APPLICATION_CLASS__TYPE:
         return getType();
       case DartPackage.MIXIN_APPLICATION_CLASS__MIXINS:
         return getMixins();
-      case DartPackage.MIXIN_APPLICATION_CLASS__INTERFACES:
-        return getInterfaces();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -399,20 +219,11 @@ public class MixinApplicationClassImpl extends TopLevelDeclarationImpl implement
   {
     switch (featureID)
     {
-      case DartPackage.MIXIN_APPLICATION_CLASS__NAME:
-        setName((String)newValue);
-        return;
-      case DartPackage.MIXIN_APPLICATION_CLASS__TYPE_PARAMETERS:
-        setTypeParameters((TypeParameters)newValue);
-        return;
       case DartPackage.MIXIN_APPLICATION_CLASS__TYPE:
         setType((Type)newValue);
         return;
       case DartPackage.MIXIN_APPLICATION_CLASS__MIXINS:
         setMixins((Mixins)newValue);
-        return;
-      case DartPackage.MIXIN_APPLICATION_CLASS__INTERFACES:
-        setInterfaces((Interfaces)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -428,20 +239,11 @@ public class MixinApplicationClassImpl extends TopLevelDeclarationImpl implement
   {
     switch (featureID)
     {
-      case DartPackage.MIXIN_APPLICATION_CLASS__NAME:
-        setName(NAME_EDEFAULT);
-        return;
-      case DartPackage.MIXIN_APPLICATION_CLASS__TYPE_PARAMETERS:
-        setTypeParameters((TypeParameters)null);
-        return;
       case DartPackage.MIXIN_APPLICATION_CLASS__TYPE:
         setType((Type)null);
         return;
       case DartPackage.MIXIN_APPLICATION_CLASS__MIXINS:
         setMixins((Mixins)null);
-        return;
-      case DartPackage.MIXIN_APPLICATION_CLASS__INTERFACES:
-        setInterfaces((Interfaces)null);
         return;
     }
     super.eUnset(featureID);
@@ -457,35 +259,12 @@ public class MixinApplicationClassImpl extends TopLevelDeclarationImpl implement
   {
     switch (featureID)
     {
-      case DartPackage.MIXIN_APPLICATION_CLASS__NAME:
-        return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
-      case DartPackage.MIXIN_APPLICATION_CLASS__TYPE_PARAMETERS:
-        return typeParameters != null;
       case DartPackage.MIXIN_APPLICATION_CLASS__TYPE:
         return type != null;
       case DartPackage.MIXIN_APPLICATION_CLASS__MIXINS:
         return mixins != null;
-      case DartPackage.MIXIN_APPLICATION_CLASS__INTERFACES:
-        return interfaces != null;
     }
     return super.eIsSet(featureID);
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public String toString()
-  {
-    if (eIsProxy()) return super.toString();
-
-    StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (name: ");
-    result.append(name);
-    result.append(')');
-    return result.toString();
   }
 
 } //MixinApplicationClassImpl
