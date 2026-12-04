@@ -33,7 +33,12 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ClassDeclarationImpl#isIsSealed <em>Is Sealed</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ClassDeclarationImpl#isIsAbstract <em>Is Abstract</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ClassDeclarationImpl#isIsBase <em>Is Base</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ClassDeclarationImpl#isIsMixin <em>Is Mixin</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ClassDeclarationImpl#isIsInterface <em>Is Interface</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ClassDeclarationImpl#isIsFinal <em>Is Final</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ClassDeclarationImpl#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ClassDeclarationImpl#getTypeParameters <em>Type Parameters</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ClassDeclarationImpl#getSuperclass <em>Superclass</em>}</li>
@@ -45,6 +50,26 @@ import org.eclipse.emf.ecore.util.InternalEList;
  */
 public class ClassDeclarationImpl extends TopLevelDeclarationImpl implements ClassDeclaration
 {
+  /**
+   * The default value of the '{@link #isIsSealed() <em>Is Sealed</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsSealed()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_SEALED_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsSealed() <em>Is Sealed</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsSealed()
+   * @generated
+   * @ordered
+   */
+  protected boolean isSealed = IS_SEALED_EDEFAULT;
+
   /**
    * The default value of the '{@link #isIsAbstract() <em>Is Abstract</em>}' attribute.
    * <!-- begin-user-doc -->
@@ -64,6 +89,86 @@ public class ClassDeclarationImpl extends TopLevelDeclarationImpl implements Cla
    * @ordered
    */
   protected boolean isAbstract = IS_ABSTRACT_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsBase() <em>Is Base</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsBase()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_BASE_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsBase() <em>Is Base</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsBase()
+   * @generated
+   * @ordered
+   */
+  protected boolean isBase = IS_BASE_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsMixin() <em>Is Mixin</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsMixin()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_MIXIN_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsMixin() <em>Is Mixin</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsMixin()
+   * @generated
+   * @ordered
+   */
+  protected boolean isMixin = IS_MIXIN_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsInterface() <em>Is Interface</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsInterface()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_INTERFACE_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsInterface() <em>Is Interface</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsInterface()
+   * @generated
+   * @ordered
+   */
+  protected boolean isInterface = IS_INTERFACE_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsFinal() <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsFinal()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_FINAL_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsFinal() <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsFinal()
+   * @generated
+   * @ordered
+   */
+  protected boolean isFinal = IS_FINAL_EDEFAULT;
 
   /**
    * The default value of the '{@link #getName() <em>Name</em>}' attribute.
@@ -152,6 +257,31 @@ public class ClassDeclarationImpl extends TopLevelDeclarationImpl implements Cla
    * @generated
    */
   @Override
+  public boolean isIsSealed()
+  {
+    return isSealed;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsSealed(boolean newIsSealed)
+  {
+    boolean oldIsSealed = isSealed;
+    isSealed = newIsSealed;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CLASS_DECLARATION__IS_SEALED, oldIsSealed, isSealed));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public boolean isIsAbstract()
   {
     return isAbstract;
@@ -169,6 +299,106 @@ public class ClassDeclarationImpl extends TopLevelDeclarationImpl implements Cla
     isAbstract = newIsAbstract;
     if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CLASS_DECLARATION__IS_ABSTRACT, oldIsAbstract, isAbstract));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsBase()
+  {
+    return isBase;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsBase(boolean newIsBase)
+  {
+    boolean oldIsBase = isBase;
+    isBase = newIsBase;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CLASS_DECLARATION__IS_BASE, oldIsBase, isBase));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsMixin()
+  {
+    return isMixin;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsMixin(boolean newIsMixin)
+  {
+    boolean oldIsMixin = isMixin;
+    isMixin = newIsMixin;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CLASS_DECLARATION__IS_MIXIN, oldIsMixin, isMixin));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsInterface()
+  {
+    return isInterface;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsInterface(boolean newIsInterface)
+  {
+    boolean oldIsInterface = isInterface;
+    isInterface = newIsInterface;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CLASS_DECLARATION__IS_INTERFACE, oldIsInterface, isInterface));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsFinal()
+  {
+    return isFinal;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsFinal(boolean newIsFinal)
+  {
+    boolean oldIsFinal = isFinal;
+    isFinal = newIsFinal;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.CLASS_DECLARATION__IS_FINAL, oldIsFinal, isFinal));
   }
 
   /**
@@ -393,8 +623,18 @@ public class ClassDeclarationImpl extends TopLevelDeclarationImpl implements Cla
   {
     switch (featureID)
     {
+      case DartPackage.CLASS_DECLARATION__IS_SEALED:
+        return isIsSealed();
       case DartPackage.CLASS_DECLARATION__IS_ABSTRACT:
         return isIsAbstract();
+      case DartPackage.CLASS_DECLARATION__IS_BASE:
+        return isIsBase();
+      case DartPackage.CLASS_DECLARATION__IS_MIXIN:
+        return isIsMixin();
+      case DartPackage.CLASS_DECLARATION__IS_INTERFACE:
+        return isIsInterface();
+      case DartPackage.CLASS_DECLARATION__IS_FINAL:
+        return isIsFinal();
       case DartPackage.CLASS_DECLARATION__NAME:
         return getName();
       case DartPackage.CLASS_DECLARATION__TYPE_PARAMETERS:
@@ -420,8 +660,23 @@ public class ClassDeclarationImpl extends TopLevelDeclarationImpl implements Cla
   {
     switch (featureID)
     {
+      case DartPackage.CLASS_DECLARATION__IS_SEALED:
+        setIsSealed((Boolean)newValue);
+        return;
       case DartPackage.CLASS_DECLARATION__IS_ABSTRACT:
         setIsAbstract((Boolean)newValue);
+        return;
+      case DartPackage.CLASS_DECLARATION__IS_BASE:
+        setIsBase((Boolean)newValue);
+        return;
+      case DartPackage.CLASS_DECLARATION__IS_MIXIN:
+        setIsMixin((Boolean)newValue);
+        return;
+      case DartPackage.CLASS_DECLARATION__IS_INTERFACE:
+        setIsInterface((Boolean)newValue);
+        return;
+      case DartPackage.CLASS_DECLARATION__IS_FINAL:
+        setIsFinal((Boolean)newValue);
         return;
       case DartPackage.CLASS_DECLARATION__NAME:
         setName((String)newValue);
@@ -453,8 +708,23 @@ public class ClassDeclarationImpl extends TopLevelDeclarationImpl implements Cla
   {
     switch (featureID)
     {
+      case DartPackage.CLASS_DECLARATION__IS_SEALED:
+        setIsSealed(IS_SEALED_EDEFAULT);
+        return;
       case DartPackage.CLASS_DECLARATION__IS_ABSTRACT:
         setIsAbstract(IS_ABSTRACT_EDEFAULT);
+        return;
+      case DartPackage.CLASS_DECLARATION__IS_BASE:
+        setIsBase(IS_BASE_EDEFAULT);
+        return;
+      case DartPackage.CLASS_DECLARATION__IS_MIXIN:
+        setIsMixin(IS_MIXIN_EDEFAULT);
+        return;
+      case DartPackage.CLASS_DECLARATION__IS_INTERFACE:
+        setIsInterface(IS_INTERFACE_EDEFAULT);
+        return;
+      case DartPackage.CLASS_DECLARATION__IS_FINAL:
+        setIsFinal(IS_FINAL_EDEFAULT);
         return;
       case DartPackage.CLASS_DECLARATION__NAME:
         setName(NAME_EDEFAULT);
@@ -485,8 +755,18 @@ public class ClassDeclarationImpl extends TopLevelDeclarationImpl implements Cla
   {
     switch (featureID)
     {
+      case DartPackage.CLASS_DECLARATION__IS_SEALED:
+        return isSealed != IS_SEALED_EDEFAULT;
       case DartPackage.CLASS_DECLARATION__IS_ABSTRACT:
         return isAbstract != IS_ABSTRACT_EDEFAULT;
+      case DartPackage.CLASS_DECLARATION__IS_BASE:
+        return isBase != IS_BASE_EDEFAULT;
+      case DartPackage.CLASS_DECLARATION__IS_MIXIN:
+        return isMixin != IS_MIXIN_EDEFAULT;
+      case DartPackage.CLASS_DECLARATION__IS_INTERFACE:
+        return isInterface != IS_INTERFACE_EDEFAULT;
+      case DartPackage.CLASS_DECLARATION__IS_FINAL:
+        return isFinal != IS_FINAL_EDEFAULT;
       case DartPackage.CLASS_DECLARATION__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case DartPackage.CLASS_DECLARATION__TYPE_PARAMETERS:
@@ -512,8 +792,18 @@ public class ClassDeclarationImpl extends TopLevelDeclarationImpl implements Cla
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (isAbstract: ");
+    result.append(" (isSealed: ");
+    result.append(isSealed);
+    result.append(", isAbstract: ");
     result.append(isAbstract);
+    result.append(", isBase: ");
+    result.append(isBase);
+    result.append(", isMixin: ");
+    result.append(isMixin);
+    result.append(", isInterface: ");
+    result.append(isInterface);
+    result.append(", isFinal: ");
+    result.append(isFinal);
     result.append(", name: ");
     result.append(name);
     result.append(')');

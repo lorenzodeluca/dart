@@ -26,18 +26,32 @@ public class DartSyntacticSequencer extends AbstractSyntacticSequencer {
 	protected AbstractElementAlias match_AssertInitializer_CommaKeyword_5_q;
 	protected AbstractElementAlias match_AssertStatement_CommaKeyword_5_q;
 	protected AbstractElementAlias match_Combinator_HideKeyword_0_1_or_ShowKeyword_0_0;
+	protected AbstractElementAlias match_ConstantPattern_CommaKeyword_1_5_1_0_1_2_q;
+	protected AbstractElementAlias match_ConstantPattern_CommaKeyword_1_5_1_1_1_2_q;
 	protected AbstractElementAlias match_DefaultNamedParameter_ColonKeyword_3_0_1_or_EqualsSignKeyword_3_0_0;
 	protected AbstractElementAlias match_EnumDeclaration_CommaKeyword_8_q;
 	protected AbstractElementAlias match_EnumDeclaration_SemicolonKeyword_9_0_q;
 	protected AbstractElementAlias match_FieldInitializer___ThisKeyword_1_0_FullStopKeyword_1_1__q;
 	protected AbstractElementAlias match_FormalParameterList_CommaKeyword_2_1_2_1_q;
+	protected AbstractElementAlias match_ListPattern_CommaKeyword_3_2_q;
+	protected AbstractElementAlias match_MapPattern_CommaKeyword_3_2_q;
 	protected AbstractElementAlias match_NamedFormalParameters_CommaKeyword_2_2_q;
 	protected AbstractElementAlias match_NamedParameterTypes_CommaKeyword_4_q;
+	protected AbstractElementAlias match_ObjectPattern_CommaKeyword_3_2_q;
 	protected AbstractElementAlias match_OptionalPositionalFormalParameters_CommaKeyword_2_2_q;
 	protected AbstractElementAlias match_OptionalPositionalParameterTypes_CommaKeyword_4_q;
 	protected AbstractElementAlias match_ParameterTypeList_CommaKeyword_2_1_2_1_q;
 	protected AbstractElementAlias match_PrimaryExpression_CommaKeyword_10_4_2_q;
-	protected AbstractElementAlias match_PrimaryExpression_CommaKeyword_9_4_2_q;
+	protected AbstractElementAlias match_PrimaryExpression_CommaKeyword_11_4_2_q;
+	protected AbstractElementAlias match_RecordLiteral_CommaKeyword_3_0_1_0_q;
+	protected AbstractElementAlias match_RecordLiteral_CommaKeyword_3_0_1_1_2_q;
+	protected AbstractElementAlias match_RecordLiteral_CommaKeyword_3_1_2_2_q;
+	protected AbstractElementAlias match_RecordPattern_CommaKeyword_2_0_1_0_q;
+	protected AbstractElementAlias match_RecordPattern_CommaKeyword_2_0_1_1_2_q;
+	protected AbstractElementAlias match_RecordPattern_CommaKeyword_2_1_2_2_q;
+	protected AbstractElementAlias match_RecordTypeNamedFields_CommaKeyword_3_q;
+	protected AbstractElementAlias match_RecordType_CommaKeyword_2_0_2_1_2_1_q;
+	protected AbstractElementAlias match_SwitchExpression_CommaKeyword_6_2_q;
 	
 	@Inject
 	protected void init(IGrammarAccess access) {
@@ -46,18 +60,32 @@ public class DartSyntacticSequencer extends AbstractSyntacticSequencer {
 		match_AssertInitializer_CommaKeyword_5_q = new TokenAlias(false, true, grammarAccess.getAssertInitializerAccess().getCommaKeyword_5());
 		match_AssertStatement_CommaKeyword_5_q = new TokenAlias(false, true, grammarAccess.getAssertStatementAccess().getCommaKeyword_5());
 		match_Combinator_HideKeyword_0_1_or_ShowKeyword_0_0 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getCombinatorAccess().getHideKeyword_0_1()), new TokenAlias(false, false, grammarAccess.getCombinatorAccess().getShowKeyword_0_0()));
+		match_ConstantPattern_CommaKeyword_1_5_1_0_1_2_q = new TokenAlias(false, true, grammarAccess.getConstantPatternAccess().getCommaKeyword_1_5_1_0_1_2());
+		match_ConstantPattern_CommaKeyword_1_5_1_1_1_2_q = new TokenAlias(false, true, grammarAccess.getConstantPatternAccess().getCommaKeyword_1_5_1_1_1_2());
 		match_DefaultNamedParameter_ColonKeyword_3_0_1_or_EqualsSignKeyword_3_0_0 = new AlternativeAlias(false, false, new TokenAlias(false, false, grammarAccess.getDefaultNamedParameterAccess().getColonKeyword_3_0_1()), new TokenAlias(false, false, grammarAccess.getDefaultNamedParameterAccess().getEqualsSignKeyword_3_0_0()));
 		match_EnumDeclaration_CommaKeyword_8_q = new TokenAlias(false, true, grammarAccess.getEnumDeclarationAccess().getCommaKeyword_8());
 		match_EnumDeclaration_SemicolonKeyword_9_0_q = new TokenAlias(false, true, grammarAccess.getEnumDeclarationAccess().getSemicolonKeyword_9_0());
 		match_FieldInitializer___ThisKeyword_1_0_FullStopKeyword_1_1__q = new GroupAlias(false, true, new TokenAlias(false, false, grammarAccess.getFieldInitializerAccess().getThisKeyword_1_0()), new TokenAlias(false, false, grammarAccess.getFieldInitializerAccess().getFullStopKeyword_1_1()));
 		match_FormalParameterList_CommaKeyword_2_1_2_1_q = new TokenAlias(false, true, grammarAccess.getFormalParameterListAccess().getCommaKeyword_2_1_2_1());
+		match_ListPattern_CommaKeyword_3_2_q = new TokenAlias(false, true, grammarAccess.getListPatternAccess().getCommaKeyword_3_2());
+		match_MapPattern_CommaKeyword_3_2_q = new TokenAlias(false, true, grammarAccess.getMapPatternAccess().getCommaKeyword_3_2());
 		match_NamedFormalParameters_CommaKeyword_2_2_q = new TokenAlias(false, true, grammarAccess.getNamedFormalParametersAccess().getCommaKeyword_2_2());
 		match_NamedParameterTypes_CommaKeyword_4_q = new TokenAlias(false, true, grammarAccess.getNamedParameterTypesAccess().getCommaKeyword_4());
+		match_ObjectPattern_CommaKeyword_3_2_q = new TokenAlias(false, true, grammarAccess.getObjectPatternAccess().getCommaKeyword_3_2());
 		match_OptionalPositionalFormalParameters_CommaKeyword_2_2_q = new TokenAlias(false, true, grammarAccess.getOptionalPositionalFormalParametersAccess().getCommaKeyword_2_2());
 		match_OptionalPositionalParameterTypes_CommaKeyword_4_q = new TokenAlias(false, true, grammarAccess.getOptionalPositionalParameterTypesAccess().getCommaKeyword_4());
 		match_ParameterTypeList_CommaKeyword_2_1_2_1_q = new TokenAlias(false, true, grammarAccess.getParameterTypeListAccess().getCommaKeyword_2_1_2_1());
 		match_PrimaryExpression_CommaKeyword_10_4_2_q = new TokenAlias(false, true, grammarAccess.getPrimaryExpressionAccess().getCommaKeyword_10_4_2());
-		match_PrimaryExpression_CommaKeyword_9_4_2_q = new TokenAlias(false, true, grammarAccess.getPrimaryExpressionAccess().getCommaKeyword_9_4_2());
+		match_PrimaryExpression_CommaKeyword_11_4_2_q = new TokenAlias(false, true, grammarAccess.getPrimaryExpressionAccess().getCommaKeyword_11_4_2());
+		match_RecordLiteral_CommaKeyword_3_0_1_0_q = new TokenAlias(false, true, grammarAccess.getRecordLiteralAccess().getCommaKeyword_3_0_1_0());
+		match_RecordLiteral_CommaKeyword_3_0_1_1_2_q = new TokenAlias(false, true, grammarAccess.getRecordLiteralAccess().getCommaKeyword_3_0_1_1_2());
+		match_RecordLiteral_CommaKeyword_3_1_2_2_q = new TokenAlias(false, true, grammarAccess.getRecordLiteralAccess().getCommaKeyword_3_1_2_2());
+		match_RecordPattern_CommaKeyword_2_0_1_0_q = new TokenAlias(false, true, grammarAccess.getRecordPatternAccess().getCommaKeyword_2_0_1_0());
+		match_RecordPattern_CommaKeyword_2_0_1_1_2_q = new TokenAlias(false, true, grammarAccess.getRecordPatternAccess().getCommaKeyword_2_0_1_1_2());
+		match_RecordPattern_CommaKeyword_2_1_2_2_q = new TokenAlias(false, true, grammarAccess.getRecordPatternAccess().getCommaKeyword_2_1_2_2());
+		match_RecordTypeNamedFields_CommaKeyword_3_q = new TokenAlias(false, true, grammarAccess.getRecordTypeNamedFieldsAccess().getCommaKeyword_3());
+		match_RecordType_CommaKeyword_2_0_2_1_2_1_q = new TokenAlias(false, true, grammarAccess.getRecordTypeAccess().getCommaKeyword_2_0_2_1_2_1());
+		match_SwitchExpression_CommaKeyword_6_2_q = new TokenAlias(false, true, grammarAccess.getSwitchExpressionAccess().getCommaKeyword_6_2());
 	}
 	
 	@Override
@@ -80,6 +108,10 @@ public class DartSyntacticSequencer extends AbstractSyntacticSequencer {
 				emit_AssertStatement_CommaKeyword_5_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_Combinator_HideKeyword_0_1_or_ShowKeyword_0_0.equals(syntax))
 				emit_Combinator_HideKeyword_0_1_or_ShowKeyword_0_0(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ConstantPattern_CommaKeyword_1_5_1_0_1_2_q.equals(syntax))
+				emit_ConstantPattern_CommaKeyword_1_5_1_0_1_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ConstantPattern_CommaKeyword_1_5_1_1_1_2_q.equals(syntax))
+				emit_ConstantPattern_CommaKeyword_1_5_1_1_1_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_DefaultNamedParameter_ColonKeyword_3_0_1_or_EqualsSignKeyword_3_0_0.equals(syntax))
 				emit_DefaultNamedParameter_ColonKeyword_3_0_1_or_EqualsSignKeyword_3_0_0(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_EnumDeclaration_CommaKeyword_8_q.equals(syntax))
@@ -90,10 +122,16 @@ public class DartSyntacticSequencer extends AbstractSyntacticSequencer {
 				emit_FieldInitializer___ThisKeyword_1_0_FullStopKeyword_1_1__q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_FormalParameterList_CommaKeyword_2_1_2_1_q.equals(syntax))
 				emit_FormalParameterList_CommaKeyword_2_1_2_1_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ListPattern_CommaKeyword_3_2_q.equals(syntax))
+				emit_ListPattern_CommaKeyword_3_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_MapPattern_CommaKeyword_3_2_q.equals(syntax))
+				emit_MapPattern_CommaKeyword_3_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_NamedFormalParameters_CommaKeyword_2_2_q.equals(syntax))
 				emit_NamedFormalParameters_CommaKeyword_2_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_NamedParameterTypes_CommaKeyword_4_q.equals(syntax))
 				emit_NamedParameterTypes_CommaKeyword_4_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_ObjectPattern_CommaKeyword_3_2_q.equals(syntax))
+				emit_ObjectPattern_CommaKeyword_3_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_OptionalPositionalFormalParameters_CommaKeyword_2_2_q.equals(syntax))
 				emit_OptionalPositionalFormalParameters_CommaKeyword_2_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_OptionalPositionalParameterTypes_CommaKeyword_4_q.equals(syntax))
@@ -102,8 +140,26 @@ public class DartSyntacticSequencer extends AbstractSyntacticSequencer {
 				emit_ParameterTypeList_CommaKeyword_2_1_2_1_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else if (match_PrimaryExpression_CommaKeyword_10_4_2_q.equals(syntax))
 				emit_PrimaryExpression_CommaKeyword_10_4_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
-			else if (match_PrimaryExpression_CommaKeyword_9_4_2_q.equals(syntax))
-				emit_PrimaryExpression_CommaKeyword_9_4_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_PrimaryExpression_CommaKeyword_11_4_2_q.equals(syntax))
+				emit_PrimaryExpression_CommaKeyword_11_4_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_RecordLiteral_CommaKeyword_3_0_1_0_q.equals(syntax))
+				emit_RecordLiteral_CommaKeyword_3_0_1_0_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_RecordLiteral_CommaKeyword_3_0_1_1_2_q.equals(syntax))
+				emit_RecordLiteral_CommaKeyword_3_0_1_1_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_RecordLiteral_CommaKeyword_3_1_2_2_q.equals(syntax))
+				emit_RecordLiteral_CommaKeyword_3_1_2_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_RecordPattern_CommaKeyword_2_0_1_0_q.equals(syntax))
+				emit_RecordPattern_CommaKeyword_2_0_1_0_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_RecordPattern_CommaKeyword_2_0_1_1_2_q.equals(syntax))
+				emit_RecordPattern_CommaKeyword_2_0_1_1_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_RecordPattern_CommaKeyword_2_1_2_2_q.equals(syntax))
+				emit_RecordPattern_CommaKeyword_2_1_2_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_RecordTypeNamedFields_CommaKeyword_3_q.equals(syntax))
+				emit_RecordTypeNamedFields_CommaKeyword_3_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_RecordType_CommaKeyword_2_0_2_1_2_1_q.equals(syntax))
+				emit_RecordType_CommaKeyword_2_0_2_1_2_1_q(semanticObject, getLastNavigableState(), syntaxNodes);
+			else if (match_SwitchExpression_CommaKeyword_6_2_q.equals(syntax))
+				emit_SwitchExpression_CommaKeyword_6_2_q(semanticObject, getLastNavigableState(), syntaxNodes);
 			else acceptNodes(getLastNavigableState(), syntaxNodes);
 		}
 	}
@@ -163,6 +219,34 @@ public class DartSyntacticSequencer extends AbstractSyntacticSequencer {
 	 * </pre>
 	 */
 	protected void emit_Combinator_HideKeyword_0_1_or_ShowKeyword_0_0(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     elements+=CollectionElement (ambiguity) ']' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_ConstantPattern_CommaKeyword_1_5_1_0_1_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     elements+=CollectionElement (ambiguity) '}' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_ConstantPattern_CommaKeyword_1_5_1_1_1_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
 		acceptNodes(transition, nodes);
 	}
 	
@@ -243,6 +327,34 @@ public class DartSyntacticSequencer extends AbstractSyntacticSequencer {
 	 *     ','?
 	 *
 	 * This ambiguous syntax occurs at:
+	 *     elements+=ListPatternElement (ambiguity) ']' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_ListPattern_CommaKeyword_3_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     entries+=MapPatternEntry (ambiguity) '}' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_MapPattern_CommaKeyword_3_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
 	 *     parameters+=DefaultNamedParameter (ambiguity) '}' (rule end)
 	 
 	 * </pre>
@@ -262,6 +374,20 @@ public class DartSyntacticSequencer extends AbstractSyntacticSequencer {
 	 * </pre>
 	 */
 	protected void emit_NamedParameterTypes_CommaKeyword_4_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     fields+=PatternField (ambiguity) ')' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_ObjectPattern_CommaKeyword_3_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
 		acceptNodes(transition, nodes);
 	}
 	
@@ -313,7 +439,7 @@ public class DartSyntacticSequencer extends AbstractSyntacticSequencer {
 	 *     ','?
 	 *
 	 * This ambiguous syntax occurs at:
-	 *     elements+=CollectionElement (ambiguity) '}' (rule end)
+	 *     elements+=CollectionElement (ambiguity) ']' (rule end)
 	 
 	 * </pre>
 	 */
@@ -327,11 +453,138 @@ public class DartSyntacticSequencer extends AbstractSyntacticSequencer {
 	 *     ','?
 	 *
 	 * This ambiguous syntax occurs at:
-	 *     elements+=CollectionElement (ambiguity) ']' (rule end)
+	 *     elements+=CollectionElement (ambiguity) '}' (rule end)
 	 
 	 * </pre>
 	 */
-	protected void emit_PrimaryExpression_CommaKeyword_9_4_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+	protected void emit_PrimaryExpression_CommaKeyword_11_4_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     fields+=RecordFieldNamed (ambiguity) ')' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_RecordLiteral_CommaKeyword_3_0_1_0_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     fields+=RecordField (ambiguity) ')' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_RecordLiteral_CommaKeyword_3_0_1_1_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     fields+=RecordField (ambiguity) ')' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_RecordLiteral_CommaKeyword_3_1_2_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     fields+=ColonPatternField (ambiguity) ')' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_RecordPattern_CommaKeyword_2_0_1_0_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     fields+=PatternField (ambiguity) ')' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_RecordPattern_CommaKeyword_2_0_1_1_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     fields+=PatternField (ambiguity) ')' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_RecordPattern_CommaKeyword_2_1_2_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     fields+=RecordTypeNamedField (ambiguity) '}' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_RecordTypeNamedFields_CommaKeyword_3_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     fields+=RecordTypeField (ambiguity) ')' (rule end)
+	 *     fields+=RecordTypeField (ambiguity) ')' isNullable?='?'
+	 
+	 * </pre>
+	 */
+	protected void emit_RecordType_CommaKeyword_2_0_2_1_2_1_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
+		acceptNodes(transition, nodes);
+	}
+	
+	/**
+	 * <pre>
+	 * Ambiguous syntax:
+	 *     ','?
+	 *
+	 * This ambiguous syntax occurs at:
+	 *     cases+=SwitchExpressionCase (ambiguity) '}' (rule end)
+	 
+	 * </pre>
+	 */
+	protected void emit_SwitchExpression_CommaKeyword_6_2_q(EObject semanticObject, ISynNavigable transition, List<INode> nodes) {
 		acceptNodes(transition, nodes);
 	}
 	

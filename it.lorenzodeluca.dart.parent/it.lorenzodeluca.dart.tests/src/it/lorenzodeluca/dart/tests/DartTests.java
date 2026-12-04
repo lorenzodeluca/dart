@@ -1236,4 +1236,198 @@ public class DartTests {
         // Null-aware cascade '?..' can only appear as the first cascade section (Spec §17.21.2)
         assertParseError("void main() { var a = b?..x?..y; }");
     }
+
+    // =========================================================================
+    // DART 3.0 EXTENSIONS (BEYOND DOWNLOADED PDF SPEC, PER DART.G)
+    // =========================================================================
+
+    @Test
+    void testDart3ClassAndMixinModifiers() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "sealed class Result<T> { const Result(); }\n" +
+            "final class Success<T> extends Result<T> {}\n" +
+            "base class BaseService {}\n" +
+            "interface class ApiContract {}\n" +
+            "mixin class Loggable {}\n" +
+            "abstract base class AbstractBase {}\n" +
+            "abstract interface class AbstractInterface {}\n" +
+            "abstract final class AbstractFinal {}\n" +
+            "abstract mixin class AbstractMixin {}\n" +
+            "base mixin class BaseMixinClass {}\n" +
+            "abstract base mixin class AbstractBaseMixin {}\n" +
+            "base mixin BaseMixin on BaseService {}\n" +
+            "final class Applied = BaseService with Loggable;");
+        Assertions.assertEquals(13, lib.getDeclarations().size());
+
+        ClassDeclaration sealedCls = (ClassDeclaration) lib.getDeclarations().get(0);
+        Assertions.assertTrue(sealedCls.isIsSealed());
+        ClassDeclaration finalCls = (ClassDeclaration) lib.getDeclarations().get(1);
+        Assertions.assertTrue(finalCls.isIsFinal());
+        ClassDeclaration baseMixinCls = (ClassDeclaration) lib.getDeclarations().get(9);
+        Assertions.assertTrue(baseMixinCls.isIsBase());
+        Assertions.assertTrue(baseMixinCls.isIsMixin());
+        MixinDeclaration baseMixin = (MixinDeclaration) lib.getDeclarations().get(11);
+        Assertions.assertTrue(baseMixin.isIsBase());
+        MixinApplicationClass applied = (MixinApplicationClass) lib.getDeclarations().get(12);
+        Assertions.assertTrue(applied.isIsFinal());
+
+        // Contextual keywords 'base', 'sealed', and 'when' remain valid identifiers
+        parseLibrary(
+            "class sealed {}\n" +
+            "class base {}\n" +
+            "class when {}\n" +
+            "void main() { var base = 1; var sealed = 2; var when = 3; }");
+
+        // Invalid modifier combinations are rejected
+        assertParseError("sealed final class Invalid {}");
+        assertParseError("interface mixin class Invalid2 {}");
+    }
+
+    @Test
+    void testDart3Records() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "() emptyRec;\n" +
+            "(int,) singlePos;\n" +
+            "(int, String) pair;\n" +
+            "(int id, {String name, bool active}) mixed;\n" +
+            "({int x, int y})? nullableNamed;\n" +
+            "(String, int) Function(bool) fnWithRecord;\n" +
+            "(int, String) makePair(int a, String b) => (a, b);\n" +
+            "void main() {\n" +
+            "  var r0 = ();\n" +
+            "  var r1 = (42,);\n" +
+            "  var r2 = (1, 'two');\n" +
+            "  var r3 = (name: 'dart', version: 3,);\n" +
+            "  var r4 = const (10, flag: true);\n" +
+            "  var g1 = (1 + 2);\n" +
+            "  var f1 = r2.$1;\n" +
+            "}");
+        Assertions.assertEquals(8, lib.getDeclarations().size());
+        Assertions.assertInstanceOf(RecordType.class, ((VariableDeclaration) lib.getDeclarations().get(0)).getType());
+        RecordType nullable = (RecordType) ((VariableDeclaration) lib.getDeclarations().get(4)).getType();
+        Assertions.assertTrue(nullable.isIsNullable());
+
+        // Single positional record type without trailing comma is invalid
+        assertParseError("(int) invalidSingleRecordType;");
+        // Single parenthesized const expression without comma/label is not a record literal
+        assertParseError("void main() { var bad = const (1); }");
+    }
+
+    @Test
+    void testDart3PatternsAndSwitchExpressions() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "class Point { final int x; final int y; const Point(this.x, this.y); }\n" +
+            "String classify(Object? obj, (int, String) pair, List<int> list, Map<String, int> map) {\n" +
+            "  final (a, b) = pair;\n" +
+            "  var [first, ..., last] = list;\n" +
+            "  final {'k': val} = map;\n" +
+            "  final Point(:x, y: final yVal) = Point(1, 2);\n" +
+            "  (a, b) = (b.length, '$a');\n" +
+            "  if (obj case int n when n > 0) {\n" +
+            "    return 'pos $n';\n" +
+            "  }\n" +
+            "  for (final (i, s) in [pair]) {\n" +
+            "    print('$i $s');\n" +
+            "  }\n" +
+            "  var coll = [if (obj case String s) s, for (final (i, _) in [pair]) i];\n" +
+            "  switch (obj) {\n" +
+            "    case >= 0 && < 10:\n" +
+            "    case == null || != 0:\n" +
+            "      break;\n" +
+            "    case [var h, ...var rest] when h > 0:\n" +
+            "      break;\n" +
+            "    case const Point(0, 0):\n" +
+            "    case const <int>[1, 2]:\n" +
+            "    case const (1 + 2):\n" +
+            "      break;\n" +
+            "    case (var p as int)!:\n" +
+            "      break;\n" +
+            "    case var _?:\n" +
+            "      break;\n" +
+            "  }\n" +
+            "  return switch (obj) {\n" +
+            "    Point(x: > 0 && final px, :y) when px > y => 'p',\n" +
+            "    (int v, String s) => '$v:$s',\n" +
+            "    {'a': var av} => '$av',\n" +
+            "    _ => 'other',\n" +
+            "  };\n" +
+            "}");
+        Assertions.assertEquals(2, lib.getDeclarations().size());
+    }
+
+    @Test
+    void testDart3FullSampleProgram() throws Exception {
+        LibraryDeclaration lib = parseLibrary(
+            "library dart_ide_test;\n" +
+            "import 'dart:async';\n" +
+            "import 'dart:math' as math;\n" +
+            "enum TaskStatus { pending, running, completed, failed }\n" +
+            "sealed class Result<T> {\n" +
+            "  const Result();\n" +
+            "}\n" +
+            "final class Success<T> extends Result<T> {\n" +
+            "  final T value;\n" +
+            "  const Success(this.value);\n" +
+            "}\n" +
+            "final class Failure<T> extends Result<T> {\n" +
+            "  final String message;\n" +
+            "  const Failure(this.message);\n" +
+            "}\n" +
+            "mixin Timestamped {\n" +
+            "  DateTime get createdAt => DateTime.now();\n" +
+            "}\n" +
+            "class Task with Timestamped {\n" +
+            "  final String id;\n" +
+            "  final String title;\n" +
+            "  TaskStatus status;\n" +
+            "  Task(this.id, this.title, {this.status = TaskStatus.pending});\n" +
+            "  (String, TaskStatus) summary() => (title, status);\n" +
+            "  @override\n" +
+            "  String toString() => 'Task($id: $title [$status])';\n" +
+            "}\n" +
+            "Future<Result<double>> computeCircleArea(double radius) async {\n" +
+            "  await Future<void>.delayed(const Duration(milliseconds: 50));\n" +
+            "  if (radius < 0) {\n" +
+            "    return const Failure('Radius must be non-negative');\n" +
+            "  }\n" +
+            "  return Success(math.pi * radius * radius);\n" +
+            "}\n" +
+            "String formatResult(Result<double> result) => switch (result) {\n" +
+            "  Success(value: final area) when area > 10 => 'Large area: ${area.toStringAsFixed(2)}',\n" +
+            "  Success(value: final area) => 'Small area: ${area.toStringAsFixed(2)}',\n" +
+            "  Failure(message: final msg) => 'Error: $msg',\n" +
+            "};\n" +
+            "Future<void> main() async {\n" +
+            "  final tasks = <Task>[\n" +
+            "    Task('1', 'Parse grammar', status: TaskStatus.completed),\n" +
+            "    Task('2', 'Test outline'),\n" +
+            "  ];\n" +
+            "  for (final task in tasks) {\n" +
+            "    final (title, status) = task.summary();\n" +
+            "    print('$title -> ${status.name} (${task.createdAt.year})');\n" +
+            "  }\n" +
+            "  final res = await computeCircleArea(5);\n" +
+            "  print(formatResult(res));\n" +
+            "}");
+        Assertions.assertEquals(9, lib.getDeclarations().size());
+    }
+
+    @Test
+    void testFunctionHeaderDisambiguationReportsBodyErrorLocally() throws Exception {
+        DartFile result = parseHelper.parse("void main() {\n  var x = 1\n}");
+        Assertions.assertNotNull(result);
+        Assertions.assertFalse(result.eResource().getErrors().isEmpty());
+        LibraryDeclaration lib = (LibraryDeclaration) result;
+        String errorsText = result.eResource().getErrors().toString();
+        Assertions.assertEquals(1, lib.getDeclarations().size(), "Expected single FunctionDeclaration, got errors: " + errorsText);
+        Assertions.assertInstanceOf(FunctionDeclaration.class, lib.getDeclarations().get(0));
+        Assertions.assertEquals("main", ((FunctionDeclaration) lib.getDeclarations().get(0)).getName());
+        Assertions.assertFalse(errorsText.contains("mismatched input '('"),
+            "Should not backtrack to VariableDeclaration on '(', got: " + errorsText);
+        Assertions.assertTrue(
+            result.eResource().getErrors().stream()
+                .allMatch(err -> err instanceof org.eclipse.xtext.diagnostics.Diagnostic
+                    && ((org.eclipse.xtext.diagnostics.Diagnostic) err).getLine() > 1),
+            "All syntax errors should be reported inside body (line > 1), got: " + errorsText);
+    }
 }

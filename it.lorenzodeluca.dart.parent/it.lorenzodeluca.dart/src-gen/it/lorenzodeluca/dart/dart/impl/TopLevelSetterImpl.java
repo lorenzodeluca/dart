@@ -4,7 +4,6 @@
 package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
-import it.lorenzodeluca.dart.dart.FunctionBody;
 import it.lorenzodeluca.dart.dart.SetterSignature;
 import it.lorenzodeluca.dart.dart.TopLevelSetter;
 
@@ -25,12 +24,11 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.TopLevelSetterImpl#getSignature <em>Signature</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.TopLevelSetterImpl#getBody <em>Body</em>}</li>
  * </ul>
  *
  * @generated
  */
-public class TopLevelSetterImpl extends TopLevelDeclarationImpl implements TopLevelSetter
+public class TopLevelSetterImpl extends TopLevelCallableImpl implements TopLevelSetter
 {
   /**
    * The cached value of the '{@link #getSignature() <em>Signature</em>}' containment reference.
@@ -41,16 +39,6 @@ public class TopLevelSetterImpl extends TopLevelDeclarationImpl implements TopLe
    * @ordered
    */
   protected SetterSignature signature;
-
-  /**
-   * The cached value of the '{@link #getBody() <em>Body</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getBody()
-   * @generated
-   * @ordered
-   */
-  protected FunctionBody body;
 
   /**
    * <!-- begin-user-doc -->
@@ -129,64 +117,12 @@ public class TopLevelSetterImpl extends TopLevelDeclarationImpl implements TopLe
    * @generated
    */
   @Override
-  public FunctionBody getBody()
-  {
-    return body;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetBody(FunctionBody newBody, NotificationChain msgs)
-  {
-    FunctionBody oldBody = body;
-    body = newBody;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.TOP_LEVEL_SETTER__BODY, oldBody, newBody);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setBody(FunctionBody newBody)
-  {
-    if (newBody != body)
-    {
-      NotificationChain msgs = null;
-      if (body != null)
-        msgs = ((InternalEObject)body).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.TOP_LEVEL_SETTER__BODY, null, msgs);
-      if (newBody != null)
-        msgs = ((InternalEObject)newBody).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.TOP_LEVEL_SETTER__BODY, null, msgs);
-      msgs = basicSetBody(newBody, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.TOP_LEVEL_SETTER__BODY, newBody, newBody));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
     {
       case DartPackage.TOP_LEVEL_SETTER__SIGNATURE:
         return basicSetSignature(null, msgs);
-      case DartPackage.TOP_LEVEL_SETTER__BODY:
-        return basicSetBody(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -203,8 +139,6 @@ public class TopLevelSetterImpl extends TopLevelDeclarationImpl implements TopLe
     {
       case DartPackage.TOP_LEVEL_SETTER__SIGNATURE:
         return getSignature();
-      case DartPackage.TOP_LEVEL_SETTER__BODY:
-        return getBody();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -221,9 +155,6 @@ public class TopLevelSetterImpl extends TopLevelDeclarationImpl implements TopLe
     {
       case DartPackage.TOP_LEVEL_SETTER__SIGNATURE:
         setSignature((SetterSignature)newValue);
-        return;
-      case DartPackage.TOP_LEVEL_SETTER__BODY:
-        setBody((FunctionBody)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -242,9 +173,6 @@ public class TopLevelSetterImpl extends TopLevelDeclarationImpl implements TopLe
       case DartPackage.TOP_LEVEL_SETTER__SIGNATURE:
         setSignature((SetterSignature)null);
         return;
-      case DartPackage.TOP_LEVEL_SETTER__BODY:
-        setBody((FunctionBody)null);
-        return;
     }
     super.eUnset(featureID);
   }
@@ -261,8 +189,6 @@ public class TopLevelSetterImpl extends TopLevelDeclarationImpl implements TopLe
     {
       case DartPackage.TOP_LEVEL_SETTER__SIGNATURE:
         return signature != null;
-      case DartPackage.TOP_LEVEL_SETTER__BODY:
-        return body != null;
     }
     return super.eIsSet(featureID);
   }

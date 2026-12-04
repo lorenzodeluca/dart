@@ -91,11 +91,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createInitializedIdentifierAdapter();
       }
       @Override
-      public Adapter caseFunctionDeclaration(FunctionDeclaration object)
-      {
-        return createFunctionDeclarationAdapter();
-      }
-      @Override
       public Adapter caseFormalParameterPart(FormalParameterPart object)
       {
         return createFormalParameterPartAdapter();
@@ -321,6 +316,16 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createMetadataAdapter();
       }
       @Override
+      public Adapter caseRecordField(RecordField object)
+      {
+        return createRecordFieldAdapter();
+      }
+      @Override
+      public Adapter caseSwitchExpressionCase(SwitchExpressionCase object)
+      {
+        return createSwitchExpressionCaseAdapter();
+      }
+      @Override
       public Adapter caseStringLiteral(StringLiteral object)
       {
         return createStringLiteralAdapter();
@@ -431,11 +436,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createLocalVariableDeclarationAdapter();
       }
       @Override
-      public Adapter caseLocalFunctionDeclaration(LocalFunctionDeclaration object)
-      {
-        return createLocalFunctionDeclarationAdapter();
-      }
-      @Override
       public Adapter caseIfStatement(IfStatement object)
       {
         return createIfStatementAdapter();
@@ -479,6 +479,36 @@ public class DartAdapterFactory extends AdapterFactoryImpl
       public Adapter caseSwitchCase(SwitchCase object)
       {
         return createSwitchCaseAdapter();
+      }
+      @Override
+      public Adapter casePattern(Pattern object)
+      {
+        return createPatternAdapter();
+      }
+      @Override
+      public Adapter caseListPatternElement(ListPatternElement object)
+      {
+        return createListPatternElementAdapter();
+      }
+      @Override
+      public Adapter caseMapPatternEntry(MapPatternEntry object)
+      {
+        return createMapPatternEntryAdapter();
+      }
+      @Override
+      public Adapter casePatternField(PatternField object)
+      {
+        return createPatternFieldAdapter();
+      }
+      @Override
+      public Adapter casePatternVariableDeclaration(PatternVariableDeclaration object)
+      {
+        return createPatternVariableDeclarationAdapter();
+      }
+      @Override
+      public Adapter caseGuardedPattern(GuardedPattern object)
+      {
+        return createGuardedPatternAdapter();
       }
       @Override
       public Adapter caseDefaultCase(DefaultCase object)
@@ -546,14 +576,9 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createTopLevelDeclarationAdapter();
       }
       @Override
-      public Adapter caseTopLevelGetter(TopLevelGetter object)
+      public Adapter caseTopLevelCallable(TopLevelCallable object)
       {
-        return createTopLevelGetterAdapter();
-      }
-      @Override
-      public Adapter caseTopLevelSetter(TopLevelSetter object)
-      {
-        return createTopLevelSetterAdapter();
+        return createTopLevelCallableAdapter();
       }
       @Override
       public Adapter caseExternalGetter(ExternalGetter object)
@@ -641,6 +666,21 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createTypeNotFunctionAdapter();
       }
       @Override
+      public Adapter caseRecordTypeField(RecordTypeField object)
+      {
+        return createRecordTypeFieldAdapter();
+      }
+      @Override
+      public Adapter caseRecordTypeNamedFields(RecordTypeNamedFields object)
+      {
+        return createRecordTypeNamedFieldsAdapter();
+      }
+      @Override
+      public Adapter caseRecordTypeNamedField(RecordTypeNamedField object)
+      {
+        return createRecordTypeNamedFieldAdapter();
+      }
+      @Override
       public Adapter caseTypeName(TypeName object)
       {
         return createTypeNameAdapter();
@@ -696,6 +736,11 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createTypeAliasAdapter();
       }
       @Override
+      public Adapter casePatternAssignment(PatternAssignment object)
+      {
+        return createPatternAssignmentAdapter();
+      }
+      @Override
       public Adapter caseThisExpression(ThisExpression object)
       {
         return createThisExpressionAdapter();
@@ -749,6 +794,16 @@ public class DartAdapterFactory extends AdapterFactoryImpl
       public Adapter caseParenthesizedExpression(ParenthesizedExpression object)
       {
         return createParenthesizedExpressionAdapter();
+      }
+      @Override
+      public Adapter caseRecordLiteral(RecordLiteral object)
+      {
+        return createRecordLiteralAdapter();
+      }
+      @Override
+      public Adapter caseSwitchExpression(SwitchExpression object)
+      {
+        return createSwitchExpressionAdapter();
       }
       @Override
       public Adapter caseNumberLiteral(NumberLiteral object)
@@ -921,6 +976,96 @@ public class DartAdapterFactory extends AdapterFactoryImpl
         return createPostfixAdapter();
       }
       @Override
+      public Adapter caseLocalFunctionDeclaration(LocalFunctionDeclaration object)
+      {
+        return createLocalFunctionDeclarationAdapter();
+      }
+      @Override
+      public Adapter caseLogicalOrPattern(LogicalOrPattern object)
+      {
+        return createLogicalOrPatternAdapter();
+      }
+      @Override
+      public Adapter caseLogicalAndPattern(LogicalAndPattern object)
+      {
+        return createLogicalAndPatternAdapter();
+      }
+      @Override
+      public Adapter caseRelationalPattern(RelationalPattern object)
+      {
+        return createRelationalPatternAdapter();
+      }
+      @Override
+      public Adapter caseCastPattern(CastPattern object)
+      {
+        return createCastPatternAdapter();
+      }
+      @Override
+      public Adapter caseNullCheckPattern(NullCheckPattern object)
+      {
+        return createNullCheckPatternAdapter();
+      }
+      @Override
+      public Adapter caseNullAssertPattern(NullAssertPattern object)
+      {
+        return createNullAssertPatternAdapter();
+      }
+      @Override
+      public Adapter caseVariablePattern(VariablePattern object)
+      {
+        return createVariablePatternAdapter();
+      }
+      @Override
+      public Adapter caseConstantPattern(ConstantPattern object)
+      {
+        return createConstantPatternAdapter();
+      }
+      @Override
+      public Adapter caseParenthesizedPattern(ParenthesizedPattern object)
+      {
+        return createParenthesizedPatternAdapter();
+      }
+      @Override
+      public Adapter caseListPattern(ListPattern object)
+      {
+        return createListPatternAdapter();
+      }
+      @Override
+      public Adapter caseMapPattern(MapPattern object)
+      {
+        return createMapPatternAdapter();
+      }
+      @Override
+      public Adapter caseRecordPattern(RecordPattern object)
+      {
+        return createRecordPatternAdapter();
+      }
+      @Override
+      public Adapter caseObjectPattern(ObjectPattern object)
+      {
+        return createObjectPatternAdapter();
+      }
+      @Override
+      public Adapter caseFunctionDeclaration(FunctionDeclaration object)
+      {
+        return createFunctionDeclarationAdapter();
+      }
+      @Override
+      public Adapter caseTopLevelGetter(TopLevelGetter object)
+      {
+        return createTopLevelGetterAdapter();
+      }
+      @Override
+      public Adapter caseTopLevelSetter(TopLevelSetter object)
+      {
+        return createTopLevelSetterAdapter();
+      }
+      @Override
+      public Adapter caseRecordType(RecordType object)
+      {
+        return createRecordTypeAdapter();
+      }
+      @Override
       public Adapter defaultCase(EObject object)
       {
         return createEObjectAdapter();
@@ -983,21 +1128,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createInitializedIdentifierAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.FunctionDeclaration <em>Function Declaration</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.FunctionDeclaration
-   * @generated
-   */
-  public Adapter createFunctionDeclarationAdapter()
   {
     return null;
   }
@@ -1678,6 +1808,36 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.RecordField <em>Record Field</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.RecordField
+   * @generated
+   */
+  public Adapter createRecordFieldAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.SwitchExpressionCase <em>Switch Expression Case</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.SwitchExpressionCase
+   * @generated
+   */
+  public Adapter createSwitchExpressionCaseAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.StringLiteral <em>String Literal</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -2008,21 +2168,6 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.LocalFunctionDeclaration <em>Local Function Declaration</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.LocalFunctionDeclaration
-   * @generated
-   */
-  public Adapter createLocalFunctionDeclarationAdapter()
-  {
-    return null;
-  }
-
-  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.IfStatement <em>If Statement</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -2153,6 +2298,96 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createSwitchCaseAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.Pattern <em>Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.Pattern
+   * @generated
+   */
+  public Adapter createPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ListPatternElement <em>List Pattern Element</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.ListPatternElement
+   * @generated
+   */
+  public Adapter createListPatternElementAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.MapPatternEntry <em>Map Pattern Entry</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.MapPatternEntry
+   * @generated
+   */
+  public Adapter createMapPatternEntryAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.PatternField <em>Pattern Field</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.PatternField
+   * @generated
+   */
+  public Adapter createPatternFieldAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.PatternVariableDeclaration <em>Pattern Variable Declaration</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.PatternVariableDeclaration
+   * @generated
+   */
+  public Adapter createPatternVariableDeclarationAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.GuardedPattern <em>Guarded Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.GuardedPattern
+   * @generated
+   */
+  public Adapter createGuardedPatternAdapter()
   {
     return null;
   }
@@ -2353,31 +2588,16 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.TopLevelGetter <em>Top Level Getter</em>}'.
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.TopLevelCallable <em>Top Level Callable</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
    * it's useful to ignore a case when inheritance will catch all the cases anyway.
    * <!-- end-user-doc -->
    * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.TopLevelGetter
+   * @see it.lorenzodeluca.dart.dart.TopLevelCallable
    * @generated
    */
-  public Adapter createTopLevelGetterAdapter()
-  {
-    return null;
-  }
-
-  /**
-   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.TopLevelSetter <em>Top Level Setter</em>}'.
-   * <!-- begin-user-doc -->
-   * This default implementation returns null so that we can easily ignore cases;
-   * it's useful to ignore a case when inheritance will catch all the cases anyway.
-   * <!-- end-user-doc -->
-   * @return the new adapter.
-   * @see it.lorenzodeluca.dart.dart.TopLevelSetter
-   * @generated
-   */
-  public Adapter createTopLevelSetterAdapter()
+  public Adapter createTopLevelCallableAdapter()
   {
     return null;
   }
@@ -2638,6 +2858,51 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.RecordTypeField <em>Record Type Field</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.RecordTypeField
+   * @generated
+   */
+  public Adapter createRecordTypeFieldAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.RecordTypeNamedFields <em>Record Type Named Fields</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.RecordTypeNamedFields
+   * @generated
+   */
+  public Adapter createRecordTypeNamedFieldsAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.RecordTypeNamedField <em>Record Type Named Field</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.RecordTypeNamedField
+   * @generated
+   */
+  public Adapter createRecordTypeNamedFieldAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.TypeName <em>Type Name</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -2803,6 +3068,21 @@ public class DartAdapterFactory extends AdapterFactoryImpl
   }
 
   /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.PatternAssignment <em>Pattern Assignment</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.PatternAssignment
+   * @generated
+   */
+  public Adapter createPatternAssignmentAdapter()
+  {
+    return null;
+  }
+
+  /**
    * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ThisExpression <em>This Expression</em>}'.
    * <!-- begin-user-doc -->
    * This default implementation returns null so that we can easily ignore cases;
@@ -2963,6 +3243,36 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createParenthesizedExpressionAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.RecordLiteral <em>Record Literal</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.RecordLiteral
+   * @generated
+   */
+  public Adapter createRecordLiteralAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.SwitchExpression <em>Switch Expression</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.SwitchExpression
+   * @generated
+   */
+  public Adapter createSwitchExpressionAdapter()
   {
     return null;
   }
@@ -3473,6 +3783,276 @@ public class DartAdapterFactory extends AdapterFactoryImpl
    * @generated
    */
   public Adapter createPostfixAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.LocalFunctionDeclaration <em>Local Function Declaration</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.LocalFunctionDeclaration
+   * @generated
+   */
+  public Adapter createLocalFunctionDeclarationAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.LogicalOrPattern <em>Logical Or Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.LogicalOrPattern
+   * @generated
+   */
+  public Adapter createLogicalOrPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.LogicalAndPattern <em>Logical And Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.LogicalAndPattern
+   * @generated
+   */
+  public Adapter createLogicalAndPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.RelationalPattern <em>Relational Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.RelationalPattern
+   * @generated
+   */
+  public Adapter createRelationalPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.CastPattern <em>Cast Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.CastPattern
+   * @generated
+   */
+  public Adapter createCastPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.NullCheckPattern <em>Null Check Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.NullCheckPattern
+   * @generated
+   */
+  public Adapter createNullCheckPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.NullAssertPattern <em>Null Assert Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.NullAssertPattern
+   * @generated
+   */
+  public Adapter createNullAssertPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.VariablePattern <em>Variable Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.VariablePattern
+   * @generated
+   */
+  public Adapter createVariablePatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ConstantPattern <em>Constant Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.ConstantPattern
+   * @generated
+   */
+  public Adapter createConstantPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ParenthesizedPattern <em>Parenthesized Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.ParenthesizedPattern
+   * @generated
+   */
+  public Adapter createParenthesizedPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ListPattern <em>List Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.ListPattern
+   * @generated
+   */
+  public Adapter createListPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.MapPattern <em>Map Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.MapPattern
+   * @generated
+   */
+  public Adapter createMapPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.RecordPattern <em>Record Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.RecordPattern
+   * @generated
+   */
+  public Adapter createRecordPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.ObjectPattern <em>Object Pattern</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.ObjectPattern
+   * @generated
+   */
+  public Adapter createObjectPatternAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.FunctionDeclaration <em>Function Declaration</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.FunctionDeclaration
+   * @generated
+   */
+  public Adapter createFunctionDeclarationAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.TopLevelGetter <em>Top Level Getter</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.TopLevelGetter
+   * @generated
+   */
+  public Adapter createTopLevelGetterAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.TopLevelSetter <em>Top Level Setter</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.TopLevelSetter
+   * @generated
+   */
+  public Adapter createTopLevelSetterAdapter()
+  {
+    return null;
+  }
+
+  /**
+   * Creates a new adapter for an object of class '{@link it.lorenzodeluca.dart.dart.RecordType <em>Record Type</em>}'.
+   * <!-- begin-user-doc -->
+   * This default implementation returns null so that we can easily ignore cases;
+   * it's useful to ignore a case when inheritance will catch all the cases anyway.
+   * <!-- end-user-doc -->
+   * @return the new adapter.
+   * @see it.lorenzodeluca.dart.dart.RecordType
+   * @generated
+   */
+  public Adapter createRecordTypeAdapter()
   {
     return null;
   }

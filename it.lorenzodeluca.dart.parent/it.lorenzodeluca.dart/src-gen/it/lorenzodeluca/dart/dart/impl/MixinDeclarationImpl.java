@@ -33,6 +33,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.MixinDeclarationImpl#isIsBase <em>Is Base</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MixinDeclarationImpl#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MixinDeclarationImpl#getTypeParameters <em>Type Parameters</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.MixinDeclarationImpl#getOnTypes <em>On Types</em>}</li>
@@ -44,6 +45,26 @@ import org.eclipse.emf.ecore.util.InternalEList;
  */
 public class MixinDeclarationImpl extends TopLevelDeclarationImpl implements MixinDeclaration
 {
+  /**
+   * The default value of the '{@link #isIsBase() <em>Is Base</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsBase()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_BASE_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsBase() <em>Is Base</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsBase()
+   * @generated
+   * @ordered
+   */
+  protected boolean isBase = IS_BASE_EDEFAULT;
+
   /**
    * The default value of the '{@link #getName() <em>Name</em>}' attribute.
    * <!-- begin-user-doc -->
@@ -123,6 +144,31 @@ public class MixinDeclarationImpl extends TopLevelDeclarationImpl implements Mix
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getMixinDeclaration();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsBase()
+  {
+    return isBase;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsBase(boolean newIsBase)
+  {
+    boolean oldIsBase = isBase;
+    isBase = newIsBase;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.MIXIN_DECLARATION__IS_BASE, oldIsBase, isBase));
   }
 
   /**
@@ -312,6 +358,8 @@ public class MixinDeclarationImpl extends TopLevelDeclarationImpl implements Mix
   {
     switch (featureID)
     {
+      case DartPackage.MIXIN_DECLARATION__IS_BASE:
+        return isIsBase();
       case DartPackage.MIXIN_DECLARATION__NAME:
         return getName();
       case DartPackage.MIXIN_DECLARATION__TYPE_PARAMETERS:
@@ -337,6 +385,9 @@ public class MixinDeclarationImpl extends TopLevelDeclarationImpl implements Mix
   {
     switch (featureID)
     {
+      case DartPackage.MIXIN_DECLARATION__IS_BASE:
+        setIsBase((Boolean)newValue);
+        return;
       case DartPackage.MIXIN_DECLARATION__NAME:
         setName((String)newValue);
         return;
@@ -368,6 +419,9 @@ public class MixinDeclarationImpl extends TopLevelDeclarationImpl implements Mix
   {
     switch (featureID)
     {
+      case DartPackage.MIXIN_DECLARATION__IS_BASE:
+        setIsBase(IS_BASE_EDEFAULT);
+        return;
       case DartPackage.MIXIN_DECLARATION__NAME:
         setName(NAME_EDEFAULT);
         return;
@@ -397,6 +451,8 @@ public class MixinDeclarationImpl extends TopLevelDeclarationImpl implements Mix
   {
     switch (featureID)
     {
+      case DartPackage.MIXIN_DECLARATION__IS_BASE:
+        return isBase != IS_BASE_EDEFAULT;
       case DartPackage.MIXIN_DECLARATION__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case DartPackage.MIXIN_DECLARATION__TYPE_PARAMETERS:
@@ -422,7 +478,9 @@ public class MixinDeclarationImpl extends TopLevelDeclarationImpl implements Mix
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (name: ");
+    result.append(" (isBase: ");
+    result.append(isBase);
+    result.append(", name: ");
     result.append(name);
     result.append(')');
     return result.toString();

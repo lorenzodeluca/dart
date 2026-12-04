@@ -5,6 +5,7 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.Expression;
+import it.lorenzodeluca.dart.dart.GuardedPattern;
 import it.lorenzodeluca.dart.dart.IfStatement;
 import it.lorenzodeluca.dart.dart.Statement;
 
@@ -25,6 +26,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.IfStatementImpl#getCondition <em>Condition</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.IfStatementImpl#getGuardedPattern <em>Guarded Pattern</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.IfStatementImpl#getThenStatement <em>Then Statement</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.IfStatementImpl#getElseStatement <em>Else Statement</em>}</li>
  * </ul>
@@ -42,6 +44,16 @@ public class IfStatementImpl extends NonLabelledStatementImpl implements IfState
    * @ordered
    */
   protected Expression condition;
+
+  /**
+   * The cached value of the '{@link #getGuardedPattern() <em>Guarded Pattern</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getGuardedPattern()
+   * @generated
+   * @ordered
+   */
+  protected GuardedPattern guardedPattern;
 
   /**
    * The cached value of the '{@link #getThenStatement() <em>Then Statement</em>}' containment reference.
@@ -132,6 +144,56 @@ public class IfStatementImpl extends NonLabelledStatementImpl implements IfState
     }
     else if (eNotificationRequired())
       eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.IF_STATEMENT__CONDITION, newCondition, newCondition));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public GuardedPattern getGuardedPattern()
+  {
+    return guardedPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetGuardedPattern(GuardedPattern newGuardedPattern, NotificationChain msgs)
+  {
+    GuardedPattern oldGuardedPattern = guardedPattern;
+    guardedPattern = newGuardedPattern;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.IF_STATEMENT__GUARDED_PATTERN, oldGuardedPattern, newGuardedPattern);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setGuardedPattern(GuardedPattern newGuardedPattern)
+  {
+    if (newGuardedPattern != guardedPattern)
+    {
+      NotificationChain msgs = null;
+      if (guardedPattern != null)
+        msgs = ((InternalEObject)guardedPattern).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.IF_STATEMENT__GUARDED_PATTERN, null, msgs);
+      if (newGuardedPattern != null)
+        msgs = ((InternalEObject)newGuardedPattern).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.IF_STATEMENT__GUARDED_PATTERN, null, msgs);
+      msgs = basicSetGuardedPattern(newGuardedPattern, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.IF_STATEMENT__GUARDED_PATTERN, newGuardedPattern, newGuardedPattern));
   }
 
   /**
@@ -246,6 +308,8 @@ public class IfStatementImpl extends NonLabelledStatementImpl implements IfState
     {
       case DartPackage.IF_STATEMENT__CONDITION:
         return basicSetCondition(null, msgs);
+      case DartPackage.IF_STATEMENT__GUARDED_PATTERN:
+        return basicSetGuardedPattern(null, msgs);
       case DartPackage.IF_STATEMENT__THEN_STATEMENT:
         return basicSetThenStatement(null, msgs);
       case DartPackage.IF_STATEMENT__ELSE_STATEMENT:
@@ -266,6 +330,8 @@ public class IfStatementImpl extends NonLabelledStatementImpl implements IfState
     {
       case DartPackage.IF_STATEMENT__CONDITION:
         return getCondition();
+      case DartPackage.IF_STATEMENT__GUARDED_PATTERN:
+        return getGuardedPattern();
       case DartPackage.IF_STATEMENT__THEN_STATEMENT:
         return getThenStatement();
       case DartPackage.IF_STATEMENT__ELSE_STATEMENT:
@@ -286,6 +352,9 @@ public class IfStatementImpl extends NonLabelledStatementImpl implements IfState
     {
       case DartPackage.IF_STATEMENT__CONDITION:
         setCondition((Expression)newValue);
+        return;
+      case DartPackage.IF_STATEMENT__GUARDED_PATTERN:
+        setGuardedPattern((GuardedPattern)newValue);
         return;
       case DartPackage.IF_STATEMENT__THEN_STATEMENT:
         setThenStatement((Statement)newValue);
@@ -310,6 +379,9 @@ public class IfStatementImpl extends NonLabelledStatementImpl implements IfState
       case DartPackage.IF_STATEMENT__CONDITION:
         setCondition((Expression)null);
         return;
+      case DartPackage.IF_STATEMENT__GUARDED_PATTERN:
+        setGuardedPattern((GuardedPattern)null);
+        return;
       case DartPackage.IF_STATEMENT__THEN_STATEMENT:
         setThenStatement((Statement)null);
         return;
@@ -332,6 +404,8 @@ public class IfStatementImpl extends NonLabelledStatementImpl implements IfState
     {
       case DartPackage.IF_STATEMENT__CONDITION:
         return condition != null;
+      case DartPackage.IF_STATEMENT__GUARDED_PATTERN:
+        return guardedPattern != null;
       case DartPackage.IF_STATEMENT__THEN_STATEMENT:
         return thenStatement != null;
       case DartPackage.IF_STATEMENT__ELSE_STATEMENT:

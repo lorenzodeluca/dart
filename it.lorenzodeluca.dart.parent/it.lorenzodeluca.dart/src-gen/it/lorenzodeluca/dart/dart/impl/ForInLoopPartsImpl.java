@@ -8,6 +8,7 @@ import it.lorenzodeluca.dart.dart.DeclaredIdentifier;
 import it.lorenzodeluca.dart.dart.Expression;
 import it.lorenzodeluca.dart.dart.ForInLoopParts;
 import it.lorenzodeluca.dart.dart.Metadata;
+import it.lorenzodeluca.dart.dart.Pattern;
 
 import java.util.Collection;
 
@@ -35,6 +36,9 @@ import org.eclipse.emf.ecore.util.InternalEList;
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInLoopPartsImpl#getIterable <em>Iterable</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInLoopPartsImpl#getMetadata <em>Metadata</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInLoopPartsImpl#getDeclaredId <em>Declared Id</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInLoopPartsImpl#isIsFinal <em>Is Final</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInLoopPartsImpl#isIsVar <em>Is Var</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInLoopPartsImpl#getPattern <em>Pattern</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInLoopPartsImpl#getName <em>Name</em>}</li>
  * </ul>
  *
@@ -71,6 +75,56 @@ public class ForInLoopPartsImpl extends ForLoopPartsImpl implements ForInLoopPar
    * @ordered
    */
   protected DeclaredIdentifier declaredId;
+
+  /**
+   * The default value of the '{@link #isIsFinal() <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsFinal()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_FINAL_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsFinal() <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsFinal()
+   * @generated
+   * @ordered
+   */
+  protected boolean isFinal = IS_FINAL_EDEFAULT;
+
+  /**
+   * The default value of the '{@link #isIsVar() <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsVar()
+   * @generated
+   * @ordered
+   */
+  protected static final boolean IS_VAR_EDEFAULT = false;
+
+  /**
+   * The cached value of the '{@link #isIsVar() <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #isIsVar()
+   * @generated
+   * @ordered
+   */
+  protected boolean isVar = IS_VAR_EDEFAULT;
+
+  /**
+   * The cached value of the '{@link #getPattern() <em>Pattern</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getPattern()
+   * @generated
+   * @ordered
+   */
+  protected Pattern pattern;
 
   /**
    * The default value of the '{@link #getName() <em>Name</em>}' attribute.
@@ -234,6 +288,106 @@ public class ForInLoopPartsImpl extends ForLoopPartsImpl implements ForInLoopPar
    * @generated
    */
   @Override
+  public boolean isIsFinal()
+  {
+    return isFinal;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsFinal(boolean newIsFinal)
+  {
+    boolean oldIsFinal = isFinal;
+    isFinal = newIsFinal;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FOR_IN_LOOP_PARTS__IS_FINAL, oldIsFinal, isFinal));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public boolean isIsVar()
+  {
+    return isVar;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setIsVar(boolean newIsVar)
+  {
+    boolean oldIsVar = isVar;
+    isVar = newIsVar;
+    if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FOR_IN_LOOP_PARTS__IS_VAR, oldIsVar, isVar));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Pattern getPattern()
+  {
+    return pattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetPattern(Pattern newPattern, NotificationChain msgs)
+  {
+    Pattern oldPattern = pattern;
+    pattern = newPattern;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.FOR_IN_LOOP_PARTS__PATTERN, oldPattern, newPattern);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setPattern(Pattern newPattern)
+  {
+    if (newPattern != pattern)
+    {
+      NotificationChain msgs = null;
+      if (pattern != null)
+        msgs = ((InternalEObject)pattern).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.FOR_IN_LOOP_PARTS__PATTERN, null, msgs);
+      if (newPattern != null)
+        msgs = ((InternalEObject)newPattern).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.FOR_IN_LOOP_PARTS__PATTERN, null, msgs);
+      msgs = basicSetPattern(newPattern, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FOR_IN_LOOP_PARTS__PATTERN, newPattern, newPattern));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public String getName()
   {
     return name;
@@ -269,6 +423,8 @@ public class ForInLoopPartsImpl extends ForLoopPartsImpl implements ForInLoopPar
         return ((InternalEList<?>)getMetadata()).basicRemove(otherEnd, msgs);
       case DartPackage.FOR_IN_LOOP_PARTS__DECLARED_ID:
         return basicSetDeclaredId(null, msgs);
+      case DartPackage.FOR_IN_LOOP_PARTS__PATTERN:
+        return basicSetPattern(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -289,6 +445,12 @@ public class ForInLoopPartsImpl extends ForLoopPartsImpl implements ForInLoopPar
         return getMetadata();
       case DartPackage.FOR_IN_LOOP_PARTS__DECLARED_ID:
         return getDeclaredId();
+      case DartPackage.FOR_IN_LOOP_PARTS__IS_FINAL:
+        return isIsFinal();
+      case DartPackage.FOR_IN_LOOP_PARTS__IS_VAR:
+        return isIsVar();
+      case DartPackage.FOR_IN_LOOP_PARTS__PATTERN:
+        return getPattern();
       case DartPackage.FOR_IN_LOOP_PARTS__NAME:
         return getName();
     }
@@ -316,6 +478,15 @@ public class ForInLoopPartsImpl extends ForLoopPartsImpl implements ForInLoopPar
       case DartPackage.FOR_IN_LOOP_PARTS__DECLARED_ID:
         setDeclaredId((DeclaredIdentifier)newValue);
         return;
+      case DartPackage.FOR_IN_LOOP_PARTS__IS_FINAL:
+        setIsFinal((Boolean)newValue);
+        return;
+      case DartPackage.FOR_IN_LOOP_PARTS__IS_VAR:
+        setIsVar((Boolean)newValue);
+        return;
+      case DartPackage.FOR_IN_LOOP_PARTS__PATTERN:
+        setPattern((Pattern)newValue);
+        return;
       case DartPackage.FOR_IN_LOOP_PARTS__NAME:
         setName((String)newValue);
         return;
@@ -342,6 +513,15 @@ public class ForInLoopPartsImpl extends ForLoopPartsImpl implements ForInLoopPar
       case DartPackage.FOR_IN_LOOP_PARTS__DECLARED_ID:
         setDeclaredId((DeclaredIdentifier)null);
         return;
+      case DartPackage.FOR_IN_LOOP_PARTS__IS_FINAL:
+        setIsFinal(IS_FINAL_EDEFAULT);
+        return;
+      case DartPackage.FOR_IN_LOOP_PARTS__IS_VAR:
+        setIsVar(IS_VAR_EDEFAULT);
+        return;
+      case DartPackage.FOR_IN_LOOP_PARTS__PATTERN:
+        setPattern((Pattern)null);
+        return;
       case DartPackage.FOR_IN_LOOP_PARTS__NAME:
         setName(NAME_EDEFAULT);
         return;
@@ -365,6 +545,12 @@ public class ForInLoopPartsImpl extends ForLoopPartsImpl implements ForInLoopPar
         return metadata != null && !metadata.isEmpty();
       case DartPackage.FOR_IN_LOOP_PARTS__DECLARED_ID:
         return declaredId != null;
+      case DartPackage.FOR_IN_LOOP_PARTS__IS_FINAL:
+        return isFinal != IS_FINAL_EDEFAULT;
+      case DartPackage.FOR_IN_LOOP_PARTS__IS_VAR:
+        return isVar != IS_VAR_EDEFAULT;
+      case DartPackage.FOR_IN_LOOP_PARTS__PATTERN:
+        return pattern != null;
       case DartPackage.FOR_IN_LOOP_PARTS__NAME:
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
     }
@@ -382,7 +568,11 @@ public class ForInLoopPartsImpl extends ForLoopPartsImpl implements ForInLoopPar
     if (eIsProxy()) return super.toString();
 
     StringBuilder result = new StringBuilder(super.toString());
-    result.append(" (name: ");
+    result.append(" (isFinal: ");
+    result.append(isFinal);
+    result.append(", isVar: ");
+    result.append(isVar);
+    result.append(", name: ");
     result.append(name);
     result.append(')');
     return result.toString();

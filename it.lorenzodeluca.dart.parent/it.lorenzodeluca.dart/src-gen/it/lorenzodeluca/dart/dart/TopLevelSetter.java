@@ -14,14 +14,13 @@ package it.lorenzodeluca.dart.dart;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.TopLevelSetter#getSignature <em>Signature</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.TopLevelSetter#getBody <em>Body</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getTopLevelSetter()
  * @model
  * @generated
  */
-public interface TopLevelSetter extends TopLevelDeclaration
+public interface TopLevelSetter extends TopLevelCallable
 {
   /**
    * Returns the value of the '<em><b>Signature</b></em>' containment reference.
@@ -44,27 +43,5 @@ public interface TopLevelSetter extends TopLevelDeclaration
    * @generated
    */
   void setSignature(SetterSignature value);
-
-  /**
-   * Returns the value of the '<em><b>Body</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Body</em>' containment reference.
-   * @see #setBody(FunctionBody)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getTopLevelSetter_Body()
-   * @model containment="true"
-   * @generated
-   */
-  FunctionBody getBody();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.TopLevelSetter#getBody <em>Body</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Body</em>' containment reference.
-   * @see #getBody()
-   * @generated
-   */
-  void setBody(FunctionBody value);
 
 } // TopLevelSetter

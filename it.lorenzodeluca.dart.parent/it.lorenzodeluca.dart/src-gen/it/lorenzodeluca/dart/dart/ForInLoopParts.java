@@ -17,6 +17,9 @@ import org.eclipse.emf.common.util.EList;
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInLoopParts#getIterable <em>Iterable</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInLoopParts#getMetadata <em>Metadata</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInLoopParts#getDeclaredId <em>Declared Id</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ForInLoopParts#isIsFinal <em>Is Final</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ForInLoopParts#isIsVar <em>Is Var</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ForInLoopParts#getPattern <em>Pattern</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInLoopParts#getName <em>Name</em>}</li>
  * </ul>
  *
@@ -81,6 +84,72 @@ public interface ForInLoopParts extends ForLoopParts
    * @generated
    */
   void setDeclaredId(DeclaredIdentifier value);
+
+  /**
+   * Returns the value of the '<em><b>Is Final</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Final</em>' attribute.
+   * @see #setIsFinal(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getForInLoopParts_IsFinal()
+   * @model
+   * @generated
+   */
+  boolean isIsFinal();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ForInLoopParts#isIsFinal <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Final</em>' attribute.
+   * @see #isIsFinal()
+   * @generated
+   */
+  void setIsFinal(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Is Var</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Var</em>' attribute.
+   * @see #setIsVar(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getForInLoopParts_IsVar()
+   * @model
+   * @generated
+   */
+  boolean isIsVar();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ForInLoopParts#isIsVar <em>Is Var</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Var</em>' attribute.
+   * @see #isIsVar()
+   * @generated
+   */
+  void setIsVar(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Pattern</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Pattern</em>' containment reference.
+   * @see #setPattern(Pattern)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getForInLoopParts_Pattern()
+   * @model containment="true"
+   * @generated
+   */
+  Pattern getPattern();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ForInLoopParts#getPattern <em>Pattern</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Pattern</em>' containment reference.
+   * @see #getPattern()
+   * @generated
+   */
+  void setPattern(Pattern value);
 
   /**
    * Returns the value of the '<em><b>Name</b></em>' attribute.

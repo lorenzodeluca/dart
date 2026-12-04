@@ -7,6 +7,7 @@ import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.FormalParameterPart;
 import it.lorenzodeluca.dart.dart.FunctionBody;
 import it.lorenzodeluca.dart.dart.FunctionDeclaration;
+import it.lorenzodeluca.dart.dart.TopLevelCallable;
 import it.lorenzodeluca.dart.dart.Type;
 
 import org.eclipse.emf.common.notify.Notification;
@@ -25,17 +26,27 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionDeclarationImpl#getBody <em>Body</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionDeclarationImpl#isIsExternal <em>Is External</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionDeclarationImpl#getReturnType <em>Return Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionDeclarationImpl#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionDeclarationImpl#getSignature <em>Signature</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.FunctionDeclarationImpl#getBody <em>Body</em>}</li>
  * </ul>
  *
  * @generated
  */
 public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements FunctionDeclaration
 {
+  /**
+   * The cached value of the '{@link #getBody() <em>Body</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getBody()
+   * @generated
+   * @ordered
+   */
+  protected FunctionBody body;
+
   /**
    * The default value of the '{@link #isIsExternal() <em>Is External</em>}' attribute.
    * <!-- begin-user-doc -->
@@ -97,16 +108,6 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
   protected FormalParameterPart signature;
 
   /**
-   * The cached value of the '{@link #getBody() <em>Body</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @see #getBody()
-   * @generated
-   * @ordered
-   */
-  protected FunctionBody body;
-
-  /**
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
    * @generated
@@ -125,6 +126,56 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getFunctionDeclaration();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FunctionBody getBody()
+  {
+    return body;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetBody(FunctionBody newBody, NotificationChain msgs)
+  {
+    FunctionBody oldBody = body;
+    body = newBody;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_DECLARATION__BODY, oldBody, newBody);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setBody(FunctionBody newBody)
+  {
+    if (newBody != body)
+    {
+      NotificationChain msgs = null;
+      if (body != null)
+        msgs = ((InternalEObject)body).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_DECLARATION__BODY, null, msgs);
+      if (newBody != null)
+        msgs = ((InternalEObject)newBody).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_DECLARATION__BODY, null, msgs);
+      msgs = basicSetBody(newBody, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_DECLARATION__BODY, newBody, newBody));
   }
 
   /**
@@ -283,66 +334,16 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
    * @generated
    */
   @Override
-  public FunctionBody getBody()
-  {
-    return body;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  public NotificationChain basicSetBody(FunctionBody newBody, NotificationChain msgs)
-  {
-    FunctionBody oldBody = body;
-    body = newBody;
-    if (eNotificationRequired())
-    {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_DECLARATION__BODY, oldBody, newBody);
-      if (msgs == null) msgs = notification; else msgs.add(notification);
-    }
-    return msgs;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public void setBody(FunctionBody newBody)
-  {
-    if (newBody != body)
-    {
-      NotificationChain msgs = null;
-      if (body != null)
-        msgs = ((InternalEObject)body).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_DECLARATION__BODY, null, msgs);
-      if (newBody != null)
-        msgs = ((InternalEObject)newBody).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.FUNCTION_DECLARATION__BODY, null, msgs);
-      msgs = basicSetBody(newBody, msgs);
-      if (msgs != null) msgs.dispatch();
-    }
-    else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FUNCTION_DECLARATION__BODY, newBody, newBody));
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public NotificationChain eInverseRemove(InternalEObject otherEnd, int featureID, NotificationChain msgs)
   {
     switch (featureID)
     {
+      case DartPackage.FUNCTION_DECLARATION__BODY:
+        return basicSetBody(null, msgs);
       case DartPackage.FUNCTION_DECLARATION__RETURN_TYPE:
         return basicSetReturnType(null, msgs);
       case DartPackage.FUNCTION_DECLARATION__SIGNATURE:
         return basicSetSignature(null, msgs);
-      case DartPackage.FUNCTION_DECLARATION__BODY:
-        return basicSetBody(null, msgs);
     }
     return super.eInverseRemove(otherEnd, featureID, msgs);
   }
@@ -357,6 +358,8 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
   {
     switch (featureID)
     {
+      case DartPackage.FUNCTION_DECLARATION__BODY:
+        return getBody();
       case DartPackage.FUNCTION_DECLARATION__IS_EXTERNAL:
         return isIsExternal();
       case DartPackage.FUNCTION_DECLARATION__RETURN_TYPE:
@@ -365,8 +368,6 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
         return getName();
       case DartPackage.FUNCTION_DECLARATION__SIGNATURE:
         return getSignature();
-      case DartPackage.FUNCTION_DECLARATION__BODY:
-        return getBody();
     }
     return super.eGet(featureID, resolve, coreType);
   }
@@ -381,6 +382,9 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
   {
     switch (featureID)
     {
+      case DartPackage.FUNCTION_DECLARATION__BODY:
+        setBody((FunctionBody)newValue);
+        return;
       case DartPackage.FUNCTION_DECLARATION__IS_EXTERNAL:
         setIsExternal((Boolean)newValue);
         return;
@@ -392,9 +396,6 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
         return;
       case DartPackage.FUNCTION_DECLARATION__SIGNATURE:
         setSignature((FormalParameterPart)newValue);
-        return;
-      case DartPackage.FUNCTION_DECLARATION__BODY:
-        setBody((FunctionBody)newValue);
         return;
     }
     super.eSet(featureID, newValue);
@@ -410,6 +411,9 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
   {
     switch (featureID)
     {
+      case DartPackage.FUNCTION_DECLARATION__BODY:
+        setBody((FunctionBody)null);
+        return;
       case DartPackage.FUNCTION_DECLARATION__IS_EXTERNAL:
         setIsExternal(IS_EXTERNAL_EDEFAULT);
         return;
@@ -421,9 +425,6 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
         return;
       case DartPackage.FUNCTION_DECLARATION__SIGNATURE:
         setSignature((FormalParameterPart)null);
-        return;
-      case DartPackage.FUNCTION_DECLARATION__BODY:
-        setBody((FunctionBody)null);
         return;
     }
     super.eUnset(featureID);
@@ -439,6 +440,8 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
   {
     switch (featureID)
     {
+      case DartPackage.FUNCTION_DECLARATION__BODY:
+        return body != null;
       case DartPackage.FUNCTION_DECLARATION__IS_EXTERNAL:
         return isExternal != IS_EXTERNAL_EDEFAULT;
       case DartPackage.FUNCTION_DECLARATION__RETURN_TYPE:
@@ -447,10 +450,46 @@ public class FunctionDeclarationImpl extends TopLevelDeclarationImpl implements 
         return NAME_EDEFAULT == null ? name != null : !NAME_EDEFAULT.equals(name);
       case DartPackage.FUNCTION_DECLARATION__SIGNATURE:
         return signature != null;
-      case DartPackage.FUNCTION_DECLARATION__BODY:
-        return body != null;
     }
     return super.eIsSet(featureID);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public int eBaseStructuralFeatureID(int derivedFeatureID, Class<?> baseClass)
+  {
+    if (baseClass == TopLevelCallable.class)
+    {
+      switch (derivedFeatureID)
+      {
+        case DartPackage.FUNCTION_DECLARATION__BODY: return DartPackage.TOP_LEVEL_CALLABLE__BODY;
+        default: return -1;
+      }
+    }
+    return super.eBaseStructuralFeatureID(derivedFeatureID, baseClass);
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public int eDerivedStructuralFeatureID(int baseFeatureID, Class<?> baseClass)
+  {
+    if (baseClass == TopLevelCallable.class)
+    {
+      switch (baseFeatureID)
+      {
+        case DartPackage.TOP_LEVEL_CALLABLE__BODY: return DartPackage.FUNCTION_DECLARATION__BODY;
+        default: return -1;
+      }
+    }
+    return super.eDerivedStructuralFeatureID(baseFeatureID, baseClass);
   }
 
   /**

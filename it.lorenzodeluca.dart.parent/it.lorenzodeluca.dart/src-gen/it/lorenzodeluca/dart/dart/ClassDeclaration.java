@@ -14,7 +14,12 @@ import org.eclipse.emf.common.util.EList;
  * The following features are supported:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsSealed <em>Is Sealed</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsAbstract <em>Is Abstract</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsBase <em>Is Base</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsMixin <em>Is Mixin</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsInterface <em>Is Interface</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsFinal <em>Is Final</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ClassDeclaration#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ClassDeclaration#getTypeParameters <em>Type Parameters</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ClassDeclaration#getSuperclass <em>Superclass</em>}</li>
@@ -28,6 +33,28 @@ import org.eclipse.emf.common.util.EList;
  */
 public interface ClassDeclaration extends TopLevelDeclaration
 {
+  /**
+   * Returns the value of the '<em><b>Is Sealed</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Sealed</em>' attribute.
+   * @see #setIsSealed(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getClassDeclaration_IsSealed()
+   * @model
+   * @generated
+   */
+  boolean isIsSealed();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsSealed <em>Is Sealed</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Sealed</em>' attribute.
+   * @see #isIsSealed()
+   * @generated
+   */
+  void setIsSealed(boolean value);
+
   /**
    * Returns the value of the '<em><b>Is Abstract</b></em>' attribute.
    * <!-- begin-user-doc -->
@@ -49,6 +76,94 @@ public interface ClassDeclaration extends TopLevelDeclaration
    * @generated
    */
   void setIsAbstract(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Is Base</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Base</em>' attribute.
+   * @see #setIsBase(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getClassDeclaration_IsBase()
+   * @model
+   * @generated
+   */
+  boolean isIsBase();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsBase <em>Is Base</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Base</em>' attribute.
+   * @see #isIsBase()
+   * @generated
+   */
+  void setIsBase(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Is Mixin</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Mixin</em>' attribute.
+   * @see #setIsMixin(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getClassDeclaration_IsMixin()
+   * @model
+   * @generated
+   */
+  boolean isIsMixin();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsMixin <em>Is Mixin</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Mixin</em>' attribute.
+   * @see #isIsMixin()
+   * @generated
+   */
+  void setIsMixin(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Is Interface</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Interface</em>' attribute.
+   * @see #setIsInterface(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getClassDeclaration_IsInterface()
+   * @model
+   * @generated
+   */
+  boolean isIsInterface();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsInterface <em>Is Interface</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Interface</em>' attribute.
+   * @see #isIsInterface()
+   * @generated
+   */
+  void setIsInterface(boolean value);
+
+  /**
+   * Returns the value of the '<em><b>Is Final</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Final</em>' attribute.
+   * @see #setIsFinal(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getClassDeclaration_IsFinal()
+   * @model
+   * @generated
+   */
+  boolean isIsFinal();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ClassDeclaration#isIsFinal <em>Is Final</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Final</em>' attribute.
+   * @see #isIsFinal()
+   * @generated
+   */
+  void setIsFinal(boolean value);
 
   /**
    * Returns the value of the '<em><b>Name</b></em>' attribute.

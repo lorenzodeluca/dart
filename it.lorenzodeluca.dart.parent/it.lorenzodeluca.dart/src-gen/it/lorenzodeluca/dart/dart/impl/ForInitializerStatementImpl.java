@@ -6,6 +6,7 @@ package it.lorenzodeluca.dart.dart.impl;
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.Expression;
 import it.lorenzodeluca.dart.dart.ForInitializerStatement;
+import it.lorenzodeluca.dart.dart.PatternVariableDeclaration;
 import it.lorenzodeluca.dart.dart.VariableDeclaration;
 
 import java.util.Collection;
@@ -34,6 +35,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl#getCond <em>Cond</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl#getUpdates <em>Updates</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl#getLocalVar <em>Local Var</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl#getPatternVar <em>Pattern Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.ForInitializerStatementImpl#getExpr <em>Expr</em>}</li>
  * </ul>
  *
@@ -70,6 +72,16 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
    * @ordered
    */
   protected VariableDeclaration localVar;
+
+  /**
+   * The cached value of the '{@link #getPatternVar() <em>Pattern Var</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getPatternVar()
+   * @generated
+   * @ordered
+   */
+  protected PatternVariableDeclaration patternVar;
 
   /**
    * The cached value of the '{@link #getExpr() <em>Expr</em>}' containment reference.
@@ -223,6 +235,56 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
    * @generated
    */
   @Override
+  public PatternVariableDeclaration getPatternVar()
+  {
+    return patternVar;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetPatternVar(PatternVariableDeclaration newPatternVar, NotificationChain msgs)
+  {
+    PatternVariableDeclaration oldPatternVar = patternVar;
+    patternVar = newPatternVar;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.FOR_INITIALIZER_STATEMENT__PATTERN_VAR, oldPatternVar, newPatternVar);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setPatternVar(PatternVariableDeclaration newPatternVar)
+  {
+    if (newPatternVar != patternVar)
+    {
+      NotificationChain msgs = null;
+      if (patternVar != null)
+        msgs = ((InternalEObject)patternVar).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.FOR_INITIALIZER_STATEMENT__PATTERN_VAR, null, msgs);
+      if (newPatternVar != null)
+        msgs = ((InternalEObject)newPatternVar).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.FOR_INITIALIZER_STATEMENT__PATTERN_VAR, null, msgs);
+      msgs = basicSetPatternVar(newPatternVar, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.FOR_INITIALIZER_STATEMENT__PATTERN_VAR, newPatternVar, newPatternVar));
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public Expression getExpr()
   {
     return expr;
@@ -283,6 +345,8 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
         return ((InternalEList<?>)getUpdates()).basicRemove(otherEnd, msgs);
       case DartPackage.FOR_INITIALIZER_STATEMENT__LOCAL_VAR:
         return basicSetLocalVar(null, msgs);
+      case DartPackage.FOR_INITIALIZER_STATEMENT__PATTERN_VAR:
+        return basicSetPatternVar(null, msgs);
       case DartPackage.FOR_INITIALIZER_STATEMENT__EXPR:
         return basicSetExpr(null, msgs);
     }
@@ -305,6 +369,8 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
         return getUpdates();
       case DartPackage.FOR_INITIALIZER_STATEMENT__LOCAL_VAR:
         return getLocalVar();
+      case DartPackage.FOR_INITIALIZER_STATEMENT__PATTERN_VAR:
+        return getPatternVar();
       case DartPackage.FOR_INITIALIZER_STATEMENT__EXPR:
         return getExpr();
     }
@@ -332,6 +398,9 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
       case DartPackage.FOR_INITIALIZER_STATEMENT__LOCAL_VAR:
         setLocalVar((VariableDeclaration)newValue);
         return;
+      case DartPackage.FOR_INITIALIZER_STATEMENT__PATTERN_VAR:
+        setPatternVar((PatternVariableDeclaration)newValue);
+        return;
       case DartPackage.FOR_INITIALIZER_STATEMENT__EXPR:
         setExpr((Expression)newValue);
         return;
@@ -358,6 +427,9 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
       case DartPackage.FOR_INITIALIZER_STATEMENT__LOCAL_VAR:
         setLocalVar((VariableDeclaration)null);
         return;
+      case DartPackage.FOR_INITIALIZER_STATEMENT__PATTERN_VAR:
+        setPatternVar((PatternVariableDeclaration)null);
+        return;
       case DartPackage.FOR_INITIALIZER_STATEMENT__EXPR:
         setExpr((Expression)null);
         return;
@@ -381,6 +453,8 @@ public class ForInitializerStatementImpl extends ForLoopPartsImpl implements For
         return updates != null && !updates.isEmpty();
       case DartPackage.FOR_INITIALIZER_STATEMENT__LOCAL_VAR:
         return localVar != null;
+      case DartPackage.FOR_INITIALIZER_STATEMENT__PATTERN_VAR:
+        return patternVar != null;
       case DartPackage.FOR_INITIALIZER_STATEMENT__EXPR:
         return expr != null;
     }

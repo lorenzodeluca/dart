@@ -4,7 +4,7 @@
 package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
-import it.lorenzodeluca.dart.dart.Expression;
+import it.lorenzodeluca.dart.dart.GuardedPattern;
 import it.lorenzodeluca.dart.dart.Label;
 import it.lorenzodeluca.dart.dart.Statement;
 import it.lorenzodeluca.dart.dart.SwitchCase;
@@ -34,7 +34,7 @@ import org.eclipse.emf.ecore.util.InternalEList;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.SwitchCaseImpl#getLabels <em>Labels</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.impl.SwitchCaseImpl#getExpression <em>Expression</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.SwitchCaseImpl#getPattern <em>Pattern</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.SwitchCaseImpl#getStatements <em>Statements</em>}</li>
  * </ul>
  *
@@ -53,14 +53,14 @@ public class SwitchCaseImpl extends MinimalEObjectImpl.Container implements Swit
   protected EList<Label> labels;
 
   /**
-   * The cached value of the '{@link #getExpression() <em>Expression</em>}' containment reference.
+   * The cached value of the '{@link #getPattern() <em>Pattern</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @see #getExpression()
+   * @see #getPattern()
    * @generated
    * @ordered
    */
-  protected Expression expression;
+  protected GuardedPattern pattern;
 
   /**
    * The cached value of the '{@link #getStatements() <em>Statements</em>}' containment reference list.
@@ -114,9 +114,9 @@ public class SwitchCaseImpl extends MinimalEObjectImpl.Container implements Swit
    * @generated
    */
   @Override
-  public Expression getExpression()
+  public GuardedPattern getPattern()
   {
-    return expression;
+    return pattern;
   }
 
   /**
@@ -124,13 +124,13 @@ public class SwitchCaseImpl extends MinimalEObjectImpl.Container implements Swit
    * <!-- end-user-doc -->
    * @generated
    */
-  public NotificationChain basicSetExpression(Expression newExpression, NotificationChain msgs)
+  public NotificationChain basicSetPattern(GuardedPattern newPattern, NotificationChain msgs)
   {
-    Expression oldExpression = expression;
-    expression = newExpression;
+    GuardedPattern oldPattern = pattern;
+    pattern = newPattern;
     if (eNotificationRequired())
     {
-      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.SWITCH_CASE__EXPRESSION, oldExpression, newExpression);
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.SWITCH_CASE__PATTERN, oldPattern, newPattern);
       if (msgs == null) msgs = notification; else msgs.add(notification);
     }
     return msgs;
@@ -142,20 +142,20 @@ public class SwitchCaseImpl extends MinimalEObjectImpl.Container implements Swit
    * @generated
    */
   @Override
-  public void setExpression(Expression newExpression)
+  public void setPattern(GuardedPattern newPattern)
   {
-    if (newExpression != expression)
+    if (newPattern != pattern)
     {
       NotificationChain msgs = null;
-      if (expression != null)
-        msgs = ((InternalEObject)expression).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.SWITCH_CASE__EXPRESSION, null, msgs);
-      if (newExpression != null)
-        msgs = ((InternalEObject)newExpression).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.SWITCH_CASE__EXPRESSION, null, msgs);
-      msgs = basicSetExpression(newExpression, msgs);
+      if (pattern != null)
+        msgs = ((InternalEObject)pattern).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.SWITCH_CASE__PATTERN, null, msgs);
+      if (newPattern != null)
+        msgs = ((InternalEObject)newPattern).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.SWITCH_CASE__PATTERN, null, msgs);
+      msgs = basicSetPattern(newPattern, msgs);
       if (msgs != null) msgs.dispatch();
     }
     else if (eNotificationRequired())
-      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.SWITCH_CASE__EXPRESSION, newExpression, newExpression));
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.SWITCH_CASE__PATTERN, newPattern, newPattern));
   }
 
   /**
@@ -185,8 +185,8 @@ public class SwitchCaseImpl extends MinimalEObjectImpl.Container implements Swit
     {
       case DartPackage.SWITCH_CASE__LABELS:
         return ((InternalEList<?>)getLabels()).basicRemove(otherEnd, msgs);
-      case DartPackage.SWITCH_CASE__EXPRESSION:
-        return basicSetExpression(null, msgs);
+      case DartPackage.SWITCH_CASE__PATTERN:
+        return basicSetPattern(null, msgs);
       case DartPackage.SWITCH_CASE__STATEMENTS:
         return ((InternalEList<?>)getStatements()).basicRemove(otherEnd, msgs);
     }
@@ -205,8 +205,8 @@ public class SwitchCaseImpl extends MinimalEObjectImpl.Container implements Swit
     {
       case DartPackage.SWITCH_CASE__LABELS:
         return getLabels();
-      case DartPackage.SWITCH_CASE__EXPRESSION:
-        return getExpression();
+      case DartPackage.SWITCH_CASE__PATTERN:
+        return getPattern();
       case DartPackage.SWITCH_CASE__STATEMENTS:
         return getStatements();
     }
@@ -228,8 +228,8 @@ public class SwitchCaseImpl extends MinimalEObjectImpl.Container implements Swit
         getLabels().clear();
         getLabels().addAll((Collection<? extends Label>)newValue);
         return;
-      case DartPackage.SWITCH_CASE__EXPRESSION:
-        setExpression((Expression)newValue);
+      case DartPackage.SWITCH_CASE__PATTERN:
+        setPattern((GuardedPattern)newValue);
         return;
       case DartPackage.SWITCH_CASE__STATEMENTS:
         getStatements().clear();
@@ -252,8 +252,8 @@ public class SwitchCaseImpl extends MinimalEObjectImpl.Container implements Swit
       case DartPackage.SWITCH_CASE__LABELS:
         getLabels().clear();
         return;
-      case DartPackage.SWITCH_CASE__EXPRESSION:
-        setExpression((Expression)null);
+      case DartPackage.SWITCH_CASE__PATTERN:
+        setPattern((GuardedPattern)null);
         return;
       case DartPackage.SWITCH_CASE__STATEMENTS:
         getStatements().clear();
@@ -274,8 +274,8 @@ public class SwitchCaseImpl extends MinimalEObjectImpl.Container implements Swit
     {
       case DartPackage.SWITCH_CASE__LABELS:
         return labels != null && !labels.isEmpty();
-      case DartPackage.SWITCH_CASE__EXPRESSION:
-        return expression != null;
+      case DartPackage.SWITCH_CASE__PATTERN:
+        return pattern != null;
       case DartPackage.SWITCH_CASE__STATEMENTS:
         return statements != null && !statements.isEmpty();
     }

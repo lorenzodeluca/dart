@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?artifactRepository version='1.1.0'?>
+<artifacts size='1'>
+  <artifact classifier='osgi.bundle' id='it.lorenzodeluca.dart.ide' version='1.0.0.202612040200'>
+    <properties size='9'>
+      <property name='artifact.size' value='1034620'/>
+      <property name='download.size' value='1034620'/>
+      <property name='download.checksum.sha-512' value='caef3a9d1e8e2aef03827bc7c2339b1d5fe1f4d0042c0980b0ec3f7992199dcd42de1df4fac8c8a85bc98de55a7ebd2b47810683c1d46da511c451297055c501'/>
+      <property name='download.checksum.sha-1' value='24df56421b05f40e7aabbbff43f8c40228465a64'/>
+      <property name='download.checksum.sha-256' value='8d593aab2c0958c7336ff45f8c1eabfadc0bb1070af3e52bf3b778d7a45316d8'/>
+      <property name='maven-groupId' value='it.lorenzodeluca.dart'/>
+      <property name='maven-artifactId' value='it.lorenzodeluca.dart.ide'/>
+      <property name='maven-version' value='1.0.0-SNAPSHOT'/>
+      <property name='maven-type' value='eclipse-plugin'/>
+    </properties>
+  </artifact>
+</artifacts>

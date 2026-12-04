@@ -17,6 +17,7 @@ import org.eclipse.emf.common.util.EList;
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getCond <em>Cond</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getUpdates <em>Updates</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getLocalVar <em>Local Var</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getPatternVar <em>Pattern Var</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getExpr <em>Expr</em>}</li>
  * </ul>
  *
@@ -81,6 +82,28 @@ public interface ForInitializerStatement extends ForLoopParts
    * @generated
    */
   void setLocalVar(VariableDeclaration value);
+
+  /**
+   * Returns the value of the '<em><b>Pattern Var</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Pattern Var</em>' containment reference.
+   * @see #setPatternVar(PatternVariableDeclaration)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getForInitializerStatement_PatternVar()
+   * @model containment="true"
+   * @generated
+   */
+  PatternVariableDeclaration getPatternVar();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.ForInitializerStatement#getPatternVar <em>Pattern Var</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Pattern Var</em>' containment reference.
+   * @see #getPatternVar()
+   * @generated
+   */
+  void setPatternVar(PatternVariableDeclaration value);
 
   /**
    * Returns the value of the '<em><b>Expr</b></em>' containment reference.

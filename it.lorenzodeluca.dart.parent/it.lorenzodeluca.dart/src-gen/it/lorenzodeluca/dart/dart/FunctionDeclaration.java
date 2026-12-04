@@ -17,14 +17,13 @@ package it.lorenzodeluca.dart.dart;
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionDeclaration#getReturnType <em>Return Type</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionDeclaration#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.FunctionDeclaration#getSignature <em>Signature</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.FunctionDeclaration#getBody <em>Body</em>}</li>
  * </ul>
  *
  * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionDeclaration()
  * @model
  * @generated
  */
-public interface FunctionDeclaration extends TopLevelDeclaration
+public interface FunctionDeclaration extends TopLevelDeclaration, TopLevelCallable
 {
   /**
    * Returns the value of the '<em><b>Is External</b></em>' attribute.
@@ -113,27 +112,5 @@ public interface FunctionDeclaration extends TopLevelDeclaration
    * @generated
    */
   void setSignature(FormalParameterPart value);
-
-  /**
-   * Returns the value of the '<em><b>Body</b></em>' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return the value of the '<em>Body</em>' containment reference.
-   * @see #setBody(FunctionBody)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getFunctionDeclaration_Body()
-   * @model containment="true"
-   * @generated
-   */
-  FunctionBody getBody();
-
-  /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.FunctionDeclaration#getBody <em>Body</em>}' containment reference.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Body</em>' containment reference.
-   * @see #getBody()
-   * @generated
-   */
-  void setBody(FunctionBody value);
 
 } // FunctionDeclaration

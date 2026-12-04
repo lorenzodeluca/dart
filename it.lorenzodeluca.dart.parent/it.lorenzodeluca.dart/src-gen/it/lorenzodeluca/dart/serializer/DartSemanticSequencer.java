@@ -21,6 +21,7 @@ import it.lorenzodeluca.dart.dart.CallSelector;
 import it.lorenzodeluca.dart.dart.Cascade;
 import it.lorenzodeluca.dart.dart.CascadeAssignment;
 import it.lorenzodeluca.dart.dart.CascadeSection;
+import it.lorenzodeluca.dart.dart.CastPattern;
 import it.lorenzodeluca.dart.dart.CatchClause;
 import it.lorenzodeluca.dart.dart.ClassDeclaration;
 import it.lorenzodeluca.dart.dart.Combinator;
@@ -28,6 +29,7 @@ import it.lorenzodeluca.dart.dart.Conditional;
 import it.lorenzodeluca.dart.dart.ConfigurableUri;
 import it.lorenzodeluca.dart.dart.ConfigurationUri;
 import it.lorenzodeluca.dart.dart.ConstExpression;
+import it.lorenzodeluca.dart.dart.ConstantPattern;
 import it.lorenzodeluca.dart.dart.ConstructorDesignation;
 import it.lorenzodeluca.dart.dart.ConstructorInvocation;
 import it.lorenzodeluca.dart.dart.ConstructorName;
@@ -68,6 +70,7 @@ import it.lorenzodeluca.dart.dart.FunctionSignatureInDecl;
 import it.lorenzodeluca.dart.dart.FunctionType;
 import it.lorenzodeluca.dart.dart.FunctionTypeTail;
 import it.lorenzodeluca.dart.dart.GetterSignature;
+import it.lorenzodeluca.dart.dart.GuardedPattern;
 import it.lorenzodeluca.dart.dart.IdentifierRef;
 import it.lorenzodeluca.dart.dart.IfElement;
 import it.lorenzodeluca.dart.dart.IfNull;
@@ -83,11 +86,17 @@ import it.lorenzodeluca.dart.dart.LibraryExport;
 import it.lorenzodeluca.dart.dart.LibraryImport;
 import it.lorenzodeluca.dart.dart.LibraryName;
 import it.lorenzodeluca.dart.dart.ListLiteral;
+import it.lorenzodeluca.dart.dart.ListPattern;
+import it.lorenzodeluca.dart.dart.ListPatternElement;
 import it.lorenzodeluca.dart.dart.LocalFunctionDeclaration;
 import it.lorenzodeluca.dart.dart.LocalVariableDeclaration;
 import it.lorenzodeluca.dart.dart.LogicalAnd;
+import it.lorenzodeluca.dart.dart.LogicalAndPattern;
 import it.lorenzodeluca.dart.dart.LogicalOr;
+import it.lorenzodeluca.dart.dart.LogicalOrPattern;
 import it.lorenzodeluca.dart.dart.MapElement;
+import it.lorenzodeluca.dart.dart.MapPattern;
+import it.lorenzodeluca.dart.dart.MapPatternEntry;
 import it.lorenzodeluca.dart.dart.MemberDeclaration;
 import it.lorenzodeluca.dart.dart.Metadata;
 import it.lorenzodeluca.dart.dart.MethodInvocation;
@@ -104,27 +113,42 @@ import it.lorenzodeluca.dart.dart.NamedParameterTypes;
 import it.lorenzodeluca.dart.dart.NewExpression;
 import it.lorenzodeluca.dart.dart.NormalParameterType;
 import it.lorenzodeluca.dart.dart.NullAssert;
+import it.lorenzodeluca.dart.dart.NullAssertPattern;
 import it.lorenzodeluca.dart.dart.NullAssertSelector;
 import it.lorenzodeluca.dart.dart.NullAwareIndex;
 import it.lorenzodeluca.dart.dart.NullAwareIndexSelector;
 import it.lorenzodeluca.dart.dart.NullAwareMethodInvocation;
 import it.lorenzodeluca.dart.dart.NullAwareMethodOrPropertySelector;
 import it.lorenzodeluca.dart.dart.NullAwarePropertyAccess;
+import it.lorenzodeluca.dart.dart.NullCheckPattern;
 import it.lorenzodeluca.dart.dart.NullLiteral;
 import it.lorenzodeluca.dart.dart.NumberLiteral;
+import it.lorenzodeluca.dart.dart.ObjectPattern;
 import it.lorenzodeluca.dart.dart.OptionalPositionalFormalParameters;
 import it.lorenzodeluca.dart.dart.OptionalPositionalParameterTypes;
 import it.lorenzodeluca.dart.dart.ParameterTypeList;
 import it.lorenzodeluca.dart.dart.ParenthesizedExpression;
+import it.lorenzodeluca.dart.dart.ParenthesizedPattern;
 import it.lorenzodeluca.dart.dart.PartDeclaration;
 import it.lorenzodeluca.dart.dart.PartDirective;
 import it.lorenzodeluca.dart.dart.PartHeader;
+import it.lorenzodeluca.dart.dart.PatternAssignment;
+import it.lorenzodeluca.dart.dart.PatternField;
+import it.lorenzodeluca.dart.dart.PatternVariableDeclaration;
 import it.lorenzodeluca.dart.dart.Postfix;
 import it.lorenzodeluca.dart.dart.PrefixExpression;
 import it.lorenzodeluca.dart.dart.PropertyAccess;
+import it.lorenzodeluca.dart.dart.RecordField;
+import it.lorenzodeluca.dart.dart.RecordLiteral;
+import it.lorenzodeluca.dart.dart.RecordPattern;
+import it.lorenzodeluca.dart.dart.RecordType;
+import it.lorenzodeluca.dart.dart.RecordTypeField;
+import it.lorenzodeluca.dart.dart.RecordTypeNamedField;
+import it.lorenzodeluca.dart.dart.RecordTypeNamedFields;
 import it.lorenzodeluca.dart.dart.RedirectingFactoryConstructorSignature;
 import it.lorenzodeluca.dart.dart.Redirection;
 import it.lorenzodeluca.dart.dart.Relational;
+import it.lorenzodeluca.dart.dart.RelationalPattern;
 import it.lorenzodeluca.dart.dart.RethrowStatement;
 import it.lorenzodeluca.dart.dart.ReturnStatement;
 import it.lorenzodeluca.dart.dart.ScriptTag;
@@ -140,6 +164,8 @@ import it.lorenzodeluca.dart.dart.SuperExpression;
 import it.lorenzodeluca.dart.dart.SuperInitializer;
 import it.lorenzodeluca.dart.dart.Superclass;
 import it.lorenzodeluca.dart.dart.SwitchCase;
+import it.lorenzodeluca.dart.dart.SwitchExpression;
+import it.lorenzodeluca.dart.dart.SwitchExpressionCase;
 import it.lorenzodeluca.dart.dart.SwitchStatement;
 import it.lorenzodeluca.dart.dart.SymbolLiteral;
 import it.lorenzodeluca.dart.dart.ThisExpression;
@@ -156,6 +182,7 @@ import it.lorenzodeluca.dart.dart.TypeParameter;
 import it.lorenzodeluca.dart.dart.TypeParameters;
 import it.lorenzodeluca.dart.dart.UriTest;
 import it.lorenzodeluca.dart.dart.VariableDeclaration;
+import it.lorenzodeluca.dart.dart.VariablePattern;
 import it.lorenzodeluca.dart.dart.WhileStatement;
 import it.lorenzodeluca.dart.dart.YieldEachStatement;
 import it.lorenzodeluca.dart.dart.YieldStatement;
@@ -376,6 +403,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.CASCADE_SECTION:
 				sequence_CascadeSection(context, (CascadeSection) semanticObject); 
 				return; 
+			case DartPackage.CAST_PATTERN:
+				sequence_UnaryPattern(context, (CastPattern) semanticObject); 
+				return; 
 			case DartPackage.CATCH_CLAUSE:
 				sequence_CatchClause(context, (CatchClause) semanticObject); 
 				return; 
@@ -396,6 +426,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				return; 
 			case DartPackage.CONST_EXPRESSION:
 				sequence_PrimaryExpression(context, (ConstExpression) semanticObject); 
+				return; 
+			case DartPackage.CONSTANT_PATTERN:
+				sequence_ConstantPattern(context, (ConstantPattern) semanticObject); 
 				return; 
 			case DartPackage.CONSTRUCTOR_DESIGNATION:
 				sequence_ConstructorDesignation(context, (ConstructorDesignation) semanticObject); 
@@ -505,8 +538,15 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				sequence_PostfixExpression(context, (FunctionCall) semanticObject); 
 				return; 
 			case DartPackage.FUNCTION_DECLARATION:
-				sequence_FunctionDeclaration(context, (FunctionDeclaration) semanticObject); 
-				return; 
+				if (rule == grammarAccess.getTopLevelCallableRule()) {
+					sequence_TopLevelCallable(context, (FunctionDeclaration) semanticObject); 
+					return; 
+				}
+				else if (rule == grammarAccess.getTopLevelDeclarationRule()) {
+					sequence_TopLevelCallable_TopLevelDeclaration(context, (FunctionDeclaration) semanticObject); 
+					return; 
+				}
+				else break;
 			case DartPackage.FUNCTION_EXPRESSION:
 				if (rule == grammarAccess.getFunctionExpressionRule()) {
 					sequence_FunctionExpression(context, (FunctionExpression) semanticObject); 
@@ -577,6 +617,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.GETTER_SIGNATURE:
 				sequence_GetterSignature(context, (GetterSignature) semanticObject); 
 				return; 
+			case DartPackage.GUARDED_PATTERN:
+				sequence_GuardedPattern(context, (GuardedPattern) semanticObject); 
+				return; 
 			case DartPackage.IDENTIFIER_REF:
 				sequence_PrimaryExpression(context, (IdentifierRef) semanticObject); 
 				return; 
@@ -622,8 +665,14 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.LIST_LITERAL:
 				sequence_PrimaryExpression(context, (ListLiteral) semanticObject); 
 				return; 
+			case DartPackage.LIST_PATTERN:
+				sequence_ListPattern(context, (ListPattern) semanticObject); 
+				return; 
+			case DartPackage.LIST_PATTERN_ELEMENT:
+				sequence_ListPatternElement(context, (ListPatternElement) semanticObject); 
+				return; 
 			case DartPackage.LOCAL_FUNCTION_DECLARATION:
-				sequence_LocalFunctionDeclaration(context, (LocalFunctionDeclaration) semanticObject); 
+				sequence_NonLabelledStatement(context, (LocalFunctionDeclaration) semanticObject); 
 				return; 
 			case DartPackage.LOCAL_VARIABLE_DECLARATION:
 				sequence_LocalVariableDeclaration(context, (LocalVariableDeclaration) semanticObject); 
@@ -631,11 +680,23 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.LOGICAL_AND:
 				sequence_LogicalAndExpression(context, (LogicalAnd) semanticObject); 
 				return; 
+			case DartPackage.LOGICAL_AND_PATTERN:
+				sequence_LogicalAndPattern(context, (LogicalAndPattern) semanticObject); 
+				return; 
 			case DartPackage.LOGICAL_OR:
 				sequence_LogicalOrExpression(context, (LogicalOr) semanticObject); 
 				return; 
+			case DartPackage.LOGICAL_OR_PATTERN:
+				sequence_LogicalOrPattern(context, (LogicalOrPattern) semanticObject); 
+				return; 
 			case DartPackage.MAP_ELEMENT:
 				sequence_MapElement(context, (MapElement) semanticObject); 
+				return; 
+			case DartPackage.MAP_PATTERN:
+				sequence_MapPattern(context, (MapPattern) semanticObject); 
+				return; 
+			case DartPackage.MAP_PATTERN_ENTRY:
+				sequence_MapPatternEntry(context, (MapPatternEntry) semanticObject); 
 				return; 
 			case DartPackage.MEMBER_DECLARATION:
 				sequence_MemberDeclaration(context, (MemberDeclaration) semanticObject); 
@@ -724,6 +785,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.NULL_ASSERT:
 				sequence_PostfixExpression(context, (NullAssert) semanticObject); 
 				return; 
+			case DartPackage.NULL_ASSERT_PATTERN:
+				sequence_UnaryPattern(context, (NullAssertPattern) semanticObject); 
+				return; 
 			case DartPackage.NULL_ASSERT_SELECTOR:
 				sequence_CascadeSelectorPart(context, (NullAssertSelector) semanticObject); 
 				return; 
@@ -742,11 +806,17 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.NULL_AWARE_PROPERTY_ACCESS:
 				sequence_PostfixExpression(context, (NullAwarePropertyAccess) semanticObject); 
 				return; 
+			case DartPackage.NULL_CHECK_PATTERN:
+				sequence_UnaryPattern(context, (NullCheckPattern) semanticObject); 
+				return; 
 			case DartPackage.NULL_LITERAL:
 				sequence_PrimaryExpression(context, (NullLiteral) semanticObject); 
 				return; 
 			case DartPackage.NUMBER_LITERAL:
 				sequence_NumericLiteral(context, (NumberLiteral) semanticObject); 
+				return; 
+			case DartPackage.OBJECT_PATTERN:
+				sequence_ObjectPattern(context, (ObjectPattern) semanticObject); 
 				return; 
 			case DartPackage.OPTIONAL_POSITIONAL_FORMAL_PARAMETERS:
 				sequence_OptionalPositionalFormalParameters(context, (OptionalPositionalFormalParameters) semanticObject); 
@@ -760,6 +830,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.PARENTHESIZED_EXPRESSION:
 				sequence_PrimaryExpression(context, (ParenthesizedExpression) semanticObject); 
 				return; 
+			case DartPackage.PARENTHESIZED_PATTERN:
+				sequence_ParenthesizedPattern(context, (ParenthesizedPattern) semanticObject); 
+				return; 
 			case DartPackage.PART_DECLARATION:
 				sequence_PartDeclaration(context, (PartDeclaration) semanticObject); 
 				return; 
@@ -768,6 +841,26 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				return; 
 			case DartPackage.PART_HEADER:
 				sequence_PartHeader(context, (PartHeader) semanticObject); 
+				return; 
+			case DartPackage.PATTERN_ASSIGNMENT:
+				sequence_PatternAssignment(context, (PatternAssignment) semanticObject); 
+				return; 
+			case DartPackage.PATTERN_FIELD:
+				if (rule == grammarAccess.getColonPatternFieldRule()) {
+					sequence_ColonPatternField(context, (PatternField) semanticObject); 
+					return; 
+				}
+				else if (rule == grammarAccess.getPatternFieldRule()) {
+					sequence_ColonPatternField_PositionalPatternField(context, (PatternField) semanticObject); 
+					return; 
+				}
+				else if (rule == grammarAccess.getPositionalPatternFieldRule()) {
+					sequence_PositionalPatternField(context, (PatternField) semanticObject); 
+					return; 
+				}
+				else break;
+			case DartPackage.PATTERN_VARIABLE_DECLARATION:
+				sequence_PatternVariableDeclaration(context, (PatternVariableDeclaration) semanticObject); 
 				return; 
 			case DartPackage.POSTFIX:
 				sequence_PostfixExpression(context, (Postfix) semanticObject); 
@@ -778,6 +871,38 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.PROPERTY_ACCESS:
 				sequence_PostfixExpression(context, (PropertyAccess) semanticObject); 
 				return; 
+			case DartPackage.RECORD_FIELD:
+				if (rule == grammarAccess.getRecordFieldNamedRule()) {
+					sequence_RecordFieldNamed(context, (RecordField) semanticObject); 
+					return; 
+				}
+				else if (rule == grammarAccess.getRecordFieldRule()) {
+					sequence_RecordFieldNamed_RecordFieldPositional(context, (RecordField) semanticObject); 
+					return; 
+				}
+				else if (rule == grammarAccess.getRecordFieldPositionalRule()) {
+					sequence_RecordFieldPositional(context, (RecordField) semanticObject); 
+					return; 
+				}
+				else break;
+			case DartPackage.RECORD_LITERAL:
+				sequence_RecordLiteral(context, (RecordLiteral) semanticObject); 
+				return; 
+			case DartPackage.RECORD_PATTERN:
+				sequence_RecordPattern(context, (RecordPattern) semanticObject); 
+				return; 
+			case DartPackage.RECORD_TYPE:
+				sequence_RecordType(context, (RecordType) semanticObject); 
+				return; 
+			case DartPackage.RECORD_TYPE_FIELD:
+				sequence_RecordTypeField(context, (RecordTypeField) semanticObject); 
+				return; 
+			case DartPackage.RECORD_TYPE_NAMED_FIELD:
+				sequence_RecordTypeNamedField(context, (RecordTypeNamedField) semanticObject); 
+				return; 
+			case DartPackage.RECORD_TYPE_NAMED_FIELDS:
+				sequence_RecordTypeNamedFields(context, (RecordTypeNamedFields) semanticObject); 
+				return; 
 			case DartPackage.REDIRECTING_FACTORY_CONSTRUCTOR_SIGNATURE:
 				sequence_RedirectingFactoryConstructorSignature(context, (RedirectingFactoryConstructorSignature) semanticObject); 
 				return; 
@@ -786,6 +911,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				return; 
 			case DartPackage.RELATIONAL:
 				sequence_RelationalExpression(context, (Relational) semanticObject); 
+				return; 
+			case DartPackage.RELATIONAL_PATTERN:
+				sequence_RelationalPattern(context, (RelationalPattern) semanticObject); 
 				return; 
 			case DartPackage.RETHROW_STATEMENT:
 				sequence_RethrowStatement(context, (RethrowStatement) semanticObject); 
@@ -924,6 +1052,12 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 			case DartPackage.SWITCH_CASE:
 				sequence_SwitchCase(context, (SwitchCase) semanticObject); 
 				return; 
+			case DartPackage.SWITCH_EXPRESSION:
+				sequence_SwitchExpression(context, (SwitchExpression) semanticObject); 
+				return; 
+			case DartPackage.SWITCH_EXPRESSION_CASE:
+				sequence_SwitchExpressionCase(context, (SwitchExpressionCase) semanticObject); 
+				return; 
 			case DartPackage.SWITCH_STATEMENT:
 				sequence_SwitchStatement(context, (SwitchStatement) semanticObject); 
 				return; 
@@ -996,10 +1130,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				}
 				else break;
 			case DartPackage.TOP_LEVEL_GETTER:
-				sequence_TopLevelGetter(context, (TopLevelGetter) semanticObject); 
+				sequence_TopLevelCallable(context, (TopLevelGetter) semanticObject); 
 				return; 
 			case DartPackage.TOP_LEVEL_SETTER:
-				sequence_TopLevelSetter(context, (TopLevelSetter) semanticObject); 
+				sequence_TopLevelCallable(context, (TopLevelSetter) semanticObject); 
 				return; 
 			case DartPackage.TRY_STATEMENT:
 				sequence_TryStatement(context, (TryStatement) semanticObject); 
@@ -1039,6 +1173,9 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				return; 
 			case DartPackage.VARIABLE_DECLARATION:
 				sequence_VariableDeclaration(context, (VariableDeclaration) semanticObject); 
+				return; 
+			case DartPackage.VARIABLE_PATTERN:
+				sequence_VariablePattern(context, (VariablePattern) semanticObject); 
 				return; 
 			case DartPackage.WHILE_STATEMENT:
 				sequence_WhileStatement(context, (WhileStatement) semanticObject); 
@@ -1697,7 +1834,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Constraint:
 	 *     (
 	 *         metadata+=Metadata* 
-	 *         isAbstract?='abstract'? 
+	 *         (
+	 *             isSealed?='sealed' | 
+	 *             (isAbstract?='abstract'? ((isBase?='base' isMixin?='mixin'?) | isInterface?='interface' | isFinal?='final' | isMixin?='mixin')?)
+	 *         )? 
 	 *         name=TypeIdentifier 
 	 *         typeParameters=TypeParameters? 
 	 *         superclass=Superclass? 
@@ -1707,6 +1847,34 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * </pre>
 	 */
 	protected void sequence_ClassDeclaration(ISerializationContext context, ClassDeclaration semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     ColonPatternField returns PatternField
+	 *
+	 * Constraint:
+	 *     (name=Identifier? hasColon?=':' pattern=Pattern)
+	 * </pre>
+	 */
+	protected void sequence_ColonPatternField(ISerializationContext context, PatternField semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     PatternField returns PatternField
+	 *
+	 * Constraint:
+	 *     ((name=Identifier? hasColon?=':' pattern=Pattern) | pattern=Pattern)
+	 * </pre>
+	 */
+	protected void sequence_ColonPatternField_PositionalPatternField(ISerializationContext context, PatternField semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -1790,6 +1958,49 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 		feeder.accept(grammarAccess.getConfigurationUriAccess().getTestUriTestParserRuleCall_2_0(), semanticObject.getTest());
 		feeder.accept(grammarAccess.getConfigurationUriAccess().getUriStringLiteralParserRuleCall_4_0(), semanticObject.getUri());
 		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Pattern returns ConstantPattern
+	 *     LogicalOrPattern returns ConstantPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns ConstantPattern
+	 *     LogicalAndPattern returns ConstantPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns ConstantPattern
+	 *     RelationalPattern returns ConstantPattern
+	 *     UnaryPattern returns ConstantPattern
+	 *     UnaryPattern.CastPattern_1_0_0 returns ConstantPattern
+	 *     UnaryPattern.NullCheckPattern_1_1_0 returns ConstantPattern
+	 *     UnaryPattern.NullAssertPattern_1_2_0 returns ConstantPattern
+	 *     PrimaryPattern returns ConstantPattern
+	 *     ConstantPattern returns ConstantPattern
+	 *
+	 * Constraint:
+	 *     (
+	 *         boolValue='true' | 
+	 *         boolValue='false' | 
+	 *         isNull?='null' | 
+	 *         (isNegative?='-'? number=NumericLiteral) | 
+	 *         string=StringLiteral | 
+	 *         symbol=SymbolLiteral | 
+	 *         (
+	 *             isConst?='const' 
+	 *             (
+	 *                 (typeArguments=TypeArguments? isList?='[' (elements+=CollectionElement elements+=CollectionElement*)?) | 
+	 *                 (typeArguments=TypeArguments? isMapOrSet?='{' (elements+=CollectionElement elements+=CollectionElement*)?) | 
+	 *                 expression=Expression | 
+	 *                 (designation=ConstructorDesignation args=Arguments)
+	 *             )
+	 *         ) | 
+	 *         qualifiedName=QualifiedName | 
+	 *         identifier=Identifier
+	 *     )
+	 * </pre>
+	 */
+	protected void sequence_ConstantPattern(ISerializationContext context, ConstantPattern semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -2221,7 +2432,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ForInLoopParts returns ForInLoopParts
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* (declaredId=DeclaredIdentifier | name=Identifier))
+	 *     (metadata+=Metadata* (declaredId=DeclaredIdentifier | ((isFinal?='final' | isVar?='var') pattern=OuterPattern) | name=Identifier))
 	 * </pre>
 	 */
 	protected void sequence_ForInLoopParts(ISerializationContext context, ForInLoopParts semanticObject) {
@@ -2235,7 +2446,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ForLoopParts returns ForInLoopParts
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* (declaredId=DeclaredIdentifier | name=Identifier) iterable=Expression)
+	 *     (
+	 *         metadata+=Metadata* 
+	 *         (declaredId=DeclaredIdentifier | ((isFinal?='final' | isVar?='var') pattern=OuterPattern) | name=Identifier) 
+	 *         iterable=Expression
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_ForInLoopParts_ForLoopParts(ISerializationContext context, ForInLoopParts semanticObject) {
@@ -2249,7 +2464,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ForInitializerStatement returns ForInitializerStatement
 	 *
 	 * Constraint:
-	 *     (localVar=VariableDeclaration | expr=Expression)?
+	 *     (localVar=VariableDeclaration | patternVar=PatternVariableDeclaration | expr=Expression)?
 	 * </pre>
 	 */
 	protected void sequence_ForInitializerStatement(ISerializationContext context, ForInitializerStatement semanticObject) {
@@ -2263,7 +2478,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     ForLoopParts returns ForInitializerStatement
 	 *
 	 * Constraint:
-	 *     ((localVar=VariableDeclaration | expr=Expression)? cond=Expression? (updates+=Expression updates+=Expression*)?)
+	 *     (
+	 *         (localVar=VariableDeclaration | patternVar=PatternVariableDeclaration | expr=Expression)? 
+	 *         cond=Expression? 
+	 *         (updates+=Expression updates+=Expression*)?
+	 *     )
 	 * </pre>
 	 */
 	protected void sequence_ForInitializerStatement_ForLoopParts(ISerializationContext context, ForInitializerStatement semanticObject) {
@@ -2327,27 +2546,6 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * </pre>
 	 */
 	protected void sequence_FunctionBody(ISerializationContext context, FunctionBody semanticObject) {
-		genericSequencer.createSequence(context, semanticObject);
-	}
-	
-	
-	/**
-	 * <pre>
-	 * Contexts:
-	 *     FunctionDeclaration returns FunctionDeclaration
-	 *     TopLevelDeclaration returns FunctionDeclaration
-	 *
-	 * Constraint:
-	 *     (
-	 *         metadata+=Metadata* 
-	 *         (
-	 *             (isExternal?='external' returnType=Type? name=Identifier signature=FormalParameterPart) | 
-	 *             (returnType=Type? name=Identifier signature=FormalParameterPart body=FunctionBody)
-	 *         )
-	 *     )
-	 * </pre>
-	 */
-	protected void sequence_FunctionDeclaration(ISerializationContext context, FunctionDeclaration semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -2472,11 +2670,25 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     GuardedPattern returns GuardedPattern
+	 *
+	 * Constraint:
+	 *     (pattern=Pattern guard=Expression?)
+	 * </pre>
+	 */
+	protected void sequence_GuardedPattern(ISerializationContext context, GuardedPattern semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     CollectionElement returns IfElement
 	 *     IfElement returns IfElement
 	 *
 	 * Constraint:
-	 *     (condition=Expression thenElement=CollectionElement elseElement=CollectionElement?)
+	 *     (condition=Expression guardedPattern=GuardedPattern? thenElement=CollectionElement elseElement=CollectionElement?)
 	 * </pre>
 	 */
 	protected void sequence_IfElement(ISerializationContext context, IfElement semanticObject) {
@@ -2522,7 +2734,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     IfStatement returns IfStatement
 	 *
 	 * Constraint:
-	 *     (condition=Expression thenStatement=Statement elseStatement=Statement?)
+	 *     (condition=Expression guardedPattern=GuardedPattern? thenStatement=Statement elseStatement=Statement?)
 	 * </pre>
 	 */
 	protected void sequence_IfStatement(ISerializationContext context, IfStatement semanticObject) {
@@ -2654,14 +2866,39 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
-	 *     NonLabelledStatement returns LocalFunctionDeclaration
-	 *     LocalFunctionDeclaration returns LocalFunctionDeclaration
+	 *     ListPatternElement returns ListPatternElement
 	 *
 	 * Constraint:
-	 *     (metadata+=Metadata* returnType=Type? name=Identifier signature=FormalParameterPart body=FunctionBody)
+	 *     ((isRest?='...' pattern=Pattern?) | pattern=Pattern)
 	 * </pre>
 	 */
-	protected void sequence_LocalFunctionDeclaration(ISerializationContext context, LocalFunctionDeclaration semanticObject) {
+	protected void sequence_ListPatternElement(ISerializationContext context, ListPatternElement semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Pattern returns ListPattern
+	 *     LogicalOrPattern returns ListPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns ListPattern
+	 *     LogicalAndPattern returns ListPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns ListPattern
+	 *     RelationalPattern returns ListPattern
+	 *     UnaryPattern returns ListPattern
+	 *     UnaryPattern.CastPattern_1_0_0 returns ListPattern
+	 *     UnaryPattern.NullCheckPattern_1_1_0 returns ListPattern
+	 *     UnaryPattern.NullAssertPattern_1_2_0 returns ListPattern
+	 *     PrimaryPattern returns ListPattern
+	 *     ListPattern returns ListPattern
+	 *     OuterPattern returns ListPattern
+	 *
+	 * Constraint:
+	 *     (typeArguments=TypeArguments? (elements+=ListPatternElement elements+=ListPatternElement*)?)
+	 * </pre>
+	 */
+	protected void sequence_ListPattern(ISerializationContext context, ListPattern semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -2673,17 +2910,11 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     LocalVariableDeclaration returns LocalVariableDeclaration
 	 *
 	 * Constraint:
-	 *     variable=VariableDeclaration
+	 *     (patternVariable=PatternVariableDeclaration | variable=VariableDeclaration)
 	 * </pre>
 	 */
 	protected void sequence_LocalVariableDeclaration(ISerializationContext context, LocalVariableDeclaration semanticObject) {
-		if (errorAcceptor != null) {
-			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getLocalVariableDeclaration_Variable()) == ValueTransient.YES)
-				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getLocalVariableDeclaration_Variable()));
-		}
-		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getLocalVariableDeclarationAccess().getVariableVariableDeclarationParserRuleCall_0_0(), semanticObject.getVariable());
-		feeder.finish();
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -2725,6 +2956,33 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Pattern returns LogicalAndPattern
+	 *     LogicalOrPattern returns LogicalAndPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns LogicalAndPattern
+	 *     LogicalAndPattern returns LogicalAndPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns LogicalAndPattern
+	 *
+	 * Constraint:
+	 *     (left=LogicalAndPattern_LogicalAndPattern_1_0 right=RelationalPattern)
+	 * </pre>
+	 */
+	protected void sequence_LogicalAndPattern(ISerializationContext context, LogicalAndPattern semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getLogicalAndPattern_Left()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getLogicalAndPattern_Left()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getLogicalAndPattern_Right()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getLogicalAndPattern_Right()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getLogicalAndPatternAccess().getLogicalAndPatternLeftAction_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getLogicalAndPatternAccess().getRightRelationalPatternParserRuleCall_1_2_0(), semanticObject.getRight());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     InitializerExpression returns LogicalOr
 	 *     Expression returns LogicalOr
 	 *     ExpressionWithoutCascade returns LogicalOr
@@ -2758,6 +3016,31 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Pattern returns LogicalOrPattern
+	 *     LogicalOrPattern returns LogicalOrPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns LogicalOrPattern
+	 *
+	 * Constraint:
+	 *     (left=LogicalOrPattern_LogicalOrPattern_1_0 right=LogicalAndPattern)
+	 * </pre>
+	 */
+	protected void sequence_LogicalOrPattern(ISerializationContext context, LogicalOrPattern semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getLogicalOrPattern_Left()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getLogicalOrPattern_Left()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getLogicalOrPattern_Right()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getLogicalOrPattern_Right()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getLogicalOrPatternAccess().getLogicalOrPatternLeftAction_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getLogicalOrPatternAccess().getRightLogicalAndPatternParserRuleCall_1_2_0(), semanticObject.getRight());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     CollectionElement returns MapElement
 	 *     MapElement returns MapElement
 	 *
@@ -2776,6 +3059,46 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 		feeder.accept(grammarAccess.getMapElementAccess().getKeyExpressionParserRuleCall_1_0(), semanticObject.getKey());
 		feeder.accept(grammarAccess.getMapElementAccess().getValueExpressionParserRuleCall_3_0(), semanticObject.getValue());
 		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     MapPatternEntry returns MapPatternEntry
+	 *
+	 * Constraint:
+	 *     (isRest?='...' | (key=Expression value=Pattern))
+	 * </pre>
+	 */
+	protected void sequence_MapPatternEntry(ISerializationContext context, MapPatternEntry semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Pattern returns MapPattern
+	 *     LogicalOrPattern returns MapPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns MapPattern
+	 *     LogicalAndPattern returns MapPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns MapPattern
+	 *     RelationalPattern returns MapPattern
+	 *     UnaryPattern returns MapPattern
+	 *     UnaryPattern.CastPattern_1_0_0 returns MapPattern
+	 *     UnaryPattern.NullCheckPattern_1_1_0 returns MapPattern
+	 *     UnaryPattern.NullAssertPattern_1_2_0 returns MapPattern
+	 *     PrimaryPattern returns MapPattern
+	 *     MapPattern returns MapPattern
+	 *     OuterPattern returns MapPattern
+	 *
+	 * Constraint:
+	 *     (typeArguments=TypeArguments? (entries+=MapPatternEntry entries+=MapPatternEntry*)?)
+	 * </pre>
+	 */
+	protected void sequence_MapPattern(ISerializationContext context, MapPattern semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -2850,7 +3173,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Constraint:
 	 *     (
 	 *         metadata+=Metadata* 
-	 *         isAbstract?='abstract'? 
+	 *         (isSealed?='sealed' | (isAbstract?='abstract'? (isBase?='base' | isInterface?='interface' | isFinal?='final')?))? 
+	 *         isMixin?='mixin'? 
 	 *         name=TypeIdentifier 
 	 *         typeParameters=TypeParameters? 
 	 *         type=TypeNotVoid 
@@ -2873,6 +3197,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * Constraint:
 	 *     (
 	 *         metadata+=Metadata* 
+	 *         isBase?='base'? 
 	 *         name=TypeIdentifier 
 	 *         typeParameters=TypeParameters? 
 	 *         (onTypes+=TypeNotVoid onTypes+=TypeNotVoid*)? 
@@ -3043,6 +3368,20 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     NonLabelledStatement returns LocalFunctionDeclaration
+	 *
+	 * Constraint:
+	 *     (metadata+=Metadata* returnType=Type? name=FunctionNameIdentifier signature=FormalParameterPart body=FunctionBody)
+	 * </pre>
+	 */
+	protected void sequence_NonLabelledStatement(ISerializationContext context, LocalFunctionDeclaration semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     NormalParameterType returns NormalParameterType
 	 *
 	 * Constraint:
@@ -3114,6 +3453,35 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Pattern returns ObjectPattern
+	 *     LogicalOrPattern returns ObjectPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns ObjectPattern
+	 *     LogicalAndPattern returns ObjectPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns ObjectPattern
+	 *     RelationalPattern returns ObjectPattern
+	 *     UnaryPattern returns ObjectPattern
+	 *     UnaryPattern.CastPattern_1_0_0 returns ObjectPattern
+	 *     UnaryPattern.NullCheckPattern_1_1_0 returns ObjectPattern
+	 *     UnaryPattern.NullAssertPattern_1_2_0 returns ObjectPattern
+	 *     PrimaryPattern returns ObjectPattern
+	 *     ObjectPattern returns ObjectPattern
+	 *     OuterPattern returns ObjectPattern
+	 *
+	 * Constraint:
+	 *     (
+	 *         ((typeName=TypeName typeArguments=TypeArguments?) | (prefix=TypeIdentifier? isFunction?='Function')) 
+	 *         (fields+=PatternField fields+=PatternField*)?
+	 *     )
+	 * </pre>
+	 */
+	protected void sequence_ObjectPattern(ISerializationContext context, ObjectPattern semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     OptionalOrNamedFormalParameters returns OptionalPositionalFormalParameters
 	 *     OptionalPositionalFormalParameters returns OptionalPositionalFormalParameters
 	 *
@@ -3161,6 +3529,38 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Pattern returns ParenthesizedPattern
+	 *     LogicalOrPattern returns ParenthesizedPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns ParenthesizedPattern
+	 *     LogicalAndPattern returns ParenthesizedPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns ParenthesizedPattern
+	 *     RelationalPattern returns ParenthesizedPattern
+	 *     UnaryPattern returns ParenthesizedPattern
+	 *     UnaryPattern.CastPattern_1_0_0 returns ParenthesizedPattern
+	 *     UnaryPattern.NullCheckPattern_1_1_0 returns ParenthesizedPattern
+	 *     UnaryPattern.NullAssertPattern_1_2_0 returns ParenthesizedPattern
+	 *     PrimaryPattern returns ParenthesizedPattern
+	 *     ParenthesizedPattern returns ParenthesizedPattern
+	 *     OuterPattern returns ParenthesizedPattern
+	 *
+	 * Constraint:
+	 *     pattern=Pattern
+	 * </pre>
+	 */
+	protected void sequence_ParenthesizedPattern(ISerializationContext context, ParenthesizedPattern semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getParenthesizedPattern_Pattern()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getParenthesizedPattern_Pattern()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getParenthesizedPatternAccess().getPatternPatternParserRuleCall_2_0(), semanticObject.getPattern());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     DartFile returns PartDeclaration
 	 *     PartDeclaration returns PartDeclaration
 	 *
@@ -3198,6 +3598,65 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 */
 	protected void sequence_PartHeader(ISerializationContext context, PartHeader semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     InitializerExpression returns PatternAssignment
+	 *     Expression returns PatternAssignment
+	 *     PatternAssignment returns PatternAssignment
+	 *
+	 * Constraint:
+	 *     (left=OuterPattern right=Expression)
+	 * </pre>
+	 */
+	protected void sequence_PatternAssignment(ISerializationContext context, PatternAssignment semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getPatternAssignment_Left()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getPatternAssignment_Left()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getPatternAssignment_Right()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getPatternAssignment_Right()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getPatternAssignmentAccess().getLeftOuterPatternParserRuleCall_1_0(), semanticObject.getLeft());
+		feeder.accept(grammarAccess.getPatternAssignmentAccess().getRightExpressionParserRuleCall_3_0(), semanticObject.getRight());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     PatternVariableDeclaration returns PatternVariableDeclaration
+	 *
+	 * Constraint:
+	 *     (metadata+=Metadata* (isFinal?='final' | isVar?='var') pattern=OuterPattern expression=Expression)
+	 * </pre>
+	 */
+	protected void sequence_PatternVariableDeclaration(ISerializationContext context, PatternVariableDeclaration semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     PositionalPatternField returns PatternField
+	 *
+	 * Constraint:
+	 *     pattern=Pattern
+	 * </pre>
+	 */
+	protected void sequence_PositionalPatternField(ISerializationContext context, PatternField semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getPatternField_Pattern()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getPatternField_Pattern()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getPositionalPatternFieldAccess().getPatternPatternParserRuleCall_0(), semanticObject.getPattern());
+		feeder.finish();
 	}
 	
 	
@@ -3844,8 +4303,8 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConstExpression_Args()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getDesignationConstructorDesignationParserRuleCall_8_2_0(), semanticObject.getDesignation());
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getArgsArgumentsParserRuleCall_8_3_0(), semanticObject.getArgs());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getDesignationConstructorDesignationParserRuleCall_9_2_0(), semanticObject.getDesignation());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getArgsArgumentsParserRuleCall_9_3_0(), semanticObject.getArgs());
 		feeder.finish();
 	}
 	
@@ -3913,10 +4372,10 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getConstructorInvocation_Args()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getTypeNameTypeNameStringParserRuleCall_11_1_0_0_0(), semanticObject.getTypeName());
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getTypeArgumentsTypeArgumentsParserRuleCall_11_1_0_1_0(), semanticObject.getTypeArguments());
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getConstructorIdentifierParserRuleCall_11_1_0_3_0(), semanticObject.getConstructor());
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getArgsArgumentsParserRuleCall_11_2_0(), semanticObject.getArgs());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getTypeNameTypeNameStringParserRuleCall_12_1_0_0_0(), semanticObject.getTypeName());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getTypeArgumentsTypeArgumentsParserRuleCall_12_1_0_1_0(), semanticObject.getTypeArguments());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getConstructorIdentifierParserRuleCall_12_1_0_3_0(), semanticObject.getConstructor());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getArgsArgumentsParserRuleCall_12_2_0(), semanticObject.getArgs());
 		feeder.finish();
 	}
 	
@@ -4040,7 +4499,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getIdentifierRef_Name()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getNameIdentifierParserRuleCall_12_1_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getNameIdentifierParserRuleCall_14_1_0(), semanticObject.getName());
 		feeder.finish();
 	}
 	
@@ -4279,7 +4738,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getParenthesizedExpression_Expression()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getExpressionExpressionParserRuleCall_13_2_0(), semanticObject.getExpression());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getExpressionExpressionParserRuleCall_15_2_0(), semanticObject.getExpression());
 		feeder.finish();
 	}
 	
@@ -4453,7 +4912,7 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getSymbolLiteral_Symbol()));
 		}
 		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
-		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getSymbolSymbolLiteralParserRuleCall_14_1_0(), semanticObject.getSymbol());
+		feeder.accept(grammarAccess.getPrimaryExpressionAccess().getSymbolSymbolLiteralParserRuleCall_16_1_0(), semanticObject.getSymbol());
 		feeder.finish();
 	}
 	
@@ -4510,6 +4969,223 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * </pre>
 	 */
 	protected void sequence_PrimaryExpression(ISerializationContext context, ThisExpression semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     RecordFieldNamed returns RecordField
+	 *
+	 * Constraint:
+	 *     (name=Identifier value=Expression)
+	 * </pre>
+	 */
+	protected void sequence_RecordFieldNamed(ISerializationContext context, RecordField semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getRecordField_Name()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getRecordField_Name()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getRecordField_Value()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getRecordField_Value()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getRecordFieldNamedAccess().getNameIdentifierParserRuleCall_0_0_0_0(), semanticObject.getName());
+		feeder.accept(grammarAccess.getRecordFieldNamedAccess().getValueExpressionParserRuleCall_1_0(), semanticObject.getValue());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     RecordField returns RecordField
+	 *
+	 * Constraint:
+	 *     ((name=Identifier value=Expression) | value=Expression)
+	 * </pre>
+	 */
+	protected void sequence_RecordFieldNamed_RecordFieldPositional(ISerializationContext context, RecordField semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     RecordFieldPositional returns RecordField
+	 *
+	 * Constraint:
+	 *     value=Expression
+	 * </pre>
+	 */
+	protected void sequence_RecordFieldPositional(ISerializationContext context, RecordField semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getRecordField_Value()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getRecordField_Value()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getRecordFieldPositionalAccess().getValueExpressionParserRuleCall_0(), semanticObject.getValue());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     InitializerExpression returns RecordLiteral
+	 *     Expression returns RecordLiteral
+	 *     ExpressionWithoutCascade returns RecordLiteral
+	 *     PrimaryExpression returns RecordLiteral
+	 *     RecordLiteral returns RecordLiteral
+	 *     CascadeExpression returns RecordLiteral
+	 *     CascadeExpression.Cascade_1_0 returns RecordLiteral
+	 *     ConditionalExpression returns RecordLiteral
+	 *     ConditionalExpression.Conditional_1_0 returns RecordLiteral
+	 *     IfNullExpression returns RecordLiteral
+	 *     IfNullExpression.IfNull_1_0 returns RecordLiteral
+	 *     LogicalOrExpression returns RecordLiteral
+	 *     LogicalOrExpression.LogicalOr_1_0 returns RecordLiteral
+	 *     LogicalAndExpression returns RecordLiteral
+	 *     LogicalAndExpression.LogicalAnd_1_0 returns RecordLiteral
+	 *     EqualityExpression returns RecordLiteral
+	 *     EqualityExpression.Equality_1_1_0 returns RecordLiteral
+	 *     RelationalExpression returns RecordLiteral
+	 *     RelationalExpression.Relational_1_1_0_0 returns RecordLiteral
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns RecordLiteral
+	 *     BitwiseOrExpression returns RecordLiteral
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns RecordLiteral
+	 *     BitwiseXorExpression returns RecordLiteral
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns RecordLiteral
+	 *     BitwiseAndExpression returns RecordLiteral
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns RecordLiteral
+	 *     ShiftExpression returns RecordLiteral
+	 *     ShiftExpression.Shift_1_1_0 returns RecordLiteral
+	 *     AdditiveExpression returns RecordLiteral
+	 *     AdditiveExpression.Additive_1_1_0 returns RecordLiteral
+	 *     MultiplicativeExpression returns RecordLiteral
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns RecordLiteral
+	 *     UnaryExpression returns RecordLiteral
+	 *     PostfixExpression returns RecordLiteral
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns RecordLiteral
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns RecordLiteral
+	 *     PostfixExpression.FunctionCall_1_2_0 returns RecordLiteral
+	 *     PostfixExpression.IndexExpression_1_3_0 returns RecordLiteral
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns RecordLiteral
+	 *     PostfixExpression.NullAssert_1_5_0 returns RecordLiteral
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns RecordLiteral
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns RecordLiteral
+	 *     PostfixExpression.Postfix_2_0 returns RecordLiteral
+	 *     AssignableExpression returns RecordLiteral
+	 *
+	 * Constraint:
+	 *     (
+	 *         isConst?='const'? 
+	 *         (
+	 *             (fields+=RecordFieldNamed (fields+=RecordField fields+=RecordField*)?) | 
+	 *             (fields+=RecordFieldPositional (fields+=RecordField fields+=RecordField*)?)
+	 *         )?
+	 *     )
+	 * </pre>
+	 */
+	protected void sequence_RecordLiteral(ISerializationContext context, RecordLiteral semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Pattern returns RecordPattern
+	 *     LogicalOrPattern returns RecordPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns RecordPattern
+	 *     LogicalAndPattern returns RecordPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns RecordPattern
+	 *     RelationalPattern returns RecordPattern
+	 *     UnaryPattern returns RecordPattern
+	 *     UnaryPattern.CastPattern_1_0_0 returns RecordPattern
+	 *     UnaryPattern.NullCheckPattern_1_1_0 returns RecordPattern
+	 *     UnaryPattern.NullAssertPattern_1_2_0 returns RecordPattern
+	 *     PrimaryPattern returns RecordPattern
+	 *     RecordPattern returns RecordPattern
+	 *     OuterPattern returns RecordPattern
+	 *
+	 * Constraint:
+	 *     (
+	 *         (fields+=ColonPatternField (fields+=PatternField fields+=PatternField*)?) | 
+	 *         (fields+=PositionalPatternField (fields+=PatternField fields+=PatternField*)?)
+	 *     )?
+	 * </pre>
+	 */
+	protected void sequence_RecordPattern(ISerializationContext context, RecordPattern semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     RecordTypeField returns RecordTypeField
+	 *
+	 * Constraint:
+	 *     (metadata+=Metadata* type=Type name=Identifier?)
+	 * </pre>
+	 */
+	protected void sequence_RecordTypeField(ISerializationContext context, RecordTypeField semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     RecordTypeNamedField returns RecordTypeNamedField
+	 *
+	 * Constraint:
+	 *     (metadata+=Metadata* type=Type name=Identifier)
+	 * </pre>
+	 */
+	protected void sequence_RecordTypeNamedField(ISerializationContext context, RecordTypeNamedField semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     RecordTypeNamedFields returns RecordTypeNamedFields
+	 *
+	 * Constraint:
+	 *     (fields+=RecordTypeNamedField fields+=RecordTypeNamedField*)
+	 * </pre>
+	 */
+	protected void sequence_RecordTypeNamedFields(ISerializationContext context, RecordTypeNamedFields semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Type returns RecordType
+	 *     TypeNotVoid returns RecordType
+	 *     TypeNotFunction returns RecordType
+	 *     RecordType returns RecordType
+	 *
+	 * Constraint:
+	 *     (
+	 *         (
+	 *             (
+	 *                 fields+=RecordTypeField 
+	 *                 (namedFields=RecordTypeNamedFields | (fields+=RecordTypeField fields+=RecordTypeField* namedFields=RecordTypeNamedFields?))?
+	 *             ) | 
+	 *             namedFields=RecordTypeNamedFields
+	 *         )? 
+	 *         isNullable?='?'?
+	 *     )
+	 * </pre>
+	 */
+	protected void sequence_RecordType(ISerializationContext context, RecordType semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -4612,6 +5288,35 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 		feeder.accept(grammarAccess.getRelationalExpressionAccess().getOperatorTypeCheckOperatorParserRuleCall_1_1_1_1_0(), semanticObject.getOperator());
 		feeder.accept(grammarAccess.getRelationalExpressionAccess().getTypeTypeNotVoidParserRuleCall_1_1_1_2_0(), semanticObject.getType());
 		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Pattern returns RelationalPattern
+	 *     LogicalOrPattern returns RelationalPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns RelationalPattern
+	 *     LogicalAndPattern returns RelationalPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns RelationalPattern
+	 *     RelationalPattern returns RelationalPattern
+	 *
+	 * Constraint:
+	 *     (
+	 *         (
+	 *             operator='==' | 
+	 *             operator='!=' | 
+	 *             operator='&gt;=' | 
+	 *             operator='&gt;' | 
+	 *             operator='&lt;=' | 
+	 *             operator='&lt;'
+	 *         ) 
+	 *         operand=BitwiseOrExpression
+	 *     )
+	 * </pre>
+	 */
+	protected void sequence_RelationalPattern(ISerializationContext context, RelationalPattern semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
 	}
 	
 	
@@ -4963,10 +5668,90 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 *     SwitchCase returns SwitchCase
 	 *
 	 * Constraint:
-	 *     (labels+=Label* expression=Expression statements+=Statement*)
+	 *     (labels+=Label* pattern=GuardedPattern statements+=Statement*)
 	 * </pre>
 	 */
 	protected void sequence_SwitchCase(ISerializationContext context, SwitchCase semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     SwitchExpressionCase returns SwitchExpressionCase
+	 *
+	 * Constraint:
+	 *     (pattern=GuardedPattern expression=Expression)
+	 * </pre>
+	 */
+	protected void sequence_SwitchExpressionCase(ISerializationContext context, SwitchExpressionCase semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getSwitchExpressionCase_Pattern()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getSwitchExpressionCase_Pattern()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getSwitchExpressionCase_Expression()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getSwitchExpressionCase_Expression()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getSwitchExpressionCaseAccess().getPatternGuardedPatternParserRuleCall_0_0(), semanticObject.getPattern());
+		feeder.accept(grammarAccess.getSwitchExpressionCaseAccess().getExpressionExpressionParserRuleCall_2_0(), semanticObject.getExpression());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     InitializerExpression returns SwitchExpression
+	 *     Expression returns SwitchExpression
+	 *     ExpressionWithoutCascade returns SwitchExpression
+	 *     PrimaryExpression returns SwitchExpression
+	 *     SwitchExpression returns SwitchExpression
+	 *     CascadeExpression returns SwitchExpression
+	 *     CascadeExpression.Cascade_1_0 returns SwitchExpression
+	 *     ConditionalExpression returns SwitchExpression
+	 *     ConditionalExpression.Conditional_1_0 returns SwitchExpression
+	 *     IfNullExpression returns SwitchExpression
+	 *     IfNullExpression.IfNull_1_0 returns SwitchExpression
+	 *     LogicalOrExpression returns SwitchExpression
+	 *     LogicalOrExpression.LogicalOr_1_0 returns SwitchExpression
+	 *     LogicalAndExpression returns SwitchExpression
+	 *     LogicalAndExpression.LogicalAnd_1_0 returns SwitchExpression
+	 *     EqualityExpression returns SwitchExpression
+	 *     EqualityExpression.Equality_1_1_0 returns SwitchExpression
+	 *     RelationalExpression returns SwitchExpression
+	 *     RelationalExpression.Relational_1_1_0_0 returns SwitchExpression
+	 *     RelationalExpression.TypeCheck_1_1_1_0 returns SwitchExpression
+	 *     BitwiseOrExpression returns SwitchExpression
+	 *     BitwiseOrExpression.BitwiseOr_1_1_0 returns SwitchExpression
+	 *     BitwiseXorExpression returns SwitchExpression
+	 *     BitwiseXorExpression.BitwiseXor_1_1_0 returns SwitchExpression
+	 *     BitwiseAndExpression returns SwitchExpression
+	 *     BitwiseAndExpression.BitwiseAnd_1_1_0 returns SwitchExpression
+	 *     ShiftExpression returns SwitchExpression
+	 *     ShiftExpression.Shift_1_1_0 returns SwitchExpression
+	 *     AdditiveExpression returns SwitchExpression
+	 *     AdditiveExpression.Additive_1_1_0 returns SwitchExpression
+	 *     MultiplicativeExpression returns SwitchExpression
+	 *     MultiplicativeExpression.Multiplicative_1_1_0 returns SwitchExpression
+	 *     UnaryExpression returns SwitchExpression
+	 *     PostfixExpression returns SwitchExpression
+	 *     PostfixExpression.MethodInvocation_1_0_0 returns SwitchExpression
+	 *     PostfixExpression.NullAwareMethodInvocation_1_1_0 returns SwitchExpression
+	 *     PostfixExpression.FunctionCall_1_2_0 returns SwitchExpression
+	 *     PostfixExpression.IndexExpression_1_3_0 returns SwitchExpression
+	 *     PostfixExpression.NullAwareIndex_1_4_0 returns SwitchExpression
+	 *     PostfixExpression.NullAssert_1_5_0 returns SwitchExpression
+	 *     PostfixExpression.PropertyAccess_1_6_0 returns SwitchExpression
+	 *     PostfixExpression.NullAwarePropertyAccess_1_7_0 returns SwitchExpression
+	 *     PostfixExpression.Postfix_2_0 returns SwitchExpression
+	 *     AssignableExpression returns SwitchExpression
+	 *
+	 * Constraint:
+	 *     (expression=Expression (cases+=SwitchExpressionCase cases+=SwitchExpressionCase*)?)
+	 * </pre>
+	 */
+	protected void sequence_SwitchExpression(ISerializationContext context, SwitchExpression semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -5046,14 +5831,45 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     TopLevelCallable returns FunctionDeclaration
+	 *
+	 * Constraint:
+	 *     (metadata+=Metadata* returnType=Type? name=FunctionNameIdentifier signature=FormalParameterPart body=FunctionBody)
+	 * </pre>
+	 */
+	protected void sequence_TopLevelCallable(ISerializationContext context, FunctionDeclaration semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     TopLevelDeclaration returns FunctionDeclaration
+	 *
+	 * Constraint:
+	 *     (
+	 *         (metadata+=Metadata* isExternal?='external' returnType=Type? name=Identifier signature=FormalParameterPart) | 
+	 *         (metadata+=Metadata* returnType=Type? name=FunctionNameIdentifier signature=FormalParameterPart body=FunctionBody)
+	 *     )
+	 * </pre>
+	 */
+	protected void sequence_TopLevelCallable_TopLevelDeclaration(ISerializationContext context, FunctionDeclaration semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     TopLevelDeclaration returns TopLevelGetter
-	 *     TopLevelGetter returns TopLevelGetter
+	 *     TopLevelCallable returns TopLevelGetter
 	 *
 	 * Constraint:
 	 *     (metadata+=Metadata* signature=GetterSignature body=FunctionBody)
 	 * </pre>
 	 */
-	protected void sequence_TopLevelGetter(ISerializationContext context, TopLevelGetter semanticObject) {
+	protected void sequence_TopLevelCallable(ISerializationContext context, TopLevelGetter semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -5062,13 +5878,13 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * <pre>
 	 * Contexts:
 	 *     TopLevelDeclaration returns TopLevelSetter
-	 *     TopLevelSetter returns TopLevelSetter
+	 *     TopLevelCallable returns TopLevelSetter
 	 *
 	 * Constraint:
 	 *     (metadata+=Metadata* signature=SetterSignature body=FunctionBody)
 	 * </pre>
 	 */
-	protected void sequence_TopLevelSetter(ISerializationContext context, TopLevelSetter semanticObject) {
+	protected void sequence_TopLevelCallable(ISerializationContext context, TopLevelSetter semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	
@@ -5249,6 +6065,87 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	/**
 	 * <pre>
 	 * Contexts:
+	 *     Pattern returns CastPattern
+	 *     LogicalOrPattern returns CastPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns CastPattern
+	 *     LogicalAndPattern returns CastPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns CastPattern
+	 *     RelationalPattern returns CastPattern
+	 *     UnaryPattern returns CastPattern
+	 *
+	 * Constraint:
+	 *     (operand=UnaryPattern_CastPattern_1_0_0 type=Type)
+	 * </pre>
+	 */
+	protected void sequence_UnaryPattern(ISerializationContext context, CastPattern semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getCastPattern_Operand()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getCastPattern_Operand()));
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getCastPattern_Type()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getCastPattern_Type()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getUnaryPatternAccess().getCastPatternOperandAction_1_0_0(), semanticObject.getOperand());
+		feeder.accept(grammarAccess.getUnaryPatternAccess().getTypeTypeParserRuleCall_1_0_2_0(), semanticObject.getType());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Pattern returns NullAssertPattern
+	 *     LogicalOrPattern returns NullAssertPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns NullAssertPattern
+	 *     LogicalAndPattern returns NullAssertPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns NullAssertPattern
+	 *     RelationalPattern returns NullAssertPattern
+	 *     UnaryPattern returns NullAssertPattern
+	 *
+	 * Constraint:
+	 *     operand=UnaryPattern_NullAssertPattern_1_2_0
+	 * </pre>
+	 */
+	protected void sequence_UnaryPattern(ISerializationContext context, NullAssertPattern semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getNullAssertPattern_Operand()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getNullAssertPattern_Operand()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getUnaryPatternAccess().getNullAssertPatternOperandAction_1_2_0(), semanticObject.getOperand());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Pattern returns NullCheckPattern
+	 *     LogicalOrPattern returns NullCheckPattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns NullCheckPattern
+	 *     LogicalAndPattern returns NullCheckPattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns NullCheckPattern
+	 *     RelationalPattern returns NullCheckPattern
+	 *     UnaryPattern returns NullCheckPattern
+	 *
+	 * Constraint:
+	 *     operand=UnaryPattern_NullCheckPattern_1_1_0
+	 * </pre>
+	 */
+	protected void sequence_UnaryPattern(ISerializationContext context, NullCheckPattern semanticObject) {
+		if (errorAcceptor != null) {
+			if (transientValues.isValueTransient(semanticObject, DartPackage.eINSTANCE.getNullCheckPattern_Operand()) == ValueTransient.YES)
+				errorAcceptor.accept(diagnosticProvider.createFeatureValueMissing(semanticObject, DartPackage.eINSTANCE.getNullCheckPattern_Operand()));
+		}
+		SequenceFeeder feeder = createSequencerFeeder(context, semanticObject);
+		feeder.accept(grammarAccess.getUnaryPatternAccess().getNullCheckPatternOperandAction_1_1_0(), semanticObject.getOperand());
+		feeder.finish();
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
 	 *     UriTest returns UriTest
 	 *
 	 * Constraint:
@@ -5276,6 +6173,31 @@ public class DartSemanticSequencer extends AbstractDelegatingSemanticSequencer {
 	 * </pre>
 	 */
 	protected void sequence_VariableDeclaration(ISerializationContext context, VariableDeclaration semanticObject) {
+		genericSequencer.createSequence(context, semanticObject);
+	}
+	
+	
+	/**
+	 * <pre>
+	 * Contexts:
+	 *     Pattern returns VariablePattern
+	 *     LogicalOrPattern returns VariablePattern
+	 *     LogicalOrPattern.LogicalOrPattern_1_0 returns VariablePattern
+	 *     LogicalAndPattern returns VariablePattern
+	 *     LogicalAndPattern.LogicalAndPattern_1_0 returns VariablePattern
+	 *     RelationalPattern returns VariablePattern
+	 *     UnaryPattern returns VariablePattern
+	 *     UnaryPattern.CastPattern_1_0_0 returns VariablePattern
+	 *     UnaryPattern.NullCheckPattern_1_1_0 returns VariablePattern
+	 *     UnaryPattern.NullAssertPattern_1_2_0 returns VariablePattern
+	 *     PrimaryPattern returns VariablePattern
+	 *     VariablePattern returns VariablePattern
+	 *
+	 * Constraint:
+	 *     ((isVar?='var' name=Identifier) | (isFinal?='final' ((type=Type name=Identifier) | name=Identifier)) | (type=Type name=Identifier))
+	 * </pre>
+	 */
+	protected void sequence_VariablePattern(ISerializationContext context, VariablePattern semanticObject) {
 		genericSequencer.createSequence(context, semanticObject);
 	}
 	

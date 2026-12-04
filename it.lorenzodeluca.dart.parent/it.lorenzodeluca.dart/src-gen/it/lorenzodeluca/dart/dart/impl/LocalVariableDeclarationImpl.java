@@ -5,6 +5,7 @@ package it.lorenzodeluca.dart.dart.impl;
 
 import it.lorenzodeluca.dart.dart.DartPackage;
 import it.lorenzodeluca.dart.dart.LocalVariableDeclaration;
+import it.lorenzodeluca.dart.dart.PatternVariableDeclaration;
 import it.lorenzodeluca.dart.dart.VariableDeclaration;
 
 import org.eclipse.emf.common.notify.Notification;
@@ -23,6 +24,7 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  * The following features are implemented:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.impl.LocalVariableDeclarationImpl#getPatternVariable <em>Pattern Variable</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.impl.LocalVariableDeclarationImpl#getVariable <em>Variable</em>}</li>
  * </ul>
  *
@@ -30,6 +32,16 @@ import org.eclipse.emf.ecore.impl.ENotificationImpl;
  */
 public class LocalVariableDeclarationImpl extends NonLabelledStatementImpl implements LocalVariableDeclaration
 {
+  /**
+   * The cached value of the '{@link #getPatternVariable() <em>Pattern Variable</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @see #getPatternVariable()
+   * @generated
+   * @ordered
+   */
+  protected PatternVariableDeclaration patternVariable;
+
   /**
    * The cached value of the '{@link #getVariable() <em>Variable</em>}' containment reference.
    * <!-- begin-user-doc -->
@@ -59,6 +71,56 @@ public class LocalVariableDeclarationImpl extends NonLabelledStatementImpl imple
   protected EClass eStaticClass()
   {
     return DartPackage.eINSTANCE.getLocalVariableDeclaration();
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public PatternVariableDeclaration getPatternVariable()
+  {
+    return patternVariable;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  public NotificationChain basicSetPatternVariable(PatternVariableDeclaration newPatternVariable, NotificationChain msgs)
+  {
+    PatternVariableDeclaration oldPatternVariable = patternVariable;
+    patternVariable = newPatternVariable;
+    if (eNotificationRequired())
+    {
+      ENotificationImpl notification = new ENotificationImpl(this, Notification.SET, DartPackage.LOCAL_VARIABLE_DECLARATION__PATTERN_VARIABLE, oldPatternVariable, newPatternVariable);
+      if (msgs == null) msgs = notification; else msgs.add(notification);
+    }
+    return msgs;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public void setPatternVariable(PatternVariableDeclaration newPatternVariable)
+  {
+    if (newPatternVariable != patternVariable)
+    {
+      NotificationChain msgs = null;
+      if (patternVariable != null)
+        msgs = ((InternalEObject)patternVariable).eInverseRemove(this, EOPPOSITE_FEATURE_BASE - DartPackage.LOCAL_VARIABLE_DECLARATION__PATTERN_VARIABLE, null, msgs);
+      if (newPatternVariable != null)
+        msgs = ((InternalEObject)newPatternVariable).eInverseAdd(this, EOPPOSITE_FEATURE_BASE - DartPackage.LOCAL_VARIABLE_DECLARATION__PATTERN_VARIABLE, null, msgs);
+      msgs = basicSetPatternVariable(newPatternVariable, msgs);
+      if (msgs != null) msgs.dispatch();
+    }
+    else if (eNotificationRequired())
+      eNotify(new ENotificationImpl(this, Notification.SET, DartPackage.LOCAL_VARIABLE_DECLARATION__PATTERN_VARIABLE, newPatternVariable, newPatternVariable));
   }
 
   /**
@@ -121,6 +183,8 @@ public class LocalVariableDeclarationImpl extends NonLabelledStatementImpl imple
   {
     switch (featureID)
     {
+      case DartPackage.LOCAL_VARIABLE_DECLARATION__PATTERN_VARIABLE:
+        return basicSetPatternVariable(null, msgs);
       case DartPackage.LOCAL_VARIABLE_DECLARATION__VARIABLE:
         return basicSetVariable(null, msgs);
     }
@@ -137,6 +201,8 @@ public class LocalVariableDeclarationImpl extends NonLabelledStatementImpl imple
   {
     switch (featureID)
     {
+      case DartPackage.LOCAL_VARIABLE_DECLARATION__PATTERN_VARIABLE:
+        return getPatternVariable();
       case DartPackage.LOCAL_VARIABLE_DECLARATION__VARIABLE:
         return getVariable();
     }
@@ -153,6 +219,9 @@ public class LocalVariableDeclarationImpl extends NonLabelledStatementImpl imple
   {
     switch (featureID)
     {
+      case DartPackage.LOCAL_VARIABLE_DECLARATION__PATTERN_VARIABLE:
+        setPatternVariable((PatternVariableDeclaration)newValue);
+        return;
       case DartPackage.LOCAL_VARIABLE_DECLARATION__VARIABLE:
         setVariable((VariableDeclaration)newValue);
         return;
@@ -170,6 +239,9 @@ public class LocalVariableDeclarationImpl extends NonLabelledStatementImpl imple
   {
     switch (featureID)
     {
+      case DartPackage.LOCAL_VARIABLE_DECLARATION__PATTERN_VARIABLE:
+        setPatternVariable((PatternVariableDeclaration)null);
+        return;
       case DartPackage.LOCAL_VARIABLE_DECLARATION__VARIABLE:
         setVariable((VariableDeclaration)null);
         return;
@@ -187,6 +259,8 @@ public class LocalVariableDeclarationImpl extends NonLabelledStatementImpl imple
   {
     switch (featureID)
     {
+      case DartPackage.LOCAL_VARIABLE_DECLARATION__PATTERN_VARIABLE:
+        return patternVariable != null;
       case DartPackage.LOCAL_VARIABLE_DECLARATION__VARIABLE:
         return variable != null;
     }

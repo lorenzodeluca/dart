@@ -95,14 +95,6 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.FUNCTION_DECLARATION:
-      {
-        FunctionDeclaration functionDeclaration = (FunctionDeclaration)theEObject;
-        T result = caseFunctionDeclaration(functionDeclaration);
-        if (result == null) result = caseTopLevelDeclaration(functionDeclaration);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       case DartPackage.FORMAL_PARAMETER_PART:
       {
         FormalParameterPart formalParameterPart = (FormalParameterPart)theEObject;
@@ -433,6 +425,20 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case DartPackage.RECORD_FIELD:
+      {
+        RecordField recordField = (RecordField)theEObject;
+        T result = caseRecordField(recordField);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.SWITCH_EXPRESSION_CASE:
+      {
+        SwitchExpressionCase switchExpressionCase = (SwitchExpressionCase)theEObject;
+        T result = caseSwitchExpressionCase(switchExpressionCase);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       case DartPackage.STRING_LITERAL:
       {
         StringLiteral stringLiteral = (StringLiteral)theEObject;
@@ -600,14 +606,6 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.LOCAL_FUNCTION_DECLARATION:
-      {
-        LocalFunctionDeclaration localFunctionDeclaration = (LocalFunctionDeclaration)theEObject;
-        T result = caseLocalFunctionDeclaration(localFunctionDeclaration);
-        if (result == null) result = caseNonLabelledStatement(localFunctionDeclaration);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
       case DartPackage.IF_STATEMENT:
       {
         IfStatement ifStatement = (IfStatement)theEObject;
@@ -675,6 +673,48 @@ public class DartSwitch<T> extends Switch<T>
       {
         SwitchCase switchCase = (SwitchCase)theEObject;
         T result = caseSwitchCase(switchCase);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.PATTERN:
+      {
+        Pattern pattern = (Pattern)theEObject;
+        T result = casePattern(pattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.LIST_PATTERN_ELEMENT:
+      {
+        ListPatternElement listPatternElement = (ListPatternElement)theEObject;
+        T result = caseListPatternElement(listPatternElement);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.MAP_PATTERN_ENTRY:
+      {
+        MapPatternEntry mapPatternEntry = (MapPatternEntry)theEObject;
+        T result = caseMapPatternEntry(mapPatternEntry);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.PATTERN_FIELD:
+      {
+        PatternField patternField = (PatternField)theEObject;
+        T result = casePatternField(patternField);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.PATTERN_VARIABLE_DECLARATION:
+      {
+        PatternVariableDeclaration patternVariableDeclaration = (PatternVariableDeclaration)theEObject;
+        T result = casePatternVariableDeclaration(patternVariableDeclaration);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.GUARDED_PATTERN:
+      {
+        GuardedPattern guardedPattern = (GuardedPattern)theEObject;
+        T result = caseGuardedPattern(guardedPattern);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -777,19 +817,11 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
-      case DartPackage.TOP_LEVEL_GETTER:
+      case DartPackage.TOP_LEVEL_CALLABLE:
       {
-        TopLevelGetter topLevelGetter = (TopLevelGetter)theEObject;
-        T result = caseTopLevelGetter(topLevelGetter);
-        if (result == null) result = caseTopLevelDeclaration(topLevelGetter);
-        if (result == null) result = defaultCase(theEObject);
-        return result;
-      }
-      case DartPackage.TOP_LEVEL_SETTER:
-      {
-        TopLevelSetter topLevelSetter = (TopLevelSetter)theEObject;
-        T result = caseTopLevelSetter(topLevelSetter);
-        if (result == null) result = caseTopLevelDeclaration(topLevelSetter);
+        TopLevelCallable topLevelCallable = (TopLevelCallable)theEObject;
+        T result = caseTopLevelCallable(topLevelCallable);
+        if (result == null) result = caseTopLevelDeclaration(topLevelCallable);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -919,6 +951,27 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case DartPackage.RECORD_TYPE_FIELD:
+      {
+        RecordTypeField recordTypeField = (RecordTypeField)theEObject;
+        T result = caseRecordTypeField(recordTypeField);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.RECORD_TYPE_NAMED_FIELDS:
+      {
+        RecordTypeNamedFields recordTypeNamedFields = (RecordTypeNamedFields)theEObject;
+        T result = caseRecordTypeNamedFields(recordTypeNamedFields);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.RECORD_TYPE_NAMED_FIELD:
+      {
+        RecordTypeNamedField recordTypeNamedField = (RecordTypeNamedField)theEObject;
+        T result = caseRecordTypeNamedField(recordTypeNamedField);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       case DartPackage.TYPE_NAME:
       {
         TypeName typeName = (TypeName)theEObject;
@@ -997,6 +1050,14 @@ public class DartSwitch<T> extends Switch<T>
         TypeAlias typeAlias = (TypeAlias)theEObject;
         T result = caseTypeAlias(typeAlias);
         if (result == null) result = caseTopLevelDeclaration(typeAlias);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.PATTERN_ASSIGNMENT:
+      {
+        PatternAssignment patternAssignment = (PatternAssignment)theEObject;
+        T result = casePatternAssignment(patternAssignment);
+        if (result == null) result = caseExpression(patternAssignment);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -1085,6 +1146,22 @@ public class DartSwitch<T> extends Switch<T>
         ParenthesizedExpression parenthesizedExpression = (ParenthesizedExpression)theEObject;
         T result = caseParenthesizedExpression(parenthesizedExpression);
         if (result == null) result = caseExpression(parenthesizedExpression);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.RECORD_LITERAL:
+      {
+        RecordLiteral recordLiteral = (RecordLiteral)theEObject;
+        T result = caseRecordLiteral(recordLiteral);
+        if (result == null) result = caseExpression(recordLiteral);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.SWITCH_EXPRESSION:
+      {
+        SwitchExpression switchExpression = (SwitchExpression)theEObject;
+        T result = caseSwitchExpression(switchExpression);
+        if (result == null) result = caseExpression(switchExpression);
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
@@ -1360,6 +1437,154 @@ public class DartSwitch<T> extends Switch<T>
         if (result == null) result = defaultCase(theEObject);
         return result;
       }
+      case DartPackage.LOCAL_FUNCTION_DECLARATION:
+      {
+        LocalFunctionDeclaration localFunctionDeclaration = (LocalFunctionDeclaration)theEObject;
+        T result = caseLocalFunctionDeclaration(localFunctionDeclaration);
+        if (result == null) result = caseNonLabelledStatement(localFunctionDeclaration);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.LOGICAL_OR_PATTERN:
+      {
+        LogicalOrPattern logicalOrPattern = (LogicalOrPattern)theEObject;
+        T result = caseLogicalOrPattern(logicalOrPattern);
+        if (result == null) result = casePattern(logicalOrPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.LOGICAL_AND_PATTERN:
+      {
+        LogicalAndPattern logicalAndPattern = (LogicalAndPattern)theEObject;
+        T result = caseLogicalAndPattern(logicalAndPattern);
+        if (result == null) result = casePattern(logicalAndPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.RELATIONAL_PATTERN:
+      {
+        RelationalPattern relationalPattern = (RelationalPattern)theEObject;
+        T result = caseRelationalPattern(relationalPattern);
+        if (result == null) result = casePattern(relationalPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.CAST_PATTERN:
+      {
+        CastPattern castPattern = (CastPattern)theEObject;
+        T result = caseCastPattern(castPattern);
+        if (result == null) result = casePattern(castPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.NULL_CHECK_PATTERN:
+      {
+        NullCheckPattern nullCheckPattern = (NullCheckPattern)theEObject;
+        T result = caseNullCheckPattern(nullCheckPattern);
+        if (result == null) result = casePattern(nullCheckPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.NULL_ASSERT_PATTERN:
+      {
+        NullAssertPattern nullAssertPattern = (NullAssertPattern)theEObject;
+        T result = caseNullAssertPattern(nullAssertPattern);
+        if (result == null) result = casePattern(nullAssertPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.VARIABLE_PATTERN:
+      {
+        VariablePattern variablePattern = (VariablePattern)theEObject;
+        T result = caseVariablePattern(variablePattern);
+        if (result == null) result = casePattern(variablePattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.CONSTANT_PATTERN:
+      {
+        ConstantPattern constantPattern = (ConstantPattern)theEObject;
+        T result = caseConstantPattern(constantPattern);
+        if (result == null) result = casePattern(constantPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.PARENTHESIZED_PATTERN:
+      {
+        ParenthesizedPattern parenthesizedPattern = (ParenthesizedPattern)theEObject;
+        T result = caseParenthesizedPattern(parenthesizedPattern);
+        if (result == null) result = casePattern(parenthesizedPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.LIST_PATTERN:
+      {
+        ListPattern listPattern = (ListPattern)theEObject;
+        T result = caseListPattern(listPattern);
+        if (result == null) result = casePattern(listPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.MAP_PATTERN:
+      {
+        MapPattern mapPattern = (MapPattern)theEObject;
+        T result = caseMapPattern(mapPattern);
+        if (result == null) result = casePattern(mapPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.RECORD_PATTERN:
+      {
+        RecordPattern recordPattern = (RecordPattern)theEObject;
+        T result = caseRecordPattern(recordPattern);
+        if (result == null) result = casePattern(recordPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.OBJECT_PATTERN:
+      {
+        ObjectPattern objectPattern = (ObjectPattern)theEObject;
+        T result = caseObjectPattern(objectPattern);
+        if (result == null) result = casePattern(objectPattern);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.FUNCTION_DECLARATION:
+      {
+        FunctionDeclaration functionDeclaration = (FunctionDeclaration)theEObject;
+        T result = caseFunctionDeclaration(functionDeclaration);
+        if (result == null) result = caseTopLevelCallable(functionDeclaration);
+        if (result == null) result = caseTopLevelDeclaration(functionDeclaration);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.TOP_LEVEL_GETTER:
+      {
+        TopLevelGetter topLevelGetter = (TopLevelGetter)theEObject;
+        T result = caseTopLevelGetter(topLevelGetter);
+        if (result == null) result = caseTopLevelCallable(topLevelGetter);
+        if (result == null) result = caseTopLevelDeclaration(topLevelGetter);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.TOP_LEVEL_SETTER:
+      {
+        TopLevelSetter topLevelSetter = (TopLevelSetter)theEObject;
+        T result = caseTopLevelSetter(topLevelSetter);
+        if (result == null) result = caseTopLevelCallable(topLevelSetter);
+        if (result == null) result = caseTopLevelDeclaration(topLevelSetter);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
+      case DartPackage.RECORD_TYPE:
+      {
+        RecordType recordType = (RecordType)theEObject;
+        T result = caseRecordType(recordType);
+        if (result == null) result = caseTypeNotFunction(recordType);
+        if (result == null) result = caseType(recordType);
+        if (result == null) result = defaultCase(theEObject);
+        return result;
+      }
       default: return defaultCase(theEObject);
     }
   }
@@ -1408,22 +1633,6 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseInitializedIdentifier(InitializedIdentifier object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Function Declaration</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Function Declaration</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseFunctionDeclaration(FunctionDeclaration object)
   {
     return null;
   }
@@ -2149,6 +2358,38 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
+   * Returns the result of interpreting the object as an instance of '<em>Record Field</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Record Field</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseRecordField(RecordField object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Switch Expression Case</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Switch Expression Case</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseSwitchExpressionCase(SwitchExpressionCase object)
+  {
+    return null;
+  }
+
+  /**
    * Returns the result of interpreting the object as an instance of '<em>String Literal</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -2501,22 +2742,6 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Local Function Declaration</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Local Function Declaration</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseLocalFunctionDeclaration(LocalFunctionDeclaration object)
-  {
-    return null;
-  }
-
-  /**
    * Returns the result of interpreting the object as an instance of '<em>If Statement</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -2656,6 +2881,102 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseSwitchCase(SwitchCase object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T casePattern(Pattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>List Pattern Element</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>List Pattern Element</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseListPatternElement(ListPatternElement object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Map Pattern Entry</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Map Pattern Entry</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseMapPatternEntry(MapPatternEntry object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Pattern Field</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Pattern Field</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T casePatternField(PatternField object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Pattern Variable Declaration</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Pattern Variable Declaration</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T casePatternVariableDeclaration(PatternVariableDeclaration object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Guarded Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Guarded Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseGuardedPattern(GuardedPattern object)
   {
     return null;
   }
@@ -2869,33 +3190,17 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
-   * Returns the result of interpreting the object as an instance of '<em>Top Level Getter</em>'.
+   * Returns the result of interpreting the object as an instance of '<em>Top Level Callable</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
    * returning a non-null result will terminate the switch.
    * <!-- end-user-doc -->
    * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Top Level Getter</em>'.
+   * @return the result of interpreting the object as an instance of '<em>Top Level Callable</em>'.
    * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
    * @generated
    */
-  public T caseTopLevelGetter(TopLevelGetter object)
-  {
-    return null;
-  }
-
-  /**
-   * Returns the result of interpreting the object as an instance of '<em>Top Level Setter</em>'.
-   * <!-- begin-user-doc -->
-   * This implementation returns null;
-   * returning a non-null result will terminate the switch.
-   * <!-- end-user-doc -->
-   * @param object the target of the switch.
-   * @return the result of interpreting the object as an instance of '<em>Top Level Setter</em>'.
-   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
-   * @generated
-   */
-  public T caseTopLevelSetter(TopLevelSetter object)
+  public T caseTopLevelCallable(TopLevelCallable object)
   {
     return null;
   }
@@ -3173,6 +3478,54 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
+   * Returns the result of interpreting the object as an instance of '<em>Record Type Field</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Record Type Field</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseRecordTypeField(RecordTypeField object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Record Type Named Fields</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Record Type Named Fields</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseRecordTypeNamedFields(RecordTypeNamedFields object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Record Type Named Field</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Record Type Named Field</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseRecordTypeNamedField(RecordTypeNamedField object)
+  {
+    return null;
+  }
+
+  /**
    * Returns the result of interpreting the object as an instance of '<em>Type Name</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -3349,6 +3702,22 @@ public class DartSwitch<T> extends Switch<T>
   }
 
   /**
+   * Returns the result of interpreting the object as an instance of '<em>Pattern Assignment</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Pattern Assignment</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T casePatternAssignment(PatternAssignment object)
+  {
+    return null;
+  }
+
+  /**
    * Returns the result of interpreting the object as an instance of '<em>This Expression</em>'.
    * <!-- begin-user-doc -->
    * This implementation returns null;
@@ -3520,6 +3889,38 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T caseParenthesizedExpression(ParenthesizedExpression object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Record Literal</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Record Literal</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseRecordLiteral(RecordLiteral object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Switch Expression</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Switch Expression</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseSwitchExpression(SwitchExpression object)
   {
     return null;
   }
@@ -4064,6 +4465,294 @@ public class DartSwitch<T> extends Switch<T>
    * @generated
    */
   public T casePostfix(Postfix object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Local Function Declaration</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Local Function Declaration</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseLocalFunctionDeclaration(LocalFunctionDeclaration object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Logical Or Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Logical Or Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseLogicalOrPattern(LogicalOrPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Logical And Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Logical And Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseLogicalAndPattern(LogicalAndPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Relational Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Relational Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseRelationalPattern(RelationalPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Cast Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Cast Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseCastPattern(CastPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Null Check Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Null Check Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseNullCheckPattern(NullCheckPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Null Assert Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Null Assert Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseNullAssertPattern(NullAssertPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Variable Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Variable Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseVariablePattern(VariablePattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Constant Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Constant Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseConstantPattern(ConstantPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Parenthesized Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Parenthesized Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseParenthesizedPattern(ParenthesizedPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>List Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>List Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseListPattern(ListPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Map Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Map Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseMapPattern(MapPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Record Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Record Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseRecordPattern(RecordPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Object Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Object Pattern</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseObjectPattern(ObjectPattern object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Function Declaration</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Function Declaration</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseFunctionDeclaration(FunctionDeclaration object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Top Level Getter</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Top Level Getter</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseTopLevelGetter(TopLevelGetter object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Top Level Setter</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Top Level Setter</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseTopLevelSetter(TopLevelSetter object)
+  {
+    return null;
+  }
+
+  /**
+   * Returns the result of interpreting the object as an instance of '<em>Record Type</em>'.
+   * <!-- begin-user-doc -->
+   * This implementation returns null;
+   * returning a non-null result will terminate the switch.
+   * <!-- end-user-doc -->
+   * @param object the target of the switch.
+   * @return the result of interpreting the object as an instance of '<em>Record Type</em>'.
+   * @see #doSwitch(org.eclipse.emf.ecore.EObject) doSwitch(EObject)
+   * @generated
+   */
+  public T caseRecordType(RecordType object)
   {
     return null;
   }

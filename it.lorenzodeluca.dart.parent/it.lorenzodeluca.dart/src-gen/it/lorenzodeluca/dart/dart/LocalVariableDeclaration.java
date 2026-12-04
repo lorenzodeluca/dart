@@ -13,6 +13,7 @@ package it.lorenzodeluca.dart.dart;
  * The following features are supported:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.LocalVariableDeclaration#getPatternVariable <em>Pattern Variable</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.LocalVariableDeclaration#getVariable <em>Variable</em>}</li>
  * </ul>
  *
@@ -22,6 +23,28 @@ package it.lorenzodeluca.dart.dart;
  */
 public interface LocalVariableDeclaration extends NonLabelledStatement
 {
+  /**
+   * Returns the value of the '<em><b>Pattern Variable</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Pattern Variable</em>' containment reference.
+   * @see #setPatternVariable(PatternVariableDeclaration)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getLocalVariableDeclaration_PatternVariable()
+   * @model containment="true"
+   * @generated
+   */
+  PatternVariableDeclaration getPatternVariable();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.LocalVariableDeclaration#getPatternVariable <em>Pattern Variable</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Pattern Variable</em>' containment reference.
+   * @see #getPatternVariable()
+   * @generated
+   */
+  void setPatternVariable(PatternVariableDeclaration value);
+
   /**
    * Returns the value of the '<em><b>Variable</b></em>' containment reference.
    * <!-- begin-user-doc -->

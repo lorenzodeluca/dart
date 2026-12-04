@@ -234,31 +234,13 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//Expression
 		public RuleCall getInitialValueExpressionParserRuleCall_1_1_0() { return cInitialValueExpressionParserRuleCall_1_1_0; }
 	}
-	public class FunctionDeclarationElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.FunctionDeclaration");
+	public class FormalParameterPartElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.FormalParameterPart");
 		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Assignment cMetadataAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final RuleCall cMetadataMetadataParserRuleCall_0_0 = (RuleCall)cMetadataAssignment_0.eContents().get(0);
-		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
-		private final Group cGroup_1_0 = (Group)cAlternatives_1.eContents().get(0);
-		private final Assignment cIsExternalAssignment_1_0_0 = (Assignment)cGroup_1_0.eContents().get(0);
-		private final Keyword cIsExternalExternalKeyword_1_0_0_0 = (Keyword)cIsExternalAssignment_1_0_0.eContents().get(0);
-		private final Assignment cReturnTypeAssignment_1_0_1 = (Assignment)cGroup_1_0.eContents().get(1);
-		private final RuleCall cReturnTypeTypeParserRuleCall_1_0_1_0 = (RuleCall)cReturnTypeAssignment_1_0_1.eContents().get(0);
-		private final Assignment cNameAssignment_1_0_2 = (Assignment)cGroup_1_0.eContents().get(2);
-		private final RuleCall cNameIdentifierParserRuleCall_1_0_2_0 = (RuleCall)cNameAssignment_1_0_2.eContents().get(0);
-		private final Assignment cSignatureAssignment_1_0_3 = (Assignment)cGroup_1_0.eContents().get(3);
-		private final RuleCall cSignatureFormalParameterPartParserRuleCall_1_0_3_0 = (RuleCall)cSignatureAssignment_1_0_3.eContents().get(0);
-		private final Keyword cSemicolonKeyword_1_0_4 = (Keyword)cGroup_1_0.eContents().get(4);
-		private final Group cGroup_1_1 = (Group)cAlternatives_1.eContents().get(1);
-		private final Assignment cReturnTypeAssignment_1_1_0 = (Assignment)cGroup_1_1.eContents().get(0);
-		private final RuleCall cReturnTypeTypeParserRuleCall_1_1_0_0 = (RuleCall)cReturnTypeAssignment_1_1_0.eContents().get(0);
-		private final Assignment cNameAssignment_1_1_1 = (Assignment)cGroup_1_1.eContents().get(1);
-		private final RuleCall cNameIdentifierParserRuleCall_1_1_1_0 = (RuleCall)cNameAssignment_1_1_1.eContents().get(0);
-		private final Assignment cSignatureAssignment_1_1_2 = (Assignment)cGroup_1_1.eContents().get(2);
-		private final RuleCall cSignatureFormalParameterPartParserRuleCall_1_1_2_0 = (RuleCall)cSignatureAssignment_1_1_2.eContents().get(0);
-		private final Assignment cBodyAssignment_1_1_3 = (Assignment)cGroup_1_1.eContents().get(3);
-		private final RuleCall cBodyFunctionBodyParserRuleCall_1_1_3_0 = (RuleCall)cBodyAssignment_1_1_3.eContents().get(0);
+		private final Assignment cTypeParametersAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cTypeParametersTypeParametersParserRuleCall_0_0 = (RuleCall)cTypeParametersAssignment_0.eContents().get(0);
+		private final Assignment cParametersAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cParametersFormalParameterListParserRuleCall_1_0 = (RuleCall)cParametersAssignment_1.eContents().get(0);
 		
 		///*
 		// * Spec §8
@@ -271,96 +253,12 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		///* =========================================================================
 		// * 9. FUNCTIONS
 		// * ========================================================================= */
-		//FunctionDeclaration:
-		//    (metadata+=Metadata)* (
-		//        isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';' |
-		//        (returnType=Type)? name=Identifier signature=FormalParameterPart body=FunctionBody
-		//    );
-		@Override public ParserRule getRule() { return rule; }
-		
-		//(metadata+=Metadata)* (
-		//    isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';' |
-		//    (returnType=Type)? name=Identifier signature=FormalParameterPart body=FunctionBody
-		//)
-		public Group getGroup() { return cGroup; }
-		
-		//(metadata+=Metadata)*
-		public Assignment getMetadataAssignment_0() { return cMetadataAssignment_0; }
-		
-		//Metadata
-		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
-		
-		//(
-		//       isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';' |
-		//       (returnType=Type)? name=Identifier signature=FormalParameterPart body=FunctionBody
-		//   )
-		public Alternatives getAlternatives_1() { return cAlternatives_1; }
-		
-		//isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';'
-		public Group getGroup_1_0() { return cGroup_1_0; }
-		
-		//isExternal?='external'
-		public Assignment getIsExternalAssignment_1_0_0() { return cIsExternalAssignment_1_0_0; }
-		
-		//'external'
-		public Keyword getIsExternalExternalKeyword_1_0_0_0() { return cIsExternalExternalKeyword_1_0_0_0; }
-		
-		//(returnType=Type)?
-		public Assignment getReturnTypeAssignment_1_0_1() { return cReturnTypeAssignment_1_0_1; }
-		
-		//Type
-		public RuleCall getReturnTypeTypeParserRuleCall_1_0_1_0() { return cReturnTypeTypeParserRuleCall_1_0_1_0; }
-		
-		//name=Identifier
-		public Assignment getNameAssignment_1_0_2() { return cNameAssignment_1_0_2; }
-		
-		//Identifier
-		public RuleCall getNameIdentifierParserRuleCall_1_0_2_0() { return cNameIdentifierParserRuleCall_1_0_2_0; }
-		
-		//signature=FormalParameterPart
-		public Assignment getSignatureAssignment_1_0_3() { return cSignatureAssignment_1_0_3; }
-		
-		//FormalParameterPart
-		public RuleCall getSignatureFormalParameterPartParserRuleCall_1_0_3_0() { return cSignatureFormalParameterPartParserRuleCall_1_0_3_0; }
-		
-		//';'
-		public Keyword getSemicolonKeyword_1_0_4() { return cSemicolonKeyword_1_0_4; }
-		
-		//(returnType=Type)? name=Identifier signature=FormalParameterPart body=FunctionBody
-		public Group getGroup_1_1() { return cGroup_1_1; }
-		
-		//(returnType=Type)?
-		public Assignment getReturnTypeAssignment_1_1_0() { return cReturnTypeAssignment_1_1_0; }
-		
-		//Type
-		public RuleCall getReturnTypeTypeParserRuleCall_1_1_0_0() { return cReturnTypeTypeParserRuleCall_1_1_0_0; }
-		
-		//name=Identifier
-		public Assignment getNameAssignment_1_1_1() { return cNameAssignment_1_1_1; }
-		
-		//Identifier
-		public RuleCall getNameIdentifierParserRuleCall_1_1_1_0() { return cNameIdentifierParserRuleCall_1_1_1_0; }
-		
-		//signature=FormalParameterPart
-		public Assignment getSignatureAssignment_1_1_2() { return cSignatureAssignment_1_1_2; }
-		
-		//FormalParameterPart
-		public RuleCall getSignatureFormalParameterPartParserRuleCall_1_1_2_0() { return cSignatureFormalParameterPartParserRuleCall_1_1_2_0; }
-		
-		//body=FunctionBody
-		public Assignment getBodyAssignment_1_1_3() { return cBodyAssignment_1_1_3; }
-		
-		//FunctionBody
-		public RuleCall getBodyFunctionBodyParserRuleCall_1_1_3_0() { return cBodyFunctionBodyParserRuleCall_1_1_3_0; }
-	}
-	public class FormalParameterPartElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.FormalParameterPart");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Assignment cTypeParametersAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final RuleCall cTypeParametersTypeParametersParserRuleCall_0_0 = (RuleCall)cTypeParametersAssignment_0.eContents().get(0);
-		private final Assignment cParametersAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cParametersFormalParameterListParserRuleCall_1_0 = (RuleCall)cParametersAssignment_1.eContents().get(0);
-		
+		///*
+		// * Spec §9
+		// * [Disambiguation Note: External FunctionDeclaration is matched in TopLevelDeclaration, while
+		// * body-bearing FunctionDeclaration is factored into TopLevelCallable as the final alternative of
+		// * TopLevelDeclaration so body syntax errors report locally without backtracking.]
+		// */
 		//FormalParameterPart:
 		//    (typeParameters=TypeParameters)? parameters=FormalParameterList;
 		@Override public ParserRule getRule() { return rule; }
@@ -1409,8 +1307,24 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Group cGroup_1 = (Group)cAlternatives.eContents().get(1);
 		private final Assignment cMetadataAssignment_1_0 = (Assignment)cGroup_1.eContents().get(0);
 		private final RuleCall cMetadataMetadataParserRuleCall_1_0_0 = (RuleCall)cMetadataAssignment_1_0.eContents().get(0);
-		private final Assignment cIsAbstractAssignment_1_1 = (Assignment)cGroup_1.eContents().get(1);
-		private final Keyword cIsAbstractAbstractKeyword_1_1_0 = (Keyword)cIsAbstractAssignment_1_1.eContents().get(0);
+		private final Alternatives cAlternatives_1_1 = (Alternatives)cGroup_1.eContents().get(1);
+		private final Assignment cIsSealedAssignment_1_1_0 = (Assignment)cAlternatives_1_1.eContents().get(0);
+		private final Keyword cIsSealedSealedKeyword_1_1_0_0 = (Keyword)cIsSealedAssignment_1_1_0.eContents().get(0);
+		private final Group cGroup_1_1_1 = (Group)cAlternatives_1_1.eContents().get(1);
+		private final Assignment cIsAbstractAssignment_1_1_1_0 = (Assignment)cGroup_1_1_1.eContents().get(0);
+		private final Keyword cIsAbstractAbstractKeyword_1_1_1_0_0 = (Keyword)cIsAbstractAssignment_1_1_1_0.eContents().get(0);
+		private final Alternatives cAlternatives_1_1_1_1 = (Alternatives)cGroup_1_1_1.eContents().get(1);
+		private final Group cGroup_1_1_1_1_0 = (Group)cAlternatives_1_1_1_1.eContents().get(0);
+		private final Assignment cIsBaseAssignment_1_1_1_1_0_0 = (Assignment)cGroup_1_1_1_1_0.eContents().get(0);
+		private final Keyword cIsBaseBaseKeyword_1_1_1_1_0_0_0 = (Keyword)cIsBaseAssignment_1_1_1_1_0_0.eContents().get(0);
+		private final Assignment cIsMixinAssignment_1_1_1_1_0_1 = (Assignment)cGroup_1_1_1_1_0.eContents().get(1);
+		private final Keyword cIsMixinMixinKeyword_1_1_1_1_0_1_0 = (Keyword)cIsMixinAssignment_1_1_1_1_0_1.eContents().get(0);
+		private final Assignment cIsInterfaceAssignment_1_1_1_1_1 = (Assignment)cAlternatives_1_1_1_1.eContents().get(1);
+		private final Keyword cIsInterfaceInterfaceKeyword_1_1_1_1_1_0 = (Keyword)cIsInterfaceAssignment_1_1_1_1_1.eContents().get(0);
+		private final Assignment cIsFinalAssignment_1_1_1_1_2 = (Assignment)cAlternatives_1_1_1_1.eContents().get(2);
+		private final Keyword cIsFinalFinalKeyword_1_1_1_1_2_0 = (Keyword)cIsFinalAssignment_1_1_1_1_2.eContents().get(0);
+		private final Assignment cIsMixinAssignment_1_1_1_1_3 = (Assignment)cAlternatives_1_1_1_1.eContents().get(3);
+		private final Keyword cIsMixinMixinKeyword_1_1_1_1_3_0 = (Keyword)cIsMixinAssignment_1_1_1_1_3.eContents().get(0);
 		private final Keyword cClassKeyword_1_2 = (Keyword)cGroup_1.eContents().get(2);
 		private final Assignment cNameAssignment_1_3 = (Assignment)cGroup_1.eContents().get(3);
 		private final RuleCall cNameTypeIdentifierParserRuleCall_1_3_0 = (RuleCall)cNameAssignment_1_3.eContents().get(0);
@@ -1430,21 +1344,40 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		// * ========================================================================= */
 		///*
 		// * Spec §10.1
-		// *
-		// * <classDeclaration> ::= abstract? class <typeIdentifier> <typeParameters>?
-		// * <superclass>? <interfaces>?
-		// * '{' (<metadata> <memberDeclaration>)* '}'
-		// * | abstract? class <mixinApplicationClass>
+		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
+		// * Extends the PDF draft production (<classDeclaration> ::= abstract? class ...) with
+		// * Dart 3.0 classModifiers (sealed | abstract? (base | interface | final)?) and
+		// * mixinClassModifiers (abstract? base? mixin).
 		// */
 		//ClassDeclaration:
 		//    MixinApplicationClass |
-		//    (metadata+=Metadata)* (isAbstract?='abstract')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)?
+		//    (metadata+=Metadata)*
+		//    (
+		//        isSealed?='sealed' |
+		//        (isAbstract?='abstract')? (
+		//            isBase?='base' (isMixin?='mixin')? |
+		//            isInterface?='interface' |
+		//            isFinal?='final' |
+		//            isMixin?='mixin'
+		//        )?
+		//    )
+		//    'class' name=TypeIdentifier (typeParameters=TypeParameters)?
 		//    (superclass=Superclass)? (interfaces=Interfaces)?
 		//    '{' (members+=MemberDeclaration)* '}';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//MixinApplicationClass |
-		//(metadata+=Metadata)* (isAbstract?='abstract')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)?
+		//(metadata+=Metadata)*
+		//(
+		//    isSealed?='sealed' |
+		//    (isAbstract?='abstract')? (
+		//        isBase?='base' (isMixin?='mixin')? |
+		//        isInterface?='interface' |
+		//        isFinal?='final' |
+		//        isMixin?='mixin'
+		//    )?
+		//)
+		//'class' name=TypeIdentifier (typeParameters=TypeParameters)?
 		//(superclass=Superclass)? (interfaces=Interfaces)?
 		//'{' (members+=MemberDeclaration)* '}'
 		public Alternatives getAlternatives() { return cAlternatives; }
@@ -1452,7 +1385,17 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//MixinApplicationClass
 		public RuleCall getMixinApplicationClassParserRuleCall_0() { return cMixinApplicationClassParserRuleCall_0; }
 		
-		//(metadata+=Metadata)* (isAbstract?='abstract')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)?
+		//(metadata+=Metadata)*
+		//(
+		//    isSealed?='sealed' |
+		//    (isAbstract?='abstract')? (
+		//        isBase?='base' (isMixin?='mixin')? |
+		//        isInterface?='interface' |
+		//        isFinal?='final' |
+		//        isMixin?='mixin'
+		//    )?
+		//)
+		//'class' name=TypeIdentifier (typeParameters=TypeParameters)?
 		//(superclass=Superclass)? (interfaces=Interfaces)?
 		//'{' (members+=MemberDeclaration)* '}'
 		public Group getGroup_1() { return cGroup_1; }
@@ -1463,11 +1406,77 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//Metadata
 		public RuleCall getMetadataMetadataParserRuleCall_1_0_0() { return cMetadataMetadataParserRuleCall_1_0_0; }
 		
+		//(
+		//    isSealed?='sealed' |
+		//    (isAbstract?='abstract')? (
+		//        isBase?='base' (isMixin?='mixin')? |
+		//        isInterface?='interface' |
+		//        isFinal?='final' |
+		//        isMixin?='mixin'
+		//    )?
+		//)
+		public Alternatives getAlternatives_1_1() { return cAlternatives_1_1; }
+		
+		//isSealed?='sealed'
+		public Assignment getIsSealedAssignment_1_1_0() { return cIsSealedAssignment_1_1_0; }
+		
+		//'sealed'
+		public Keyword getIsSealedSealedKeyword_1_1_0_0() { return cIsSealedSealedKeyword_1_1_0_0; }
+		
+		//(isAbstract?='abstract')? (
+		//    isBase?='base' (isMixin?='mixin')? |
+		//    isInterface?='interface' |
+		//    isFinal?='final' |
+		//    isMixin?='mixin'
+		//)?
+		public Group getGroup_1_1_1() { return cGroup_1_1_1; }
+		
 		//(isAbstract?='abstract')?
-		public Assignment getIsAbstractAssignment_1_1() { return cIsAbstractAssignment_1_1; }
+		public Assignment getIsAbstractAssignment_1_1_1_0() { return cIsAbstractAssignment_1_1_1_0; }
 		
 		//'abstract'
-		public Keyword getIsAbstractAbstractKeyword_1_1_0() { return cIsAbstractAbstractKeyword_1_1_0; }
+		public Keyword getIsAbstractAbstractKeyword_1_1_1_0_0() { return cIsAbstractAbstractKeyword_1_1_1_0_0; }
+		
+		//(
+		//           isBase?='base' (isMixin?='mixin')? |
+		//           isInterface?='interface' |
+		//           isFinal?='final' |
+		//           isMixin?='mixin'
+		//       )?
+		public Alternatives getAlternatives_1_1_1_1() { return cAlternatives_1_1_1_1; }
+		
+		//isBase?='base' (isMixin?='mixin')?
+		public Group getGroup_1_1_1_1_0() { return cGroup_1_1_1_1_0; }
+		
+		//isBase?='base'
+		public Assignment getIsBaseAssignment_1_1_1_1_0_0() { return cIsBaseAssignment_1_1_1_1_0_0; }
+		
+		//'base'
+		public Keyword getIsBaseBaseKeyword_1_1_1_1_0_0_0() { return cIsBaseBaseKeyword_1_1_1_1_0_0_0; }
+		
+		//(isMixin?='mixin')?
+		public Assignment getIsMixinAssignment_1_1_1_1_0_1() { return cIsMixinAssignment_1_1_1_1_0_1; }
+		
+		//'mixin'
+		public Keyword getIsMixinMixinKeyword_1_1_1_1_0_1_0() { return cIsMixinMixinKeyword_1_1_1_1_0_1_0; }
+		
+		//isInterface?='interface'
+		public Assignment getIsInterfaceAssignment_1_1_1_1_1() { return cIsInterfaceAssignment_1_1_1_1_1; }
+		
+		//'interface'
+		public Keyword getIsInterfaceInterfaceKeyword_1_1_1_1_1_0() { return cIsInterfaceInterfaceKeyword_1_1_1_1_1_0; }
+		
+		//isFinal?='final'
+		public Assignment getIsFinalAssignment_1_1_1_1_2() { return cIsFinalAssignment_1_1_1_1_2; }
+		
+		//'final'
+		public Keyword getIsFinalFinalKeyword_1_1_1_1_2_0() { return cIsFinalFinalKeyword_1_1_1_1_2_0; }
+		
+		//isMixin?='mixin'
+		public Assignment getIsMixinAssignment_1_1_1_1_3() { return cIsMixinAssignment_1_1_1_1_3; }
+		
+		//'mixin'
+		public Keyword getIsMixinMixinKeyword_1_1_1_1_3_0() { return cIsMixinMixinKeyword_1_1_1_1_3_0; }
 		
 		//'class'
 		public Keyword getClassKeyword_1_2() { return cClassKeyword_1_2; }
@@ -3541,36 +3550,59 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Group cGroup = (Group)rule.eContents().get(1);
 		private final Assignment cMetadataAssignment_0 = (Assignment)cGroup.eContents().get(0);
 		private final RuleCall cMetadataMetadataParserRuleCall_0_0 = (RuleCall)cMetadataAssignment_0.eContents().get(0);
-		private final Assignment cIsAbstractAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final Keyword cIsAbstractAbstractKeyword_1_0 = (Keyword)cIsAbstractAssignment_1.eContents().get(0);
-		private final Keyword cClassKeyword_2 = (Keyword)cGroup.eContents().get(2);
-		private final Assignment cNameAssignment_3 = (Assignment)cGroup.eContents().get(3);
-		private final RuleCall cNameTypeIdentifierParserRuleCall_3_0 = (RuleCall)cNameAssignment_3.eContents().get(0);
-		private final Assignment cTypeParametersAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cTypeParametersTypeParametersParserRuleCall_4_0 = (RuleCall)cTypeParametersAssignment_4.eContents().get(0);
-		private final Keyword cEqualsSignKeyword_5 = (Keyword)cGroup.eContents().get(5);
-		private final Assignment cTypeAssignment_6 = (Assignment)cGroup.eContents().get(6);
-		private final RuleCall cTypeTypeNotVoidParserRuleCall_6_0 = (RuleCall)cTypeAssignment_6.eContents().get(0);
-		private final Assignment cMixinsAssignment_7 = (Assignment)cGroup.eContents().get(7);
-		private final RuleCall cMixinsMixinsParserRuleCall_7_0 = (RuleCall)cMixinsAssignment_7.eContents().get(0);
-		private final Assignment cInterfacesAssignment_8 = (Assignment)cGroup.eContents().get(8);
-		private final RuleCall cInterfacesInterfacesParserRuleCall_8_0 = (RuleCall)cInterfacesAssignment_8.eContents().get(0);
-		private final Keyword cSemicolonKeyword_9 = (Keyword)cGroup.eContents().get(9);
+		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
+		private final Assignment cIsSealedAssignment_1_0 = (Assignment)cAlternatives_1.eContents().get(0);
+		private final Keyword cIsSealedSealedKeyword_1_0_0 = (Keyword)cIsSealedAssignment_1_0.eContents().get(0);
+		private final Group cGroup_1_1 = (Group)cAlternatives_1.eContents().get(1);
+		private final Assignment cIsAbstractAssignment_1_1_0 = (Assignment)cGroup_1_1.eContents().get(0);
+		private final Keyword cIsAbstractAbstractKeyword_1_1_0_0 = (Keyword)cIsAbstractAssignment_1_1_0.eContents().get(0);
+		private final Alternatives cAlternatives_1_1_1 = (Alternatives)cGroup_1_1.eContents().get(1);
+		private final Assignment cIsBaseAssignment_1_1_1_0 = (Assignment)cAlternatives_1_1_1.eContents().get(0);
+		private final Keyword cIsBaseBaseKeyword_1_1_1_0_0 = (Keyword)cIsBaseAssignment_1_1_1_0.eContents().get(0);
+		private final Assignment cIsInterfaceAssignment_1_1_1_1 = (Assignment)cAlternatives_1_1_1.eContents().get(1);
+		private final Keyword cIsInterfaceInterfaceKeyword_1_1_1_1_0 = (Keyword)cIsInterfaceAssignment_1_1_1_1.eContents().get(0);
+		private final Assignment cIsFinalAssignment_1_1_1_2 = (Assignment)cAlternatives_1_1_1.eContents().get(2);
+		private final Keyword cIsFinalFinalKeyword_1_1_1_2_0 = (Keyword)cIsFinalAssignment_1_1_1_2.eContents().get(0);
+		private final Assignment cIsMixinAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final Keyword cIsMixinMixinKeyword_2_0 = (Keyword)cIsMixinAssignment_2.eContents().get(0);
+		private final Keyword cClassKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cNameAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cNameTypeIdentifierParserRuleCall_4_0 = (RuleCall)cNameAssignment_4.eContents().get(0);
+		private final Assignment cTypeParametersAssignment_5 = (Assignment)cGroup.eContents().get(5);
+		private final RuleCall cTypeParametersTypeParametersParserRuleCall_5_0 = (RuleCall)cTypeParametersAssignment_5.eContents().get(0);
+		private final Keyword cEqualsSignKeyword_6 = (Keyword)cGroup.eContents().get(6);
+		private final Assignment cTypeAssignment_7 = (Assignment)cGroup.eContents().get(7);
+		private final RuleCall cTypeTypeNotVoidParserRuleCall_7_0 = (RuleCall)cTypeAssignment_7.eContents().get(0);
+		private final Assignment cMixinsAssignment_8 = (Assignment)cGroup.eContents().get(8);
+		private final RuleCall cMixinsMixinsParserRuleCall_8_0 = (RuleCall)cMixinsAssignment_8.eContents().get(0);
+		private final Assignment cInterfacesAssignment_9 = (Assignment)cGroup.eContents().get(9);
+		private final RuleCall cInterfacesInterfacesParserRuleCall_9_0 = (RuleCall)cInterfacesAssignment_9.eContents().get(0);
+		private final Keyword cSemicolonKeyword_10 = (Keyword)cGroup.eContents().get(10);
 		
 		///* =========================================================================
 		// * 12. MIXINS
 		// * ========================================================================= */
 		///*
 		// * Spec §12.3
-		// * <mixinApplicationClass> ::= abstract? class <identifier> <typeParameters>? '=' <mixinApplication> ';'
-		// * <mixinApplication> ::= <typeNotVoid> <mixins> <interfaces>?
+		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
+		// * Supports Dart 3.0 classModifiers and optional 'mixin' modifier on mixin application classes.
 		// */
 		//MixinApplicationClass:
-		//    (metadata+=Metadata)* (isAbstract?='abstract')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)? '='
+		//    (metadata+=Metadata)*
+		//    (
+		//        isSealed?='sealed' |
+		//        (isAbstract?='abstract')? (isBase?='base' | isInterface?='interface' | isFinal?='final')?
+		//    )
+		//    (isMixin?='mixin')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)? '='
 		//    type=TypeNotVoid mixins=Mixins (interfaces=Interfaces)? ';';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//(metadata+=Metadata)* (isAbstract?='abstract')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)? '='
+		//(metadata+=Metadata)*
+		//(
+		//    isSealed?='sealed' |
+		//    (isAbstract?='abstract')? (isBase?='base' | isInterface?='interface' | isFinal?='final')?
+		//)
+		//(isMixin?='mixin')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)? '='
 		//type=TypeNotVoid mixins=Mixins (interfaces=Interfaces)? ';'
 		public Group getGroup() { return cGroup; }
 		
@@ -3580,14 +3612,152 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//Metadata
 		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
 		
+		//(
+		//    isSealed?='sealed' |
+		//    (isAbstract?='abstract')? (isBase?='base' | isInterface?='interface' | isFinal?='final')?
+		//)
+		public Alternatives getAlternatives_1() { return cAlternatives_1; }
+		
+		//isSealed?='sealed'
+		public Assignment getIsSealedAssignment_1_0() { return cIsSealedAssignment_1_0; }
+		
+		//'sealed'
+		public Keyword getIsSealedSealedKeyword_1_0_0() { return cIsSealedSealedKeyword_1_0_0; }
+		
+		//(isAbstract?='abstract')? (isBase?='base' | isInterface?='interface' | isFinal?='final')?
+		public Group getGroup_1_1() { return cGroup_1_1; }
+		
 		//(isAbstract?='abstract')?
-		public Assignment getIsAbstractAssignment_1() { return cIsAbstractAssignment_1; }
+		public Assignment getIsAbstractAssignment_1_1_0() { return cIsAbstractAssignment_1_1_0; }
 		
 		//'abstract'
-		public Keyword getIsAbstractAbstractKeyword_1_0() { return cIsAbstractAbstractKeyword_1_0; }
+		public Keyword getIsAbstractAbstractKeyword_1_1_0_0() { return cIsAbstractAbstractKeyword_1_1_0_0; }
+		
+		//(isBase?='base' | isInterface?='interface' | isFinal?='final')?
+		public Alternatives getAlternatives_1_1_1() { return cAlternatives_1_1_1; }
+		
+		//isBase?='base'
+		public Assignment getIsBaseAssignment_1_1_1_0() { return cIsBaseAssignment_1_1_1_0; }
+		
+		//'base'
+		public Keyword getIsBaseBaseKeyword_1_1_1_0_0() { return cIsBaseBaseKeyword_1_1_1_0_0; }
+		
+		//isInterface?='interface'
+		public Assignment getIsInterfaceAssignment_1_1_1_1() { return cIsInterfaceAssignment_1_1_1_1; }
+		
+		//'interface'
+		public Keyword getIsInterfaceInterfaceKeyword_1_1_1_1_0() { return cIsInterfaceInterfaceKeyword_1_1_1_1_0; }
+		
+		//isFinal?='final'
+		public Assignment getIsFinalAssignment_1_1_1_2() { return cIsFinalAssignment_1_1_1_2; }
+		
+		//'final'
+		public Keyword getIsFinalFinalKeyword_1_1_1_2_0() { return cIsFinalFinalKeyword_1_1_1_2_0; }
+		
+		//(isMixin?='mixin')?
+		public Assignment getIsMixinAssignment_2() { return cIsMixinAssignment_2; }
+		
+		//'mixin'
+		public Keyword getIsMixinMixinKeyword_2_0() { return cIsMixinMixinKeyword_2_0; }
 		
 		//'class'
-		public Keyword getClassKeyword_2() { return cClassKeyword_2; }
+		public Keyword getClassKeyword_3() { return cClassKeyword_3; }
+		
+		//name=TypeIdentifier
+		public Assignment getNameAssignment_4() { return cNameAssignment_4; }
+		
+		//TypeIdentifier
+		public RuleCall getNameTypeIdentifierParserRuleCall_4_0() { return cNameTypeIdentifierParserRuleCall_4_0; }
+		
+		//(typeParameters=TypeParameters)?
+		public Assignment getTypeParametersAssignment_5() { return cTypeParametersAssignment_5; }
+		
+		//TypeParameters
+		public RuleCall getTypeParametersTypeParametersParserRuleCall_5_0() { return cTypeParametersTypeParametersParserRuleCall_5_0; }
+		
+		//'='
+		public Keyword getEqualsSignKeyword_6() { return cEqualsSignKeyword_6; }
+		
+		//type=TypeNotVoid
+		public Assignment getTypeAssignment_7() { return cTypeAssignment_7; }
+		
+		//TypeNotVoid
+		public RuleCall getTypeTypeNotVoidParserRuleCall_7_0() { return cTypeTypeNotVoidParserRuleCall_7_0; }
+		
+		//mixins=Mixins
+		public Assignment getMixinsAssignment_8() { return cMixinsAssignment_8; }
+		
+		//Mixins
+		public RuleCall getMixinsMixinsParserRuleCall_8_0() { return cMixinsMixinsParserRuleCall_8_0; }
+		
+		//(interfaces=Interfaces)?
+		public Assignment getInterfacesAssignment_9() { return cInterfacesAssignment_9; }
+		
+		//Interfaces
+		public RuleCall getInterfacesInterfacesParserRuleCall_9_0() { return cInterfacesInterfacesParserRuleCall_9_0; }
+		
+		//';'
+		public Keyword getSemicolonKeyword_10() { return cSemicolonKeyword_10; }
+	}
+	public class MixinDeclarationElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.MixinDeclaration");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cMetadataAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cMetadataMetadataParserRuleCall_0_0 = (RuleCall)cMetadataAssignment_0.eContents().get(0);
+		private final Assignment cIsBaseAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final Keyword cIsBaseBaseKeyword_1_0 = (Keyword)cIsBaseAssignment_1.eContents().get(0);
+		private final Keyword cMixinKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Assignment cNameAssignment_3 = (Assignment)cGroup.eContents().get(3);
+		private final RuleCall cNameTypeIdentifierParserRuleCall_3_0 = (RuleCall)cNameAssignment_3.eContents().get(0);
+		private final Assignment cTypeParametersAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cTypeParametersTypeParametersParserRuleCall_4_0 = (RuleCall)cTypeParametersAssignment_4.eContents().get(0);
+		private final Group cGroup_5 = (Group)cGroup.eContents().get(5);
+		private final Keyword cOnKeyword_5_0 = (Keyword)cGroup_5.eContents().get(0);
+		private final Assignment cOnTypesAssignment_5_1 = (Assignment)cGroup_5.eContents().get(1);
+		private final RuleCall cOnTypesTypeNotVoidParserRuleCall_5_1_0 = (RuleCall)cOnTypesAssignment_5_1.eContents().get(0);
+		private final Group cGroup_5_2 = (Group)cGroup_5.eContents().get(2);
+		private final Keyword cCommaKeyword_5_2_0 = (Keyword)cGroup_5_2.eContents().get(0);
+		private final Assignment cOnTypesAssignment_5_2_1 = (Assignment)cGroup_5_2.eContents().get(1);
+		private final RuleCall cOnTypesTypeNotVoidParserRuleCall_5_2_1_0 = (RuleCall)cOnTypesAssignment_5_2_1.eContents().get(0);
+		private final Assignment cInterfacesAssignment_6 = (Assignment)cGroup.eContents().get(6);
+		private final RuleCall cInterfacesInterfacesParserRuleCall_6_0 = (RuleCall)cInterfacesAssignment_6.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_7 = (Keyword)cGroup.eContents().get(7);
+		private final Assignment cMembersAssignment_8 = (Assignment)cGroup.eContents().get(8);
+		private final RuleCall cMembersMemberDeclarationParserRuleCall_8_0 = (RuleCall)cMembersAssignment_8.eContents().get(0);
+		private final Keyword cRightCurlyBracketKeyword_9 = (Keyword)cGroup.eContents().get(9);
+		
+		///*
+		// * Spec §12.2
+		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
+		// * Supports optional 'base' modifier on mixin declarations.
+		// */
+		//MixinDeclaration:
+		//    (metadata+=Metadata)* (isBase?='base')? 'mixin' name=TypeIdentifier (typeParameters=TypeParameters)?
+		//    ('on' onTypes+=TypeNotVoid (',' onTypes+=TypeNotVoid)*)?
+		//    (interfaces=Interfaces)?
+		//    '{' (members+=MemberDeclaration)* '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//(metadata+=Metadata)* (isBase?='base')? 'mixin' name=TypeIdentifier (typeParameters=TypeParameters)?
+		//('on' onTypes+=TypeNotVoid (',' onTypes+=TypeNotVoid)*)?
+		//(interfaces=Interfaces)?
+		//'{' (members+=MemberDeclaration)* '}'
+		public Group getGroup() { return cGroup; }
+		
+		//(metadata+=Metadata)*
+		public Assignment getMetadataAssignment_0() { return cMetadataAssignment_0; }
+		
+		//Metadata
+		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
+		
+		//(isBase?='base')?
+		public Assignment getIsBaseAssignment_1() { return cIsBaseAssignment_1; }
+		
+		//'base'
+		public Keyword getIsBaseBaseKeyword_1_0() { return cIsBaseBaseKeyword_1_0; }
+		
+		//'mixin'
+		public Keyword getMixinKeyword_2() { return cMixinKeyword_2; }
 		
 		//name=TypeIdentifier
 		public Assignment getNameAssignment_3() { return cNameAssignment_3; }
@@ -3601,136 +3771,47 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//TypeParameters
 		public RuleCall getTypeParametersTypeParametersParserRuleCall_4_0() { return cTypeParametersTypeParametersParserRuleCall_4_0; }
 		
-		//'='
-		public Keyword getEqualsSignKeyword_5() { return cEqualsSignKeyword_5; }
-		
-		//type=TypeNotVoid
-		public Assignment getTypeAssignment_6() { return cTypeAssignment_6; }
-		
-		//TypeNotVoid
-		public RuleCall getTypeTypeNotVoidParserRuleCall_6_0() { return cTypeTypeNotVoidParserRuleCall_6_0; }
-		
-		//mixins=Mixins
-		public Assignment getMixinsAssignment_7() { return cMixinsAssignment_7; }
-		
-		//Mixins
-		public RuleCall getMixinsMixinsParserRuleCall_7_0() { return cMixinsMixinsParserRuleCall_7_0; }
-		
-		//(interfaces=Interfaces)?
-		public Assignment getInterfacesAssignment_8() { return cInterfacesAssignment_8; }
-		
-		//Interfaces
-		public RuleCall getInterfacesInterfacesParserRuleCall_8_0() { return cInterfacesInterfacesParserRuleCall_8_0; }
-		
-		//';'
-		public Keyword getSemicolonKeyword_9() { return cSemicolonKeyword_9; }
-	}
-	public class MixinDeclarationElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.MixinDeclaration");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Assignment cMetadataAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final RuleCall cMetadataMetadataParserRuleCall_0_0 = (RuleCall)cMetadataAssignment_0.eContents().get(0);
-		private final Keyword cMixinKeyword_1 = (Keyword)cGroup.eContents().get(1);
-		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
-		private final RuleCall cNameTypeIdentifierParserRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
-		private final Assignment cTypeParametersAssignment_3 = (Assignment)cGroup.eContents().get(3);
-		private final RuleCall cTypeParametersTypeParametersParserRuleCall_3_0 = (RuleCall)cTypeParametersAssignment_3.eContents().get(0);
-		private final Group cGroup_4 = (Group)cGroup.eContents().get(4);
-		private final Keyword cOnKeyword_4_0 = (Keyword)cGroup_4.eContents().get(0);
-		private final Assignment cOnTypesAssignment_4_1 = (Assignment)cGroup_4.eContents().get(1);
-		private final RuleCall cOnTypesTypeNotVoidParserRuleCall_4_1_0 = (RuleCall)cOnTypesAssignment_4_1.eContents().get(0);
-		private final Group cGroup_4_2 = (Group)cGroup_4.eContents().get(2);
-		private final Keyword cCommaKeyword_4_2_0 = (Keyword)cGroup_4_2.eContents().get(0);
-		private final Assignment cOnTypesAssignment_4_2_1 = (Assignment)cGroup_4_2.eContents().get(1);
-		private final RuleCall cOnTypesTypeNotVoidParserRuleCall_4_2_1_0 = (RuleCall)cOnTypesAssignment_4_2_1.eContents().get(0);
-		private final Assignment cInterfacesAssignment_5 = (Assignment)cGroup.eContents().get(5);
-		private final RuleCall cInterfacesInterfacesParserRuleCall_5_0 = (RuleCall)cInterfacesAssignment_5.eContents().get(0);
-		private final Keyword cLeftCurlyBracketKeyword_6 = (Keyword)cGroup.eContents().get(6);
-		private final Assignment cMembersAssignment_7 = (Assignment)cGroup.eContents().get(7);
-		private final RuleCall cMembersMemberDeclarationParserRuleCall_7_0 = (RuleCall)cMembersAssignment_7.eContents().get(0);
-		private final Keyword cRightCurlyBracketKeyword_8 = (Keyword)cGroup.eContents().get(8);
-		
-		///*
-		// * Spec §12.2
-		// * <mixinDeclaration> ::= mixin <typeIdentifier> <typeParameters>?
-		// * (on <typeNotVoidList>)? <interfaces>?
-		// * '{' (<metadata> <memberDeclaration>)* '}'
-		// */
-		//MixinDeclaration:
-		//    (metadata+=Metadata)* 'mixin' name=TypeIdentifier (typeParameters=TypeParameters)?
-		//    ('on' onTypes+=TypeNotVoid (',' onTypes+=TypeNotVoid)*)?
-		//    (interfaces=Interfaces)?
-		//    '{' (members+=MemberDeclaration)* '}';
-		@Override public ParserRule getRule() { return rule; }
-		
-		//(metadata+=Metadata)* 'mixin' name=TypeIdentifier (typeParameters=TypeParameters)?
 		//('on' onTypes+=TypeNotVoid (',' onTypes+=TypeNotVoid)*)?
-		//(interfaces=Interfaces)?
-		//'{' (members+=MemberDeclaration)* '}'
-		public Group getGroup() { return cGroup; }
-		
-		//(metadata+=Metadata)*
-		public Assignment getMetadataAssignment_0() { return cMetadataAssignment_0; }
-		
-		//Metadata
-		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
-		
-		//'mixin'
-		public Keyword getMixinKeyword_1() { return cMixinKeyword_1; }
-		
-		//name=TypeIdentifier
-		public Assignment getNameAssignment_2() { return cNameAssignment_2; }
-		
-		//TypeIdentifier
-		public RuleCall getNameTypeIdentifierParserRuleCall_2_0() { return cNameTypeIdentifierParserRuleCall_2_0; }
-		
-		//(typeParameters=TypeParameters)?
-		public Assignment getTypeParametersAssignment_3() { return cTypeParametersAssignment_3; }
-		
-		//TypeParameters
-		public RuleCall getTypeParametersTypeParametersParserRuleCall_3_0() { return cTypeParametersTypeParametersParserRuleCall_3_0; }
-		
-		//('on' onTypes+=TypeNotVoid (',' onTypes+=TypeNotVoid)*)?
-		public Group getGroup_4() { return cGroup_4; }
+		public Group getGroup_5() { return cGroup_5; }
 		
 		//'on'
-		public Keyword getOnKeyword_4_0() { return cOnKeyword_4_0; }
+		public Keyword getOnKeyword_5_0() { return cOnKeyword_5_0; }
 		
 		//onTypes+=TypeNotVoid
-		public Assignment getOnTypesAssignment_4_1() { return cOnTypesAssignment_4_1; }
+		public Assignment getOnTypesAssignment_5_1() { return cOnTypesAssignment_5_1; }
 		
 		//TypeNotVoid
-		public RuleCall getOnTypesTypeNotVoidParserRuleCall_4_1_0() { return cOnTypesTypeNotVoidParserRuleCall_4_1_0; }
+		public RuleCall getOnTypesTypeNotVoidParserRuleCall_5_1_0() { return cOnTypesTypeNotVoidParserRuleCall_5_1_0; }
 		
 		//(',' onTypes+=TypeNotVoid)*
-		public Group getGroup_4_2() { return cGroup_4_2; }
+		public Group getGroup_5_2() { return cGroup_5_2; }
 		
 		//','
-		public Keyword getCommaKeyword_4_2_0() { return cCommaKeyword_4_2_0; }
+		public Keyword getCommaKeyword_5_2_0() { return cCommaKeyword_5_2_0; }
 		
 		//onTypes+=TypeNotVoid
-		public Assignment getOnTypesAssignment_4_2_1() { return cOnTypesAssignment_4_2_1; }
+		public Assignment getOnTypesAssignment_5_2_1() { return cOnTypesAssignment_5_2_1; }
 		
 		//TypeNotVoid
-		public RuleCall getOnTypesTypeNotVoidParserRuleCall_4_2_1_0() { return cOnTypesTypeNotVoidParserRuleCall_4_2_1_0; }
+		public RuleCall getOnTypesTypeNotVoidParserRuleCall_5_2_1_0() { return cOnTypesTypeNotVoidParserRuleCall_5_2_1_0; }
 		
 		//(interfaces=Interfaces)?
-		public Assignment getInterfacesAssignment_5() { return cInterfacesAssignment_5; }
+		public Assignment getInterfacesAssignment_6() { return cInterfacesAssignment_6; }
 		
 		//Interfaces
-		public RuleCall getInterfacesInterfacesParserRuleCall_5_0() { return cInterfacesInterfacesParserRuleCall_5_0; }
+		public RuleCall getInterfacesInterfacesParserRuleCall_6_0() { return cInterfacesInterfacesParserRuleCall_6_0; }
 		
 		//'{'
-		public Keyword getLeftCurlyBracketKeyword_6() { return cLeftCurlyBracketKeyword_6; }
+		public Keyword getLeftCurlyBracketKeyword_7() { return cLeftCurlyBracketKeyword_7; }
 		
 		//(members+=MemberDeclaration)*
-		public Assignment getMembersAssignment_7() { return cMembersAssignment_7; }
+		public Assignment getMembersAssignment_8() { return cMembersAssignment_8; }
 		
 		//MemberDeclaration
-		public RuleCall getMembersMemberDeclarationParserRuleCall_7_0() { return cMembersMemberDeclarationParserRuleCall_7_0; }
+		public RuleCall getMembersMemberDeclarationParserRuleCall_8_0() { return cMembersMemberDeclarationParserRuleCall_8_0; }
 		
 		//'}'
-		public Keyword getRightCurlyBracketKeyword_8() { return cRightCurlyBracketKeyword_8; }
+		public Keyword getRightCurlyBracketKeyword_9() { return cRightCurlyBracketKeyword_9; }
 	}
 	public class ExtensionDeclarationElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ExtensionDeclaration");
@@ -4149,32 +4230,78 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	public class ExpressionElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.Expression");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
-		private final RuleCall cThrowExpressionParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
-		private final RuleCall cAssignmentExpressionParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
-		private final RuleCall cCascadeExpressionParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
+		private final RuleCall cPatternAssignmentParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cThrowExpressionParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cAssignmentExpressionParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
+		private final RuleCall cCascadeExpressionParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
 		
 		///* =========================================================================
 		// * 17. EXPRESSIONS
 		// * ========================================================================= */
+		///*
+		// * Spec §17
+		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+		// * Added PatternAssignment (outerPattern '=' expression).
+		// */
 		//Expression:
+		//    PatternAssignment |
 		//    ThrowExpression |
 		//    AssignmentExpression |
 		//    CascadeExpression;
 		@Override public ParserRule getRule() { return rule; }
 		
+		//PatternAssignment |
 		//ThrowExpression |
 		//AssignmentExpression |
 		//CascadeExpression
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
+		//PatternAssignment
+		public RuleCall getPatternAssignmentParserRuleCall_0() { return cPatternAssignmentParserRuleCall_0; }
+		
 		//ThrowExpression
-		public RuleCall getThrowExpressionParserRuleCall_0() { return cThrowExpressionParserRuleCall_0; }
+		public RuleCall getThrowExpressionParserRuleCall_1() { return cThrowExpressionParserRuleCall_1; }
 		
 		//AssignmentExpression
-		public RuleCall getAssignmentExpressionParserRuleCall_1() { return cAssignmentExpressionParserRuleCall_1; }
+		public RuleCall getAssignmentExpressionParserRuleCall_2() { return cAssignmentExpressionParserRuleCall_2; }
 		
 		//CascadeExpression
-		public RuleCall getCascadeExpressionParserRuleCall_2() { return cCascadeExpressionParserRuleCall_2; }
+		public RuleCall getCascadeExpressionParserRuleCall_3() { return cCascadeExpressionParserRuleCall_3; }
+	}
+	public class PatternAssignmentElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.PatternAssignment");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cPatternAssignmentAction_0 = (Action)cGroup.eContents().get(0);
+		private final Assignment cLeftAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cLeftOuterPatternParserRuleCall_1_0 = (RuleCall)cLeftAssignment_1.eContents().get(0);
+		private final Keyword cEqualsSignKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Assignment cRightAssignment_3 = (Assignment)cGroup.eContents().get(3);
+		private final RuleCall cRightExpressionParserRuleCall_3_0 = (RuleCall)cRightAssignment_3.eContents().get(0);
+		
+		//PatternAssignment returns Expression:
+		//    {PatternAssignment} left=OuterPattern '=' right=Expression;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{PatternAssignment} left=OuterPattern '=' right=Expression
+		public Group getGroup() { return cGroup; }
+		
+		//{PatternAssignment}
+		public Action getPatternAssignmentAction_0() { return cPatternAssignmentAction_0; }
+		
+		//left=OuterPattern
+		public Assignment getLeftAssignment_1() { return cLeftAssignment_1; }
+		
+		//OuterPattern
+		public RuleCall getLeftOuterPatternParserRuleCall_1_0() { return cLeftOuterPatternParserRuleCall_1_0; }
+		
+		//'='
+		public Keyword getEqualsSignKeyword_2() { return cEqualsSignKeyword_2; }
+		
+		//right=Expression
+		public Assignment getRightAssignment_3() { return cRightAssignment_3; }
+		
+		//Expression
+		public RuleCall getRightExpressionParserRuleCall_3_0() { return cRightExpressionParserRuleCall_3_0; }
 	}
 	public class ExpressionWithoutCascadeElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ExpressionWithoutCascade");
@@ -4249,36 +4376,21 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cDesignationConstructorDesignationParserRuleCall_7_2_0 = (RuleCall)cDesignationAssignment_7_2.eContents().get(0);
 		private final Assignment cArgsAssignment_7_3 = (Assignment)cGroup_7.eContents().get(3);
 		private final RuleCall cArgsArgumentsParserRuleCall_7_3_0 = (RuleCall)cArgsAssignment_7_3.eContents().get(0);
-		private final Group cGroup_8 = (Group)cAlternatives.eContents().get(8);
-		private final Action cConstExpressionAction_8_0 = (Action)cGroup_8.eContents().get(0);
-		private final Keyword cConstKeyword_8_1 = (Keyword)cGroup_8.eContents().get(1);
-		private final Assignment cDesignationAssignment_8_2 = (Assignment)cGroup_8.eContents().get(2);
-		private final RuleCall cDesignationConstructorDesignationParserRuleCall_8_2_0 = (RuleCall)cDesignationAssignment_8_2.eContents().get(0);
-		private final Assignment cArgsAssignment_8_3 = (Assignment)cGroup_8.eContents().get(3);
-		private final RuleCall cArgsArgumentsParserRuleCall_8_3_0 = (RuleCall)cArgsAssignment_8_3.eContents().get(0);
+		private final RuleCall cRecordLiteralParserRuleCall_8 = (RuleCall)cAlternatives.eContents().get(8);
 		private final Group cGroup_9 = (Group)cAlternatives.eContents().get(9);
-		private final Action cListLiteralAction_9_0 = (Action)cGroup_9.eContents().get(0);
-		private final Assignment cIsConstAssignment_9_1 = (Assignment)cGroup_9.eContents().get(1);
-		private final Keyword cIsConstConstKeyword_9_1_0 = (Keyword)cIsConstAssignment_9_1.eContents().get(0);
-		private final Assignment cTypeArgumentsAssignment_9_2 = (Assignment)cGroup_9.eContents().get(2);
-		private final RuleCall cTypeArgumentsTypeArgumentsParserRuleCall_9_2_0 = (RuleCall)cTypeArgumentsAssignment_9_2.eContents().get(0);
-		private final Keyword cLeftSquareBracketKeyword_9_3 = (Keyword)cGroup_9.eContents().get(3);
-		private final Group cGroup_9_4 = (Group)cGroup_9.eContents().get(4);
-		private final Assignment cElementsAssignment_9_4_0 = (Assignment)cGroup_9_4.eContents().get(0);
-		private final RuleCall cElementsCollectionElementParserRuleCall_9_4_0_0 = (RuleCall)cElementsAssignment_9_4_0.eContents().get(0);
-		private final Group cGroup_9_4_1 = (Group)cGroup_9_4.eContents().get(1);
-		private final Keyword cCommaKeyword_9_4_1_0 = (Keyword)cGroup_9_4_1.eContents().get(0);
-		private final Assignment cElementsAssignment_9_4_1_1 = (Assignment)cGroup_9_4_1.eContents().get(1);
-		private final RuleCall cElementsCollectionElementParserRuleCall_9_4_1_1_0 = (RuleCall)cElementsAssignment_9_4_1_1.eContents().get(0);
-		private final Keyword cCommaKeyword_9_4_2 = (Keyword)cGroup_9_4.eContents().get(2);
-		private final Keyword cRightSquareBracketKeyword_9_5 = (Keyword)cGroup_9.eContents().get(5);
+		private final Action cConstExpressionAction_9_0 = (Action)cGroup_9.eContents().get(0);
+		private final Keyword cConstKeyword_9_1 = (Keyword)cGroup_9.eContents().get(1);
+		private final Assignment cDesignationAssignment_9_2 = (Assignment)cGroup_9.eContents().get(2);
+		private final RuleCall cDesignationConstructorDesignationParserRuleCall_9_2_0 = (RuleCall)cDesignationAssignment_9_2.eContents().get(0);
+		private final Assignment cArgsAssignment_9_3 = (Assignment)cGroup_9.eContents().get(3);
+		private final RuleCall cArgsArgumentsParserRuleCall_9_3_0 = (RuleCall)cArgsAssignment_9_3.eContents().get(0);
 		private final Group cGroup_10 = (Group)cAlternatives.eContents().get(10);
-		private final Action cSetOrMapLiteralAction_10_0 = (Action)cGroup_10.eContents().get(0);
+		private final Action cListLiteralAction_10_0 = (Action)cGroup_10.eContents().get(0);
 		private final Assignment cIsConstAssignment_10_1 = (Assignment)cGroup_10.eContents().get(1);
 		private final Keyword cIsConstConstKeyword_10_1_0 = (Keyword)cIsConstAssignment_10_1.eContents().get(0);
 		private final Assignment cTypeArgumentsAssignment_10_2 = (Assignment)cGroup_10.eContents().get(2);
 		private final RuleCall cTypeArgumentsTypeArgumentsParserRuleCall_10_2_0 = (RuleCall)cTypeArgumentsAssignment_10_2.eContents().get(0);
-		private final Keyword cLeftCurlyBracketKeyword_10_3 = (Keyword)cGroup_10.eContents().get(3);
+		private final Keyword cLeftSquareBracketKeyword_10_3 = (Keyword)cGroup_10.eContents().get(3);
 		private final Group cGroup_10_4 = (Group)cGroup_10.eContents().get(4);
 		private final Assignment cElementsAssignment_10_4_0 = (Assignment)cGroup_10_4.eContents().get(0);
 		private final RuleCall cElementsCollectionElementParserRuleCall_10_4_0_0 = (RuleCall)cElementsAssignment_10_4_0.eContents().get(0);
@@ -4287,34 +4399,51 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cElementsAssignment_10_4_1_1 = (Assignment)cGroup_10_4_1.eContents().get(1);
 		private final RuleCall cElementsCollectionElementParserRuleCall_10_4_1_1_0 = (RuleCall)cElementsAssignment_10_4_1_1.eContents().get(0);
 		private final Keyword cCommaKeyword_10_4_2 = (Keyword)cGroup_10_4.eContents().get(2);
-		private final Keyword cRightCurlyBracketKeyword_10_5 = (Keyword)cGroup_10.eContents().get(5);
+		private final Keyword cRightSquareBracketKeyword_10_5 = (Keyword)cGroup_10.eContents().get(5);
 		private final Group cGroup_11 = (Group)cAlternatives.eContents().get(11);
-		private final Action cConstructorInvocationAction_11_0 = (Action)cGroup_11.eContents().get(0);
-		private final Group cGroup_11_1 = (Group)cGroup_11.eContents().get(1);
-		private final Group cGroup_11_1_0 = (Group)cGroup_11_1.eContents().get(0);
-		private final Assignment cTypeNameAssignment_11_1_0_0 = (Assignment)cGroup_11_1_0.eContents().get(0);
-		private final RuleCall cTypeNameTypeNameStringParserRuleCall_11_1_0_0_0 = (RuleCall)cTypeNameAssignment_11_1_0_0.eContents().get(0);
-		private final Assignment cTypeArgumentsAssignment_11_1_0_1 = (Assignment)cGroup_11_1_0.eContents().get(1);
-		private final RuleCall cTypeArgumentsTypeArgumentsParserRuleCall_11_1_0_1_0 = (RuleCall)cTypeArgumentsAssignment_11_1_0_1.eContents().get(0);
-		private final Keyword cFullStopKeyword_11_1_0_2 = (Keyword)cGroup_11_1_0.eContents().get(2);
-		private final Assignment cConstructorAssignment_11_1_0_3 = (Assignment)cGroup_11_1_0.eContents().get(3);
-		private final RuleCall cConstructorIdentifierParserRuleCall_11_1_0_3_0 = (RuleCall)cConstructorAssignment_11_1_0_3.eContents().get(0);
-		private final Assignment cArgsAssignment_11_2 = (Assignment)cGroup_11.eContents().get(2);
-		private final RuleCall cArgsArgumentsParserRuleCall_11_2_0 = (RuleCall)cArgsAssignment_11_2.eContents().get(0);
+		private final Action cSetOrMapLiteralAction_11_0 = (Action)cGroup_11.eContents().get(0);
+		private final Assignment cIsConstAssignment_11_1 = (Assignment)cGroup_11.eContents().get(1);
+		private final Keyword cIsConstConstKeyword_11_1_0 = (Keyword)cIsConstAssignment_11_1.eContents().get(0);
+		private final Assignment cTypeArgumentsAssignment_11_2 = (Assignment)cGroup_11.eContents().get(2);
+		private final RuleCall cTypeArgumentsTypeArgumentsParserRuleCall_11_2_0 = (RuleCall)cTypeArgumentsAssignment_11_2.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_11_3 = (Keyword)cGroup_11.eContents().get(3);
+		private final Group cGroup_11_4 = (Group)cGroup_11.eContents().get(4);
+		private final Assignment cElementsAssignment_11_4_0 = (Assignment)cGroup_11_4.eContents().get(0);
+		private final RuleCall cElementsCollectionElementParserRuleCall_11_4_0_0 = (RuleCall)cElementsAssignment_11_4_0.eContents().get(0);
+		private final Group cGroup_11_4_1 = (Group)cGroup_11_4.eContents().get(1);
+		private final Keyword cCommaKeyword_11_4_1_0 = (Keyword)cGroup_11_4_1.eContents().get(0);
+		private final Assignment cElementsAssignment_11_4_1_1 = (Assignment)cGroup_11_4_1.eContents().get(1);
+		private final RuleCall cElementsCollectionElementParserRuleCall_11_4_1_1_0 = (RuleCall)cElementsAssignment_11_4_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_11_4_2 = (Keyword)cGroup_11_4.eContents().get(2);
+		private final Keyword cRightCurlyBracketKeyword_11_5 = (Keyword)cGroup_11.eContents().get(5);
 		private final Group cGroup_12 = (Group)cAlternatives.eContents().get(12);
-		private final Action cIdentifierRefAction_12_0 = (Action)cGroup_12.eContents().get(0);
-		private final Assignment cNameAssignment_12_1 = (Assignment)cGroup_12.eContents().get(1);
-		private final RuleCall cNameIdentifierParserRuleCall_12_1_0 = (RuleCall)cNameAssignment_12_1.eContents().get(0);
-		private final Group cGroup_13 = (Group)cAlternatives.eContents().get(13);
-		private final Action cParenthesizedExpressionAction_13_0 = (Action)cGroup_13.eContents().get(0);
-		private final Keyword cLeftParenthesisKeyword_13_1 = (Keyword)cGroup_13.eContents().get(1);
-		private final Assignment cExpressionAssignment_13_2 = (Assignment)cGroup_13.eContents().get(2);
-		private final RuleCall cExpressionExpressionParserRuleCall_13_2_0 = (RuleCall)cExpressionAssignment_13_2.eContents().get(0);
-		private final Keyword cRightParenthesisKeyword_13_3 = (Keyword)cGroup_13.eContents().get(3);
+		private final Action cConstructorInvocationAction_12_0 = (Action)cGroup_12.eContents().get(0);
+		private final Group cGroup_12_1 = (Group)cGroup_12.eContents().get(1);
+		private final Group cGroup_12_1_0 = (Group)cGroup_12_1.eContents().get(0);
+		private final Assignment cTypeNameAssignment_12_1_0_0 = (Assignment)cGroup_12_1_0.eContents().get(0);
+		private final RuleCall cTypeNameTypeNameStringParserRuleCall_12_1_0_0_0 = (RuleCall)cTypeNameAssignment_12_1_0_0.eContents().get(0);
+		private final Assignment cTypeArgumentsAssignment_12_1_0_1 = (Assignment)cGroup_12_1_0.eContents().get(1);
+		private final RuleCall cTypeArgumentsTypeArgumentsParserRuleCall_12_1_0_1_0 = (RuleCall)cTypeArgumentsAssignment_12_1_0_1.eContents().get(0);
+		private final Keyword cFullStopKeyword_12_1_0_2 = (Keyword)cGroup_12_1_0.eContents().get(2);
+		private final Assignment cConstructorAssignment_12_1_0_3 = (Assignment)cGroup_12_1_0.eContents().get(3);
+		private final RuleCall cConstructorIdentifierParserRuleCall_12_1_0_3_0 = (RuleCall)cConstructorAssignment_12_1_0_3.eContents().get(0);
+		private final Assignment cArgsAssignment_12_2 = (Assignment)cGroup_12.eContents().get(2);
+		private final RuleCall cArgsArgumentsParserRuleCall_12_2_0 = (RuleCall)cArgsAssignment_12_2.eContents().get(0);
+		private final RuleCall cSwitchExpressionParserRuleCall_13 = (RuleCall)cAlternatives.eContents().get(13);
 		private final Group cGroup_14 = (Group)cAlternatives.eContents().get(14);
-		private final Action cSymbolLiteralAction_14_0 = (Action)cGroup_14.eContents().get(0);
-		private final Assignment cSymbolAssignment_14_1 = (Assignment)cGroup_14.eContents().get(1);
-		private final RuleCall cSymbolSymbolLiteralParserRuleCall_14_1_0 = (RuleCall)cSymbolAssignment_14_1.eContents().get(0);
+		private final Action cIdentifierRefAction_14_0 = (Action)cGroup_14.eContents().get(0);
+		private final Assignment cNameAssignment_14_1 = (Assignment)cGroup_14.eContents().get(1);
+		private final RuleCall cNameIdentifierParserRuleCall_14_1_0 = (RuleCall)cNameAssignment_14_1.eContents().get(0);
+		private final Group cGroup_15 = (Group)cAlternatives.eContents().get(15);
+		private final Action cParenthesizedExpressionAction_15_0 = (Action)cGroup_15.eContents().get(0);
+		private final Keyword cLeftParenthesisKeyword_15_1 = (Keyword)cGroup_15.eContents().get(1);
+		private final Assignment cExpressionAssignment_15_2 = (Assignment)cGroup_15.eContents().get(2);
+		private final RuleCall cExpressionExpressionParserRuleCall_15_2_0 = (RuleCall)cExpressionAssignment_15_2.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_15_3 = (Keyword)cGroup_15.eContents().get(3);
+		private final Group cGroup_16 = (Group)cAlternatives.eContents().get(16);
+		private final Action cSymbolLiteralAction_16_0 = (Action)cGroup_16.eContents().get(0);
+		private final Assignment cSymbolAssignment_16_1 = (Assignment)cGroup_16.eContents().get(1);
+		private final RuleCall cSymbolSymbolLiteralParserRuleCall_16_1_0 = (RuleCall)cSymbolAssignment_16_1.eContents().get(0);
 		
 		///*
 		// * Spec §17
@@ -4342,11 +4471,15 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//    StringLiteral |
 		//    {FunctionExpression} functionExpr=FunctionExpression |
 		//    {NewExpression} 'new' designation=ConstructorDesignation args=Arguments |
+		//    // [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
+		//    RecordLiteral |
 		//    {ConstExpression} 'const' designation=ConstructorDesignation args=Arguments |
 		//    // List literal - const? <type>? [ elements ]
 		//    {ListLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '[' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
 		//    {SetOrMapLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '{' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
 		//    {ConstructorInvocation} =>(typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier) args=Arguments |
+		//    // [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+		//    SwitchExpression |
 		//    {IdentifierRef} name=Identifier |
 		//    {ParenthesizedExpression} '(' expression=Expression ')' |
 		//    {SymbolLiteral} symbol=SymbolLiteral;
@@ -4364,11 +4497,15 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//StringLiteral |
 		//{FunctionExpression} functionExpr=FunctionExpression |
 		//{NewExpression} 'new' designation=ConstructorDesignation args=Arguments |
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
+		//RecordLiteral |
 		//{ConstExpression} 'const' designation=ConstructorDesignation args=Arguments |
 		//// List literal - const? <type>? [ elements ]
 		//{ListLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '[' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
 		//{SetOrMapLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '{' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
 		//{ConstructorInvocation} =>(typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier) args=Arguments |
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+		//SwitchExpression |
 		//{IdentifierRef} name=Identifier |
 		//{ParenthesizedExpression} '(' expression=Expression ')' |
 		//{SymbolLiteral} symbol=SymbolLiteral
@@ -4511,82 +4648,38 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//Arguments
 		public RuleCall getArgsArgumentsParserRuleCall_7_3_0() { return cArgsArgumentsParserRuleCall_7_3_0; }
 		
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
+		//RecordLiteral
+		public RuleCall getRecordLiteralParserRuleCall_8() { return cRecordLiteralParserRuleCall_8; }
+		
 		//{ConstExpression} 'const' designation=ConstructorDesignation args=Arguments
-		public Group getGroup_8() { return cGroup_8; }
+		public Group getGroup_9() { return cGroup_9; }
 		
 		//{ConstExpression}
-		public Action getConstExpressionAction_8_0() { return cConstExpressionAction_8_0; }
+		public Action getConstExpressionAction_9_0() { return cConstExpressionAction_9_0; }
 		
 		//'const'
-		public Keyword getConstKeyword_8_1() { return cConstKeyword_8_1; }
+		public Keyword getConstKeyword_9_1() { return cConstKeyword_9_1; }
 		
 		//designation=ConstructorDesignation
-		public Assignment getDesignationAssignment_8_2() { return cDesignationAssignment_8_2; }
+		public Assignment getDesignationAssignment_9_2() { return cDesignationAssignment_9_2; }
 		
 		//ConstructorDesignation
-		public RuleCall getDesignationConstructorDesignationParserRuleCall_8_2_0() { return cDesignationConstructorDesignationParserRuleCall_8_2_0; }
+		public RuleCall getDesignationConstructorDesignationParserRuleCall_9_2_0() { return cDesignationConstructorDesignationParserRuleCall_9_2_0; }
 		
 		//args=Arguments
-		public Assignment getArgsAssignment_8_3() { return cArgsAssignment_8_3; }
+		public Assignment getArgsAssignment_9_3() { return cArgsAssignment_9_3; }
 		
 		//Arguments
-		public RuleCall getArgsArgumentsParserRuleCall_8_3_0() { return cArgsArgumentsParserRuleCall_8_3_0; }
+		public RuleCall getArgsArgumentsParserRuleCall_9_3_0() { return cArgsArgumentsParserRuleCall_9_3_0; }
 		
 		//// List literal - const? <type>? [ elements ]
 		//{ListLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '[' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']'
-		public Group getGroup_9() { return cGroup_9; }
+		public Group getGroup_10() { return cGroup_10; }
 		
 		//// List literal - const? <type>? [ elements ]
 		//{ListLiteral}
-		public Action getListLiteralAction_9_0() { return cListLiteralAction_9_0; }
-		
-		//(isConst?='const')?
-		public Assignment getIsConstAssignment_9_1() { return cIsConstAssignment_9_1; }
-		
-		//'const'
-		public Keyword getIsConstConstKeyword_9_1_0() { return cIsConstConstKeyword_9_1_0; }
-		
-		//(typeArguments=TypeArguments)?
-		public Assignment getTypeArgumentsAssignment_9_2() { return cTypeArgumentsAssignment_9_2; }
-		
-		//TypeArguments
-		public RuleCall getTypeArgumentsTypeArgumentsParserRuleCall_9_2_0() { return cTypeArgumentsTypeArgumentsParserRuleCall_9_2_0; }
-		
-		//'['
-		public Keyword getLeftSquareBracketKeyword_9_3() { return cLeftSquareBracketKeyword_9_3; }
-		
-		//(elements+=CollectionElement (',' elements+=CollectionElement)* ','?)?
-		public Group getGroup_9_4() { return cGroup_9_4; }
-		
-		//elements+=CollectionElement
-		public Assignment getElementsAssignment_9_4_0() { return cElementsAssignment_9_4_0; }
-		
-		//CollectionElement
-		public RuleCall getElementsCollectionElementParserRuleCall_9_4_0_0() { return cElementsCollectionElementParserRuleCall_9_4_0_0; }
-		
-		//(',' elements+=CollectionElement)*
-		public Group getGroup_9_4_1() { return cGroup_9_4_1; }
-		
-		//','
-		public Keyword getCommaKeyword_9_4_1_0() { return cCommaKeyword_9_4_1_0; }
-		
-		//elements+=CollectionElement
-		public Assignment getElementsAssignment_9_4_1_1() { return cElementsAssignment_9_4_1_1; }
-		
-		//CollectionElement
-		public RuleCall getElementsCollectionElementParserRuleCall_9_4_1_1_0() { return cElementsCollectionElementParserRuleCall_9_4_1_1_0; }
-		
-		//','?
-		public Keyword getCommaKeyword_9_4_2() { return cCommaKeyword_9_4_2; }
-		
-		//']'
-		public Keyword getRightSquareBracketKeyword_9_5() { return cRightSquareBracketKeyword_9_5; }
-		
-		//{SetOrMapLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '{' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}'
-		public Group getGroup_10() { return cGroup_10; }
-		
-		//{SetOrMapLiteral}
-		public Action getSetOrMapLiteralAction_10_0() { return cSetOrMapLiteralAction_10_0; }
+		public Action getListLiteralAction_10_0() { return cListLiteralAction_10_0; }
 		
 		//(isConst?='const')?
 		public Assignment getIsConstAssignment_10_1() { return cIsConstAssignment_10_1; }
@@ -4600,8 +4693,8 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//TypeArguments
 		public RuleCall getTypeArgumentsTypeArgumentsParserRuleCall_10_2_0() { return cTypeArgumentsTypeArgumentsParserRuleCall_10_2_0; }
 		
-		//'{'
-		public Keyword getLeftCurlyBracketKeyword_10_3() { return cLeftCurlyBracketKeyword_10_3; }
+		//'['
+		public Keyword getLeftSquareBracketKeyword_10_3() { return cLeftSquareBracketKeyword_10_3; }
 		
 		//(elements+=CollectionElement (',' elements+=CollectionElement)* ','?)?
 		public Group getGroup_10_4() { return cGroup_10_4; }
@@ -4627,89 +4720,475 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//','?
 		public Keyword getCommaKeyword_10_4_2() { return cCommaKeyword_10_4_2; }
 		
-		//'}'
-		public Keyword getRightCurlyBracketKeyword_10_5() { return cRightCurlyBracketKeyword_10_5; }
+		//']'
+		public Keyword getRightSquareBracketKeyword_10_5() { return cRightSquareBracketKeyword_10_5; }
 		
-		//{ConstructorInvocation} =>(typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier) args=Arguments
+		//{SetOrMapLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '{' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}'
 		public Group getGroup_11() { return cGroup_11; }
 		
-		//{ConstructorInvocation}
-		public Action getConstructorInvocationAction_11_0() { return cConstructorInvocationAction_11_0; }
+		//{SetOrMapLiteral}
+		public Action getSetOrMapLiteralAction_11_0() { return cSetOrMapLiteralAction_11_0; }
 		
-		//=>(typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier)
-		public Group getGroup_11_1() { return cGroup_11_1; }
+		//(isConst?='const')?
+		public Assignment getIsConstAssignment_11_1() { return cIsConstAssignment_11_1; }
 		
-		//typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier
-		public Group getGroup_11_1_0() { return cGroup_11_1_0; }
+		//'const'
+		public Keyword getIsConstConstKeyword_11_1_0() { return cIsConstConstKeyword_11_1_0; }
 		
-		//typeName=TypeNameString
-		public Assignment getTypeNameAssignment_11_1_0_0() { return cTypeNameAssignment_11_1_0_0; }
-		
-		//TypeNameString
-		public RuleCall getTypeNameTypeNameStringParserRuleCall_11_1_0_0_0() { return cTypeNameTypeNameStringParserRuleCall_11_1_0_0_0; }
-		
-		//typeArguments=TypeArguments
-		public Assignment getTypeArgumentsAssignment_11_1_0_1() { return cTypeArgumentsAssignment_11_1_0_1; }
+		//(typeArguments=TypeArguments)?
+		public Assignment getTypeArgumentsAssignment_11_2() { return cTypeArgumentsAssignment_11_2; }
 		
 		//TypeArguments
-		public RuleCall getTypeArgumentsTypeArgumentsParserRuleCall_11_1_0_1_0() { return cTypeArgumentsTypeArgumentsParserRuleCall_11_1_0_1_0; }
+		public RuleCall getTypeArgumentsTypeArgumentsParserRuleCall_11_2_0() { return cTypeArgumentsTypeArgumentsParserRuleCall_11_2_0; }
 		
-		//'.'
-		public Keyword getFullStopKeyword_11_1_0_2() { return cFullStopKeyword_11_1_0_2; }
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_11_3() { return cLeftCurlyBracketKeyword_11_3; }
 		
-		//constructor=Identifier
-		public Assignment getConstructorAssignment_11_1_0_3() { return cConstructorAssignment_11_1_0_3; }
+		//(elements+=CollectionElement (',' elements+=CollectionElement)* ','?)?
+		public Group getGroup_11_4() { return cGroup_11_4; }
 		
-		//Identifier
-		public RuleCall getConstructorIdentifierParserRuleCall_11_1_0_3_0() { return cConstructorIdentifierParserRuleCall_11_1_0_3_0; }
+		//elements+=CollectionElement
+		public Assignment getElementsAssignment_11_4_0() { return cElementsAssignment_11_4_0; }
 		
-		//args=Arguments
-		public Assignment getArgsAssignment_11_2() { return cArgsAssignment_11_2; }
+		//CollectionElement
+		public RuleCall getElementsCollectionElementParserRuleCall_11_4_0_0() { return cElementsCollectionElementParserRuleCall_11_4_0_0; }
 		
-		//Arguments
-		public RuleCall getArgsArgumentsParserRuleCall_11_2_0() { return cArgsArgumentsParserRuleCall_11_2_0; }
+		//(',' elements+=CollectionElement)*
+		public Group getGroup_11_4_1() { return cGroup_11_4_1; }
 		
-		//{IdentifierRef} name=Identifier
+		//','
+		public Keyword getCommaKeyword_11_4_1_0() { return cCommaKeyword_11_4_1_0; }
+		
+		//elements+=CollectionElement
+		public Assignment getElementsAssignment_11_4_1_1() { return cElementsAssignment_11_4_1_1; }
+		
+		//CollectionElement
+		public RuleCall getElementsCollectionElementParserRuleCall_11_4_1_1_0() { return cElementsCollectionElementParserRuleCall_11_4_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_11_4_2() { return cCommaKeyword_11_4_2; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_11_5() { return cRightCurlyBracketKeyword_11_5; }
+		
+		//{ConstructorInvocation} =>(typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier) args=Arguments
 		public Group getGroup_12() { return cGroup_12; }
 		
-		//{IdentifierRef}
-		public Action getIdentifierRefAction_12_0() { return cIdentifierRefAction_12_0; }
+		//{ConstructorInvocation}
+		public Action getConstructorInvocationAction_12_0() { return cConstructorInvocationAction_12_0; }
 		
-		//name=Identifier
-		public Assignment getNameAssignment_12_1() { return cNameAssignment_12_1; }
+		//=>(typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier)
+		public Group getGroup_12_1() { return cGroup_12_1; }
+		
+		//typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier
+		public Group getGroup_12_1_0() { return cGroup_12_1_0; }
+		
+		//typeName=TypeNameString
+		public Assignment getTypeNameAssignment_12_1_0_0() { return cTypeNameAssignment_12_1_0_0; }
+		
+		//TypeNameString
+		public RuleCall getTypeNameTypeNameStringParserRuleCall_12_1_0_0_0() { return cTypeNameTypeNameStringParserRuleCall_12_1_0_0_0; }
+		
+		//typeArguments=TypeArguments
+		public Assignment getTypeArgumentsAssignment_12_1_0_1() { return cTypeArgumentsAssignment_12_1_0_1; }
+		
+		//TypeArguments
+		public RuleCall getTypeArgumentsTypeArgumentsParserRuleCall_12_1_0_1_0() { return cTypeArgumentsTypeArgumentsParserRuleCall_12_1_0_1_0; }
+		
+		//'.'
+		public Keyword getFullStopKeyword_12_1_0_2() { return cFullStopKeyword_12_1_0_2; }
+		
+		//constructor=Identifier
+		public Assignment getConstructorAssignment_12_1_0_3() { return cConstructorAssignment_12_1_0_3; }
 		
 		//Identifier
-		public RuleCall getNameIdentifierParserRuleCall_12_1_0() { return cNameIdentifierParserRuleCall_12_1_0; }
+		public RuleCall getConstructorIdentifierParserRuleCall_12_1_0_3_0() { return cConstructorIdentifierParserRuleCall_12_1_0_3_0; }
 		
-		//{ParenthesizedExpression} '(' expression=Expression ')'
-		public Group getGroup_13() { return cGroup_13; }
+		//args=Arguments
+		public Assignment getArgsAssignment_12_2() { return cArgsAssignment_12_2; }
 		
-		//{ParenthesizedExpression}
-		public Action getParenthesizedExpressionAction_13_0() { return cParenthesizedExpressionAction_13_0; }
+		//Arguments
+		public RuleCall getArgsArgumentsParserRuleCall_12_2_0() { return cArgsArgumentsParserRuleCall_12_2_0; }
 		
-		//'('
-		public Keyword getLeftParenthesisKeyword_13_1() { return cLeftParenthesisKeyword_13_1; }
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+		//SwitchExpression
+		public RuleCall getSwitchExpressionParserRuleCall_13() { return cSwitchExpressionParserRuleCall_13; }
 		
-		//expression=Expression
-		public Assignment getExpressionAssignment_13_2() { return cExpressionAssignment_13_2; }
-		
-		//Expression
-		public RuleCall getExpressionExpressionParserRuleCall_13_2_0() { return cExpressionExpressionParserRuleCall_13_2_0; }
-		
-		//')'
-		public Keyword getRightParenthesisKeyword_13_3() { return cRightParenthesisKeyword_13_3; }
-		
-		//{SymbolLiteral} symbol=SymbolLiteral
+		//{IdentifierRef} name=Identifier
 		public Group getGroup_14() { return cGroup_14; }
 		
+		//{IdentifierRef}
+		public Action getIdentifierRefAction_14_0() { return cIdentifierRefAction_14_0; }
+		
+		//name=Identifier
+		public Assignment getNameAssignment_14_1() { return cNameAssignment_14_1; }
+		
+		//Identifier
+		public RuleCall getNameIdentifierParserRuleCall_14_1_0() { return cNameIdentifierParserRuleCall_14_1_0; }
+		
+		//{ParenthesizedExpression} '(' expression=Expression ')'
+		public Group getGroup_15() { return cGroup_15; }
+		
+		//{ParenthesizedExpression}
+		public Action getParenthesizedExpressionAction_15_0() { return cParenthesizedExpressionAction_15_0; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_15_1() { return cLeftParenthesisKeyword_15_1; }
+		
+		//expression=Expression
+		public Assignment getExpressionAssignment_15_2() { return cExpressionAssignment_15_2; }
+		
+		//Expression
+		public RuleCall getExpressionExpressionParserRuleCall_15_2_0() { return cExpressionExpressionParserRuleCall_15_2_0; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_15_3() { return cRightParenthesisKeyword_15_3; }
+		
+		//{SymbolLiteral} symbol=SymbolLiteral
+		public Group getGroup_16() { return cGroup_16; }
+		
 		//{SymbolLiteral}
-		public Action getSymbolLiteralAction_14_0() { return cSymbolLiteralAction_14_0; }
+		public Action getSymbolLiteralAction_16_0() { return cSymbolLiteralAction_16_0; }
 		
 		//symbol=SymbolLiteral
-		public Assignment getSymbolAssignment_14_1() { return cSymbolAssignment_14_1; }
+		public Assignment getSymbolAssignment_16_1() { return cSymbolAssignment_16_1; }
 		
 		//SymbolLiteral
-		public RuleCall getSymbolSymbolLiteralParserRuleCall_14_1_0() { return cSymbolSymbolLiteralParserRuleCall_14_1_0; }
+		public RuleCall getSymbolSymbolLiteralParserRuleCall_16_1_0() { return cSymbolSymbolLiteralParserRuleCall_16_1_0; }
+	}
+	public class RecordLiteralElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.RecordLiteral");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cRecordLiteralAction_0 = (Action)cGroup.eContents().get(0);
+		private final Assignment cIsConstAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final Keyword cIsConstConstKeyword_1_0 = (Keyword)cIsConstAssignment_1.eContents().get(0);
+		private final Keyword cLeftParenthesisKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Alternatives cAlternatives_3 = (Alternatives)cGroup.eContents().get(3);
+		private final Group cGroup_3_0 = (Group)cAlternatives_3.eContents().get(0);
+		private final Assignment cFieldsAssignment_3_0_0 = (Assignment)cGroup_3_0.eContents().get(0);
+		private final RuleCall cFieldsRecordFieldNamedParserRuleCall_3_0_0_0 = (RuleCall)cFieldsAssignment_3_0_0.eContents().get(0);
+		private final Group cGroup_3_0_1 = (Group)cGroup_3_0.eContents().get(1);
+		private final Keyword cCommaKeyword_3_0_1_0 = (Keyword)cGroup_3_0_1.eContents().get(0);
+		private final Group cGroup_3_0_1_1 = (Group)cGroup_3_0_1.eContents().get(1);
+		private final Assignment cFieldsAssignment_3_0_1_1_0 = (Assignment)cGroup_3_0_1_1.eContents().get(0);
+		private final RuleCall cFieldsRecordFieldParserRuleCall_3_0_1_1_0_0 = (RuleCall)cFieldsAssignment_3_0_1_1_0.eContents().get(0);
+		private final Group cGroup_3_0_1_1_1 = (Group)cGroup_3_0_1_1.eContents().get(1);
+		private final Keyword cCommaKeyword_3_0_1_1_1_0 = (Keyword)cGroup_3_0_1_1_1.eContents().get(0);
+		private final Assignment cFieldsAssignment_3_0_1_1_1_1 = (Assignment)cGroup_3_0_1_1_1.eContents().get(1);
+		private final RuleCall cFieldsRecordFieldParserRuleCall_3_0_1_1_1_1_0 = (RuleCall)cFieldsAssignment_3_0_1_1_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_3_0_1_1_2 = (Keyword)cGroup_3_0_1_1.eContents().get(2);
+		private final Group cGroup_3_1 = (Group)cAlternatives_3.eContents().get(1);
+		private final Assignment cFieldsAssignment_3_1_0 = (Assignment)cGroup_3_1.eContents().get(0);
+		private final RuleCall cFieldsRecordFieldPositionalParserRuleCall_3_1_0_0 = (RuleCall)cFieldsAssignment_3_1_0.eContents().get(0);
+		private final Keyword cCommaKeyword_3_1_1 = (Keyword)cGroup_3_1.eContents().get(1);
+		private final Group cGroup_3_1_2 = (Group)cGroup_3_1.eContents().get(2);
+		private final Assignment cFieldsAssignment_3_1_2_0 = (Assignment)cGroup_3_1_2.eContents().get(0);
+		private final RuleCall cFieldsRecordFieldParserRuleCall_3_1_2_0_0 = (RuleCall)cFieldsAssignment_3_1_2_0.eContents().get(0);
+		private final Group cGroup_3_1_2_1 = (Group)cGroup_3_1_2.eContents().get(1);
+		private final Keyword cCommaKeyword_3_1_2_1_0 = (Keyword)cGroup_3_1_2_1.eContents().get(0);
+		private final Assignment cFieldsAssignment_3_1_2_1_1 = (Assignment)cGroup_3_1_2_1.eContents().get(1);
+		private final RuleCall cFieldsRecordFieldParserRuleCall_3_1_2_1_1_0 = (RuleCall)cFieldsAssignment_3_1_2_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_3_1_2_2 = (Keyword)cGroup_3_1_2.eContents().get(2);
+		private final Keyword cRightParenthesisKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		
+		///*
+		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
+		// * Record literals: (), (expr,), (label: expr,?), and multi-field records.
+		// * Single unnamed expressions without a trailing comma fall through to ParenthesizedExpression.
+		// */
+		//RecordLiteral returns Expression:
+		//    {RecordLiteral} (isConst?='const')? '(' (
+		//        fields+=RecordFieldNamed (',' (fields+=RecordField (',' fields+=RecordField)* ','?)?)? |
+		//        fields+=RecordFieldPositional ',' (fields+=RecordField (',' fields+=RecordField)* ','?)?
+		//    )? ')';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{RecordLiteral} (isConst?='const')? '(' (
+		//    fields+=RecordFieldNamed (',' (fields+=RecordField (',' fields+=RecordField)* ','?)?)? |
+		//    fields+=RecordFieldPositional ',' (fields+=RecordField (',' fields+=RecordField)* ','?)?
+		//)? ')'
+		public Group getGroup() { return cGroup; }
+		
+		//{RecordLiteral}
+		public Action getRecordLiteralAction_0() { return cRecordLiteralAction_0; }
+		
+		//(isConst?='const')?
+		public Assignment getIsConstAssignment_1() { return cIsConstAssignment_1; }
+		
+		//'const'
+		public Keyword getIsConstConstKeyword_1_0() { return cIsConstConstKeyword_1_0; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_2() { return cLeftParenthesisKeyword_2; }
+		
+		//(
+		//       fields+=RecordFieldNamed (',' (fields+=RecordField (',' fields+=RecordField)* ','?)?)? |
+		//       fields+=RecordFieldPositional ',' (fields+=RecordField (',' fields+=RecordField)* ','?)?
+		//   )?
+		public Alternatives getAlternatives_3() { return cAlternatives_3; }
+		
+		//fields+=RecordFieldNamed (',' (fields+=RecordField (',' fields+=RecordField)* ','?)?)?
+		public Group getGroup_3_0() { return cGroup_3_0; }
+		
+		//fields+=RecordFieldNamed
+		public Assignment getFieldsAssignment_3_0_0() { return cFieldsAssignment_3_0_0; }
+		
+		//RecordFieldNamed
+		public RuleCall getFieldsRecordFieldNamedParserRuleCall_3_0_0_0() { return cFieldsRecordFieldNamedParserRuleCall_3_0_0_0; }
+		
+		//(',' (fields+=RecordField (',' fields+=RecordField)* ','?)?)?
+		public Group getGroup_3_0_1() { return cGroup_3_0_1; }
+		
+		//','
+		public Keyword getCommaKeyword_3_0_1_0() { return cCommaKeyword_3_0_1_0; }
+		
+		//(fields+=RecordField (',' fields+=RecordField)* ','?)?
+		public Group getGroup_3_0_1_1() { return cGroup_3_0_1_1; }
+		
+		//fields+=RecordField
+		public Assignment getFieldsAssignment_3_0_1_1_0() { return cFieldsAssignment_3_0_1_1_0; }
+		
+		//RecordField
+		public RuleCall getFieldsRecordFieldParserRuleCall_3_0_1_1_0_0() { return cFieldsRecordFieldParserRuleCall_3_0_1_1_0_0; }
+		
+		//(',' fields+=RecordField)*
+		public Group getGroup_3_0_1_1_1() { return cGroup_3_0_1_1_1; }
+		
+		//','
+		public Keyword getCommaKeyword_3_0_1_1_1_0() { return cCommaKeyword_3_0_1_1_1_0; }
+		
+		//fields+=RecordField
+		public Assignment getFieldsAssignment_3_0_1_1_1_1() { return cFieldsAssignment_3_0_1_1_1_1; }
+		
+		//RecordField
+		public RuleCall getFieldsRecordFieldParserRuleCall_3_0_1_1_1_1_0() { return cFieldsRecordFieldParserRuleCall_3_0_1_1_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_3_0_1_1_2() { return cCommaKeyword_3_0_1_1_2; }
+		
+		//fields+=RecordFieldPositional ',' (fields+=RecordField (',' fields+=RecordField)* ','?)?
+		public Group getGroup_3_1() { return cGroup_3_1; }
+		
+		//fields+=RecordFieldPositional
+		public Assignment getFieldsAssignment_3_1_0() { return cFieldsAssignment_3_1_0; }
+		
+		//RecordFieldPositional
+		public RuleCall getFieldsRecordFieldPositionalParserRuleCall_3_1_0_0() { return cFieldsRecordFieldPositionalParserRuleCall_3_1_0_0; }
+		
+		//','
+		public Keyword getCommaKeyword_3_1_1() { return cCommaKeyword_3_1_1; }
+		
+		//(fields+=RecordField (',' fields+=RecordField)* ','?)?
+		public Group getGroup_3_1_2() { return cGroup_3_1_2; }
+		
+		//fields+=RecordField
+		public Assignment getFieldsAssignment_3_1_2_0() { return cFieldsAssignment_3_1_2_0; }
+		
+		//RecordField
+		public RuleCall getFieldsRecordFieldParserRuleCall_3_1_2_0_0() { return cFieldsRecordFieldParserRuleCall_3_1_2_0_0; }
+		
+		//(',' fields+=RecordField)*
+		public Group getGroup_3_1_2_1() { return cGroup_3_1_2_1; }
+		
+		//','
+		public Keyword getCommaKeyword_3_1_2_1_0() { return cCommaKeyword_3_1_2_1_0; }
+		
+		//fields+=RecordField
+		public Assignment getFieldsAssignment_3_1_2_1_1() { return cFieldsAssignment_3_1_2_1_1; }
+		
+		//RecordField
+		public RuleCall getFieldsRecordFieldParserRuleCall_3_1_2_1_1_0() { return cFieldsRecordFieldParserRuleCall_3_1_2_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_3_1_2_2() { return cCommaKeyword_3_1_2_2; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_4() { return cRightParenthesisKeyword_4; }
+	}
+	public class RecordFieldElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.RecordField");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cRecordFieldNamedParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cRecordFieldPositionalParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		
+		//RecordField:
+		//    RecordFieldNamed | RecordFieldPositional;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//RecordFieldNamed | RecordFieldPositional
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//RecordFieldNamed
+		public RuleCall getRecordFieldNamedParserRuleCall_0() { return cRecordFieldNamedParserRuleCall_0; }
+		
+		//RecordFieldPositional
+		public RuleCall getRecordFieldPositionalParserRuleCall_1() { return cRecordFieldPositionalParserRuleCall_1; }
+	}
+	public class RecordFieldNamedElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.RecordFieldNamed");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Group cGroup_0 = (Group)cGroup.eContents().get(0);
+		private final Group cGroup_0_0 = (Group)cGroup_0.eContents().get(0);
+		private final Assignment cNameAssignment_0_0_0 = (Assignment)cGroup_0_0.eContents().get(0);
+		private final RuleCall cNameIdentifierParserRuleCall_0_0_0_0 = (RuleCall)cNameAssignment_0_0_0.eContents().get(0);
+		private final Keyword cColonKeyword_0_0_1 = (Keyword)cGroup_0_0.eContents().get(1);
+		private final Assignment cValueAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cValueExpressionParserRuleCall_1_0 = (RuleCall)cValueAssignment_1.eContents().get(0);
+		
+		//RecordFieldNamed returns RecordField:
+		//    =>(name=Identifier ':') value=Expression;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//=>(name=Identifier ':') value=Expression
+		public Group getGroup() { return cGroup; }
+		
+		//=>(name=Identifier ':')
+		public Group getGroup_0() { return cGroup_0; }
+		
+		//name=Identifier ':'
+		public Group getGroup_0_0() { return cGroup_0_0; }
+		
+		//name=Identifier
+		public Assignment getNameAssignment_0_0_0() { return cNameAssignment_0_0_0; }
+		
+		//Identifier
+		public RuleCall getNameIdentifierParserRuleCall_0_0_0_0() { return cNameIdentifierParserRuleCall_0_0_0_0; }
+		
+		//':'
+		public Keyword getColonKeyword_0_0_1() { return cColonKeyword_0_0_1; }
+		
+		//value=Expression
+		public Assignment getValueAssignment_1() { return cValueAssignment_1; }
+		
+		//Expression
+		public RuleCall getValueExpressionParserRuleCall_1_0() { return cValueExpressionParserRuleCall_1_0; }
+	}
+	public class RecordFieldPositionalElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.RecordFieldPositional");
+		private final Assignment cValueAssignment = (Assignment)rule.eContents().get(1);
+		private final RuleCall cValueExpressionParserRuleCall_0 = (RuleCall)cValueAssignment.eContents().get(0);
+		
+		//RecordFieldPositional returns RecordField:
+		//    value=Expression;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//value=Expression
+		public Assignment getValueAssignment() { return cValueAssignment; }
+		
+		//Expression
+		public RuleCall getValueExpressionParserRuleCall_0() { return cValueExpressionParserRuleCall_0; }
+	}
+	public class SwitchExpressionElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.SwitchExpression");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cSwitchExpressionAction_0 = (Action)cGroup.eContents().get(0);
+		private final Keyword cSwitchKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Keyword cLeftParenthesisKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Assignment cExpressionAssignment_3 = (Assignment)cGroup.eContents().get(3);
+		private final RuleCall cExpressionExpressionParserRuleCall_3_0 = (RuleCall)cExpressionAssignment_3.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		private final Keyword cLeftCurlyBracketKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final Group cGroup_6 = (Group)cGroup.eContents().get(6);
+		private final Assignment cCasesAssignment_6_0 = (Assignment)cGroup_6.eContents().get(0);
+		private final RuleCall cCasesSwitchExpressionCaseParserRuleCall_6_0_0 = (RuleCall)cCasesAssignment_6_0.eContents().get(0);
+		private final Group cGroup_6_1 = (Group)cGroup_6.eContents().get(1);
+		private final Keyword cCommaKeyword_6_1_0 = (Keyword)cGroup_6_1.eContents().get(0);
+		private final Assignment cCasesAssignment_6_1_1 = (Assignment)cGroup_6_1.eContents().get(1);
+		private final RuleCall cCasesSwitchExpressionCaseParserRuleCall_6_1_1_0 = (RuleCall)cCasesAssignment_6_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_6_2 = (Keyword)cGroup_6.eContents().get(2);
+		private final Keyword cRightCurlyBracketKeyword_7 = (Keyword)cGroup.eContents().get(7);
+		
+		///*
+		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+		// * Switch expressions: switch (expr) { guardedPattern => expr, ... }
+		// */
+		//SwitchExpression returns Expression:
+		//    {SwitchExpression} 'switch' '(' expression=Expression ')'
+		//    '{' (cases+=SwitchExpressionCase (',' cases+=SwitchExpressionCase)* ','?)? '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{SwitchExpression} 'switch' '(' expression=Expression ')'
+		//'{' (cases+=SwitchExpressionCase (',' cases+=SwitchExpressionCase)* ','?)? '}'
+		public Group getGroup() { return cGroup; }
+		
+		//{SwitchExpression}
+		public Action getSwitchExpressionAction_0() { return cSwitchExpressionAction_0; }
+		
+		//'switch'
+		public Keyword getSwitchKeyword_1() { return cSwitchKeyword_1; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_2() { return cLeftParenthesisKeyword_2; }
+		
+		//expression=Expression
+		public Assignment getExpressionAssignment_3() { return cExpressionAssignment_3; }
+		
+		//Expression
+		public RuleCall getExpressionExpressionParserRuleCall_3_0() { return cExpressionExpressionParserRuleCall_3_0; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_4() { return cRightParenthesisKeyword_4; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_5() { return cLeftCurlyBracketKeyword_5; }
+		
+		//(cases+=SwitchExpressionCase (',' cases+=SwitchExpressionCase)* ','?)?
+		public Group getGroup_6() { return cGroup_6; }
+		
+		//cases+=SwitchExpressionCase
+		public Assignment getCasesAssignment_6_0() { return cCasesAssignment_6_0; }
+		
+		//SwitchExpressionCase
+		public RuleCall getCasesSwitchExpressionCaseParserRuleCall_6_0_0() { return cCasesSwitchExpressionCaseParserRuleCall_6_0_0; }
+		
+		//(',' cases+=SwitchExpressionCase)*
+		public Group getGroup_6_1() { return cGroup_6_1; }
+		
+		//','
+		public Keyword getCommaKeyword_6_1_0() { return cCommaKeyword_6_1_0; }
+		
+		//cases+=SwitchExpressionCase
+		public Assignment getCasesAssignment_6_1_1() { return cCasesAssignment_6_1_1; }
+		
+		//SwitchExpressionCase
+		public RuleCall getCasesSwitchExpressionCaseParserRuleCall_6_1_1_0() { return cCasesSwitchExpressionCaseParserRuleCall_6_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_6_2() { return cCommaKeyword_6_2; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_7() { return cRightCurlyBracketKeyword_7; }
+	}
+	public class SwitchExpressionCaseElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.SwitchExpressionCase");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cPatternAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cPatternGuardedPatternParserRuleCall_0_0 = (RuleCall)cPatternAssignment_0.eContents().get(0);
+		private final Keyword cEqualsSignGreaterThanSignKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Assignment cExpressionAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cExpressionExpressionParserRuleCall_2_0 = (RuleCall)cExpressionAssignment_2.eContents().get(0);
+		
+		//SwitchExpressionCase:
+		//    pattern=GuardedPattern '=>' expression=Expression;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//pattern=GuardedPattern '=>' expression=Expression
+		public Group getGroup() { return cGroup; }
+		
+		//pattern=GuardedPattern
+		public Assignment getPatternAssignment_0() { return cPatternAssignment_0; }
+		
+		//GuardedPattern
+		public RuleCall getPatternGuardedPatternParserRuleCall_0_0() { return cPatternGuardedPatternParserRuleCall_0_0; }
+		
+		//'=>'
+		public Keyword getEqualsSignGreaterThanSignKeyword_1() { return cEqualsSignGreaterThanSignKeyword_1; }
+		
+		//expression=Expression
+		public Assignment getExpressionAssignment_2() { return cExpressionAssignment_2; }
+		
+		//Expression
+		public RuleCall getExpressionExpressionParserRuleCall_2_0() { return cExpressionExpressionParserRuleCall_2_0; }
 	}
 	public class NumericLiteralElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.NumericLiteral");
@@ -5030,19 +5509,24 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cLeftParenthesisKeyword_2 = (Keyword)cGroup.eContents().get(2);
 		private final Assignment cConditionAssignment_3 = (Assignment)cGroup.eContents().get(3);
 		private final RuleCall cConditionExpressionParserRuleCall_3_0 = (RuleCall)cConditionAssignment_3.eContents().get(0);
-		private final Keyword cRightParenthesisKeyword_4 = (Keyword)cGroup.eContents().get(4);
-		private final Assignment cThenElementAssignment_5 = (Assignment)cGroup.eContents().get(5);
-		private final RuleCall cThenElementCollectionElementParserRuleCall_5_0 = (RuleCall)cThenElementAssignment_5.eContents().get(0);
-		private final Group cGroup_6 = (Group)cGroup.eContents().get(6);
-		private final Keyword cElseKeyword_6_0 = (Keyword)cGroup_6.eContents().get(0);
-		private final Assignment cElseElementAssignment_6_1 = (Assignment)cGroup_6.eContents().get(1);
-		private final RuleCall cElseElementCollectionElementParserRuleCall_6_1_0 = (RuleCall)cElseElementAssignment_6_1.eContents().get(0);
+		private final Group cGroup_4 = (Group)cGroup.eContents().get(4);
+		private final Keyword cCaseKeyword_4_0 = (Keyword)cGroup_4.eContents().get(0);
+		private final Assignment cGuardedPatternAssignment_4_1 = (Assignment)cGroup_4.eContents().get(1);
+		private final RuleCall cGuardedPatternGuardedPatternParserRuleCall_4_1_0 = (RuleCall)cGuardedPatternAssignment_4_1.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_5 = (Keyword)cGroup.eContents().get(5);
+		private final Assignment cThenElementAssignment_6 = (Assignment)cGroup.eContents().get(6);
+		private final RuleCall cThenElementCollectionElementParserRuleCall_6_0 = (RuleCall)cThenElementAssignment_6.eContents().get(0);
+		private final Group cGroup_7 = (Group)cGroup.eContents().get(7);
+		private final Keyword cElseKeyword_7_0 = (Keyword)cGroup_7.eContents().get(0);
+		private final Assignment cElseElementAssignment_7_1 = (Assignment)cGroup_7.eContents().get(1);
+		private final RuleCall cElseElementCollectionElementParserRuleCall_7_1_0 = (RuleCall)cElseElementAssignment_7_1.eContents().get(0);
 		
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
 		//IfElement:
-		//    {IfElement} 'if' '(' condition=Expression ')' thenElement=CollectionElement ('else' elseElement=CollectionElement)?;
+		//    {IfElement} 'if' '(' condition=Expression ('case' guardedPattern=GuardedPattern)? ')' thenElement=CollectionElement ('else' elseElement=CollectionElement)?;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//{IfElement} 'if' '(' condition=Expression ')' thenElement=CollectionElement ('else' elseElement=CollectionElement)?
+		//{IfElement} 'if' '(' condition=Expression ('case' guardedPattern=GuardedPattern)? ')' thenElement=CollectionElement ('else' elseElement=CollectionElement)?
 		public Group getGroup() { return cGroup; }
 		
 		//{IfElement}
@@ -5060,26 +5544,38 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//Expression
 		public RuleCall getConditionExpressionParserRuleCall_3_0() { return cConditionExpressionParserRuleCall_3_0; }
 		
+		//('case' guardedPattern=GuardedPattern)?
+		public Group getGroup_4() { return cGroup_4; }
+		
+		//'case'
+		public Keyword getCaseKeyword_4_0() { return cCaseKeyword_4_0; }
+		
+		//guardedPattern=GuardedPattern
+		public Assignment getGuardedPatternAssignment_4_1() { return cGuardedPatternAssignment_4_1; }
+		
+		//GuardedPattern
+		public RuleCall getGuardedPatternGuardedPatternParserRuleCall_4_1_0() { return cGuardedPatternGuardedPatternParserRuleCall_4_1_0; }
+		
 		//')'
-		public Keyword getRightParenthesisKeyword_4() { return cRightParenthesisKeyword_4; }
+		public Keyword getRightParenthesisKeyword_5() { return cRightParenthesisKeyword_5; }
 		
 		//thenElement=CollectionElement
-		public Assignment getThenElementAssignment_5() { return cThenElementAssignment_5; }
+		public Assignment getThenElementAssignment_6() { return cThenElementAssignment_6; }
 		
 		//CollectionElement
-		public RuleCall getThenElementCollectionElementParserRuleCall_5_0() { return cThenElementCollectionElementParserRuleCall_5_0; }
+		public RuleCall getThenElementCollectionElementParserRuleCall_6_0() { return cThenElementCollectionElementParserRuleCall_6_0; }
 		
 		//('else' elseElement=CollectionElement)?
-		public Group getGroup_6() { return cGroup_6; }
+		public Group getGroup_7() { return cGroup_7; }
 		
 		//'else'
-		public Keyword getElseKeyword_6_0() { return cElseKeyword_6_0; }
+		public Keyword getElseKeyword_7_0() { return cElseKeyword_7_0; }
 		
 		//elseElement=CollectionElement
-		public Assignment getElseElementAssignment_6_1() { return cElseElementAssignment_6_1; }
+		public Assignment getElseElementAssignment_7_1() { return cElseElementAssignment_7_1; }
 		
 		//CollectionElement
-		public RuleCall getElseElementCollectionElementParserRuleCall_6_1_0() { return cElseElementCollectionElementParserRuleCall_6_1_0; }
+		public RuleCall getElseElementCollectionElementParserRuleCall_7_1_0() { return cElseElementCollectionElementParserRuleCall_7_1_0; }
 	}
 	public class ForElementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ForElement");
@@ -7599,8 +8095,32 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//Identifier
 		public RuleCall getIdentifierParserRuleCall_3_1() { return cIdentifierParserRuleCall_3_1; }
 	}
-	public class BuiltInIdentifierElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.BuiltInIdentifier");
+	public class FunctionNameIdentifierElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.FunctionNameIdentifier");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cIDTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cBuiltInIdentifierExceptFunctionParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cOtherIdentifierParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
+		
+		//// Helper for FunctionDeclaration header disambiguation in TopLevelDeclaration ('Function' is reserved for function types)
+		//FunctionNameIdentifier:
+		//    ID | BuiltInIdentifierExceptFunction | OtherIdentifier;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//ID | BuiltInIdentifierExceptFunction | OtherIdentifier
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//ID
+		public RuleCall getIDTerminalRuleCall_0() { return cIDTerminalRuleCall_0; }
+		
+		//BuiltInIdentifierExceptFunction
+		public RuleCall getBuiltInIdentifierExceptFunctionParserRuleCall_1() { return cBuiltInIdentifierExceptFunctionParserRuleCall_1; }
+		
+		//OtherIdentifier
+		public RuleCall getOtherIdentifierParserRuleCall_2() { return cOtherIdentifierParserRuleCall_2; }
+	}
+	public class BuiltInIdentifierExceptFunctionElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.BuiltInIdentifierExceptFunction");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
 		private final Keyword cAbstractKeyword_0 = (Keyword)cAlternatives.eContents().get(0);
 		private final Keyword cAsKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
@@ -7611,30 +8131,29 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cExternalKeyword_6 = (Keyword)cAlternatives.eContents().get(6);
 		private final Keyword cExtensionKeyword_7 = (Keyword)cAlternatives.eContents().get(7);
 		private final Keyword cFactoryKeyword_8 = (Keyword)cAlternatives.eContents().get(8);
-		private final Keyword cFunctionKeyword_9 = (Keyword)cAlternatives.eContents().get(9);
-		private final Keyword cGetKeyword_10 = (Keyword)cAlternatives.eContents().get(10);
-		private final Keyword cImplementsKeyword_11 = (Keyword)cAlternatives.eContents().get(11);
-		private final Keyword cImportKeyword_12 = (Keyword)cAlternatives.eContents().get(12);
-		private final Keyword cInterfaceKeyword_13 = (Keyword)cAlternatives.eContents().get(13);
-		private final Keyword cLateKeyword_14 = (Keyword)cAlternatives.eContents().get(14);
-		private final Keyword cLibraryKeyword_15 = (Keyword)cAlternatives.eContents().get(15);
-		private final Keyword cMixinKeyword_16 = (Keyword)cAlternatives.eContents().get(16);
-		private final Keyword cOperatorKeyword_17 = (Keyword)cAlternatives.eContents().get(17);
-		private final Keyword cPartKeyword_18 = (Keyword)cAlternatives.eContents().get(18);
-		private final Keyword cRequiredKeyword_19 = (Keyword)cAlternatives.eContents().get(19);
-		private final Keyword cSetKeyword_20 = (Keyword)cAlternatives.eContents().get(20);
-		private final Keyword cStaticKeyword_21 = (Keyword)cAlternatives.eContents().get(21);
-		private final Keyword cTypedefKeyword_22 = (Keyword)cAlternatives.eContents().get(22);
+		private final Keyword cGetKeyword_9 = (Keyword)cAlternatives.eContents().get(9);
+		private final Keyword cImplementsKeyword_10 = (Keyword)cAlternatives.eContents().get(10);
+		private final Keyword cImportKeyword_11 = (Keyword)cAlternatives.eContents().get(11);
+		private final Keyword cInterfaceKeyword_12 = (Keyword)cAlternatives.eContents().get(12);
+		private final Keyword cLateKeyword_13 = (Keyword)cAlternatives.eContents().get(13);
+		private final Keyword cLibraryKeyword_14 = (Keyword)cAlternatives.eContents().get(14);
+		private final Keyword cMixinKeyword_15 = (Keyword)cAlternatives.eContents().get(15);
+		private final Keyword cOperatorKeyword_16 = (Keyword)cAlternatives.eContents().get(16);
+		private final Keyword cPartKeyword_17 = (Keyword)cAlternatives.eContents().get(17);
+		private final Keyword cRequiredKeyword_18 = (Keyword)cAlternatives.eContents().get(18);
+		private final Keyword cSetKeyword_19 = (Keyword)cAlternatives.eContents().get(19);
+		private final Keyword cStaticKeyword_20 = (Keyword)cAlternatives.eContents().get(20);
+		private final Keyword cTypedefKeyword_21 = (Keyword)cAlternatives.eContents().get(21);
 		
-		//BuiltInIdentifier:
+		//BuiltInIdentifierExceptFunction:
 		//    'abstract' | 'as' | 'covariant' | 'deferred' |
-		//    'dynamic' | 'export' | 'external' | 'extension' | 'factory' | 'Function' | 'get' |
+		//    'dynamic' | 'export' | 'external' | 'extension' | 'factory' | 'get' |
 		//    'implements' | 'import' | 'interface' | 'late' | 'library' | 'mixin' | 'operator' |
 		//    'part' | 'required' | 'set' | 'static' | 'typedef';
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'abstract' | 'as' | 'covariant' | 'deferred' |
-		//'dynamic' | 'export' | 'external' | 'extension' | 'factory' | 'Function' | 'get' |
+		//'dynamic' | 'export' | 'external' | 'extension' | 'factory' | 'get' |
 		//'implements' | 'import' | 'interface' | 'late' | 'library' | 'mixin' | 'operator' |
 		//'part' | 'required' | 'set' | 'static' | 'typedef'
 		public Alternatives getAlternatives() { return cAlternatives; }
@@ -7666,90 +8185,120 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//'factory'
 		public Keyword getFactoryKeyword_8() { return cFactoryKeyword_8; }
 		
-		//'Function'
-		public Keyword getFunctionKeyword_9() { return cFunctionKeyword_9; }
-		
 		//'get'
-		public Keyword getGetKeyword_10() { return cGetKeyword_10; }
+		public Keyword getGetKeyword_9() { return cGetKeyword_9; }
 		
 		//'implements'
-		public Keyword getImplementsKeyword_11() { return cImplementsKeyword_11; }
+		public Keyword getImplementsKeyword_10() { return cImplementsKeyword_10; }
 		
 		//'import'
-		public Keyword getImportKeyword_12() { return cImportKeyword_12; }
+		public Keyword getImportKeyword_11() { return cImportKeyword_11; }
 		
 		//'interface'
-		public Keyword getInterfaceKeyword_13() { return cInterfaceKeyword_13; }
+		public Keyword getInterfaceKeyword_12() { return cInterfaceKeyword_12; }
 		
 		//'late'
-		public Keyword getLateKeyword_14() { return cLateKeyword_14; }
+		public Keyword getLateKeyword_13() { return cLateKeyword_13; }
 		
 		//'library'
-		public Keyword getLibraryKeyword_15() { return cLibraryKeyword_15; }
+		public Keyword getLibraryKeyword_14() { return cLibraryKeyword_14; }
 		
 		//'mixin'
-		public Keyword getMixinKeyword_16() { return cMixinKeyword_16; }
+		public Keyword getMixinKeyword_15() { return cMixinKeyword_15; }
 		
 		//'operator'
-		public Keyword getOperatorKeyword_17() { return cOperatorKeyword_17; }
+		public Keyword getOperatorKeyword_16() { return cOperatorKeyword_16; }
 		
 		//'part'
-		public Keyword getPartKeyword_18() { return cPartKeyword_18; }
+		public Keyword getPartKeyword_17() { return cPartKeyword_17; }
 		
 		//'required'
-		public Keyword getRequiredKeyword_19() { return cRequiredKeyword_19; }
+		public Keyword getRequiredKeyword_18() { return cRequiredKeyword_18; }
 		
 		//'set'
-		public Keyword getSetKeyword_20() { return cSetKeyword_20; }
+		public Keyword getSetKeyword_19() { return cSetKeyword_19; }
 		
 		//'static'
-		public Keyword getStaticKeyword_21() { return cStaticKeyword_21; }
+		public Keyword getStaticKeyword_20() { return cStaticKeyword_20; }
 		
 		//'typedef'
-		public Keyword getTypedefKeyword_22() { return cTypedefKeyword_22; }
+		public Keyword getTypedefKeyword_21() { return cTypedefKeyword_21; }
+	}
+	public class BuiltInIdentifierElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.BuiltInIdentifier");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cBuiltInIdentifierExceptFunctionParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final Keyword cFunctionKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
+		
+		//BuiltInIdentifier:
+		//    BuiltInIdentifierExceptFunction | 'Function';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//BuiltInIdentifierExceptFunction | 'Function'
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//BuiltInIdentifierExceptFunction
+		public RuleCall getBuiltInIdentifierExceptFunctionParserRuleCall_0() { return cBuiltInIdentifierExceptFunctionParserRuleCall_0; }
+		
+		//'Function'
+		public Keyword getFunctionKeyword_1() { return cFunctionKeyword_1; }
 	}
 	public class OtherIdentifierNotTypeElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.OtherIdentifierNotType");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
 		private final Keyword cAsyncKeyword_0 = (Keyword)cAlternatives.eContents().get(0);
-		private final Keyword cHideKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
-		private final Keyword cOfKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
-		private final Keyword cOnKeyword_3 = (Keyword)cAlternatives.eContents().get(3);
-		private final Keyword cShowKeyword_4 = (Keyword)cAlternatives.eContents().get(4);
-		private final Keyword cSyncKeyword_5 = (Keyword)cAlternatives.eContents().get(5);
-		private final Keyword cAwaitKeyword_6 = (Keyword)cAlternatives.eContents().get(6);
-		private final Keyword cYieldKeyword_7 = (Keyword)cAlternatives.eContents().get(7);
+		private final Keyword cBaseKeyword_1 = (Keyword)cAlternatives.eContents().get(1);
+		private final Keyword cHideKeyword_2 = (Keyword)cAlternatives.eContents().get(2);
+		private final Keyword cOfKeyword_3 = (Keyword)cAlternatives.eContents().get(3);
+		private final Keyword cOnKeyword_4 = (Keyword)cAlternatives.eContents().get(4);
+		private final Keyword cSealedKeyword_5 = (Keyword)cAlternatives.eContents().get(5);
+		private final Keyword cShowKeyword_6 = (Keyword)cAlternatives.eContents().get(6);
+		private final Keyword cSyncKeyword_7 = (Keyword)cAlternatives.eContents().get(7);
+		private final Keyword cAwaitKeyword_8 = (Keyword)cAlternatives.eContents().get(8);
+		private final Keyword cWhenKeyword_9 = (Keyword)cAlternatives.eContents().get(9);
+		private final Keyword cYieldKeyword_10 = (Keyword)cAlternatives.eContents().get(10);
 		
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g §17.38]
+		//// Added Dart 3.0 contextual keywords 'base', 'sealed', and 'when'.
 		//OtherIdentifierNotType:
-		//    'async' | 'hide' | 'of' | 'on' | 'show' | 'sync' | 'await' | 'yield';
+		//    'async' | 'base' | 'hide' | 'of' | 'on' | 'sealed' | 'show' | 'sync' | 'await' | 'when' | 'yield';
 		@Override public ParserRule getRule() { return rule; }
 		
-		//'async' | 'hide' | 'of' | 'on' | 'show' | 'sync' | 'await' | 'yield'
+		//'async' | 'base' | 'hide' | 'of' | 'on' | 'sealed' | 'show' | 'sync' | 'await' | 'when' | 'yield'
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//'async'
 		public Keyword getAsyncKeyword_0() { return cAsyncKeyword_0; }
 		
+		//'base'
+		public Keyword getBaseKeyword_1() { return cBaseKeyword_1; }
+		
 		//'hide'
-		public Keyword getHideKeyword_1() { return cHideKeyword_1; }
+		public Keyword getHideKeyword_2() { return cHideKeyword_2; }
 		
 		//'of'
-		public Keyword getOfKeyword_2() { return cOfKeyword_2; }
+		public Keyword getOfKeyword_3() { return cOfKeyword_3; }
 		
 		//'on'
-		public Keyword getOnKeyword_3() { return cOnKeyword_3; }
+		public Keyword getOnKeyword_4() { return cOnKeyword_4; }
+		
+		//'sealed'
+		public Keyword getSealedKeyword_5() { return cSealedKeyword_5; }
 		
 		//'show'
-		public Keyword getShowKeyword_4() { return cShowKeyword_4; }
+		public Keyword getShowKeyword_6() { return cShowKeyword_6; }
 		
 		//'sync'
-		public Keyword getSyncKeyword_5() { return cSyncKeyword_5; }
+		public Keyword getSyncKeyword_7() { return cSyncKeyword_7; }
 		
 		//'await'
-		public Keyword getAwaitKeyword_6() { return cAwaitKeyword_6; }
+		public Keyword getAwaitKeyword_8() { return cAwaitKeyword_8; }
+		
+		//'when'
+		public Keyword getWhenKeyword_9() { return cWhenKeyword_9; }
 		
 		//'yield'
-		public Keyword getYieldKeyword_7() { return cYieldKeyword_7; }
+		public Keyword getYieldKeyword_10() { return cYieldKeyword_10; }
 	}
 	public class OtherIdentifierElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.OtherIdentifier");
@@ -7855,8 +8404,21 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cYieldStatementParserRuleCall_11 = (RuleCall)cAlternatives.eContents().get(11);
 		private final RuleCall cYieldEachStatementParserRuleCall_12 = (RuleCall)cAlternatives.eContents().get(12);
 		private final RuleCall cAssertStatementParserRuleCall_13 = (RuleCall)cAlternatives.eContents().get(13);
-		private final RuleCall cLocalVariableDeclarationParserRuleCall_14 = (RuleCall)cAlternatives.eContents().get(14);
-		private final RuleCall cLocalFunctionDeclarationParserRuleCall_15 = (RuleCall)cAlternatives.eContents().get(15);
+		private final Group cGroup_14 = (Group)cAlternatives.eContents().get(14);
+		private final Group cGroup_14_0 = (Group)cGroup_14.eContents().get(0);
+		private final Group cGroup_14_0_0 = (Group)cGroup_14_0.eContents().get(0);
+		private final Action cLocalFunctionDeclarationAction_14_0_0_0 = (Action)cGroup_14_0_0.eContents().get(0);
+		private final Assignment cMetadataAssignment_14_0_0_1 = (Assignment)cGroup_14_0_0.eContents().get(1);
+		private final RuleCall cMetadataMetadataParserRuleCall_14_0_0_1_0 = (RuleCall)cMetadataAssignment_14_0_0_1.eContents().get(0);
+		private final Assignment cReturnTypeAssignment_14_0_0_2 = (Assignment)cGroup_14_0_0.eContents().get(2);
+		private final RuleCall cReturnTypeTypeParserRuleCall_14_0_0_2_0 = (RuleCall)cReturnTypeAssignment_14_0_0_2.eContents().get(0);
+		private final Assignment cNameAssignment_14_0_0_3 = (Assignment)cGroup_14_0_0.eContents().get(3);
+		private final RuleCall cNameFunctionNameIdentifierParserRuleCall_14_0_0_3_0 = (RuleCall)cNameAssignment_14_0_0_3.eContents().get(0);
+		private final Assignment cSignatureAssignment_14_0_0_4 = (Assignment)cGroup_14_0_0.eContents().get(4);
+		private final RuleCall cSignatureFormalParameterPartParserRuleCall_14_0_0_4_0 = (RuleCall)cSignatureAssignment_14_0_0_4.eContents().get(0);
+		private final Assignment cBodyAssignment_14_1 = (Assignment)cGroup_14.eContents().get(1);
+		private final RuleCall cBodyFunctionBodyParserRuleCall_14_1_0 = (RuleCall)cBodyAssignment_14_1.eContents().get(0);
+		private final RuleCall cLocalVariableDeclarationParserRuleCall_15 = (RuleCall)cAlternatives.eContents().get(15);
 		private final RuleCall cExpressionStatementParserRuleCall_16 = (RuleCall)cAlternatives.eContents().get(16);
 		
 		///*
@@ -7880,8 +8442,8 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//    YieldStatement |
 		//    YieldEachStatement |
 		//    AssertStatement |
-		//    =>LocalVariableDeclaration |
-		//    =>LocalFunctionDeclaration |
+		//    (=>({LocalFunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart) body=FunctionBody) |
+		//    LocalVariableDeclaration |
 		//    ExpressionStatement;
 		@Override public ParserRule getRule() { return rule; }
 		
@@ -7899,8 +8461,8 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//YieldStatement |
 		//YieldEachStatement |
 		//AssertStatement |
-		//=>LocalVariableDeclaration |
-		//=>LocalFunctionDeclaration |
+		//(=>({LocalFunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart) body=FunctionBody) |
+		//LocalVariableDeclaration |
 		//ExpressionStatement
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
@@ -7946,11 +8508,50 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//AssertStatement
 		public RuleCall getAssertStatementParserRuleCall_13() { return cAssertStatementParserRuleCall_13; }
 		
-		//=>LocalVariableDeclaration
-		public RuleCall getLocalVariableDeclarationParserRuleCall_14() { return cLocalVariableDeclarationParserRuleCall_14; }
+		//(=>({LocalFunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart) body=FunctionBody)
+		public Group getGroup_14() { return cGroup_14; }
 		
-		//=>LocalFunctionDeclaration
-		public RuleCall getLocalFunctionDeclarationParserRuleCall_15() { return cLocalFunctionDeclarationParserRuleCall_15; }
+		//=>({LocalFunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart)
+		public Group getGroup_14_0() { return cGroup_14_0; }
+		
+		//{LocalFunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart
+		public Group getGroup_14_0_0() { return cGroup_14_0_0; }
+		
+		//{LocalFunctionDeclaration}
+		public Action getLocalFunctionDeclarationAction_14_0_0_0() { return cLocalFunctionDeclarationAction_14_0_0_0; }
+		
+		//(metadata+=Metadata)*
+		public Assignment getMetadataAssignment_14_0_0_1() { return cMetadataAssignment_14_0_0_1; }
+		
+		//Metadata
+		public RuleCall getMetadataMetadataParserRuleCall_14_0_0_1_0() { return cMetadataMetadataParserRuleCall_14_0_0_1_0; }
+		
+		//(returnType=Type)?
+		public Assignment getReturnTypeAssignment_14_0_0_2() { return cReturnTypeAssignment_14_0_0_2; }
+		
+		//Type
+		public RuleCall getReturnTypeTypeParserRuleCall_14_0_0_2_0() { return cReturnTypeTypeParserRuleCall_14_0_0_2_0; }
+		
+		//name=FunctionNameIdentifier
+		public Assignment getNameAssignment_14_0_0_3() { return cNameAssignment_14_0_0_3; }
+		
+		//FunctionNameIdentifier
+		public RuleCall getNameFunctionNameIdentifierParserRuleCall_14_0_0_3_0() { return cNameFunctionNameIdentifierParserRuleCall_14_0_0_3_0; }
+		
+		//signature=FormalParameterPart
+		public Assignment getSignatureAssignment_14_0_0_4() { return cSignatureAssignment_14_0_0_4; }
+		
+		//FormalParameterPart
+		public RuleCall getSignatureFormalParameterPartParserRuleCall_14_0_0_4_0() { return cSignatureFormalParameterPartParserRuleCall_14_0_0_4_0; }
+		
+		//body=FunctionBody
+		public Assignment getBodyAssignment_14_1() { return cBodyAssignment_14_1; }
+		
+		//FunctionBody
+		public RuleCall getBodyFunctionBodyParserRuleCall_14_1_0() { return cBodyFunctionBodyParserRuleCall_14_1_0; }
+		
+		//LocalVariableDeclaration
+		public RuleCall getLocalVariableDeclarationParserRuleCall_15() { return cLocalVariableDeclarationParserRuleCall_15; }
 		
 		//ExpressionStatement
 		public RuleCall getExpressionStatementParserRuleCall_16() { return cExpressionStatementParserRuleCall_16; }
@@ -7985,81 +8586,53 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	public class LocalVariableDeclarationElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.LocalVariableDeclaration");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Assignment cVariableAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final RuleCall cVariableVariableDeclarationParserRuleCall_0_0 = (RuleCall)cVariableAssignment_0.eContents().get(0);
-		private final Keyword cSemicolonKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final Group cGroup_0 = (Group)cAlternatives.eContents().get(0);
+		private final Assignment cPatternVariableAssignment_0_0 = (Assignment)cGroup_0.eContents().get(0);
+		private final RuleCall cPatternVariablePatternVariableDeclarationParserRuleCall_0_0_0 = (RuleCall)cPatternVariableAssignment_0_0.eContents().get(0);
+		private final Keyword cSemicolonKeyword_0_1 = (Keyword)cGroup_0.eContents().get(1);
+		private final Group cGroup_1 = (Group)cAlternatives.eContents().get(1);
+		private final Assignment cVariableAssignment_1_0 = (Assignment)cGroup_1.eContents().get(0);
+		private final RuleCall cVariableVariableDeclarationParserRuleCall_1_0_0 = (RuleCall)cVariableAssignment_1_0.eContents().get(0);
+		private final Keyword cSemicolonKeyword_1_1 = (Keyword)cGroup_1.eContents().get(1);
 		
+		///*
+		// * Spec §18.3
+		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+		// * Supports PatternVariableDeclaration alongside standard VariableDeclaration.
+		// */
 		//LocalVariableDeclaration:
+		//    patternVariable=PatternVariableDeclaration ';' |
 		//    variable=VariableDeclaration ';';
 		@Override public ParserRule getRule() { return rule; }
 		
+		//patternVariable=PatternVariableDeclaration ';' |
 		//variable=VariableDeclaration ';'
-		public Group getGroup() { return cGroup; }
+		public Alternatives getAlternatives() { return cAlternatives; }
 		
-		//variable=VariableDeclaration
-		public Assignment getVariableAssignment_0() { return cVariableAssignment_0; }
+		//patternVariable=PatternVariableDeclaration ';'
+		public Group getGroup_0() { return cGroup_0; }
 		
-		//VariableDeclaration
-		public RuleCall getVariableVariableDeclarationParserRuleCall_0_0() { return cVariableVariableDeclarationParserRuleCall_0_0; }
+		//patternVariable=PatternVariableDeclaration
+		public Assignment getPatternVariableAssignment_0_0() { return cPatternVariableAssignment_0_0; }
+		
+		//PatternVariableDeclaration
+		public RuleCall getPatternVariablePatternVariableDeclarationParserRuleCall_0_0_0() { return cPatternVariablePatternVariableDeclarationParserRuleCall_0_0_0; }
 		
 		//';'
-		public Keyword getSemicolonKeyword_1() { return cSemicolonKeyword_1; }
-	}
-	public class LocalFunctionDeclarationElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.LocalFunctionDeclaration");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Assignment cMetadataAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final RuleCall cMetadataMetadataParserRuleCall_0_0 = (RuleCall)cMetadataAssignment_0.eContents().get(0);
-		private final Assignment cReturnTypeAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cReturnTypeTypeParserRuleCall_1_0 = (RuleCall)cReturnTypeAssignment_1.eContents().get(0);
-		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
-		private final RuleCall cNameIdentifierParserRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
-		private final Assignment cSignatureAssignment_3 = (Assignment)cGroup.eContents().get(3);
-		private final RuleCall cSignatureFormalParameterPartParserRuleCall_3_0 = (RuleCall)cSignatureAssignment_3.eContents().get(0);
-		private final Assignment cBodyAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cBodyFunctionBodyParserRuleCall_4_0 = (RuleCall)cBodyAssignment_4.eContents().get(0);
+		public Keyword getSemicolonKeyword_0_1() { return cSemicolonKeyword_0_1; }
 		
-		///*
-		// * Spec §18.4 - LocalFunctionDeclaration
-		// * <localFunctionDeclaration> ::= <metadata> <functionSignature> <functionBody>
-		// */
-		//LocalFunctionDeclaration:
-		//    (metadata+=Metadata)* (returnType=Type)? name=Identifier signature=FormalParameterPart body=FunctionBody;
-		@Override public ParserRule getRule() { return rule; }
+		//variable=VariableDeclaration ';'
+		public Group getGroup_1() { return cGroup_1; }
 		
-		//(metadata+=Metadata)* (returnType=Type)? name=Identifier signature=FormalParameterPart body=FunctionBody
-		public Group getGroup() { return cGroup; }
+		//variable=VariableDeclaration
+		public Assignment getVariableAssignment_1_0() { return cVariableAssignment_1_0; }
 		
-		//(metadata+=Metadata)*
-		public Assignment getMetadataAssignment_0() { return cMetadataAssignment_0; }
+		//VariableDeclaration
+		public RuleCall getVariableVariableDeclarationParserRuleCall_1_0_0() { return cVariableVariableDeclarationParserRuleCall_1_0_0; }
 		
-		//Metadata
-		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
-		
-		//(returnType=Type)?
-		public Assignment getReturnTypeAssignment_1() { return cReturnTypeAssignment_1; }
-		
-		//Type
-		public RuleCall getReturnTypeTypeParserRuleCall_1_0() { return cReturnTypeTypeParserRuleCall_1_0; }
-		
-		//name=Identifier
-		public Assignment getNameAssignment_2() { return cNameAssignment_2; }
-		
-		//Identifier
-		public RuleCall getNameIdentifierParserRuleCall_2_0() { return cNameIdentifierParserRuleCall_2_0; }
-		
-		//signature=FormalParameterPart
-		public Assignment getSignatureAssignment_3() { return cSignatureAssignment_3; }
-		
-		//FormalParameterPart
-		public RuleCall getSignatureFormalParameterPartParserRuleCall_3_0() { return cSignatureFormalParameterPartParserRuleCall_3_0; }
-		
-		//body=FunctionBody
-		public Assignment getBodyAssignment_4() { return cBodyAssignment_4; }
-		
-		//FunctionBody
-		public RuleCall getBodyFunctionBodyParserRuleCall_4_0() { return cBodyFunctionBodyParserRuleCall_4_0; }
+		//';'
+		public Keyword getSemicolonKeyword_1_1() { return cSemicolonKeyword_1_1; }
 	}
 	public class IfStatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.IfStatement");
@@ -8068,19 +8641,29 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cLeftParenthesisKeyword_1 = (Keyword)cGroup.eContents().get(1);
 		private final Assignment cConditionAssignment_2 = (Assignment)cGroup.eContents().get(2);
 		private final RuleCall cConditionExpressionParserRuleCall_2_0 = (RuleCall)cConditionAssignment_2.eContents().get(0);
-		private final Keyword cRightParenthesisKeyword_3 = (Keyword)cGroup.eContents().get(3);
-		private final Assignment cThenStatementAssignment_4 = (Assignment)cGroup.eContents().get(4);
-		private final RuleCall cThenStatementStatementParserRuleCall_4_0 = (RuleCall)cThenStatementAssignment_4.eContents().get(0);
-		private final Group cGroup_5 = (Group)cGroup.eContents().get(5);
-		private final Keyword cElseKeyword_5_0 = (Keyword)cGroup_5.eContents().get(0);
-		private final Assignment cElseStatementAssignment_5_1 = (Assignment)cGroup_5.eContents().get(1);
-		private final RuleCall cElseStatementStatementParserRuleCall_5_1_0 = (RuleCall)cElseStatementAssignment_5_1.eContents().get(0);
+		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
+		private final Keyword cCaseKeyword_3_0 = (Keyword)cGroup_3.eContents().get(0);
+		private final Assignment cGuardedPatternAssignment_3_1 = (Assignment)cGroup_3.eContents().get(1);
+		private final RuleCall cGuardedPatternGuardedPatternParserRuleCall_3_1_0 = (RuleCall)cGuardedPatternAssignment_3_1.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		private final Assignment cThenStatementAssignment_5 = (Assignment)cGroup.eContents().get(5);
+		private final RuleCall cThenStatementStatementParserRuleCall_5_0 = (RuleCall)cThenStatementAssignment_5.eContents().get(0);
+		private final Group cGroup_6 = (Group)cGroup.eContents().get(6);
+		private final Keyword cElseKeyword_6_0 = (Keyword)cGroup_6.eContents().get(0);
+		private final Assignment cElseStatementAssignment_6_1 = (Assignment)cGroup_6.eContents().get(1);
+		private final RuleCall cElseStatementStatementParserRuleCall_6_1_0 = (RuleCall)cElseStatementAssignment_6_1.eContents().get(0);
 		
+		///*
+		// * Spec §18.4 - LocalFunctionDeclaration
+		// * [Disambiguation Note: LocalFunctionDeclaration is defined inline inside NonLabelledStatement
+		// * with a syntactic predicate ('=>') on the header so body syntax errors stay inside the block.]
+		// */
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g §18.5 & Dart 3.0 Patterns spec]
 		//IfStatement:
-		//    'if' '(' condition=Expression ')' thenStatement=Statement ('else' elseStatement=Statement)?;
+		//    'if' '(' condition=Expression ('case' guardedPattern=GuardedPattern)? ')' thenStatement=Statement ('else' elseStatement=Statement)?;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//'if' '(' condition=Expression ')' thenStatement=Statement ('else' elseStatement=Statement)?
+		//'if' '(' condition=Expression ('case' guardedPattern=GuardedPattern)? ')' thenStatement=Statement ('else' elseStatement=Statement)?
 		public Group getGroup() { return cGroup; }
 		
 		//'if'
@@ -8095,26 +8678,38 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//Expression
 		public RuleCall getConditionExpressionParserRuleCall_2_0() { return cConditionExpressionParserRuleCall_2_0; }
 		
+		//('case' guardedPattern=GuardedPattern)?
+		public Group getGroup_3() { return cGroup_3; }
+		
+		//'case'
+		public Keyword getCaseKeyword_3_0() { return cCaseKeyword_3_0; }
+		
+		//guardedPattern=GuardedPattern
+		public Assignment getGuardedPatternAssignment_3_1() { return cGuardedPatternAssignment_3_1; }
+		
+		//GuardedPattern
+		public RuleCall getGuardedPatternGuardedPatternParserRuleCall_3_1_0() { return cGuardedPatternGuardedPatternParserRuleCall_3_1_0; }
+		
 		//')'
-		public Keyword getRightParenthesisKeyword_3() { return cRightParenthesisKeyword_3; }
+		public Keyword getRightParenthesisKeyword_4() { return cRightParenthesisKeyword_4; }
 		
 		//thenStatement=Statement
-		public Assignment getThenStatementAssignment_4() { return cThenStatementAssignment_4; }
+		public Assignment getThenStatementAssignment_5() { return cThenStatementAssignment_5; }
 		
 		//Statement
-		public RuleCall getThenStatementStatementParserRuleCall_4_0() { return cThenStatementStatementParserRuleCall_4_0; }
+		public RuleCall getThenStatementStatementParserRuleCall_5_0() { return cThenStatementStatementParserRuleCall_5_0; }
 		
 		//('else' elseStatement=Statement)?
-		public Group getGroup_5() { return cGroup_5; }
+		public Group getGroup_6() { return cGroup_6; }
 		
 		//'else'
-		public Keyword getElseKeyword_5_0() { return cElseKeyword_5_0; }
+		public Keyword getElseKeyword_6_0() { return cElseKeyword_6_0; }
 		
 		//elseStatement=Statement
-		public Assignment getElseStatementAssignment_5_1() { return cElseStatementAssignment_5_1; }
+		public Assignment getElseStatementAssignment_6_1() { return cElseStatementAssignment_6_1; }
 		
 		//Statement
-		public RuleCall getElseStatementStatementParserRuleCall_5_1_0() { return cElseStatementStatementParserRuleCall_5_1_0; }
+		public RuleCall getElseStatementStatementParserRuleCall_6_1_0() { return cElseStatementStatementParserRuleCall_6_1_0; }
 	}
 	public class ForStatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ForStatement");
@@ -8253,16 +8848,33 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
 		private final Assignment cDeclaredIdAssignment_1_0 = (Assignment)cAlternatives_1.eContents().get(0);
 		private final RuleCall cDeclaredIdDeclaredIdentifierParserRuleCall_1_0_0 = (RuleCall)cDeclaredIdAssignment_1_0.eContents().get(0);
-		private final Assignment cNameAssignment_1_1 = (Assignment)cAlternatives_1.eContents().get(1);
-		private final RuleCall cNameIdentifierParserRuleCall_1_1_0 = (RuleCall)cNameAssignment_1_1.eContents().get(0);
+		private final Group cGroup_1_1 = (Group)cAlternatives_1.eContents().get(1);
+		private final Alternatives cAlternatives_1_1_0 = (Alternatives)cGroup_1_1.eContents().get(0);
+		private final Assignment cIsFinalAssignment_1_1_0_0 = (Assignment)cAlternatives_1_1_0.eContents().get(0);
+		private final Keyword cIsFinalFinalKeyword_1_1_0_0_0 = (Keyword)cIsFinalAssignment_1_1_0_0.eContents().get(0);
+		private final Assignment cIsVarAssignment_1_1_0_1 = (Assignment)cAlternatives_1_1_0.eContents().get(1);
+		private final Keyword cIsVarVarKeyword_1_1_0_1_0 = (Keyword)cIsVarAssignment_1_1_0_1.eContents().get(0);
+		private final Assignment cPatternAssignment_1_1_1 = (Assignment)cGroup_1_1.eContents().get(1);
+		private final RuleCall cPatternOuterPatternParserRuleCall_1_1_1_0 = (RuleCall)cPatternAssignment_1_1_1.eContents().get(0);
+		private final Assignment cNameAssignment_1_2 = (Assignment)cAlternatives_1.eContents().get(2);
+		private final RuleCall cNameIdentifierParserRuleCall_1_2_0 = (RuleCall)cNameAssignment_1_2.eContents().get(0);
 		
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g §18.6 & Dart 3.0 Patterns spec]
 		//ForInLoopParts:
 		//    (metadata+=Metadata)*
-		//    (declaredId=DeclaredIdentifier | name=Identifier);
+		//    (
+		//        declaredId=DeclaredIdentifier |
+		//        (isFinal?='final' | isVar?='var') pattern=OuterPattern |
+		//        name=Identifier
+		//    );
 		@Override public ParserRule getRule() { return rule; }
 		
 		//(metadata+=Metadata)*
-		//(declaredId=DeclaredIdentifier | name=Identifier)
+		//(
+		//    declaredId=DeclaredIdentifier |
+		//    (isFinal?='final' | isVar?='var') pattern=OuterPattern |
+		//    name=Identifier
+		//)
 		public Group getGroup() { return cGroup; }
 		
 		//(metadata+=Metadata)*
@@ -8271,7 +8883,11 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//Metadata
 		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
 		
-		//(declaredId=DeclaredIdentifier | name=Identifier)
+		//(
+		//    declaredId=DeclaredIdentifier |
+		//    (isFinal?='final' | isVar?='var') pattern=OuterPattern |
+		//    name=Identifier
+		//)
 		public Alternatives getAlternatives_1() { return cAlternatives_1; }
 		
 		//declaredId=DeclaredIdentifier
@@ -8280,11 +8896,35 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//DeclaredIdentifier
 		public RuleCall getDeclaredIdDeclaredIdentifierParserRuleCall_1_0_0() { return cDeclaredIdDeclaredIdentifierParserRuleCall_1_0_0; }
 		
+		//(isFinal?='final' | isVar?='var') pattern=OuterPattern
+		public Group getGroup_1_1() { return cGroup_1_1; }
+		
+		//(isFinal?='final' | isVar?='var')
+		public Alternatives getAlternatives_1_1_0() { return cAlternatives_1_1_0; }
+		
+		//isFinal?='final'
+		public Assignment getIsFinalAssignment_1_1_0_0() { return cIsFinalAssignment_1_1_0_0; }
+		
+		//'final'
+		public Keyword getIsFinalFinalKeyword_1_1_0_0_0() { return cIsFinalFinalKeyword_1_1_0_0_0; }
+		
+		//isVar?='var'
+		public Assignment getIsVarAssignment_1_1_0_1() { return cIsVarAssignment_1_1_0_1; }
+		
+		//'var'
+		public Keyword getIsVarVarKeyword_1_1_0_1_0() { return cIsVarVarKeyword_1_1_0_1_0; }
+		
+		//pattern=OuterPattern
+		public Assignment getPatternAssignment_1_1_1() { return cPatternAssignment_1_1_1; }
+		
+		//OuterPattern
+		public RuleCall getPatternOuterPatternParserRuleCall_1_1_1_0() { return cPatternOuterPatternParserRuleCall_1_1_1_0; }
+		
 		//name=Identifier
-		public Assignment getNameAssignment_1_1() { return cNameAssignment_1_1; }
+		public Assignment getNameAssignment_1_2() { return cNameAssignment_1_2; }
 		
 		//Identifier
-		public RuleCall getNameIdentifierParserRuleCall_1_1_0() { return cNameIdentifierParserRuleCall_1_1_0; }
+		public RuleCall getNameIdentifierParserRuleCall_1_2_0() { return cNameIdentifierParserRuleCall_1_2_0; }
 	}
 	public class ForInitializerStatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ForInitializerStatement");
@@ -8296,23 +8936,27 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cLocalVarVariableDeclarationParserRuleCall_1_0_0_0 = (RuleCall)cLocalVarAssignment_1_0_0.eContents().get(0);
 		private final Keyword cSemicolonKeyword_1_0_1 = (Keyword)cGroup_1_0.eContents().get(1);
 		private final Group cGroup_1_1 = (Group)cAlternatives_1.eContents().get(1);
-		private final Assignment cExprAssignment_1_1_0 = (Assignment)cGroup_1_1.eContents().get(0);
-		private final RuleCall cExprExpressionParserRuleCall_1_1_0_0 = (RuleCall)cExprAssignment_1_1_0.eContents().get(0);
+		private final Assignment cPatternVarAssignment_1_1_0 = (Assignment)cGroup_1_1.eContents().get(0);
+		private final RuleCall cPatternVarPatternVariableDeclarationParserRuleCall_1_1_0_0 = (RuleCall)cPatternVarAssignment_1_1_0.eContents().get(0);
 		private final Keyword cSemicolonKeyword_1_1_1 = (Keyword)cGroup_1_1.eContents().get(1);
+		private final Group cGroup_1_2 = (Group)cAlternatives_1.eContents().get(2);
+		private final Assignment cExprAssignment_1_2_0 = (Assignment)cGroup_1_2.eContents().get(0);
+		private final RuleCall cExprExpressionParserRuleCall_1_2_0_0 = (RuleCall)cExprAssignment_1_2_0.eContents().get(0);
+		private final Keyword cSemicolonKeyword_1_2_1 = (Keyword)cGroup_1_2.eContents().get(1);
 		
 		//ForInitializerStatement:
 		//    {ForInitializerStatement}
-		//    (localVar=VariableDeclaration ';' | expr=Expression? ';');
+		//    (localVar=VariableDeclaration ';' | patternVar=PatternVariableDeclaration ';' | expr=Expression? ';');
 		@Override public ParserRule getRule() { return rule; }
 		
 		//{ForInitializerStatement}
-		//(localVar=VariableDeclaration ';' | expr=Expression? ';')
+		//(localVar=VariableDeclaration ';' | patternVar=PatternVariableDeclaration ';' | expr=Expression? ';')
 		public Group getGroup() { return cGroup; }
 		
 		//{ForInitializerStatement}
 		public Action getForInitializerStatementAction_0() { return cForInitializerStatementAction_0; }
 		
-		//(localVar=VariableDeclaration ';' | expr=Expression? ';')
+		//(localVar=VariableDeclaration ';' | patternVar=PatternVariableDeclaration ';' | expr=Expression? ';')
 		public Alternatives getAlternatives_1() { return cAlternatives_1; }
 		
 		//localVar=VariableDeclaration ';'
@@ -8327,17 +8971,29 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//';'
 		public Keyword getSemicolonKeyword_1_0_1() { return cSemicolonKeyword_1_0_1; }
 		
-		//expr=Expression? ';'
+		//patternVar=PatternVariableDeclaration ';'
 		public Group getGroup_1_1() { return cGroup_1_1; }
 		
-		//expr=Expression?
-		public Assignment getExprAssignment_1_1_0() { return cExprAssignment_1_1_0; }
+		//patternVar=PatternVariableDeclaration
+		public Assignment getPatternVarAssignment_1_1_0() { return cPatternVarAssignment_1_1_0; }
 		
-		//Expression
-		public RuleCall getExprExpressionParserRuleCall_1_1_0_0() { return cExprExpressionParserRuleCall_1_1_0_0; }
+		//PatternVariableDeclaration
+		public RuleCall getPatternVarPatternVariableDeclarationParserRuleCall_1_1_0_0() { return cPatternVarPatternVariableDeclarationParserRuleCall_1_1_0_0; }
 		
 		//';'
 		public Keyword getSemicolonKeyword_1_1_1() { return cSemicolonKeyword_1_1_1; }
+		
+		//expr=Expression? ';'
+		public Group getGroup_1_2() { return cGroup_1_2; }
+		
+		//expr=Expression?
+		public Assignment getExprAssignment_1_2_0() { return cExprAssignment_1_2_0; }
+		
+		//Expression
+		public RuleCall getExprExpressionParserRuleCall_1_2_0_0() { return cExprExpressionParserRuleCall_1_2_0_0; }
+		
+		//';'
+		public Keyword getSemicolonKeyword_1_2_1() { return cSemicolonKeyword_1_2_1; }
 	}
 	public class WhileStatementElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.WhileStatement");
@@ -8486,17 +9142,18 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cLabelsAssignment_0 = (Assignment)cGroup.eContents().get(0);
 		private final RuleCall cLabelsLabelParserRuleCall_0_0 = (RuleCall)cLabelsAssignment_0.eContents().get(0);
 		private final Keyword cCaseKeyword_1 = (Keyword)cGroup.eContents().get(1);
-		private final Assignment cExpressionAssignment_2 = (Assignment)cGroup.eContents().get(2);
-		private final RuleCall cExpressionExpressionParserRuleCall_2_0 = (RuleCall)cExpressionAssignment_2.eContents().get(0);
+		private final Assignment cPatternAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cPatternGuardedPatternParserRuleCall_2_0 = (RuleCall)cPatternAssignment_2.eContents().get(0);
 		private final Keyword cColonKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		private final Assignment cStatementsAssignment_4 = (Assignment)cGroup.eContents().get(4);
 		private final RuleCall cStatementsStatementParserRuleCall_4_0 = (RuleCall)cStatementsAssignment_4.eContents().get(0);
 		
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g §18.9 & Dart 3.0 Patterns spec]
 		//SwitchCase:
-		//    (labels+=Label)* 'case' expression=Expression ':' (statements+=Statement)*;
+		//    (labels+=Label)* 'case' pattern=GuardedPattern ':' (statements+=Statement)*;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//(labels+=Label)* 'case' expression=Expression ':' (statements+=Statement)*
+		//(labels+=Label)* 'case' pattern=GuardedPattern ':' (statements+=Statement)*
 		public Group getGroup() { return cGroup; }
 		
 		//(labels+=Label)*
@@ -8508,11 +9165,11 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//'case'
 		public Keyword getCaseKeyword_1() { return cCaseKeyword_1; }
 		
-		//expression=Expression
-		public Assignment getExpressionAssignment_2() { return cExpressionAssignment_2; }
+		//pattern=GuardedPattern
+		public Assignment getPatternAssignment_2() { return cPatternAssignment_2; }
 		
-		//Expression
-		public RuleCall getExpressionExpressionParserRuleCall_2_0() { return cExpressionExpressionParserRuleCall_2_0; }
+		//GuardedPattern
+		public RuleCall getPatternGuardedPatternParserRuleCall_2_0() { return cPatternGuardedPatternParserRuleCall_2_0; }
 		
 		//':'
 		public Keyword getColonKeyword_3() { return cColonKeyword_3; }
@@ -8522,6 +9179,1470 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		
 		//Statement
 		public RuleCall getStatementsStatementParserRuleCall_4_0() { return cStatementsStatementParserRuleCall_4_0; }
+	}
+	public class PatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.Pattern");
+		private final RuleCall cLogicalOrPatternParserRuleCall = (RuleCall)rule.eContents().get(1);
+		
+		///* =========================================================================
+		// * 18A. PATTERNS
+		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+		// * ========================================================================= */
+		//Pattern:
+		//    LogicalOrPattern;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//LogicalOrPattern
+		public RuleCall getLogicalOrPatternParserRuleCall() { return cLogicalOrPatternParserRuleCall; }
+	}
+	public class LogicalOrPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.LogicalOrPattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final RuleCall cLogicalAndPatternParserRuleCall_0 = (RuleCall)cGroup.eContents().get(0);
+		private final Group cGroup_1 = (Group)cGroup.eContents().get(1);
+		private final Action cLogicalOrPatternLeftAction_1_0 = (Action)cGroup_1.eContents().get(0);
+		private final Keyword cVerticalLineVerticalLineKeyword_1_1 = (Keyword)cGroup_1.eContents().get(1);
+		private final Assignment cRightAssignment_1_2 = (Assignment)cGroup_1.eContents().get(2);
+		private final RuleCall cRightLogicalAndPatternParserRuleCall_1_2_0 = (RuleCall)cRightAssignment_1_2.eContents().get(0);
+		
+		//LogicalOrPattern returns Pattern:
+		//    LogicalAndPattern ({LogicalOrPattern.left=current} '||' right=LogicalAndPattern)*;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//LogicalAndPattern ({LogicalOrPattern.left=current} '||' right=LogicalAndPattern)*
+		public Group getGroup() { return cGroup; }
+		
+		//LogicalAndPattern
+		public RuleCall getLogicalAndPatternParserRuleCall_0() { return cLogicalAndPatternParserRuleCall_0; }
+		
+		//({LogicalOrPattern.left=current} '||' right=LogicalAndPattern)*
+		public Group getGroup_1() { return cGroup_1; }
+		
+		//{LogicalOrPattern.left=current}
+		public Action getLogicalOrPatternLeftAction_1_0() { return cLogicalOrPatternLeftAction_1_0; }
+		
+		//'||'
+		public Keyword getVerticalLineVerticalLineKeyword_1_1() { return cVerticalLineVerticalLineKeyword_1_1; }
+		
+		//right=LogicalAndPattern
+		public Assignment getRightAssignment_1_2() { return cRightAssignment_1_2; }
+		
+		//LogicalAndPattern
+		public RuleCall getRightLogicalAndPatternParserRuleCall_1_2_0() { return cRightLogicalAndPatternParserRuleCall_1_2_0; }
+	}
+	public class LogicalAndPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.LogicalAndPattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final RuleCall cRelationalPatternParserRuleCall_0 = (RuleCall)cGroup.eContents().get(0);
+		private final Group cGroup_1 = (Group)cGroup.eContents().get(1);
+		private final Action cLogicalAndPatternLeftAction_1_0 = (Action)cGroup_1.eContents().get(0);
+		private final Keyword cAmpersandAmpersandKeyword_1_1 = (Keyword)cGroup_1.eContents().get(1);
+		private final Assignment cRightAssignment_1_2 = (Assignment)cGroup_1.eContents().get(2);
+		private final RuleCall cRightRelationalPatternParserRuleCall_1_2_0 = (RuleCall)cRightAssignment_1_2.eContents().get(0);
+		
+		//LogicalAndPattern returns Pattern:
+		//    RelationalPattern ({LogicalAndPattern.left=current} '&&' right=RelationalPattern)*;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//RelationalPattern ({LogicalAndPattern.left=current} '&&' right=RelationalPattern)*
+		public Group getGroup() { return cGroup; }
+		
+		//RelationalPattern
+		public RuleCall getRelationalPatternParserRuleCall_0() { return cRelationalPatternParserRuleCall_0; }
+		
+		//({LogicalAndPattern.left=current} '&&' right=RelationalPattern)*
+		public Group getGroup_1() { return cGroup_1; }
+		
+		//{LogicalAndPattern.left=current}
+		public Action getLogicalAndPatternLeftAction_1_0() { return cLogicalAndPatternLeftAction_1_0; }
+		
+		//'&&'
+		public Keyword getAmpersandAmpersandKeyword_1_1() { return cAmpersandAmpersandKeyword_1_1; }
+		
+		//right=RelationalPattern
+		public Assignment getRightAssignment_1_2() { return cRightAssignment_1_2; }
+		
+		//RelationalPattern
+		public RuleCall getRightRelationalPatternParserRuleCall_1_2_0() { return cRightRelationalPatternParserRuleCall_1_2_0; }
+	}
+	public class RelationalPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.RelationalPattern");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final Group cGroup_0 = (Group)cAlternatives.eContents().get(0);
+		private final Action cRelationalPatternAction_0_0 = (Action)cGroup_0.eContents().get(0);
+		private final Assignment cOperatorAssignment_0_1 = (Assignment)cGroup_0.eContents().get(1);
+		private final Alternatives cOperatorAlternatives_0_1_0 = (Alternatives)cOperatorAssignment_0_1.eContents().get(0);
+		private final Keyword cOperatorEqualsSignEqualsSignKeyword_0_1_0_0 = (Keyword)cOperatorAlternatives_0_1_0.eContents().get(0);
+		private final Keyword cOperatorExclamationMarkEqualsSignKeyword_0_1_0_1 = (Keyword)cOperatorAlternatives_0_1_0.eContents().get(1);
+		private final Keyword cOperatorGreaterThanSignEqualsSignKeyword_0_1_0_2 = (Keyword)cOperatorAlternatives_0_1_0.eContents().get(2);
+		private final Keyword cOperatorGreaterThanSignKeyword_0_1_0_3 = (Keyword)cOperatorAlternatives_0_1_0.eContents().get(3);
+		private final Keyword cOperatorLessThanSignEqualsSignKeyword_0_1_0_4 = (Keyword)cOperatorAlternatives_0_1_0.eContents().get(4);
+		private final Keyword cOperatorLessThanSignKeyword_0_1_0_5 = (Keyword)cOperatorAlternatives_0_1_0.eContents().get(5);
+		private final Assignment cOperandAssignment_0_2 = (Assignment)cGroup_0.eContents().get(2);
+		private final RuleCall cOperandBitwiseOrExpressionParserRuleCall_0_2_0 = (RuleCall)cOperandAssignment_0_2.eContents().get(0);
+		private final RuleCall cUnaryPatternParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		
+		//RelationalPattern returns Pattern:
+		//    {RelationalPattern} operator=('==' | '!=' | '>=' | '>' | '<=' | '<') operand=BitwiseOrExpression |
+		//    UnaryPattern;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{RelationalPattern} operator=('==' | '!=' | '>=' | '>' | '<=' | '<') operand=BitwiseOrExpression |
+		//UnaryPattern
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//{RelationalPattern} operator=('==' | '!=' | '>=' | '>' | '<=' | '<') operand=BitwiseOrExpression
+		public Group getGroup_0() { return cGroup_0; }
+		
+		//{RelationalPattern}
+		public Action getRelationalPatternAction_0_0() { return cRelationalPatternAction_0_0; }
+		
+		//operator=('==' | '!=' | '>=' | '>' | '<=' | '<')
+		public Assignment getOperatorAssignment_0_1() { return cOperatorAssignment_0_1; }
+		
+		//('==' | '!=' | '>=' | '>' | '<=' | '<')
+		public Alternatives getOperatorAlternatives_0_1_0() { return cOperatorAlternatives_0_1_0; }
+		
+		//'=='
+		public Keyword getOperatorEqualsSignEqualsSignKeyword_0_1_0_0() { return cOperatorEqualsSignEqualsSignKeyword_0_1_0_0; }
+		
+		//'!='
+		public Keyword getOperatorExclamationMarkEqualsSignKeyword_0_1_0_1() { return cOperatorExclamationMarkEqualsSignKeyword_0_1_0_1; }
+		
+		//'>='
+		public Keyword getOperatorGreaterThanSignEqualsSignKeyword_0_1_0_2() { return cOperatorGreaterThanSignEqualsSignKeyword_0_1_0_2; }
+		
+		//'>'
+		public Keyword getOperatorGreaterThanSignKeyword_0_1_0_3() { return cOperatorGreaterThanSignKeyword_0_1_0_3; }
+		
+		//'<='
+		public Keyword getOperatorLessThanSignEqualsSignKeyword_0_1_0_4() { return cOperatorLessThanSignEqualsSignKeyword_0_1_0_4; }
+		
+		//'<'
+		public Keyword getOperatorLessThanSignKeyword_0_1_0_5() { return cOperatorLessThanSignKeyword_0_1_0_5; }
+		
+		//operand=BitwiseOrExpression
+		public Assignment getOperandAssignment_0_2() { return cOperandAssignment_0_2; }
+		
+		//BitwiseOrExpression
+		public RuleCall getOperandBitwiseOrExpressionParserRuleCall_0_2_0() { return cOperandBitwiseOrExpressionParserRuleCall_0_2_0; }
+		
+		//UnaryPattern
+		public RuleCall getUnaryPatternParserRuleCall_1() { return cUnaryPatternParserRuleCall_1; }
+	}
+	public class UnaryPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.UnaryPattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final RuleCall cPrimaryPatternParserRuleCall_0 = (RuleCall)cGroup.eContents().get(0);
+		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
+		private final Group cGroup_1_0 = (Group)cAlternatives_1.eContents().get(0);
+		private final Action cCastPatternOperandAction_1_0_0 = (Action)cGroup_1_0.eContents().get(0);
+		private final Keyword cAsKeyword_1_0_1 = (Keyword)cGroup_1_0.eContents().get(1);
+		private final Assignment cTypeAssignment_1_0_2 = (Assignment)cGroup_1_0.eContents().get(2);
+		private final RuleCall cTypeTypeParserRuleCall_1_0_2_0 = (RuleCall)cTypeAssignment_1_0_2.eContents().get(0);
+		private final Group cGroup_1_1 = (Group)cAlternatives_1.eContents().get(1);
+		private final Action cNullCheckPatternOperandAction_1_1_0 = (Action)cGroup_1_1.eContents().get(0);
+		private final Keyword cQuestionMarkKeyword_1_1_1 = (Keyword)cGroup_1_1.eContents().get(1);
+		private final Group cGroup_1_2 = (Group)cAlternatives_1.eContents().get(2);
+		private final Action cNullAssertPatternOperandAction_1_2_0 = (Action)cGroup_1_2.eContents().get(0);
+		private final Keyword cExclamationMarkKeyword_1_2_1 = (Keyword)cGroup_1_2.eContents().get(1);
+		
+		//UnaryPattern returns Pattern:
+		//    PrimaryPattern (
+		//        {CastPattern.operand=current} 'as' type=Type |
+		//        {NullCheckPattern.operand=current} '?' |
+		//        {NullAssertPattern.operand=current} '!'
+		//    )?;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//PrimaryPattern (
+		//    {CastPattern.operand=current} 'as' type=Type |
+		//    {NullCheckPattern.operand=current} '?' |
+		//    {NullAssertPattern.operand=current} '!'
+		//)?
+		public Group getGroup() { return cGroup; }
+		
+		//PrimaryPattern
+		public RuleCall getPrimaryPatternParserRuleCall_0() { return cPrimaryPatternParserRuleCall_0; }
+		
+		//(
+		//       {CastPattern.operand=current} 'as' type=Type |
+		//       {NullCheckPattern.operand=current} '?' |
+		//       {NullAssertPattern.operand=current} '!'
+		//   )?
+		public Alternatives getAlternatives_1() { return cAlternatives_1; }
+		
+		//{CastPattern.operand=current} 'as' type=Type
+		public Group getGroup_1_0() { return cGroup_1_0; }
+		
+		//{CastPattern.operand=current}
+		public Action getCastPatternOperandAction_1_0_0() { return cCastPatternOperandAction_1_0_0; }
+		
+		//'as'
+		public Keyword getAsKeyword_1_0_1() { return cAsKeyword_1_0_1; }
+		
+		//type=Type
+		public Assignment getTypeAssignment_1_0_2() { return cTypeAssignment_1_0_2; }
+		
+		//Type
+		public RuleCall getTypeTypeParserRuleCall_1_0_2_0() { return cTypeTypeParserRuleCall_1_0_2_0; }
+		
+		//{NullCheckPattern.operand=current} '?'
+		public Group getGroup_1_1() { return cGroup_1_1; }
+		
+		//{NullCheckPattern.operand=current}
+		public Action getNullCheckPatternOperandAction_1_1_0() { return cNullCheckPatternOperandAction_1_1_0; }
+		
+		//'?'
+		public Keyword getQuestionMarkKeyword_1_1_1() { return cQuestionMarkKeyword_1_1_1; }
+		
+		//{NullAssertPattern.operand=current} '!'
+		public Group getGroup_1_2() { return cGroup_1_2; }
+		
+		//{NullAssertPattern.operand=current}
+		public Action getNullAssertPatternOperandAction_1_2_0() { return cNullAssertPatternOperandAction_1_2_0; }
+		
+		//'!'
+		public Keyword getExclamationMarkKeyword_1_2_1() { return cExclamationMarkKeyword_1_2_1; }
+	}
+	public class PrimaryPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.PrimaryPattern");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cVariablePatternParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cObjectPatternParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cConstantPatternParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
+		private final RuleCall cParenthesizedPatternParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
+		private final RuleCall cListPatternParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
+		private final RuleCall cMapPatternParserRuleCall_5 = (RuleCall)cAlternatives.eContents().get(5);
+		private final RuleCall cRecordPatternParserRuleCall_6 = (RuleCall)cAlternatives.eContents().get(6);
+		
+		//PrimaryPattern returns Pattern:
+		//    VariablePattern |
+		//    ObjectPattern |
+		//    ConstantPattern |
+		//    ParenthesizedPattern |
+		//    ListPattern |
+		//    MapPattern |
+		//    RecordPattern;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//VariablePattern |
+		//ObjectPattern |
+		//ConstantPattern |
+		//ParenthesizedPattern |
+		//ListPattern |
+		//MapPattern |
+		//RecordPattern
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//VariablePattern
+		public RuleCall getVariablePatternParserRuleCall_0() { return cVariablePatternParserRuleCall_0; }
+		
+		//ObjectPattern
+		public RuleCall getObjectPatternParserRuleCall_1() { return cObjectPatternParserRuleCall_1; }
+		
+		//ConstantPattern
+		public RuleCall getConstantPatternParserRuleCall_2() { return cConstantPatternParserRuleCall_2; }
+		
+		//ParenthesizedPattern
+		public RuleCall getParenthesizedPatternParserRuleCall_3() { return cParenthesizedPatternParserRuleCall_3; }
+		
+		//ListPattern
+		public RuleCall getListPatternParserRuleCall_4() { return cListPatternParserRuleCall_4; }
+		
+		//MapPattern
+		public RuleCall getMapPatternParserRuleCall_5() { return cMapPatternParserRuleCall_5; }
+		
+		//RecordPattern
+		public RuleCall getRecordPatternParserRuleCall_6() { return cRecordPatternParserRuleCall_6; }
+	}
+	public class VariablePatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.VariablePattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cVariablePatternAction_0 = (Action)cGroup.eContents().get(0);
+		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
+		private final Group cGroup_1_0 = (Group)cAlternatives_1.eContents().get(0);
+		private final Assignment cIsVarAssignment_1_0_0 = (Assignment)cGroup_1_0.eContents().get(0);
+		private final Keyword cIsVarVarKeyword_1_0_0_0 = (Keyword)cIsVarAssignment_1_0_0.eContents().get(0);
+		private final Assignment cNameAssignment_1_0_1 = (Assignment)cGroup_1_0.eContents().get(1);
+		private final RuleCall cNameIdentifierParserRuleCall_1_0_1_0 = (RuleCall)cNameAssignment_1_0_1.eContents().get(0);
+		private final Group cGroup_1_1 = (Group)cAlternatives_1.eContents().get(1);
+		private final Assignment cIsFinalAssignment_1_1_0 = (Assignment)cGroup_1_1.eContents().get(0);
+		private final Keyword cIsFinalFinalKeyword_1_1_0_0 = (Keyword)cIsFinalAssignment_1_1_0.eContents().get(0);
+		private final Alternatives cAlternatives_1_1_1 = (Alternatives)cGroup_1_1.eContents().get(1);
+		private final Group cGroup_1_1_1_0 = (Group)cAlternatives_1_1_1.eContents().get(0);
+		private final Group cGroup_1_1_1_0_0 = (Group)cGroup_1_1_1_0.eContents().get(0);
+		private final Assignment cTypeAssignment_1_1_1_0_0_0 = (Assignment)cGroup_1_1_1_0_0.eContents().get(0);
+		private final RuleCall cTypeTypeParserRuleCall_1_1_1_0_0_0_0 = (RuleCall)cTypeAssignment_1_1_1_0_0_0.eContents().get(0);
+		private final Assignment cNameAssignment_1_1_1_0_0_1 = (Assignment)cGroup_1_1_1_0_0.eContents().get(1);
+		private final RuleCall cNameIdentifierParserRuleCall_1_1_1_0_0_1_0 = (RuleCall)cNameAssignment_1_1_1_0_0_1.eContents().get(0);
+		private final Assignment cNameAssignment_1_1_1_1 = (Assignment)cAlternatives_1_1_1.eContents().get(1);
+		private final RuleCall cNameIdentifierParserRuleCall_1_1_1_1_0 = (RuleCall)cNameAssignment_1_1_1_1.eContents().get(0);
+		private final Group cGroup_1_2 = (Group)cAlternatives_1.eContents().get(2);
+		private final Group cGroup_1_2_0 = (Group)cGroup_1_2.eContents().get(0);
+		private final Assignment cTypeAssignment_1_2_0_0 = (Assignment)cGroup_1_2_0.eContents().get(0);
+		private final RuleCall cTypeTypeParserRuleCall_1_2_0_0_0 = (RuleCall)cTypeAssignment_1_2_0_0.eContents().get(0);
+		private final Assignment cNameAssignment_1_2_0_1 = (Assignment)cGroup_1_2_0.eContents().get(1);
+		private final RuleCall cNameIdentifierParserRuleCall_1_2_0_1_0 = (RuleCall)cNameAssignment_1_2_0_1.eContents().get(0);
+		
+		//VariablePattern returns Pattern:
+		//    {VariablePattern} (
+		//        isVar?='var' name=Identifier |
+		//        isFinal?='final' (
+		//            =>(type=Type name=Identifier) |
+		//            name=Identifier
+		//        ) |
+		//        =>(type=Type name=Identifier)
+		//    );
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{VariablePattern} (
+		//    isVar?='var' name=Identifier |
+		//    isFinal?='final' (
+		//        =>(type=Type name=Identifier) |
+		//        name=Identifier
+		//    ) |
+		//    =>(type=Type name=Identifier)
+		//)
+		public Group getGroup() { return cGroup; }
+		
+		//{VariablePattern}
+		public Action getVariablePatternAction_0() { return cVariablePatternAction_0; }
+		
+		//(
+		//       isVar?='var' name=Identifier |
+		//       isFinal?='final' (
+		//           =>(type=Type name=Identifier) |
+		//           name=Identifier
+		//       ) |
+		//       =>(type=Type name=Identifier)
+		//   )
+		public Alternatives getAlternatives_1() { return cAlternatives_1; }
+		
+		//isVar?='var' name=Identifier
+		public Group getGroup_1_0() { return cGroup_1_0; }
+		
+		//isVar?='var'
+		public Assignment getIsVarAssignment_1_0_0() { return cIsVarAssignment_1_0_0; }
+		
+		//'var'
+		public Keyword getIsVarVarKeyword_1_0_0_0() { return cIsVarVarKeyword_1_0_0_0; }
+		
+		//name=Identifier
+		public Assignment getNameAssignment_1_0_1() { return cNameAssignment_1_0_1; }
+		
+		//Identifier
+		public RuleCall getNameIdentifierParserRuleCall_1_0_1_0() { return cNameIdentifierParserRuleCall_1_0_1_0; }
+		
+		//isFinal?='final' (
+		//    =>(type=Type name=Identifier) |
+		//    name=Identifier
+		//)
+		public Group getGroup_1_1() { return cGroup_1_1; }
+		
+		//isFinal?='final'
+		public Assignment getIsFinalAssignment_1_1_0() { return cIsFinalAssignment_1_1_0; }
+		
+		//'final'
+		public Keyword getIsFinalFinalKeyword_1_1_0_0() { return cIsFinalFinalKeyword_1_1_0_0; }
+		
+		//(
+		//           =>(type=Type name=Identifier) |
+		//           name=Identifier
+		//       )
+		public Alternatives getAlternatives_1_1_1() { return cAlternatives_1_1_1; }
+		
+		//=>(type=Type name=Identifier)
+		public Group getGroup_1_1_1_0() { return cGroup_1_1_1_0; }
+		
+		//type=Type name=Identifier
+		public Group getGroup_1_1_1_0_0() { return cGroup_1_1_1_0_0; }
+		
+		//type=Type
+		public Assignment getTypeAssignment_1_1_1_0_0_0() { return cTypeAssignment_1_1_1_0_0_0; }
+		
+		//Type
+		public RuleCall getTypeTypeParserRuleCall_1_1_1_0_0_0_0() { return cTypeTypeParserRuleCall_1_1_1_0_0_0_0; }
+		
+		//name=Identifier
+		public Assignment getNameAssignment_1_1_1_0_0_1() { return cNameAssignment_1_1_1_0_0_1; }
+		
+		//Identifier
+		public RuleCall getNameIdentifierParserRuleCall_1_1_1_0_0_1_0() { return cNameIdentifierParserRuleCall_1_1_1_0_0_1_0; }
+		
+		//name=Identifier
+		public Assignment getNameAssignment_1_1_1_1() { return cNameAssignment_1_1_1_1; }
+		
+		//Identifier
+		public RuleCall getNameIdentifierParserRuleCall_1_1_1_1_0() { return cNameIdentifierParserRuleCall_1_1_1_1_0; }
+		
+		//=>(type=Type name=Identifier)
+		public Group getGroup_1_2() { return cGroup_1_2; }
+		
+		//type=Type name=Identifier
+		public Group getGroup_1_2_0() { return cGroup_1_2_0; }
+		
+		//type=Type
+		public Assignment getTypeAssignment_1_2_0_0() { return cTypeAssignment_1_2_0_0; }
+		
+		//Type
+		public RuleCall getTypeTypeParserRuleCall_1_2_0_0_0() { return cTypeTypeParserRuleCall_1_2_0_0_0; }
+		
+		//name=Identifier
+		public Assignment getNameAssignment_1_2_0_1() { return cNameAssignment_1_2_0_1; }
+		
+		//Identifier
+		public RuleCall getNameIdentifierParserRuleCall_1_2_0_1_0() { return cNameIdentifierParserRuleCall_1_2_0_1_0; }
+	}
+	public class ConstantPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ConstantPattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cConstantPatternAction_0 = (Action)cGroup.eContents().get(0);
+		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
+		private final Assignment cBoolValueAssignment_1_0 = (Assignment)cAlternatives_1.eContents().get(0);
+		private final Alternatives cBoolValueAlternatives_1_0_0 = (Alternatives)cBoolValueAssignment_1_0.eContents().get(0);
+		private final Keyword cBoolValueTrueKeyword_1_0_0_0 = (Keyword)cBoolValueAlternatives_1_0_0.eContents().get(0);
+		private final Keyword cBoolValueFalseKeyword_1_0_0_1 = (Keyword)cBoolValueAlternatives_1_0_0.eContents().get(1);
+		private final Assignment cIsNullAssignment_1_1 = (Assignment)cAlternatives_1.eContents().get(1);
+		private final Keyword cIsNullNullKeyword_1_1_0 = (Keyword)cIsNullAssignment_1_1.eContents().get(0);
+		private final Group cGroup_1_2 = (Group)cAlternatives_1.eContents().get(2);
+		private final Assignment cIsNegativeAssignment_1_2_0 = (Assignment)cGroup_1_2.eContents().get(0);
+		private final Keyword cIsNegativeHyphenMinusKeyword_1_2_0_0 = (Keyword)cIsNegativeAssignment_1_2_0.eContents().get(0);
+		private final Assignment cNumberAssignment_1_2_1 = (Assignment)cGroup_1_2.eContents().get(1);
+		private final RuleCall cNumberNumericLiteralParserRuleCall_1_2_1_0 = (RuleCall)cNumberAssignment_1_2_1.eContents().get(0);
+		private final Assignment cStringAssignment_1_3 = (Assignment)cAlternatives_1.eContents().get(3);
+		private final RuleCall cStringStringLiteralParserRuleCall_1_3_0 = (RuleCall)cStringAssignment_1_3.eContents().get(0);
+		private final Assignment cSymbolAssignment_1_4 = (Assignment)cAlternatives_1.eContents().get(4);
+		private final RuleCall cSymbolSymbolLiteralParserRuleCall_1_4_0 = (RuleCall)cSymbolAssignment_1_4.eContents().get(0);
+		private final Group cGroup_1_5 = (Group)cAlternatives_1.eContents().get(5);
+		private final Assignment cIsConstAssignment_1_5_0 = (Assignment)cGroup_1_5.eContents().get(0);
+		private final Keyword cIsConstConstKeyword_1_5_0_0 = (Keyword)cIsConstAssignment_1_5_0.eContents().get(0);
+		private final Alternatives cAlternatives_1_5_1 = (Alternatives)cGroup_1_5.eContents().get(1);
+		private final Group cGroup_1_5_1_0 = (Group)cAlternatives_1_5_1.eContents().get(0);
+		private final Group cGroup_1_5_1_0_0 = (Group)cGroup_1_5_1_0.eContents().get(0);
+		private final Group cGroup_1_5_1_0_0_0 = (Group)cGroup_1_5_1_0_0.eContents().get(0);
+		private final Assignment cTypeArgumentsAssignment_1_5_1_0_0_0_0 = (Assignment)cGroup_1_5_1_0_0_0.eContents().get(0);
+		private final RuleCall cTypeArgumentsTypeArgumentsParserRuleCall_1_5_1_0_0_0_0_0 = (RuleCall)cTypeArgumentsAssignment_1_5_1_0_0_0_0.eContents().get(0);
+		private final Assignment cIsListAssignment_1_5_1_0_0_0_1 = (Assignment)cGroup_1_5_1_0_0_0.eContents().get(1);
+		private final Keyword cIsListLeftSquareBracketKeyword_1_5_1_0_0_0_1_0 = (Keyword)cIsListAssignment_1_5_1_0_0_0_1.eContents().get(0);
+		private final Group cGroup_1_5_1_0_1 = (Group)cGroup_1_5_1_0.eContents().get(1);
+		private final Assignment cElementsAssignment_1_5_1_0_1_0 = (Assignment)cGroup_1_5_1_0_1.eContents().get(0);
+		private final RuleCall cElementsCollectionElementParserRuleCall_1_5_1_0_1_0_0 = (RuleCall)cElementsAssignment_1_5_1_0_1_0.eContents().get(0);
+		private final Group cGroup_1_5_1_0_1_1 = (Group)cGroup_1_5_1_0_1.eContents().get(1);
+		private final Keyword cCommaKeyword_1_5_1_0_1_1_0 = (Keyword)cGroup_1_5_1_0_1_1.eContents().get(0);
+		private final Assignment cElementsAssignment_1_5_1_0_1_1_1 = (Assignment)cGroup_1_5_1_0_1_1.eContents().get(1);
+		private final RuleCall cElementsCollectionElementParserRuleCall_1_5_1_0_1_1_1_0 = (RuleCall)cElementsAssignment_1_5_1_0_1_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_1_5_1_0_1_2 = (Keyword)cGroup_1_5_1_0_1.eContents().get(2);
+		private final Keyword cRightSquareBracketKeyword_1_5_1_0_2 = (Keyword)cGroup_1_5_1_0.eContents().get(2);
+		private final Group cGroup_1_5_1_1 = (Group)cAlternatives_1_5_1.eContents().get(1);
+		private final Group cGroup_1_5_1_1_0 = (Group)cGroup_1_5_1_1.eContents().get(0);
+		private final Group cGroup_1_5_1_1_0_0 = (Group)cGroup_1_5_1_1_0.eContents().get(0);
+		private final Assignment cTypeArgumentsAssignment_1_5_1_1_0_0_0 = (Assignment)cGroup_1_5_1_1_0_0.eContents().get(0);
+		private final RuleCall cTypeArgumentsTypeArgumentsParserRuleCall_1_5_1_1_0_0_0_0 = (RuleCall)cTypeArgumentsAssignment_1_5_1_1_0_0_0.eContents().get(0);
+		private final Assignment cIsMapOrSetAssignment_1_5_1_1_0_0_1 = (Assignment)cGroup_1_5_1_1_0_0.eContents().get(1);
+		private final Keyword cIsMapOrSetLeftCurlyBracketKeyword_1_5_1_1_0_0_1_0 = (Keyword)cIsMapOrSetAssignment_1_5_1_1_0_0_1.eContents().get(0);
+		private final Group cGroup_1_5_1_1_1 = (Group)cGroup_1_5_1_1.eContents().get(1);
+		private final Assignment cElementsAssignment_1_5_1_1_1_0 = (Assignment)cGroup_1_5_1_1_1.eContents().get(0);
+		private final RuleCall cElementsCollectionElementParserRuleCall_1_5_1_1_1_0_0 = (RuleCall)cElementsAssignment_1_5_1_1_1_0.eContents().get(0);
+		private final Group cGroup_1_5_1_1_1_1 = (Group)cGroup_1_5_1_1_1.eContents().get(1);
+		private final Keyword cCommaKeyword_1_5_1_1_1_1_0 = (Keyword)cGroup_1_5_1_1_1_1.eContents().get(0);
+		private final Assignment cElementsAssignment_1_5_1_1_1_1_1 = (Assignment)cGroup_1_5_1_1_1_1.eContents().get(1);
+		private final RuleCall cElementsCollectionElementParserRuleCall_1_5_1_1_1_1_1_0 = (RuleCall)cElementsAssignment_1_5_1_1_1_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_1_5_1_1_1_2 = (Keyword)cGroup_1_5_1_1_1.eContents().get(2);
+		private final Keyword cRightCurlyBracketKeyword_1_5_1_1_2 = (Keyword)cGroup_1_5_1_1.eContents().get(2);
+		private final Group cGroup_1_5_1_2 = (Group)cAlternatives_1_5_1.eContents().get(2);
+		private final Keyword cLeftParenthesisKeyword_1_5_1_2_0 = (Keyword)cGroup_1_5_1_2.eContents().get(0);
+		private final Assignment cExpressionAssignment_1_5_1_2_1 = (Assignment)cGroup_1_5_1_2.eContents().get(1);
+		private final RuleCall cExpressionExpressionParserRuleCall_1_5_1_2_1_0 = (RuleCall)cExpressionAssignment_1_5_1_2_1.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_1_5_1_2_2 = (Keyword)cGroup_1_5_1_2.eContents().get(2);
+		private final Group cGroup_1_5_1_3 = (Group)cAlternatives_1_5_1.eContents().get(3);
+		private final Assignment cDesignationAssignment_1_5_1_3_0 = (Assignment)cGroup_1_5_1_3.eContents().get(0);
+		private final RuleCall cDesignationConstructorDesignationParserRuleCall_1_5_1_3_0_0 = (RuleCall)cDesignationAssignment_1_5_1_3_0.eContents().get(0);
+		private final Assignment cArgsAssignment_1_5_1_3_1 = (Assignment)cGroup_1_5_1_3.eContents().get(1);
+		private final RuleCall cArgsArgumentsParserRuleCall_1_5_1_3_1_0 = (RuleCall)cArgsAssignment_1_5_1_3_1.eContents().get(0);
+		private final Assignment cQualifiedNameAssignment_1_6 = (Assignment)cAlternatives_1.eContents().get(6);
+		private final RuleCall cQualifiedNameQualifiedNameParserRuleCall_1_6_0 = (RuleCall)cQualifiedNameAssignment_1_6.eContents().get(0);
+		private final Assignment cIdentifierAssignment_1_7 = (Assignment)cAlternatives_1.eContents().get(7);
+		private final RuleCall cIdentifierIdentifierParserRuleCall_1_7_0 = (RuleCall)cIdentifierAssignment_1_7.eContents().get(0);
+		
+		//ConstantPattern returns Pattern:
+		//    {ConstantPattern} (
+		//        boolValue=('true' | 'false') |
+		//        isNull?='null' |
+		//        (isNegative?='-')? number=NumericLiteral |
+		//        string=StringLiteral |
+		//        symbol=SymbolLiteral |
+		//        isConst?='const' (
+		//            =>( (typeArguments=TypeArguments)? isList?='[' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
+		//            =>( (typeArguments=TypeArguments)? isMapOrSet?='{' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
+		//            '(' expression=Expression ')' |
+		//            designation=ConstructorDesignation args=Arguments
+		//        ) |
+		//        qualifiedName=QualifiedName |
+		//        identifier=Identifier
+		//    );
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{ConstantPattern} (
+		//    boolValue=('true' | 'false') |
+		//    isNull?='null' |
+		//    (isNegative?='-')? number=NumericLiteral |
+		//    string=StringLiteral |
+		//    symbol=SymbolLiteral |
+		//    isConst?='const' (
+		//        =>( (typeArguments=TypeArguments)? isList?='[' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
+		//        =>( (typeArguments=TypeArguments)? isMapOrSet?='{' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
+		//        '(' expression=Expression ')' |
+		//        designation=ConstructorDesignation args=Arguments
+		//    ) |
+		//    qualifiedName=QualifiedName |
+		//    identifier=Identifier
+		//)
+		public Group getGroup() { return cGroup; }
+		
+		//{ConstantPattern}
+		public Action getConstantPatternAction_0() { return cConstantPatternAction_0; }
+		
+		//(
+		//       boolValue=('true' | 'false') |
+		//       isNull?='null' |
+		//       (isNegative?='-')? number=NumericLiteral |
+		//       string=StringLiteral |
+		//       symbol=SymbolLiteral |
+		//       isConst?='const' (
+		//           =>( (typeArguments=TypeArguments)? isList?='[' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
+		//           =>( (typeArguments=TypeArguments)? isMapOrSet?='{' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
+		//           '(' expression=Expression ')' |
+		//           designation=ConstructorDesignation args=Arguments
+		//       ) |
+		//       qualifiedName=QualifiedName |
+		//       identifier=Identifier
+		//   )
+		public Alternatives getAlternatives_1() { return cAlternatives_1; }
+		
+		//boolValue=('true' | 'false')
+		public Assignment getBoolValueAssignment_1_0() { return cBoolValueAssignment_1_0; }
+		
+		//('true' | 'false')
+		public Alternatives getBoolValueAlternatives_1_0_0() { return cBoolValueAlternatives_1_0_0; }
+		
+		//'true'
+		public Keyword getBoolValueTrueKeyword_1_0_0_0() { return cBoolValueTrueKeyword_1_0_0_0; }
+		
+		//'false'
+		public Keyword getBoolValueFalseKeyword_1_0_0_1() { return cBoolValueFalseKeyword_1_0_0_1; }
+		
+		//isNull?='null'
+		public Assignment getIsNullAssignment_1_1() { return cIsNullAssignment_1_1; }
+		
+		//'null'
+		public Keyword getIsNullNullKeyword_1_1_0() { return cIsNullNullKeyword_1_1_0; }
+		
+		//(isNegative?='-')? number=NumericLiteral
+		public Group getGroup_1_2() { return cGroup_1_2; }
+		
+		//(isNegative?='-')?
+		public Assignment getIsNegativeAssignment_1_2_0() { return cIsNegativeAssignment_1_2_0; }
+		
+		//'-'
+		public Keyword getIsNegativeHyphenMinusKeyword_1_2_0_0() { return cIsNegativeHyphenMinusKeyword_1_2_0_0; }
+		
+		//number=NumericLiteral
+		public Assignment getNumberAssignment_1_2_1() { return cNumberAssignment_1_2_1; }
+		
+		//NumericLiteral
+		public RuleCall getNumberNumericLiteralParserRuleCall_1_2_1_0() { return cNumberNumericLiteralParserRuleCall_1_2_1_0; }
+		
+		//string=StringLiteral
+		public Assignment getStringAssignment_1_3() { return cStringAssignment_1_3; }
+		
+		//StringLiteral
+		public RuleCall getStringStringLiteralParserRuleCall_1_3_0() { return cStringStringLiteralParserRuleCall_1_3_0; }
+		
+		//symbol=SymbolLiteral
+		public Assignment getSymbolAssignment_1_4() { return cSymbolAssignment_1_4; }
+		
+		//SymbolLiteral
+		public RuleCall getSymbolSymbolLiteralParserRuleCall_1_4_0() { return cSymbolSymbolLiteralParserRuleCall_1_4_0; }
+		
+		//isConst?='const' (
+		//    =>( (typeArguments=TypeArguments)? isList?='[' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
+		//    =>( (typeArguments=TypeArguments)? isMapOrSet?='{' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
+		//    '(' expression=Expression ')' |
+		//    designation=ConstructorDesignation args=Arguments
+		//)
+		public Group getGroup_1_5() { return cGroup_1_5; }
+		
+		//isConst?='const'
+		public Assignment getIsConstAssignment_1_5_0() { return cIsConstAssignment_1_5_0; }
+		
+		//'const'
+		public Keyword getIsConstConstKeyword_1_5_0_0() { return cIsConstConstKeyword_1_5_0_0; }
+		
+		//(
+		//           =>( (typeArguments=TypeArguments)? isList?='[' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
+		//           =>( (typeArguments=TypeArguments)? isMapOrSet?='{' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
+		//           '(' expression=Expression ')' |
+		//           designation=ConstructorDesignation args=Arguments
+		//       )
+		public Alternatives getAlternatives_1_5_1() { return cAlternatives_1_5_1; }
+		
+		//=>( (typeArguments=TypeArguments)? isList?='[' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']'
+		public Group getGroup_1_5_1_0() { return cGroup_1_5_1_0; }
+		
+		//=>( (typeArguments=TypeArguments)? isList?='[' )
+		public Group getGroup_1_5_1_0_0() { return cGroup_1_5_1_0_0; }
+		
+		//(typeArguments=TypeArguments)? isList?='['
+		public Group getGroup_1_5_1_0_0_0() { return cGroup_1_5_1_0_0_0; }
+		
+		//(typeArguments=TypeArguments)?
+		public Assignment getTypeArgumentsAssignment_1_5_1_0_0_0_0() { return cTypeArgumentsAssignment_1_5_1_0_0_0_0; }
+		
+		//TypeArguments
+		public RuleCall getTypeArgumentsTypeArgumentsParserRuleCall_1_5_1_0_0_0_0_0() { return cTypeArgumentsTypeArgumentsParserRuleCall_1_5_1_0_0_0_0_0; }
+		
+		//isList?='['
+		public Assignment getIsListAssignment_1_5_1_0_0_0_1() { return cIsListAssignment_1_5_1_0_0_0_1; }
+		
+		//'['
+		public Keyword getIsListLeftSquareBracketKeyword_1_5_1_0_0_0_1_0() { return cIsListLeftSquareBracketKeyword_1_5_1_0_0_0_1_0; }
+		
+		//(elements+=CollectionElement (',' elements+=CollectionElement)* ','?)?
+		public Group getGroup_1_5_1_0_1() { return cGroup_1_5_1_0_1; }
+		
+		//elements+=CollectionElement
+		public Assignment getElementsAssignment_1_5_1_0_1_0() { return cElementsAssignment_1_5_1_0_1_0; }
+		
+		//CollectionElement
+		public RuleCall getElementsCollectionElementParserRuleCall_1_5_1_0_1_0_0() { return cElementsCollectionElementParserRuleCall_1_5_1_0_1_0_0; }
+		
+		//(',' elements+=CollectionElement)*
+		public Group getGroup_1_5_1_0_1_1() { return cGroup_1_5_1_0_1_1; }
+		
+		//','
+		public Keyword getCommaKeyword_1_5_1_0_1_1_0() { return cCommaKeyword_1_5_1_0_1_1_0; }
+		
+		//elements+=CollectionElement
+		public Assignment getElementsAssignment_1_5_1_0_1_1_1() { return cElementsAssignment_1_5_1_0_1_1_1; }
+		
+		//CollectionElement
+		public RuleCall getElementsCollectionElementParserRuleCall_1_5_1_0_1_1_1_0() { return cElementsCollectionElementParserRuleCall_1_5_1_0_1_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_1_5_1_0_1_2() { return cCommaKeyword_1_5_1_0_1_2; }
+		
+		//']'
+		public Keyword getRightSquareBracketKeyword_1_5_1_0_2() { return cRightSquareBracketKeyword_1_5_1_0_2; }
+		
+		//=>( (typeArguments=TypeArguments)? isMapOrSet?='{' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}'
+		public Group getGroup_1_5_1_1() { return cGroup_1_5_1_1; }
+		
+		//=>( (typeArguments=TypeArguments)? isMapOrSet?='{' )
+		public Group getGroup_1_5_1_1_0() { return cGroup_1_5_1_1_0; }
+		
+		//(typeArguments=TypeArguments)? isMapOrSet?='{'
+		public Group getGroup_1_5_1_1_0_0() { return cGroup_1_5_1_1_0_0; }
+		
+		//(typeArguments=TypeArguments)?
+		public Assignment getTypeArgumentsAssignment_1_5_1_1_0_0_0() { return cTypeArgumentsAssignment_1_5_1_1_0_0_0; }
+		
+		//TypeArguments
+		public RuleCall getTypeArgumentsTypeArgumentsParserRuleCall_1_5_1_1_0_0_0_0() { return cTypeArgumentsTypeArgumentsParserRuleCall_1_5_1_1_0_0_0_0; }
+		
+		//isMapOrSet?='{'
+		public Assignment getIsMapOrSetAssignment_1_5_1_1_0_0_1() { return cIsMapOrSetAssignment_1_5_1_1_0_0_1; }
+		
+		//'{'
+		public Keyword getIsMapOrSetLeftCurlyBracketKeyword_1_5_1_1_0_0_1_0() { return cIsMapOrSetLeftCurlyBracketKeyword_1_5_1_1_0_0_1_0; }
+		
+		//(elements+=CollectionElement (',' elements+=CollectionElement)* ','?)?
+		public Group getGroup_1_5_1_1_1() { return cGroup_1_5_1_1_1; }
+		
+		//elements+=CollectionElement
+		public Assignment getElementsAssignment_1_5_1_1_1_0() { return cElementsAssignment_1_5_1_1_1_0; }
+		
+		//CollectionElement
+		public RuleCall getElementsCollectionElementParserRuleCall_1_5_1_1_1_0_0() { return cElementsCollectionElementParserRuleCall_1_5_1_1_1_0_0; }
+		
+		//(',' elements+=CollectionElement)*
+		public Group getGroup_1_5_1_1_1_1() { return cGroup_1_5_1_1_1_1; }
+		
+		//','
+		public Keyword getCommaKeyword_1_5_1_1_1_1_0() { return cCommaKeyword_1_5_1_1_1_1_0; }
+		
+		//elements+=CollectionElement
+		public Assignment getElementsAssignment_1_5_1_1_1_1_1() { return cElementsAssignment_1_5_1_1_1_1_1; }
+		
+		//CollectionElement
+		public RuleCall getElementsCollectionElementParserRuleCall_1_5_1_1_1_1_1_0() { return cElementsCollectionElementParserRuleCall_1_5_1_1_1_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_1_5_1_1_1_2() { return cCommaKeyword_1_5_1_1_1_2; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_1_5_1_1_2() { return cRightCurlyBracketKeyword_1_5_1_1_2; }
+		
+		//'(' expression=Expression ')'
+		public Group getGroup_1_5_1_2() { return cGroup_1_5_1_2; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_1_5_1_2_0() { return cLeftParenthesisKeyword_1_5_1_2_0; }
+		
+		//expression=Expression
+		public Assignment getExpressionAssignment_1_5_1_2_1() { return cExpressionAssignment_1_5_1_2_1; }
+		
+		//Expression
+		public RuleCall getExpressionExpressionParserRuleCall_1_5_1_2_1_0() { return cExpressionExpressionParserRuleCall_1_5_1_2_1_0; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_1_5_1_2_2() { return cRightParenthesisKeyword_1_5_1_2_2; }
+		
+		//designation=ConstructorDesignation args=Arguments
+		public Group getGroup_1_5_1_3() { return cGroup_1_5_1_3; }
+		
+		//designation=ConstructorDesignation
+		public Assignment getDesignationAssignment_1_5_1_3_0() { return cDesignationAssignment_1_5_1_3_0; }
+		
+		//ConstructorDesignation
+		public RuleCall getDesignationConstructorDesignationParserRuleCall_1_5_1_3_0_0() { return cDesignationConstructorDesignationParserRuleCall_1_5_1_3_0_0; }
+		
+		//args=Arguments
+		public Assignment getArgsAssignment_1_5_1_3_1() { return cArgsAssignment_1_5_1_3_1; }
+		
+		//Arguments
+		public RuleCall getArgsArgumentsParserRuleCall_1_5_1_3_1_0() { return cArgsArgumentsParserRuleCall_1_5_1_3_1_0; }
+		
+		//qualifiedName=QualifiedName
+		public Assignment getQualifiedNameAssignment_1_6() { return cQualifiedNameAssignment_1_6; }
+		
+		//QualifiedName
+		public RuleCall getQualifiedNameQualifiedNameParserRuleCall_1_6_0() { return cQualifiedNameQualifiedNameParserRuleCall_1_6_0; }
+		
+		//identifier=Identifier
+		public Assignment getIdentifierAssignment_1_7() { return cIdentifierAssignment_1_7; }
+		
+		//Identifier
+		public RuleCall getIdentifierIdentifierParserRuleCall_1_7_0() { return cIdentifierIdentifierParserRuleCall_1_7_0; }
+	}
+	public class ParenthesizedPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ParenthesizedPattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cParenthesizedPatternAction_0 = (Action)cGroup.eContents().get(0);
+		private final Keyword cLeftParenthesisKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Assignment cPatternAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cPatternPatternParserRuleCall_2_0 = (RuleCall)cPatternAssignment_2.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		
+		//ParenthesizedPattern returns Pattern:
+		//    {ParenthesizedPattern} '(' pattern=Pattern ')';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{ParenthesizedPattern} '(' pattern=Pattern ')'
+		public Group getGroup() { return cGroup; }
+		
+		//{ParenthesizedPattern}
+		public Action getParenthesizedPatternAction_0() { return cParenthesizedPatternAction_0; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_1() { return cLeftParenthesisKeyword_1; }
+		
+		//pattern=Pattern
+		public Assignment getPatternAssignment_2() { return cPatternAssignment_2; }
+		
+		//Pattern
+		public RuleCall getPatternPatternParserRuleCall_2_0() { return cPatternPatternParserRuleCall_2_0; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_3() { return cRightParenthesisKeyword_3; }
+	}
+	public class ListPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ListPattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cListPatternAction_0 = (Action)cGroup.eContents().get(0);
+		private final Assignment cTypeArgumentsAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cTypeArgumentsTypeArgumentsParserRuleCall_1_0 = (RuleCall)cTypeArgumentsAssignment_1.eContents().get(0);
+		private final Keyword cLeftSquareBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
+		private final Assignment cElementsAssignment_3_0 = (Assignment)cGroup_3.eContents().get(0);
+		private final RuleCall cElementsListPatternElementParserRuleCall_3_0_0 = (RuleCall)cElementsAssignment_3_0.eContents().get(0);
+		private final Group cGroup_3_1 = (Group)cGroup_3.eContents().get(1);
+		private final Keyword cCommaKeyword_3_1_0 = (Keyword)cGroup_3_1.eContents().get(0);
+		private final Assignment cElementsAssignment_3_1_1 = (Assignment)cGroup_3_1.eContents().get(1);
+		private final RuleCall cElementsListPatternElementParserRuleCall_3_1_1_0 = (RuleCall)cElementsAssignment_3_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_3_2 = (Keyword)cGroup_3.eContents().get(2);
+		private final Keyword cRightSquareBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		
+		//ListPattern returns Pattern:
+		//    {ListPattern} (typeArguments=TypeArguments)? '[' (elements+=ListPatternElement (',' elements+=ListPatternElement)* ','?)? ']';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{ListPattern} (typeArguments=TypeArguments)? '[' (elements+=ListPatternElement (',' elements+=ListPatternElement)* ','?)? ']'
+		public Group getGroup() { return cGroup; }
+		
+		//{ListPattern}
+		public Action getListPatternAction_0() { return cListPatternAction_0; }
+		
+		//(typeArguments=TypeArguments)?
+		public Assignment getTypeArgumentsAssignment_1() { return cTypeArgumentsAssignment_1; }
+		
+		//TypeArguments
+		public RuleCall getTypeArgumentsTypeArgumentsParserRuleCall_1_0() { return cTypeArgumentsTypeArgumentsParserRuleCall_1_0; }
+		
+		//'['
+		public Keyword getLeftSquareBracketKeyword_2() { return cLeftSquareBracketKeyword_2; }
+		
+		//(elements+=ListPatternElement (',' elements+=ListPatternElement)* ','?)?
+		public Group getGroup_3() { return cGroup_3; }
+		
+		//elements+=ListPatternElement
+		public Assignment getElementsAssignment_3_0() { return cElementsAssignment_3_0; }
+		
+		//ListPatternElement
+		public RuleCall getElementsListPatternElementParserRuleCall_3_0_0() { return cElementsListPatternElementParserRuleCall_3_0_0; }
+		
+		//(',' elements+=ListPatternElement)*
+		public Group getGroup_3_1() { return cGroup_3_1; }
+		
+		//','
+		public Keyword getCommaKeyword_3_1_0() { return cCommaKeyword_3_1_0; }
+		
+		//elements+=ListPatternElement
+		public Assignment getElementsAssignment_3_1_1() { return cElementsAssignment_3_1_1; }
+		
+		//ListPatternElement
+		public RuleCall getElementsListPatternElementParserRuleCall_3_1_1_0() { return cElementsListPatternElementParserRuleCall_3_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_3_2() { return cCommaKeyword_3_2; }
+		
+		//']'
+		public Keyword getRightSquareBracketKeyword_4() { return cRightSquareBracketKeyword_4; }
+	}
+	public class ListPatternElementElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ListPatternElement");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cListPatternElementAction_0 = (Action)cGroup.eContents().get(0);
+		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
+		private final Group cGroup_1_0 = (Group)cAlternatives_1.eContents().get(0);
+		private final Assignment cIsRestAssignment_1_0_0 = (Assignment)cGroup_1_0.eContents().get(0);
+		private final Keyword cIsRestFullStopFullStopFullStopKeyword_1_0_0_0 = (Keyword)cIsRestAssignment_1_0_0.eContents().get(0);
+		private final Assignment cPatternAssignment_1_0_1 = (Assignment)cGroup_1_0.eContents().get(1);
+		private final RuleCall cPatternPatternParserRuleCall_1_0_1_0 = (RuleCall)cPatternAssignment_1_0_1.eContents().get(0);
+		private final Assignment cPatternAssignment_1_1 = (Assignment)cAlternatives_1.eContents().get(1);
+		private final RuleCall cPatternPatternParserRuleCall_1_1_0 = (RuleCall)cPatternAssignment_1_1.eContents().get(0);
+		
+		//ListPatternElement:
+		//    {ListPatternElement} (isRest?='...' (pattern=Pattern)? | pattern=Pattern);
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{ListPatternElement} (isRest?='...' (pattern=Pattern)? | pattern=Pattern)
+		public Group getGroup() { return cGroup; }
+		
+		//{ListPatternElement}
+		public Action getListPatternElementAction_0() { return cListPatternElementAction_0; }
+		
+		//(isRest?='...' (pattern=Pattern)? | pattern=Pattern)
+		public Alternatives getAlternatives_1() { return cAlternatives_1; }
+		
+		//isRest?='...' (pattern=Pattern)?
+		public Group getGroup_1_0() { return cGroup_1_0; }
+		
+		//isRest?='...'
+		public Assignment getIsRestAssignment_1_0_0() { return cIsRestAssignment_1_0_0; }
+		
+		//'...'
+		public Keyword getIsRestFullStopFullStopFullStopKeyword_1_0_0_0() { return cIsRestFullStopFullStopFullStopKeyword_1_0_0_0; }
+		
+		//(pattern=Pattern)?
+		public Assignment getPatternAssignment_1_0_1() { return cPatternAssignment_1_0_1; }
+		
+		//Pattern
+		public RuleCall getPatternPatternParserRuleCall_1_0_1_0() { return cPatternPatternParserRuleCall_1_0_1_0; }
+		
+		//pattern=Pattern
+		public Assignment getPatternAssignment_1_1() { return cPatternAssignment_1_1; }
+		
+		//Pattern
+		public RuleCall getPatternPatternParserRuleCall_1_1_0() { return cPatternPatternParserRuleCall_1_1_0; }
+	}
+	public class MapPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.MapPattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cMapPatternAction_0 = (Action)cGroup.eContents().get(0);
+		private final Assignment cTypeArgumentsAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cTypeArgumentsTypeArgumentsParserRuleCall_1_0 = (RuleCall)cTypeArgumentsAssignment_1.eContents().get(0);
+		private final Keyword cLeftCurlyBracketKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
+		private final Assignment cEntriesAssignment_3_0 = (Assignment)cGroup_3.eContents().get(0);
+		private final RuleCall cEntriesMapPatternEntryParserRuleCall_3_0_0 = (RuleCall)cEntriesAssignment_3_0.eContents().get(0);
+		private final Group cGroup_3_1 = (Group)cGroup_3.eContents().get(1);
+		private final Keyword cCommaKeyword_3_1_0 = (Keyword)cGroup_3_1.eContents().get(0);
+		private final Assignment cEntriesAssignment_3_1_1 = (Assignment)cGroup_3_1.eContents().get(1);
+		private final RuleCall cEntriesMapPatternEntryParserRuleCall_3_1_1_0 = (RuleCall)cEntriesAssignment_3_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_3_2 = (Keyword)cGroup_3.eContents().get(2);
+		private final Keyword cRightCurlyBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		
+		//MapPattern returns Pattern:
+		//    {MapPattern} (typeArguments=TypeArguments)? '{' (entries+=MapPatternEntry (',' entries+=MapPatternEntry)* ','?)? '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{MapPattern} (typeArguments=TypeArguments)? '{' (entries+=MapPatternEntry (',' entries+=MapPatternEntry)* ','?)? '}'
+		public Group getGroup() { return cGroup; }
+		
+		//{MapPattern}
+		public Action getMapPatternAction_0() { return cMapPatternAction_0; }
+		
+		//(typeArguments=TypeArguments)?
+		public Assignment getTypeArgumentsAssignment_1() { return cTypeArgumentsAssignment_1; }
+		
+		//TypeArguments
+		public RuleCall getTypeArgumentsTypeArgumentsParserRuleCall_1_0() { return cTypeArgumentsTypeArgumentsParserRuleCall_1_0; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_2() { return cLeftCurlyBracketKeyword_2; }
+		
+		//(entries+=MapPatternEntry (',' entries+=MapPatternEntry)* ','?)?
+		public Group getGroup_3() { return cGroup_3; }
+		
+		//entries+=MapPatternEntry
+		public Assignment getEntriesAssignment_3_0() { return cEntriesAssignment_3_0; }
+		
+		//MapPatternEntry
+		public RuleCall getEntriesMapPatternEntryParserRuleCall_3_0_0() { return cEntriesMapPatternEntryParserRuleCall_3_0_0; }
+		
+		//(',' entries+=MapPatternEntry)*
+		public Group getGroup_3_1() { return cGroup_3_1; }
+		
+		//','
+		public Keyword getCommaKeyword_3_1_0() { return cCommaKeyword_3_1_0; }
+		
+		//entries+=MapPatternEntry
+		public Assignment getEntriesAssignment_3_1_1() { return cEntriesAssignment_3_1_1; }
+		
+		//MapPatternEntry
+		public RuleCall getEntriesMapPatternEntryParserRuleCall_3_1_1_0() { return cEntriesMapPatternEntryParserRuleCall_3_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_3_2() { return cCommaKeyword_3_2; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_4() { return cRightCurlyBracketKeyword_4; }
+	}
+	public class MapPatternEntryElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.MapPatternEntry");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cMapPatternEntryAction_0 = (Action)cGroup.eContents().get(0);
+		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
+		private final Assignment cIsRestAssignment_1_0 = (Assignment)cAlternatives_1.eContents().get(0);
+		private final Keyword cIsRestFullStopFullStopFullStopKeyword_1_0_0 = (Keyword)cIsRestAssignment_1_0.eContents().get(0);
+		private final Group cGroup_1_1 = (Group)cAlternatives_1.eContents().get(1);
+		private final Assignment cKeyAssignment_1_1_0 = (Assignment)cGroup_1_1.eContents().get(0);
+		private final RuleCall cKeyExpressionParserRuleCall_1_1_0_0 = (RuleCall)cKeyAssignment_1_1_0.eContents().get(0);
+		private final Keyword cColonKeyword_1_1_1 = (Keyword)cGroup_1_1.eContents().get(1);
+		private final Assignment cValueAssignment_1_1_2 = (Assignment)cGroup_1_1.eContents().get(2);
+		private final RuleCall cValuePatternParserRuleCall_1_1_2_0 = (RuleCall)cValueAssignment_1_1_2.eContents().get(0);
+		
+		//MapPatternEntry:
+		//    {MapPatternEntry} (
+		//        isRest?='...' |
+		//        key=Expression ':' value=Pattern
+		//    );
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{MapPatternEntry} (
+		//    isRest?='...' |
+		//    key=Expression ':' value=Pattern
+		//)
+		public Group getGroup() { return cGroup; }
+		
+		//{MapPatternEntry}
+		public Action getMapPatternEntryAction_0() { return cMapPatternEntryAction_0; }
+		
+		//(
+		//       isRest?='...' |
+		//       key=Expression ':' value=Pattern
+		//   )
+		public Alternatives getAlternatives_1() { return cAlternatives_1; }
+		
+		//isRest?='...'
+		public Assignment getIsRestAssignment_1_0() { return cIsRestAssignment_1_0; }
+		
+		//'...'
+		public Keyword getIsRestFullStopFullStopFullStopKeyword_1_0_0() { return cIsRestFullStopFullStopFullStopKeyword_1_0_0; }
+		
+		//key=Expression ':' value=Pattern
+		public Group getGroup_1_1() { return cGroup_1_1; }
+		
+		//key=Expression
+		public Assignment getKeyAssignment_1_1_0() { return cKeyAssignment_1_1_0; }
+		
+		//Expression
+		public RuleCall getKeyExpressionParserRuleCall_1_1_0_0() { return cKeyExpressionParserRuleCall_1_1_0_0; }
+		
+		//':'
+		public Keyword getColonKeyword_1_1_1() { return cColonKeyword_1_1_1; }
+		
+		//value=Pattern
+		public Assignment getValueAssignment_1_1_2() { return cValueAssignment_1_1_2; }
+		
+		//Pattern
+		public RuleCall getValuePatternParserRuleCall_1_1_2_0() { return cValuePatternParserRuleCall_1_1_2_0; }
+	}
+	public class RecordPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.RecordPattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cRecordPatternAction_0 = (Action)cGroup.eContents().get(0);
+		private final Keyword cLeftParenthesisKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Alternatives cAlternatives_2 = (Alternatives)cGroup.eContents().get(2);
+		private final Group cGroup_2_0 = (Group)cAlternatives_2.eContents().get(0);
+		private final Assignment cFieldsAssignment_2_0_0 = (Assignment)cGroup_2_0.eContents().get(0);
+		private final RuleCall cFieldsColonPatternFieldParserRuleCall_2_0_0_0 = (RuleCall)cFieldsAssignment_2_0_0.eContents().get(0);
+		private final Group cGroup_2_0_1 = (Group)cGroup_2_0.eContents().get(1);
+		private final Keyword cCommaKeyword_2_0_1_0 = (Keyword)cGroup_2_0_1.eContents().get(0);
+		private final Group cGroup_2_0_1_1 = (Group)cGroup_2_0_1.eContents().get(1);
+		private final Assignment cFieldsAssignment_2_0_1_1_0 = (Assignment)cGroup_2_0_1_1.eContents().get(0);
+		private final RuleCall cFieldsPatternFieldParserRuleCall_2_0_1_1_0_0 = (RuleCall)cFieldsAssignment_2_0_1_1_0.eContents().get(0);
+		private final Group cGroup_2_0_1_1_1 = (Group)cGroup_2_0_1_1.eContents().get(1);
+		private final Keyword cCommaKeyword_2_0_1_1_1_0 = (Keyword)cGroup_2_0_1_1_1.eContents().get(0);
+		private final Assignment cFieldsAssignment_2_0_1_1_1_1 = (Assignment)cGroup_2_0_1_1_1.eContents().get(1);
+		private final RuleCall cFieldsPatternFieldParserRuleCall_2_0_1_1_1_1_0 = (RuleCall)cFieldsAssignment_2_0_1_1_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_2_0_1_1_2 = (Keyword)cGroup_2_0_1_1.eContents().get(2);
+		private final Group cGroup_2_1 = (Group)cAlternatives_2.eContents().get(1);
+		private final Assignment cFieldsAssignment_2_1_0 = (Assignment)cGroup_2_1.eContents().get(0);
+		private final RuleCall cFieldsPositionalPatternFieldParserRuleCall_2_1_0_0 = (RuleCall)cFieldsAssignment_2_1_0.eContents().get(0);
+		private final Keyword cCommaKeyword_2_1_1 = (Keyword)cGroup_2_1.eContents().get(1);
+		private final Group cGroup_2_1_2 = (Group)cGroup_2_1.eContents().get(2);
+		private final Assignment cFieldsAssignment_2_1_2_0 = (Assignment)cGroup_2_1_2.eContents().get(0);
+		private final RuleCall cFieldsPatternFieldParserRuleCall_2_1_2_0_0 = (RuleCall)cFieldsAssignment_2_1_2_0.eContents().get(0);
+		private final Group cGroup_2_1_2_1 = (Group)cGroup_2_1_2.eContents().get(1);
+		private final Keyword cCommaKeyword_2_1_2_1_0 = (Keyword)cGroup_2_1_2_1.eContents().get(0);
+		private final Assignment cFieldsAssignment_2_1_2_1_1 = (Assignment)cGroup_2_1_2_1.eContents().get(1);
+		private final RuleCall cFieldsPatternFieldParserRuleCall_2_1_2_1_1_0 = (RuleCall)cFieldsAssignment_2_1_2_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_2_1_2_2 = (Keyword)cGroup_2_1_2.eContents().get(2);
+		private final Keyword cRightParenthesisKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		
+		//RecordPattern returns Pattern:
+		//    {RecordPattern} '(' (
+		//        fields+=ColonPatternField (',' (fields+=PatternField (',' fields+=PatternField)* ','?)?)? |
+		//        fields+=PositionalPatternField ',' (fields+=PatternField (',' fields+=PatternField)* ','?)?
+		//    )? ')';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{RecordPattern} '(' (
+		//    fields+=ColonPatternField (',' (fields+=PatternField (',' fields+=PatternField)* ','?)?)? |
+		//    fields+=PositionalPatternField ',' (fields+=PatternField (',' fields+=PatternField)* ','?)?
+		//)? ')'
+		public Group getGroup() { return cGroup; }
+		
+		//{RecordPattern}
+		public Action getRecordPatternAction_0() { return cRecordPatternAction_0; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_1() { return cLeftParenthesisKeyword_1; }
+		
+		//(
+		//       fields+=ColonPatternField (',' (fields+=PatternField (',' fields+=PatternField)* ','?)?)? |
+		//       fields+=PositionalPatternField ',' (fields+=PatternField (',' fields+=PatternField)* ','?)?
+		//   )?
+		public Alternatives getAlternatives_2() { return cAlternatives_2; }
+		
+		//fields+=ColonPatternField (',' (fields+=PatternField (',' fields+=PatternField)* ','?)?)?
+		public Group getGroup_2_0() { return cGroup_2_0; }
+		
+		//fields+=ColonPatternField
+		public Assignment getFieldsAssignment_2_0_0() { return cFieldsAssignment_2_0_0; }
+		
+		//ColonPatternField
+		public RuleCall getFieldsColonPatternFieldParserRuleCall_2_0_0_0() { return cFieldsColonPatternFieldParserRuleCall_2_0_0_0; }
+		
+		//(',' (fields+=PatternField (',' fields+=PatternField)* ','?)?)?
+		public Group getGroup_2_0_1() { return cGroup_2_0_1; }
+		
+		//','
+		public Keyword getCommaKeyword_2_0_1_0() { return cCommaKeyword_2_0_1_0; }
+		
+		//(fields+=PatternField (',' fields+=PatternField)* ','?)?
+		public Group getGroup_2_0_1_1() { return cGroup_2_0_1_1; }
+		
+		//fields+=PatternField
+		public Assignment getFieldsAssignment_2_0_1_1_0() { return cFieldsAssignment_2_0_1_1_0; }
+		
+		//PatternField
+		public RuleCall getFieldsPatternFieldParserRuleCall_2_0_1_1_0_0() { return cFieldsPatternFieldParserRuleCall_2_0_1_1_0_0; }
+		
+		//(',' fields+=PatternField)*
+		public Group getGroup_2_0_1_1_1() { return cGroup_2_0_1_1_1; }
+		
+		//','
+		public Keyword getCommaKeyword_2_0_1_1_1_0() { return cCommaKeyword_2_0_1_1_1_0; }
+		
+		//fields+=PatternField
+		public Assignment getFieldsAssignment_2_0_1_1_1_1() { return cFieldsAssignment_2_0_1_1_1_1; }
+		
+		//PatternField
+		public RuleCall getFieldsPatternFieldParserRuleCall_2_0_1_1_1_1_0() { return cFieldsPatternFieldParserRuleCall_2_0_1_1_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_2_0_1_1_2() { return cCommaKeyword_2_0_1_1_2; }
+		
+		//fields+=PositionalPatternField ',' (fields+=PatternField (',' fields+=PatternField)* ','?)?
+		public Group getGroup_2_1() { return cGroup_2_1; }
+		
+		//fields+=PositionalPatternField
+		public Assignment getFieldsAssignment_2_1_0() { return cFieldsAssignment_2_1_0; }
+		
+		//PositionalPatternField
+		public RuleCall getFieldsPositionalPatternFieldParserRuleCall_2_1_0_0() { return cFieldsPositionalPatternFieldParserRuleCall_2_1_0_0; }
+		
+		//','
+		public Keyword getCommaKeyword_2_1_1() { return cCommaKeyword_2_1_1; }
+		
+		//(fields+=PatternField (',' fields+=PatternField)* ','?)?
+		public Group getGroup_2_1_2() { return cGroup_2_1_2; }
+		
+		//fields+=PatternField
+		public Assignment getFieldsAssignment_2_1_2_0() { return cFieldsAssignment_2_1_2_0; }
+		
+		//PatternField
+		public RuleCall getFieldsPatternFieldParserRuleCall_2_1_2_0_0() { return cFieldsPatternFieldParserRuleCall_2_1_2_0_0; }
+		
+		//(',' fields+=PatternField)*
+		public Group getGroup_2_1_2_1() { return cGroup_2_1_2_1; }
+		
+		//','
+		public Keyword getCommaKeyword_2_1_2_1_0() { return cCommaKeyword_2_1_2_1_0; }
+		
+		//fields+=PatternField
+		public Assignment getFieldsAssignment_2_1_2_1_1() { return cFieldsAssignment_2_1_2_1_1; }
+		
+		//PatternField
+		public RuleCall getFieldsPatternFieldParserRuleCall_2_1_2_1_1_0() { return cFieldsPatternFieldParserRuleCall_2_1_2_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_2_1_2_2() { return cCommaKeyword_2_1_2_2; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_3() { return cRightParenthesisKeyword_3; }
+	}
+	public class PatternFieldElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.PatternField");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cColonPatternFieldParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cPositionalPatternFieldParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		
+		//PatternField:
+		//    ColonPatternField | PositionalPatternField;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//ColonPatternField | PositionalPatternField
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//ColonPatternField
+		public RuleCall getColonPatternFieldParserRuleCall_0() { return cColonPatternFieldParserRuleCall_0; }
+		
+		//PositionalPatternField
+		public RuleCall getPositionalPatternFieldParserRuleCall_1() { return cPositionalPatternFieldParserRuleCall_1; }
+	}
+	public class ColonPatternFieldElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ColonPatternField");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Group cGroup_0 = (Group)cGroup.eContents().get(0);
+		private final Group cGroup_0_0 = (Group)cGroup_0.eContents().get(0);
+		private final Assignment cNameAssignment_0_0_0 = (Assignment)cGroup_0_0.eContents().get(0);
+		private final RuleCall cNameIdentifierParserRuleCall_0_0_0_0 = (RuleCall)cNameAssignment_0_0_0.eContents().get(0);
+		private final Assignment cHasColonAssignment_0_0_1 = (Assignment)cGroup_0_0.eContents().get(1);
+		private final Keyword cHasColonColonKeyword_0_0_1_0 = (Keyword)cHasColonAssignment_0_0_1.eContents().get(0);
+		private final Assignment cPatternAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cPatternPatternParserRuleCall_1_0 = (RuleCall)cPatternAssignment_1.eContents().get(0);
+		
+		//ColonPatternField returns PatternField:
+		//    =>(name=Identifier? hasColon?=':') pattern=Pattern;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//=>(name=Identifier? hasColon?=':') pattern=Pattern
+		public Group getGroup() { return cGroup; }
+		
+		//=>(name=Identifier? hasColon?=':')
+		public Group getGroup_0() { return cGroup_0; }
+		
+		//name=Identifier? hasColon?=':'
+		public Group getGroup_0_0() { return cGroup_0_0; }
+		
+		//name=Identifier?
+		public Assignment getNameAssignment_0_0_0() { return cNameAssignment_0_0_0; }
+		
+		//Identifier
+		public RuleCall getNameIdentifierParserRuleCall_0_0_0_0() { return cNameIdentifierParserRuleCall_0_0_0_0; }
+		
+		//hasColon?=':'
+		public Assignment getHasColonAssignment_0_0_1() { return cHasColonAssignment_0_0_1; }
+		
+		//':'
+		public Keyword getHasColonColonKeyword_0_0_1_0() { return cHasColonColonKeyword_0_0_1_0; }
+		
+		//pattern=Pattern
+		public Assignment getPatternAssignment_1() { return cPatternAssignment_1; }
+		
+		//Pattern
+		public RuleCall getPatternPatternParserRuleCall_1_0() { return cPatternPatternParserRuleCall_1_0; }
+	}
+	public class PositionalPatternFieldElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.PositionalPatternField");
+		private final Assignment cPatternAssignment = (Assignment)rule.eContents().get(1);
+		private final RuleCall cPatternPatternParserRuleCall_0 = (RuleCall)cPatternAssignment.eContents().get(0);
+		
+		//PositionalPatternField returns PatternField:
+		//    pattern=Pattern;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//pattern=Pattern
+		public Assignment getPatternAssignment() { return cPatternAssignment; }
+		
+		//Pattern
+		public RuleCall getPatternPatternParserRuleCall_0() { return cPatternPatternParserRuleCall_0; }
+	}
+	public class ObjectPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ObjectPattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cObjectPatternAction_0 = (Action)cGroup.eContents().get(0);
+		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
+		private final Group cGroup_1_0 = (Group)cAlternatives_1.eContents().get(0);
+		private final Assignment cTypeNameAssignment_1_0_0 = (Assignment)cGroup_1_0.eContents().get(0);
+		private final RuleCall cTypeNameTypeNameParserRuleCall_1_0_0_0 = (RuleCall)cTypeNameAssignment_1_0_0.eContents().get(0);
+		private final Assignment cTypeArgumentsAssignment_1_0_1 = (Assignment)cGroup_1_0.eContents().get(1);
+		private final RuleCall cTypeArgumentsTypeArgumentsParserRuleCall_1_0_1_0 = (RuleCall)cTypeArgumentsAssignment_1_0_1.eContents().get(0);
+		private final Group cGroup_1_1 = (Group)cAlternatives_1.eContents().get(1);
+		private final Group cGroup_1_1_0 = (Group)cGroup_1_1.eContents().get(0);
+		private final Assignment cPrefixAssignment_1_1_0_0 = (Assignment)cGroup_1_1_0.eContents().get(0);
+		private final RuleCall cPrefixTypeIdentifierParserRuleCall_1_1_0_0_0 = (RuleCall)cPrefixAssignment_1_1_0_0.eContents().get(0);
+		private final Keyword cFullStopKeyword_1_1_0_1 = (Keyword)cGroup_1_1_0.eContents().get(1);
+		private final Assignment cIsFunctionAssignment_1_1_1 = (Assignment)cGroup_1_1.eContents().get(1);
+		private final Keyword cIsFunctionFunctionKeyword_1_1_1_0 = (Keyword)cIsFunctionAssignment_1_1_1.eContents().get(0);
+		private final Keyword cLeftParenthesisKeyword_2 = (Keyword)cGroup.eContents().get(2);
+		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
+		private final Assignment cFieldsAssignment_3_0 = (Assignment)cGroup_3.eContents().get(0);
+		private final RuleCall cFieldsPatternFieldParserRuleCall_3_0_0 = (RuleCall)cFieldsAssignment_3_0.eContents().get(0);
+		private final Group cGroup_3_1 = (Group)cGroup_3.eContents().get(1);
+		private final Keyword cCommaKeyword_3_1_0 = (Keyword)cGroup_3_1.eContents().get(0);
+		private final Assignment cFieldsAssignment_3_1_1 = (Assignment)cGroup_3_1.eContents().get(1);
+		private final RuleCall cFieldsPatternFieldParserRuleCall_3_1_1_0 = (RuleCall)cFieldsAssignment_3_1_1.eContents().get(0);
+		private final Keyword cCommaKeyword_3_2 = (Keyword)cGroup_3.eContents().get(2);
+		private final Keyword cRightParenthesisKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		
+		//ObjectPattern returns Pattern:
+		//    {ObjectPattern} (typeName=TypeName (typeArguments=TypeArguments)? | (prefix=TypeIdentifier '.')? isFunction?='Function')
+		//    '(' (fields+=PatternField (',' fields+=PatternField)* ','?)? ')';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{ObjectPattern} (typeName=TypeName (typeArguments=TypeArguments)? | (prefix=TypeIdentifier '.')? isFunction?='Function')
+		//'(' (fields+=PatternField (',' fields+=PatternField)* ','?)? ')'
+		public Group getGroup() { return cGroup; }
+		
+		//{ObjectPattern}
+		public Action getObjectPatternAction_0() { return cObjectPatternAction_0; }
+		
+		//(typeName=TypeName (typeArguments=TypeArguments)? | (prefix=TypeIdentifier '.')? isFunction?='Function')
+		public Alternatives getAlternatives_1() { return cAlternatives_1; }
+		
+		//typeName=TypeName (typeArguments=TypeArguments)?
+		public Group getGroup_1_0() { return cGroup_1_0; }
+		
+		//typeName=TypeName
+		public Assignment getTypeNameAssignment_1_0_0() { return cTypeNameAssignment_1_0_0; }
+		
+		//TypeName
+		public RuleCall getTypeNameTypeNameParserRuleCall_1_0_0_0() { return cTypeNameTypeNameParserRuleCall_1_0_0_0; }
+		
+		//(typeArguments=TypeArguments)?
+		public Assignment getTypeArgumentsAssignment_1_0_1() { return cTypeArgumentsAssignment_1_0_1; }
+		
+		//TypeArguments
+		public RuleCall getTypeArgumentsTypeArgumentsParserRuleCall_1_0_1_0() { return cTypeArgumentsTypeArgumentsParserRuleCall_1_0_1_0; }
+		
+		//(prefix=TypeIdentifier '.')? isFunction?='Function'
+		public Group getGroup_1_1() { return cGroup_1_1; }
+		
+		//(prefix=TypeIdentifier '.')?
+		public Group getGroup_1_1_0() { return cGroup_1_1_0; }
+		
+		//prefix=TypeIdentifier
+		public Assignment getPrefixAssignment_1_1_0_0() { return cPrefixAssignment_1_1_0_0; }
+		
+		//TypeIdentifier
+		public RuleCall getPrefixTypeIdentifierParserRuleCall_1_1_0_0_0() { return cPrefixTypeIdentifierParserRuleCall_1_1_0_0_0; }
+		
+		//'.'
+		public Keyword getFullStopKeyword_1_1_0_1() { return cFullStopKeyword_1_1_0_1; }
+		
+		//isFunction?='Function'
+		public Assignment getIsFunctionAssignment_1_1_1() { return cIsFunctionAssignment_1_1_1; }
+		
+		//'Function'
+		public Keyword getIsFunctionFunctionKeyword_1_1_1_0() { return cIsFunctionFunctionKeyword_1_1_1_0; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_2() { return cLeftParenthesisKeyword_2; }
+		
+		//(fields+=PatternField (',' fields+=PatternField)* ','?)?
+		public Group getGroup_3() { return cGroup_3; }
+		
+		//fields+=PatternField
+		public Assignment getFieldsAssignment_3_0() { return cFieldsAssignment_3_0; }
+		
+		//PatternField
+		public RuleCall getFieldsPatternFieldParserRuleCall_3_0_0() { return cFieldsPatternFieldParserRuleCall_3_0_0; }
+		
+		//(',' fields+=PatternField)*
+		public Group getGroup_3_1() { return cGroup_3_1; }
+		
+		//','
+		public Keyword getCommaKeyword_3_1_0() { return cCommaKeyword_3_1_0; }
+		
+		//fields+=PatternField
+		public Assignment getFieldsAssignment_3_1_1() { return cFieldsAssignment_3_1_1; }
+		
+		//PatternField
+		public RuleCall getFieldsPatternFieldParserRuleCall_3_1_1_0() { return cFieldsPatternFieldParserRuleCall_3_1_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_3_2() { return cCommaKeyword_3_2; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_4() { return cRightParenthesisKeyword_4; }
+	}
+	public class OuterPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.OuterPattern");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cParenthesizedPatternParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cListPatternParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cMapPatternParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
+		private final RuleCall cRecordPatternParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
+		private final RuleCall cObjectPatternParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
+		
+		//OuterPattern returns Pattern:
+		//    ParenthesizedPattern |
+		//    ListPattern |
+		//    MapPattern |
+		//    RecordPattern |
+		//    ObjectPattern;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//ParenthesizedPattern |
+		//ListPattern |
+		//MapPattern |
+		//RecordPattern |
+		//ObjectPattern
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//ParenthesizedPattern
+		public RuleCall getParenthesizedPatternParserRuleCall_0() { return cParenthesizedPatternParserRuleCall_0; }
+		
+		//ListPattern
+		public RuleCall getListPatternParserRuleCall_1() { return cListPatternParserRuleCall_1; }
+		
+		//MapPattern
+		public RuleCall getMapPatternParserRuleCall_2() { return cMapPatternParserRuleCall_2; }
+		
+		//RecordPattern
+		public RuleCall getRecordPatternParserRuleCall_3() { return cRecordPatternParserRuleCall_3; }
+		
+		//ObjectPattern
+		public RuleCall getObjectPatternParserRuleCall_4() { return cObjectPatternParserRuleCall_4; }
+	}
+	public class PatternVariableDeclarationElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.PatternVariableDeclaration");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cMetadataAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cMetadataMetadataParserRuleCall_0_0 = (RuleCall)cMetadataAssignment_0.eContents().get(0);
+		private final Alternatives cAlternatives_1 = (Alternatives)cGroup.eContents().get(1);
+		private final Assignment cIsFinalAssignment_1_0 = (Assignment)cAlternatives_1.eContents().get(0);
+		private final Keyword cIsFinalFinalKeyword_1_0_0 = (Keyword)cIsFinalAssignment_1_0.eContents().get(0);
+		private final Assignment cIsVarAssignment_1_1 = (Assignment)cAlternatives_1.eContents().get(1);
+		private final Keyword cIsVarVarKeyword_1_1_0 = (Keyword)cIsVarAssignment_1_1.eContents().get(0);
+		private final Assignment cPatternAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cPatternOuterPatternParserRuleCall_2_0 = (RuleCall)cPatternAssignment_2.eContents().get(0);
+		private final Keyword cEqualsSignKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cExpressionAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final RuleCall cExpressionExpressionParserRuleCall_4_0 = (RuleCall)cExpressionAssignment_4.eContents().get(0);
+		
+		//PatternVariableDeclaration:
+		//    (metadata+=Metadata)* (isFinal?='final' | isVar?='var') pattern=OuterPattern '=' expression=Expression;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//(metadata+=Metadata)* (isFinal?='final' | isVar?='var') pattern=OuterPattern '=' expression=Expression
+		public Group getGroup() { return cGroup; }
+		
+		//(metadata+=Metadata)*
+		public Assignment getMetadataAssignment_0() { return cMetadataAssignment_0; }
+		
+		//Metadata
+		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
+		
+		//(isFinal?='final' | isVar?='var')
+		public Alternatives getAlternatives_1() { return cAlternatives_1; }
+		
+		//isFinal?='final'
+		public Assignment getIsFinalAssignment_1_0() { return cIsFinalAssignment_1_0; }
+		
+		//'final'
+		public Keyword getIsFinalFinalKeyword_1_0_0() { return cIsFinalFinalKeyword_1_0_0; }
+		
+		//isVar?='var'
+		public Assignment getIsVarAssignment_1_1() { return cIsVarAssignment_1_1; }
+		
+		//'var'
+		public Keyword getIsVarVarKeyword_1_1_0() { return cIsVarVarKeyword_1_1_0; }
+		
+		//pattern=OuterPattern
+		public Assignment getPatternAssignment_2() { return cPatternAssignment_2; }
+		
+		//OuterPattern
+		public RuleCall getPatternOuterPatternParserRuleCall_2_0() { return cPatternOuterPatternParserRuleCall_2_0; }
+		
+		//'='
+		public Keyword getEqualsSignKeyword_3() { return cEqualsSignKeyword_3; }
+		
+		//expression=Expression
+		public Assignment getExpressionAssignment_4() { return cExpressionAssignment_4; }
+		
+		//Expression
+		public RuleCall getExpressionExpressionParserRuleCall_4_0() { return cExpressionExpressionParserRuleCall_4_0; }
+	}
+	public class GuardedPatternElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.GuardedPattern");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cPatternAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cPatternPatternParserRuleCall_0_0 = (RuleCall)cPatternAssignment_0.eContents().get(0);
+		private final Group cGroup_1 = (Group)cGroup.eContents().get(1);
+		private final Keyword cWhenKeyword_1_0 = (Keyword)cGroup_1.eContents().get(0);
+		private final Assignment cGuardAssignment_1_1 = (Assignment)cGroup_1.eContents().get(1);
+		private final RuleCall cGuardExpressionParserRuleCall_1_1_0 = (RuleCall)cGuardAssignment_1_1.eContents().get(0);
+		
+		//GuardedPattern:
+		//    pattern=Pattern ('when' guard=Expression)?;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//pattern=Pattern ('when' guard=Expression)?
+		public Group getGroup() { return cGroup; }
+		
+		//pattern=Pattern
+		public Assignment getPatternAssignment_0() { return cPatternAssignment_0; }
+		
+		//Pattern
+		public RuleCall getPatternPatternParserRuleCall_0_0() { return cPatternPatternParserRuleCall_0_0; }
+		
+		//('when' guard=Expression)?
+		public Group getGroup_1() { return cGroup_1; }
+		
+		//'when'
+		public Keyword getWhenKeyword_1_0() { return cWhenKeyword_1_0; }
+		
+		//guard=Expression
+		public Assignment getGuardAssignment_1_1() { return cGuardAssignment_1_1; }
+		
+		//Expression
+		public RuleCall getGuardExpressionParserRuleCall_1_1_0() { return cGuardExpressionParserRuleCall_1_1_0; }
 	}
 	public class DefaultCaseElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.DefaultCase");
@@ -9051,17 +11172,29 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
 		private final RuleCall cExternalGetterParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
 		private final RuleCall cExternalSetterParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
-		private final RuleCall cTopLevelGetterParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
-		private final RuleCall cTopLevelSetterParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
-		private final RuleCall cFunctionDeclarationParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
-		private final RuleCall cClassDeclarationParserRuleCall_5 = (RuleCall)cAlternatives.eContents().get(5);
-		private final RuleCall cMixinDeclarationParserRuleCall_6 = (RuleCall)cAlternatives.eContents().get(6);
-		private final RuleCall cExtensionDeclarationParserRuleCall_7 = (RuleCall)cAlternatives.eContents().get(7);
-		private final RuleCall cEnumDeclarationParserRuleCall_8 = (RuleCall)cAlternatives.eContents().get(8);
-		private final RuleCall cTypeAliasParserRuleCall_9 = (RuleCall)cAlternatives.eContents().get(9);
-		private final Group cGroup_10 = (Group)cAlternatives.eContents().get(10);
-		private final RuleCall cVariableDeclarationParserRuleCall_10_0 = (RuleCall)cGroup_10.eContents().get(0);
-		private final Keyword cSemicolonKeyword_10_1 = (Keyword)cGroup_10.eContents().get(1);
+		private final Group cGroup_2 = (Group)cAlternatives.eContents().get(2);
+		private final Group cGroup_2_0 = (Group)cGroup_2.eContents().get(0);
+		private final Action cFunctionDeclarationAction_2_0_0 = (Action)cGroup_2_0.eContents().get(0);
+		private final Assignment cMetadataAssignment_2_0_1 = (Assignment)cGroup_2_0.eContents().get(1);
+		private final RuleCall cMetadataMetadataParserRuleCall_2_0_1_0 = (RuleCall)cMetadataAssignment_2_0_1.eContents().get(0);
+		private final Assignment cIsExternalAssignment_2_0_2 = (Assignment)cGroup_2_0.eContents().get(2);
+		private final Keyword cIsExternalExternalKeyword_2_0_2_0 = (Keyword)cIsExternalAssignment_2_0_2.eContents().get(0);
+		private final Assignment cReturnTypeAssignment_2_0_3 = (Assignment)cGroup_2_0.eContents().get(3);
+		private final RuleCall cReturnTypeTypeParserRuleCall_2_0_3_0 = (RuleCall)cReturnTypeAssignment_2_0_3.eContents().get(0);
+		private final Assignment cNameAssignment_2_0_4 = (Assignment)cGroup_2_0.eContents().get(4);
+		private final RuleCall cNameIdentifierParserRuleCall_2_0_4_0 = (RuleCall)cNameAssignment_2_0_4.eContents().get(0);
+		private final Assignment cSignatureAssignment_2_0_5 = (Assignment)cGroup_2_0.eContents().get(5);
+		private final RuleCall cSignatureFormalParameterPartParserRuleCall_2_0_5_0 = (RuleCall)cSignatureAssignment_2_0_5.eContents().get(0);
+		private final Keyword cSemicolonKeyword_2_0_6 = (Keyword)cGroup_2_0.eContents().get(6);
+		private final RuleCall cClassDeclarationParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
+		private final RuleCall cMixinDeclarationParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
+		private final RuleCall cExtensionDeclarationParserRuleCall_5 = (RuleCall)cAlternatives.eContents().get(5);
+		private final RuleCall cEnumDeclarationParserRuleCall_6 = (RuleCall)cAlternatives.eContents().get(6);
+		private final RuleCall cTypeAliasParserRuleCall_7 = (RuleCall)cAlternatives.eContents().get(7);
+		private final Group cGroup_8 = (Group)cAlternatives.eContents().get(8);
+		private final RuleCall cVariableDeclarationParserRuleCall_8_0 = (RuleCall)cGroup_8.eContents().get(0);
+		private final Keyword cSemicolonKeyword_8_1 = (Keyword)cGroup_8.eContents().get(1);
+		private final RuleCall cTopLevelCallableParserRuleCall_9 = (RuleCall)cAlternatives.eContents().get(9);
 		
 		///* =========================================================================
 		// * 19. LIBRARIES AND SCRIPTS
@@ -9082,157 +11215,244 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		// * | (final | const) <type>? <staticFinalDeclarationList> ';'
 		// * | late final <type>? <initializedIdentifierList> ';'
 		// * | late? <varOrType> <initializedIdentifierList> ';'
+		// *
+		// * [Disambiguation Note: VariableDeclaration ';' and all keyword-led / external declarations
+		// * appear before TopLevelCallable. Making TopLevelCallable the last alternative ensures ANTLR 3's
+		// * backtrack=true decision commits unconditionally without wrapping FunctionBody in a syntactic
+		// * predicate, keeping syntax errors inside function, getter, and setter bodies local.]
 		// */
 		//TopLevelDeclaration:
-		//    // External top-level getter: external type? get name;
 		//    ExternalGetter |
-		//    // External top-level setter: external type? set name(params);
 		//    ExternalSetter |
-		//    // Top-level getter with body: type? get name { ... }
-		//    TopLevelGetter |
-		//    // Top-level setter with body: type? set name(params) { ... }
-		//    TopLevelSetter |
-		//    // Regular or external function declaration
-		//    FunctionDeclaration |
+		//    (=>({FunctionDeclaration} (metadata+=Metadata)* isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';')) |
 		//    ClassDeclaration |
 		//    MixinDeclaration |
 		//    ExtensionDeclaration |
 		//    EnumDeclaration |
 		//    TypeAlias |
-		//    VariableDeclaration ';';
+		//    VariableDeclaration ';' |
+		//    TopLevelCallable;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//// External top-level getter: external type? get name;
 		//ExternalGetter |
-		//// External top-level setter: external type? set name(params);
 		//ExternalSetter |
-		//// Top-level getter with body: type? get name { ... }
-		//TopLevelGetter |
-		//// Top-level setter with body: type? set name(params) { ... }
-		//TopLevelSetter |
-		//// Regular or external function declaration
-		//FunctionDeclaration |
+		//(=>({FunctionDeclaration} (metadata+=Metadata)* isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';')) |
 		//ClassDeclaration |
 		//MixinDeclaration |
 		//ExtensionDeclaration |
 		//EnumDeclaration |
 		//TypeAlias |
-		//VariableDeclaration ';'
+		//VariableDeclaration ';' |
+		//TopLevelCallable
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
-		//// External top-level getter: external type? get name;
 		//ExternalGetter
 		public RuleCall getExternalGetterParserRuleCall_0() { return cExternalGetterParserRuleCall_0; }
 		
-		//// External top-level setter: external type? set name(params);
 		//ExternalSetter
 		public RuleCall getExternalSetterParserRuleCall_1() { return cExternalSetterParserRuleCall_1; }
 		
-		//// Top-level getter with body: type? get name { ... }
-		//TopLevelGetter
-		public RuleCall getTopLevelGetterParserRuleCall_2() { return cTopLevelGetterParserRuleCall_2; }
+		//(=>({FunctionDeclaration} (metadata+=Metadata)* isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';'))
+		public Group getGroup_2() { return cGroup_2; }
 		
-		//// Top-level setter with body: type? set name(params) { ... }
-		//TopLevelSetter
-		public RuleCall getTopLevelSetterParserRuleCall_3() { return cTopLevelSetterParserRuleCall_3; }
+		//{FunctionDeclaration} (metadata+=Metadata)* isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';'
+		public Group getGroup_2_0() { return cGroup_2_0; }
 		
-		//// Regular or external function declaration
-		//FunctionDeclaration
-		public RuleCall getFunctionDeclarationParserRuleCall_4() { return cFunctionDeclarationParserRuleCall_4; }
+		//{FunctionDeclaration}
+		public Action getFunctionDeclarationAction_2_0_0() { return cFunctionDeclarationAction_2_0_0; }
 		
-		//ClassDeclaration
-		public RuleCall getClassDeclarationParserRuleCall_5() { return cClassDeclarationParserRuleCall_5; }
+		//(metadata+=Metadata)*
+		public Assignment getMetadataAssignment_2_0_1() { return cMetadataAssignment_2_0_1; }
 		
-		//MixinDeclaration
-		public RuleCall getMixinDeclarationParserRuleCall_6() { return cMixinDeclarationParserRuleCall_6; }
+		//Metadata
+		public RuleCall getMetadataMetadataParserRuleCall_2_0_1_0() { return cMetadataMetadataParserRuleCall_2_0_1_0; }
 		
-		//ExtensionDeclaration
-		public RuleCall getExtensionDeclarationParserRuleCall_7() { return cExtensionDeclarationParserRuleCall_7; }
+		//isExternal?='external'
+		public Assignment getIsExternalAssignment_2_0_2() { return cIsExternalAssignment_2_0_2; }
 		
-		//EnumDeclaration
-		public RuleCall getEnumDeclarationParserRuleCall_8() { return cEnumDeclarationParserRuleCall_8; }
+		//'external'
+		public Keyword getIsExternalExternalKeyword_2_0_2_0() { return cIsExternalExternalKeyword_2_0_2_0; }
 		
-		//TypeAlias
-		public RuleCall getTypeAliasParserRuleCall_9() { return cTypeAliasParserRuleCall_9; }
+		//(returnType=Type)?
+		public Assignment getReturnTypeAssignment_2_0_3() { return cReturnTypeAssignment_2_0_3; }
 		
-		//VariableDeclaration ';'
-		public Group getGroup_10() { return cGroup_10; }
+		//Type
+		public RuleCall getReturnTypeTypeParserRuleCall_2_0_3_0() { return cReturnTypeTypeParserRuleCall_2_0_3_0; }
 		
-		//VariableDeclaration
-		public RuleCall getVariableDeclarationParserRuleCall_10_0() { return cVariableDeclarationParserRuleCall_10_0; }
+		//name=Identifier
+		public Assignment getNameAssignment_2_0_4() { return cNameAssignment_2_0_4; }
+		
+		//Identifier
+		public RuleCall getNameIdentifierParserRuleCall_2_0_4_0() { return cNameIdentifierParserRuleCall_2_0_4_0; }
+		
+		//signature=FormalParameterPart
+		public Assignment getSignatureAssignment_2_0_5() { return cSignatureAssignment_2_0_5; }
+		
+		//FormalParameterPart
+		public RuleCall getSignatureFormalParameterPartParserRuleCall_2_0_5_0() { return cSignatureFormalParameterPartParserRuleCall_2_0_5_0; }
 		
 		//';'
-		public Keyword getSemicolonKeyword_10_1() { return cSemicolonKeyword_10_1; }
-	}
-	public class TopLevelGetterElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.TopLevelGetter");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Assignment cMetadataAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final RuleCall cMetadataMetadataParserRuleCall_0_0 = (RuleCall)cMetadataAssignment_0.eContents().get(0);
-		private final Assignment cSignatureAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cSignatureGetterSignatureParserRuleCall_1_0 = (RuleCall)cSignatureAssignment_1.eContents().get(0);
-		private final Assignment cBodyAssignment_2 = (Assignment)cGroup.eContents().get(2);
-		private final RuleCall cBodyFunctionBodyParserRuleCall_2_0 = (RuleCall)cBodyAssignment_2.eContents().get(0);
+		public Keyword getSemicolonKeyword_2_0_6() { return cSemicolonKeyword_2_0_6; }
 		
-		//TopLevelGetter:
-		//    (metadata+=Metadata)* signature=GetterSignature body=FunctionBody;
+		//ClassDeclaration
+		public RuleCall getClassDeclarationParserRuleCall_3() { return cClassDeclarationParserRuleCall_3; }
+		
+		//MixinDeclaration
+		public RuleCall getMixinDeclarationParserRuleCall_4() { return cMixinDeclarationParserRuleCall_4; }
+		
+		//ExtensionDeclaration
+		public RuleCall getExtensionDeclarationParserRuleCall_5() { return cExtensionDeclarationParserRuleCall_5; }
+		
+		//EnumDeclaration
+		public RuleCall getEnumDeclarationParserRuleCall_6() { return cEnumDeclarationParserRuleCall_6; }
+		
+		//TypeAlias
+		public RuleCall getTypeAliasParserRuleCall_7() { return cTypeAliasParserRuleCall_7; }
+		
+		//VariableDeclaration ';'
+		public Group getGroup_8() { return cGroup_8; }
+		
+		//VariableDeclaration
+		public RuleCall getVariableDeclarationParserRuleCall_8_0() { return cVariableDeclarationParserRuleCall_8_0; }
+		
+		//';'
+		public Keyword getSemicolonKeyword_8_1() { return cSemicolonKeyword_8_1; }
+		
+		//TopLevelCallable
+		public RuleCall getTopLevelCallableParserRuleCall_9() { return cTopLevelCallableParserRuleCall_9; }
+	}
+	public class TopLevelCallableElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.TopLevelCallable");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Alternatives cAlternatives_0 = (Alternatives)cGroup.eContents().get(0);
+		private final Group cGroup_0_0 = (Group)cAlternatives_0.eContents().get(0);
+		private final Group cGroup_0_0_0 = (Group)cGroup_0_0.eContents().get(0);
+		private final Action cTopLevelGetterAction_0_0_0_0 = (Action)cGroup_0_0_0.eContents().get(0);
+		private final Assignment cMetadataAssignment_0_0_0_1 = (Assignment)cGroup_0_0_0.eContents().get(1);
+		private final RuleCall cMetadataMetadataParserRuleCall_0_0_0_1_0 = (RuleCall)cMetadataAssignment_0_0_0_1.eContents().get(0);
+		private final Assignment cSignatureAssignment_0_0_0_2 = (Assignment)cGroup_0_0_0.eContents().get(2);
+		private final RuleCall cSignatureGetterSignatureParserRuleCall_0_0_0_2_0 = (RuleCall)cSignatureAssignment_0_0_0_2.eContents().get(0);
+		private final Group cGroup_0_1 = (Group)cAlternatives_0.eContents().get(1);
+		private final Group cGroup_0_1_0 = (Group)cGroup_0_1.eContents().get(0);
+		private final Action cTopLevelSetterAction_0_1_0_0 = (Action)cGroup_0_1_0.eContents().get(0);
+		private final Assignment cMetadataAssignment_0_1_0_1 = (Assignment)cGroup_0_1_0.eContents().get(1);
+		private final RuleCall cMetadataMetadataParserRuleCall_0_1_0_1_0 = (RuleCall)cMetadataAssignment_0_1_0_1.eContents().get(0);
+		private final Assignment cSignatureAssignment_0_1_0_2 = (Assignment)cGroup_0_1_0.eContents().get(2);
+		private final RuleCall cSignatureSetterSignatureParserRuleCall_0_1_0_2_0 = (RuleCall)cSignatureAssignment_0_1_0_2.eContents().get(0);
+		private final Group cGroup_0_2 = (Group)cAlternatives_0.eContents().get(2);
+		private final Action cFunctionDeclarationAction_0_2_0 = (Action)cGroup_0_2.eContents().get(0);
+		private final Assignment cMetadataAssignment_0_2_1 = (Assignment)cGroup_0_2.eContents().get(1);
+		private final RuleCall cMetadataMetadataParserRuleCall_0_2_1_0 = (RuleCall)cMetadataAssignment_0_2_1.eContents().get(0);
+		private final Assignment cReturnTypeAssignment_0_2_2 = (Assignment)cGroup_0_2.eContents().get(2);
+		private final RuleCall cReturnTypeTypeParserRuleCall_0_2_2_0 = (RuleCall)cReturnTypeAssignment_0_2_2.eContents().get(0);
+		private final Assignment cNameAssignment_0_2_3 = (Assignment)cGroup_0_2.eContents().get(3);
+		private final RuleCall cNameFunctionNameIdentifierParserRuleCall_0_2_3_0 = (RuleCall)cNameAssignment_0_2_3.eContents().get(0);
+		private final Assignment cSignatureAssignment_0_2_4 = (Assignment)cGroup_0_2.eContents().get(4);
+		private final RuleCall cSignatureFormalParameterPartParserRuleCall_0_2_4_0 = (RuleCall)cSignatureAssignment_0_2_4.eContents().get(0);
+		private final Assignment cBodyAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cBodyFunctionBodyParserRuleCall_1_0 = (RuleCall)cBodyAssignment_1.eContents().get(0);
+		
+		//TopLevelCallable:
+		//    (
+		//        (=>({TopLevelGetter} (metadata+=Metadata)* signature=GetterSignature)) |
+		//        (=>({TopLevelSetter} (metadata+=Metadata)* signature=SetterSignature)) |
+		//        ({FunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart)
+		//    )
+		//    body=FunctionBody;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//(metadata+=Metadata)* signature=GetterSignature body=FunctionBody
+		//(
+		//    (=>({TopLevelGetter} (metadata+=Metadata)* signature=GetterSignature)) |
+		//    (=>({TopLevelSetter} (metadata+=Metadata)* signature=SetterSignature)) |
+		//    ({FunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart)
+		//)
+		//body=FunctionBody
 		public Group getGroup() { return cGroup; }
 		
+		//(
+		//    (=>({TopLevelGetter} (metadata+=Metadata)* signature=GetterSignature)) |
+		//    (=>({TopLevelSetter} (metadata+=Metadata)* signature=SetterSignature)) |
+		//    ({FunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart)
+		//)
+		public Alternatives getAlternatives_0() { return cAlternatives_0; }
+		
+		//(=>({TopLevelGetter} (metadata+=Metadata)* signature=GetterSignature))
+		public Group getGroup_0_0() { return cGroup_0_0; }
+		
+		//{TopLevelGetter} (metadata+=Metadata)* signature=GetterSignature
+		public Group getGroup_0_0_0() { return cGroup_0_0_0; }
+		
+		//{TopLevelGetter}
+		public Action getTopLevelGetterAction_0_0_0_0() { return cTopLevelGetterAction_0_0_0_0; }
+		
 		//(metadata+=Metadata)*
-		public Assignment getMetadataAssignment_0() { return cMetadataAssignment_0; }
+		public Assignment getMetadataAssignment_0_0_0_1() { return cMetadataAssignment_0_0_0_1; }
 		
 		//Metadata
-		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
+		public RuleCall getMetadataMetadataParserRuleCall_0_0_0_1_0() { return cMetadataMetadataParserRuleCall_0_0_0_1_0; }
 		
 		//signature=GetterSignature
-		public Assignment getSignatureAssignment_1() { return cSignatureAssignment_1; }
+		public Assignment getSignatureAssignment_0_0_0_2() { return cSignatureAssignment_0_0_0_2; }
 		
 		//GetterSignature
-		public RuleCall getSignatureGetterSignatureParserRuleCall_1_0() { return cSignatureGetterSignatureParserRuleCall_1_0; }
+		public RuleCall getSignatureGetterSignatureParserRuleCall_0_0_0_2_0() { return cSignatureGetterSignatureParserRuleCall_0_0_0_2_0; }
 		
-		//body=FunctionBody
-		public Assignment getBodyAssignment_2() { return cBodyAssignment_2; }
+		//(=>({TopLevelSetter} (metadata+=Metadata)* signature=SetterSignature))
+		public Group getGroup_0_1() { return cGroup_0_1; }
 		
-		//FunctionBody
-		public RuleCall getBodyFunctionBodyParserRuleCall_2_0() { return cBodyFunctionBodyParserRuleCall_2_0; }
-	}
-	public class TopLevelSetterElements extends AbstractParserRuleElementFinder {
-		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.TopLevelSetter");
-		private final Group cGroup = (Group)rule.eContents().get(1);
-		private final Assignment cMetadataAssignment_0 = (Assignment)cGroup.eContents().get(0);
-		private final RuleCall cMetadataMetadataParserRuleCall_0_0 = (RuleCall)cMetadataAssignment_0.eContents().get(0);
-		private final Assignment cSignatureAssignment_1 = (Assignment)cGroup.eContents().get(1);
-		private final RuleCall cSignatureSetterSignatureParserRuleCall_1_0 = (RuleCall)cSignatureAssignment_1.eContents().get(0);
-		private final Assignment cBodyAssignment_2 = (Assignment)cGroup.eContents().get(2);
-		private final RuleCall cBodyFunctionBodyParserRuleCall_2_0 = (RuleCall)cBodyAssignment_2.eContents().get(0);
+		//{TopLevelSetter} (metadata+=Metadata)* signature=SetterSignature
+		public Group getGroup_0_1_0() { return cGroup_0_1_0; }
 		
-		//TopLevelSetter:
-		//    (metadata+=Metadata)* signature=SetterSignature body=FunctionBody;
-		@Override public ParserRule getRule() { return rule; }
-		
-		//(metadata+=Metadata)* signature=SetterSignature body=FunctionBody
-		public Group getGroup() { return cGroup; }
+		//{TopLevelSetter}
+		public Action getTopLevelSetterAction_0_1_0_0() { return cTopLevelSetterAction_0_1_0_0; }
 		
 		//(metadata+=Metadata)*
-		public Assignment getMetadataAssignment_0() { return cMetadataAssignment_0; }
+		public Assignment getMetadataAssignment_0_1_0_1() { return cMetadataAssignment_0_1_0_1; }
 		
 		//Metadata
-		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
+		public RuleCall getMetadataMetadataParserRuleCall_0_1_0_1_0() { return cMetadataMetadataParserRuleCall_0_1_0_1_0; }
 		
 		//signature=SetterSignature
-		public Assignment getSignatureAssignment_1() { return cSignatureAssignment_1; }
+		public Assignment getSignatureAssignment_0_1_0_2() { return cSignatureAssignment_0_1_0_2; }
 		
 		//SetterSignature
-		public RuleCall getSignatureSetterSignatureParserRuleCall_1_0() { return cSignatureSetterSignatureParserRuleCall_1_0; }
+		public RuleCall getSignatureSetterSignatureParserRuleCall_0_1_0_2_0() { return cSignatureSetterSignatureParserRuleCall_0_1_0_2_0; }
+		
+		//({FunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart)
+		public Group getGroup_0_2() { return cGroup_0_2; }
+		
+		//{FunctionDeclaration}
+		public Action getFunctionDeclarationAction_0_2_0() { return cFunctionDeclarationAction_0_2_0; }
+		
+		//(metadata+=Metadata)*
+		public Assignment getMetadataAssignment_0_2_1() { return cMetadataAssignment_0_2_1; }
+		
+		//Metadata
+		public RuleCall getMetadataMetadataParserRuleCall_0_2_1_0() { return cMetadataMetadataParserRuleCall_0_2_1_0; }
+		
+		//(returnType=Type)?
+		public Assignment getReturnTypeAssignment_0_2_2() { return cReturnTypeAssignment_0_2_2; }
+		
+		//Type
+		public RuleCall getReturnTypeTypeParserRuleCall_0_2_2_0() { return cReturnTypeTypeParserRuleCall_0_2_2_0; }
+		
+		//name=FunctionNameIdentifier
+		public Assignment getNameAssignment_0_2_3() { return cNameAssignment_0_2_3; }
+		
+		//FunctionNameIdentifier
+		public RuleCall getNameFunctionNameIdentifierParserRuleCall_0_2_3_0() { return cNameFunctionNameIdentifierParserRuleCall_0_2_3_0; }
+		
+		//signature=FormalParameterPart
+		public Assignment getSignatureAssignment_0_2_4() { return cSignatureAssignment_0_2_4; }
+		
+		//FormalParameterPart
+		public RuleCall getSignatureFormalParameterPartParserRuleCall_0_2_4_0() { return cSignatureFormalParameterPartParserRuleCall_0_2_4_0; }
 		
 		//body=FunctionBody
-		public Assignment getBodyAssignment_2() { return cBodyAssignment_2; }
+		public Assignment getBodyAssignment_1() { return cBodyAssignment_1; }
 		
 		//FunctionBody
-		public RuleCall getBodyFunctionBodyParserRuleCall_2_0() { return cBodyFunctionBodyParserRuleCall_2_0; }
+		public RuleCall getBodyFunctionBodyParserRuleCall_1_0() { return cBodyFunctionBodyParserRuleCall_1_0; }
 	}
 	public class ExternalGetterElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.ExternalGetter");
@@ -9862,10 +12082,12 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		// * ========================================================================= */
 		///*
 		// * Spec §20.1 Static Types
+		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
+		// * Added RecordType to TypeNotVoid and TypeNotFunction.
 		// *
 		// * <type> ::= <functionType> '?'? | <typeNotFunction>
-		// * <typeNotVoid> ::= <functionType> '?'? | <typeNotVoidNotFunction> '?'?
-		// * <typeNotFunction> ::= void | <typeNotVoidNotFunction> '?'?
+		// * <typeNotVoid> ::= <functionType> '?'? | <recordType> '?'? | <typeNotVoidNotFunction> '?'?
+		// * <typeNotFunction> ::= void | <recordType> '?'? | <typeNotVoidNotFunction> '?'?
 		// * <typeNotVoidNotFunction> ::= <typeName> <typeArguments>? | (<typeIdentifier> '.')? Function
 		// * <typeName> ::= <typeIdentifier> ('.' <typeIdentifier>)?
 		// * <typeArguments> ::= '<' <typeList> '>'
@@ -9887,34 +12109,41 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.TypeNotVoid");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
 		private final RuleCall cFunctionTypeParserRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
-		private final RuleCall cTypeNotVoidNotFunctionParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cRecordTypeParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cTypeNotVoidNotFunctionParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
 		
 		//TypeNotVoid returns Type:
-		//    FunctionType | TypeNotVoidNotFunction;
+		//    FunctionType | RecordType | TypeNotVoidNotFunction;
 		@Override public ParserRule getRule() { return rule; }
 		
-		//FunctionType | TypeNotVoidNotFunction
+		//FunctionType | RecordType | TypeNotVoidNotFunction
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
 		//FunctionType
 		public RuleCall getFunctionTypeParserRuleCall_0() { return cFunctionTypeParserRuleCall_0; }
 		
+		//RecordType
+		public RuleCall getRecordTypeParserRuleCall_1() { return cRecordTypeParserRuleCall_1; }
+		
 		//TypeNotVoidNotFunction
-		public RuleCall getTypeNotVoidNotFunctionParserRuleCall_1() { return cTypeNotVoidNotFunctionParserRuleCall_1; }
+		public RuleCall getTypeNotVoidNotFunctionParserRuleCall_2() { return cTypeNotVoidNotFunctionParserRuleCall_2; }
 	}
 	public class TypeNotFunctionElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.TypeNotFunction");
 		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
 		private final Assignment cIsVoidAssignment_0 = (Assignment)cAlternatives.eContents().get(0);
 		private final Keyword cIsVoidVoidKeyword_0_0 = (Keyword)cIsVoidAssignment_0.eContents().get(0);
-		private final RuleCall cTypeNotVoidNotFunctionParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cRecordTypeParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		private final RuleCall cTypeNotVoidNotFunctionParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
 		
 		//TypeNotFunction:
 		//    isVoid?='void' |
+		//    RecordType |
 		//    TypeNotVoidNotFunction;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//isVoid?='void' |
+		//RecordType |
 		//TypeNotVoidNotFunction
 		public Alternatives getAlternatives() { return cAlternatives; }
 		
@@ -9924,8 +12153,280 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		//'void'
 		public Keyword getIsVoidVoidKeyword_0_0() { return cIsVoidVoidKeyword_0_0; }
 		
+		//RecordType
+		public RuleCall getRecordTypeParserRuleCall_1() { return cRecordTypeParserRuleCall_1; }
+		
 		//TypeNotVoidNotFunction
-		public RuleCall getTypeNotVoidNotFunctionParserRuleCall_1() { return cTypeNotVoidNotFunctionParserRuleCall_1; }
+		public RuleCall getTypeNotVoidNotFunctionParserRuleCall_2() { return cTypeNotVoidNotFunctionParserRuleCall_2; }
+	}
+	public class RecordTypeElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.RecordType");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Action cRecordTypeAction_0 = (Action)cGroup.eContents().get(0);
+		private final Keyword cLeftParenthesisKeyword_1 = (Keyword)cGroup.eContents().get(1);
+		private final Alternatives cAlternatives_2 = (Alternatives)cGroup.eContents().get(2);
+		private final Group cGroup_2_0 = (Group)cAlternatives_2.eContents().get(0);
+		private final Assignment cFieldsAssignment_2_0_0 = (Assignment)cGroup_2_0.eContents().get(0);
+		private final RuleCall cFieldsRecordTypeFieldParserRuleCall_2_0_0_0 = (RuleCall)cFieldsAssignment_2_0_0.eContents().get(0);
+		private final Keyword cCommaKeyword_2_0_1 = (Keyword)cGroup_2_0.eContents().get(1);
+		private final Alternatives cAlternatives_2_0_2 = (Alternatives)cGroup_2_0.eContents().get(2);
+		private final Assignment cNamedFieldsAssignment_2_0_2_0 = (Assignment)cAlternatives_2_0_2.eContents().get(0);
+		private final RuleCall cNamedFieldsRecordTypeNamedFieldsParserRuleCall_2_0_2_0_0 = (RuleCall)cNamedFieldsAssignment_2_0_2_0.eContents().get(0);
+		private final Group cGroup_2_0_2_1 = (Group)cAlternatives_2_0_2.eContents().get(1);
+		private final Assignment cFieldsAssignment_2_0_2_1_0 = (Assignment)cGroup_2_0_2_1.eContents().get(0);
+		private final RuleCall cFieldsRecordTypeFieldParserRuleCall_2_0_2_1_0_0 = (RuleCall)cFieldsAssignment_2_0_2_1_0.eContents().get(0);
+		private final Group cGroup_2_0_2_1_1 = (Group)cGroup_2_0_2_1.eContents().get(1);
+		private final Keyword cCommaKeyword_2_0_2_1_1_0 = (Keyword)cGroup_2_0_2_1_1.eContents().get(0);
+		private final Assignment cFieldsAssignment_2_0_2_1_1_1 = (Assignment)cGroup_2_0_2_1_1.eContents().get(1);
+		private final RuleCall cFieldsRecordTypeFieldParserRuleCall_2_0_2_1_1_1_0 = (RuleCall)cFieldsAssignment_2_0_2_1_1_1.eContents().get(0);
+		private final Alternatives cAlternatives_2_0_2_1_2 = (Alternatives)cGroup_2_0_2_1.eContents().get(2);
+		private final Group cGroup_2_0_2_1_2_0 = (Group)cAlternatives_2_0_2_1_2.eContents().get(0);
+		private final Keyword cCommaKeyword_2_0_2_1_2_0_0 = (Keyword)cGroup_2_0_2_1_2_0.eContents().get(0);
+		private final Assignment cNamedFieldsAssignment_2_0_2_1_2_0_1 = (Assignment)cGroup_2_0_2_1_2_0.eContents().get(1);
+		private final RuleCall cNamedFieldsRecordTypeNamedFieldsParserRuleCall_2_0_2_1_2_0_1_0 = (RuleCall)cNamedFieldsAssignment_2_0_2_1_2_0_1.eContents().get(0);
+		private final Keyword cCommaKeyword_2_0_2_1_2_1 = (Keyword)cAlternatives_2_0_2_1_2.eContents().get(1);
+		private final Assignment cNamedFieldsAssignment_2_1 = (Assignment)cAlternatives_2.eContents().get(1);
+		private final RuleCall cNamedFieldsRecordTypeNamedFieldsParserRuleCall_2_1_0 = (RuleCall)cNamedFieldsAssignment_2_1.eContents().get(0);
+		private final Keyword cRightParenthesisKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Assignment cIsNullableAssignment_4 = (Assignment)cGroup.eContents().get(4);
+		private final Keyword cIsNullableQuestionMarkKeyword_4_0 = (Keyword)cIsNullableAssignment_4.eContents().get(0);
+		
+		///*
+		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
+		// * Record types: (), (T,), (T1, T2), ({T name}), (T1, {T2 name}), optionally nullable ('?').
+		// * Single positional fields require a trailing comma to match Dart 3 record syntax.
+		// */
+		//RecordType returns TypeNotFunction:
+		//    {RecordType} '(' (
+		//        fields+=RecordTypeField ',' (
+		//            namedFields=RecordTypeNamedFields |
+		//            fields+=RecordTypeField (',' fields+=RecordTypeField)* (',' namedFields=RecordTypeNamedFields | ',')?
+		//        )? |
+		//        namedFields=RecordTypeNamedFields
+		//    )? ')' (isNullable?='?')?;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//{RecordType} '(' (
+		//    fields+=RecordTypeField ',' (
+		//        namedFields=RecordTypeNamedFields |
+		//        fields+=RecordTypeField (',' fields+=RecordTypeField)* (',' namedFields=RecordTypeNamedFields | ',')?
+		//    )? |
+		//    namedFields=RecordTypeNamedFields
+		//)? ')' (isNullable?='?')?
+		public Group getGroup() { return cGroup; }
+		
+		//{RecordType}
+		public Action getRecordTypeAction_0() { return cRecordTypeAction_0; }
+		
+		//'('
+		public Keyword getLeftParenthesisKeyword_1() { return cLeftParenthesisKeyword_1; }
+		
+		//(
+		//       fields+=RecordTypeField ',' (
+		//           namedFields=RecordTypeNamedFields |
+		//           fields+=RecordTypeField (',' fields+=RecordTypeField)* (',' namedFields=RecordTypeNamedFields | ',')?
+		//       )? |
+		//       namedFields=RecordTypeNamedFields
+		//   )?
+		public Alternatives getAlternatives_2() { return cAlternatives_2; }
+		
+		//fields+=RecordTypeField ',' (
+		//    namedFields=RecordTypeNamedFields |
+		//    fields+=RecordTypeField (',' fields+=RecordTypeField)* (',' namedFields=RecordTypeNamedFields | ',')?
+		//)?
+		public Group getGroup_2_0() { return cGroup_2_0; }
+		
+		//fields+=RecordTypeField
+		public Assignment getFieldsAssignment_2_0_0() { return cFieldsAssignment_2_0_0; }
+		
+		//RecordTypeField
+		public RuleCall getFieldsRecordTypeFieldParserRuleCall_2_0_0_0() { return cFieldsRecordTypeFieldParserRuleCall_2_0_0_0; }
+		
+		//','
+		public Keyword getCommaKeyword_2_0_1() { return cCommaKeyword_2_0_1; }
+		
+		//(
+		//           namedFields=RecordTypeNamedFields |
+		//           fields+=RecordTypeField (',' fields+=RecordTypeField)* (',' namedFields=RecordTypeNamedFields | ',')?
+		//       )?
+		public Alternatives getAlternatives_2_0_2() { return cAlternatives_2_0_2; }
+		
+		//namedFields=RecordTypeNamedFields
+		public Assignment getNamedFieldsAssignment_2_0_2_0() { return cNamedFieldsAssignment_2_0_2_0; }
+		
+		//RecordTypeNamedFields
+		public RuleCall getNamedFieldsRecordTypeNamedFieldsParserRuleCall_2_0_2_0_0() { return cNamedFieldsRecordTypeNamedFieldsParserRuleCall_2_0_2_0_0; }
+		
+		//fields+=RecordTypeField (',' fields+=RecordTypeField)* (',' namedFields=RecordTypeNamedFields | ',')?
+		public Group getGroup_2_0_2_1() { return cGroup_2_0_2_1; }
+		
+		//fields+=RecordTypeField
+		public Assignment getFieldsAssignment_2_0_2_1_0() { return cFieldsAssignment_2_0_2_1_0; }
+		
+		//RecordTypeField
+		public RuleCall getFieldsRecordTypeFieldParserRuleCall_2_0_2_1_0_0() { return cFieldsRecordTypeFieldParserRuleCall_2_0_2_1_0_0; }
+		
+		//(',' fields+=RecordTypeField)*
+		public Group getGroup_2_0_2_1_1() { return cGroup_2_0_2_1_1; }
+		
+		//','
+		public Keyword getCommaKeyword_2_0_2_1_1_0() { return cCommaKeyword_2_0_2_1_1_0; }
+		
+		//fields+=RecordTypeField
+		public Assignment getFieldsAssignment_2_0_2_1_1_1() { return cFieldsAssignment_2_0_2_1_1_1; }
+		
+		//RecordTypeField
+		public RuleCall getFieldsRecordTypeFieldParserRuleCall_2_0_2_1_1_1_0() { return cFieldsRecordTypeFieldParserRuleCall_2_0_2_1_1_1_0; }
+		
+		//(',' namedFields=RecordTypeNamedFields | ',')?
+		public Alternatives getAlternatives_2_0_2_1_2() { return cAlternatives_2_0_2_1_2; }
+		
+		//',' namedFields=RecordTypeNamedFields
+		public Group getGroup_2_0_2_1_2_0() { return cGroup_2_0_2_1_2_0; }
+		
+		//','
+		public Keyword getCommaKeyword_2_0_2_1_2_0_0() { return cCommaKeyword_2_0_2_1_2_0_0; }
+		
+		//namedFields=RecordTypeNamedFields
+		public Assignment getNamedFieldsAssignment_2_0_2_1_2_0_1() { return cNamedFieldsAssignment_2_0_2_1_2_0_1; }
+		
+		//RecordTypeNamedFields
+		public RuleCall getNamedFieldsRecordTypeNamedFieldsParserRuleCall_2_0_2_1_2_0_1_0() { return cNamedFieldsRecordTypeNamedFieldsParserRuleCall_2_0_2_1_2_0_1_0; }
+		
+		//','
+		public Keyword getCommaKeyword_2_0_2_1_2_1() { return cCommaKeyword_2_0_2_1_2_1; }
+		
+		//namedFields=RecordTypeNamedFields
+		public Assignment getNamedFieldsAssignment_2_1() { return cNamedFieldsAssignment_2_1; }
+		
+		//RecordTypeNamedFields
+		public RuleCall getNamedFieldsRecordTypeNamedFieldsParserRuleCall_2_1_0() { return cNamedFieldsRecordTypeNamedFieldsParserRuleCall_2_1_0; }
+		
+		//')'
+		public Keyword getRightParenthesisKeyword_3() { return cRightParenthesisKeyword_3; }
+		
+		//(isNullable?='?')?
+		public Assignment getIsNullableAssignment_4() { return cIsNullableAssignment_4; }
+		
+		//'?'
+		public Keyword getIsNullableQuestionMarkKeyword_4_0() { return cIsNullableQuestionMarkKeyword_4_0; }
+	}
+	public class RecordTypeFieldElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.RecordTypeField");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cMetadataAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cMetadataMetadataParserRuleCall_0_0 = (RuleCall)cMetadataAssignment_0.eContents().get(0);
+		private final Assignment cTypeAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cTypeTypeParserRuleCall_1_0 = (RuleCall)cTypeAssignment_1.eContents().get(0);
+		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cNameIdentifierParserRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
+		
+		//RecordTypeField:
+		//    (metadata+=Metadata)* type=Type (name=Identifier)?;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//(metadata+=Metadata)* type=Type (name=Identifier)?
+		public Group getGroup() { return cGroup; }
+		
+		//(metadata+=Metadata)*
+		public Assignment getMetadataAssignment_0() { return cMetadataAssignment_0; }
+		
+		//Metadata
+		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
+		
+		//type=Type
+		public Assignment getTypeAssignment_1() { return cTypeAssignment_1; }
+		
+		//Type
+		public RuleCall getTypeTypeParserRuleCall_1_0() { return cTypeTypeParserRuleCall_1_0; }
+		
+		//(name=Identifier)?
+		public Assignment getNameAssignment_2() { return cNameAssignment_2; }
+		
+		//Identifier
+		public RuleCall getNameIdentifierParserRuleCall_2_0() { return cNameIdentifierParserRuleCall_2_0; }
+	}
+	public class RecordTypeNamedFieldsElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.RecordTypeNamedFields");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Keyword cLeftCurlyBracketKeyword_0 = (Keyword)cGroup.eContents().get(0);
+		private final Assignment cFieldsAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cFieldsRecordTypeNamedFieldParserRuleCall_1_0 = (RuleCall)cFieldsAssignment_1.eContents().get(0);
+		private final Group cGroup_2 = (Group)cGroup.eContents().get(2);
+		private final Keyword cCommaKeyword_2_0 = (Keyword)cGroup_2.eContents().get(0);
+		private final Assignment cFieldsAssignment_2_1 = (Assignment)cGroup_2.eContents().get(1);
+		private final RuleCall cFieldsRecordTypeNamedFieldParserRuleCall_2_1_0 = (RuleCall)cFieldsAssignment_2_1.eContents().get(0);
+		private final Keyword cCommaKeyword_3 = (Keyword)cGroup.eContents().get(3);
+		private final Keyword cRightCurlyBracketKeyword_4 = (Keyword)cGroup.eContents().get(4);
+		
+		//RecordTypeNamedFields:
+		//    '{' fields+=RecordTypeNamedField (',' fields+=RecordTypeNamedField)* ','? '}';
+		@Override public ParserRule getRule() { return rule; }
+		
+		//'{' fields+=RecordTypeNamedField (',' fields+=RecordTypeNamedField)* ','? '}'
+		public Group getGroup() { return cGroup; }
+		
+		//'{'
+		public Keyword getLeftCurlyBracketKeyword_0() { return cLeftCurlyBracketKeyword_0; }
+		
+		//fields+=RecordTypeNamedField
+		public Assignment getFieldsAssignment_1() { return cFieldsAssignment_1; }
+		
+		//RecordTypeNamedField
+		public RuleCall getFieldsRecordTypeNamedFieldParserRuleCall_1_0() { return cFieldsRecordTypeNamedFieldParserRuleCall_1_0; }
+		
+		//(',' fields+=RecordTypeNamedField)*
+		public Group getGroup_2() { return cGroup_2; }
+		
+		//','
+		public Keyword getCommaKeyword_2_0() { return cCommaKeyword_2_0; }
+		
+		//fields+=RecordTypeNamedField
+		public Assignment getFieldsAssignment_2_1() { return cFieldsAssignment_2_1; }
+		
+		//RecordTypeNamedField
+		public RuleCall getFieldsRecordTypeNamedFieldParserRuleCall_2_1_0() { return cFieldsRecordTypeNamedFieldParserRuleCall_2_1_0; }
+		
+		//','?
+		public Keyword getCommaKeyword_3() { return cCommaKeyword_3; }
+		
+		//'}'
+		public Keyword getRightCurlyBracketKeyword_4() { return cRightCurlyBracketKeyword_4; }
+	}
+	public class RecordTypeNamedFieldElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.RecordTypeNamedField");
+		private final Group cGroup = (Group)rule.eContents().get(1);
+		private final Assignment cMetadataAssignment_0 = (Assignment)cGroup.eContents().get(0);
+		private final RuleCall cMetadataMetadataParserRuleCall_0_0 = (RuleCall)cMetadataAssignment_0.eContents().get(0);
+		private final Assignment cTypeAssignment_1 = (Assignment)cGroup.eContents().get(1);
+		private final RuleCall cTypeTypeParserRuleCall_1_0 = (RuleCall)cTypeAssignment_1.eContents().get(0);
+		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
+		private final RuleCall cNameIdentifierParserRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
+		
+		//RecordTypeNamedField:
+		//    (metadata+=Metadata)* type=Type name=Identifier;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//(metadata+=Metadata)* type=Type name=Identifier
+		public Group getGroup() { return cGroup; }
+		
+		//(metadata+=Metadata)*
+		public Assignment getMetadataAssignment_0() { return cMetadataAssignment_0; }
+		
+		//Metadata
+		public RuleCall getMetadataMetadataParserRuleCall_0_0() { return cMetadataMetadataParserRuleCall_0_0; }
+		
+		//type=Type
+		public Assignment getTypeAssignment_1() { return cTypeAssignment_1; }
+		
+		//Type
+		public RuleCall getTypeTypeParserRuleCall_1_0() { return cTypeTypeParserRuleCall_1_0; }
+		
+		//name=Identifier
+		public Assignment getNameAssignment_2() { return cNameAssignment_2; }
+		
+		//Identifier
+		public RuleCall getNameIdentifierParserRuleCall_2_0() { return cNameIdentifierParserRuleCall_2_0; }
 	}
 	public class TypeNotVoidNotFunctionElements extends AbstractParserRuleElementFinder {
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.TypeNotVoidNotFunction");
@@ -10611,7 +13112,6 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	private final DartFileElements pDartFile;
 	private final VariableDeclarationElements pVariableDeclaration;
 	private final InitializedIdentifierElements pInitializedIdentifier;
-	private final FunctionDeclarationElements pFunctionDeclaration;
 	private final FormalParameterPartElements pFormalParameterPart;
 	private final FunctionBodyElements pFunctionBody;
 	private final BlockElements pBlock;
@@ -10659,8 +13159,15 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	private final TypeParametersElements pTypeParameters;
 	private final MetadataElements pMetadata;
 	private final ExpressionElements pExpression;
+	private final PatternAssignmentElements pPatternAssignment;
 	private final ExpressionWithoutCascadeElements pExpressionWithoutCascade;
 	private final PrimaryExpressionElements pPrimaryExpression;
+	private final RecordLiteralElements pRecordLiteral;
+	private final RecordFieldElements pRecordField;
+	private final RecordFieldNamedElements pRecordFieldNamed;
+	private final RecordFieldPositionalElements pRecordFieldPositional;
+	private final SwitchExpressionElements pSwitchExpression;
+	private final SwitchExpressionCaseElements pSwitchExpressionCase;
 	private final NumericLiteralElements pNumericLiteral;
 	private final StringLiteralElements pStringLiteral;
 	private final SymbolLiteralElements pSymbolLiteral;
@@ -10705,6 +13212,8 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	private final TypeIdentifierNotTypeElements pTypeIdentifierNotType;
 	private final TypeIdentifierElements pTypeIdentifier;
 	private final QualifiedNameElements pQualifiedName;
+	private final FunctionNameIdentifierElements pFunctionNameIdentifier;
+	private final BuiltInIdentifierExceptFunctionElements pBuiltInIdentifierExceptFunction;
 	private final BuiltInIdentifierElements pBuiltInIdentifier;
 	private final OtherIdentifierNotTypeElements pOtherIdentifierNotType;
 	private final OtherIdentifierElements pOtherIdentifier;
@@ -10713,7 +13222,6 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	private final NonLabelledStatementElements pNonLabelledStatement;
 	private final ExpressionStatementElements pExpressionStatement;
 	private final LocalVariableDeclarationElements pLocalVariableDeclaration;
-	private final LocalFunctionDeclarationElements pLocalFunctionDeclaration;
 	private final IfStatementElements pIfStatement;
 	private final ForStatementElements pForStatement;
 	private final ForLoopPartsElements pForLoopParts;
@@ -10723,6 +13231,27 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	private final DoStatementElements pDoStatement;
 	private final SwitchStatementElements pSwitchStatement;
 	private final SwitchCaseElements pSwitchCase;
+	private final PatternElements pPattern;
+	private final LogicalOrPatternElements pLogicalOrPattern;
+	private final LogicalAndPatternElements pLogicalAndPattern;
+	private final RelationalPatternElements pRelationalPattern;
+	private final UnaryPatternElements pUnaryPattern;
+	private final PrimaryPatternElements pPrimaryPattern;
+	private final VariablePatternElements pVariablePattern;
+	private final ConstantPatternElements pConstantPattern;
+	private final ParenthesizedPatternElements pParenthesizedPattern;
+	private final ListPatternElements pListPattern;
+	private final ListPatternElementElements pListPatternElement;
+	private final MapPatternElements pMapPattern;
+	private final MapPatternEntryElements pMapPatternEntry;
+	private final RecordPatternElements pRecordPattern;
+	private final PatternFieldElements pPatternField;
+	private final ColonPatternFieldElements pColonPatternField;
+	private final PositionalPatternFieldElements pPositionalPatternField;
+	private final ObjectPatternElements pObjectPattern;
+	private final OuterPatternElements pOuterPattern;
+	private final PatternVariableDeclarationElements pPatternVariableDeclaration;
+	private final GuardedPatternElements pGuardedPattern;
 	private final DefaultCaseElements pDefaultCase;
 	private final RethrowStatementElements pRethrowStatement;
 	private final TryStatementElements pTryStatement;
@@ -10736,8 +13265,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	private final YieldEachStatementElements pYieldEachStatement;
 	private final AssertStatementElements pAssertStatement;
 	private final TopLevelDeclarationElements pTopLevelDeclaration;
-	private final TopLevelGetterElements pTopLevelGetter;
-	private final TopLevelSetterElements pTopLevelSetter;
+	private final TopLevelCallableElements pTopLevelCallable;
 	private final ExternalGetterElements pExternalGetter;
 	private final ExternalSetterElements pExternalSetter;
 	private final LibraryDeclarationElements pLibraryDeclaration;
@@ -10757,6 +13285,10 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	private final TypeElements pType;
 	private final TypeNotVoidElements pTypeNotVoid;
 	private final TypeNotFunctionElements pTypeNotFunction;
+	private final RecordTypeElements pRecordType;
+	private final RecordTypeFieldElements pRecordTypeField;
+	private final RecordTypeNamedFieldsElements pRecordTypeNamedFields;
+	private final RecordTypeNamedFieldElements pRecordTypeNamedField;
 	private final TypeNotVoidNotFunctionElements pTypeNotVoidNotFunction;
 	private final TypeNameElements pTypeName;
 	private final TypeNameStringElements pTypeNameString;
@@ -10792,7 +13324,6 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		this.pDartFile = new DartFileElements();
 		this.pVariableDeclaration = new VariableDeclarationElements();
 		this.pInitializedIdentifier = new InitializedIdentifierElements();
-		this.pFunctionDeclaration = new FunctionDeclarationElements();
 		this.pFormalParameterPart = new FormalParameterPartElements();
 		this.pFunctionBody = new FunctionBodyElements();
 		this.pBlock = new BlockElements();
@@ -10840,8 +13371,15 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		this.pTypeParameters = new TypeParametersElements();
 		this.pMetadata = new MetadataElements();
 		this.pExpression = new ExpressionElements();
+		this.pPatternAssignment = new PatternAssignmentElements();
 		this.pExpressionWithoutCascade = new ExpressionWithoutCascadeElements();
 		this.pPrimaryExpression = new PrimaryExpressionElements();
+		this.pRecordLiteral = new RecordLiteralElements();
+		this.pRecordField = new RecordFieldElements();
+		this.pRecordFieldNamed = new RecordFieldNamedElements();
+		this.pRecordFieldPositional = new RecordFieldPositionalElements();
+		this.pSwitchExpression = new SwitchExpressionElements();
+		this.pSwitchExpressionCase = new SwitchExpressionCaseElements();
 		this.pNumericLiteral = new NumericLiteralElements();
 		this.pStringLiteral = new StringLiteralElements();
 		this.pSymbolLiteral = new SymbolLiteralElements();
@@ -10886,6 +13424,8 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		this.pTypeIdentifierNotType = new TypeIdentifierNotTypeElements();
 		this.pTypeIdentifier = new TypeIdentifierElements();
 		this.pQualifiedName = new QualifiedNameElements();
+		this.pFunctionNameIdentifier = new FunctionNameIdentifierElements();
+		this.pBuiltInIdentifierExceptFunction = new BuiltInIdentifierExceptFunctionElements();
 		this.pBuiltInIdentifier = new BuiltInIdentifierElements();
 		this.pOtherIdentifierNotType = new OtherIdentifierNotTypeElements();
 		this.pOtherIdentifier = new OtherIdentifierElements();
@@ -10894,7 +13434,6 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		this.pNonLabelledStatement = new NonLabelledStatementElements();
 		this.pExpressionStatement = new ExpressionStatementElements();
 		this.pLocalVariableDeclaration = new LocalVariableDeclarationElements();
-		this.pLocalFunctionDeclaration = new LocalFunctionDeclarationElements();
 		this.pIfStatement = new IfStatementElements();
 		this.pForStatement = new ForStatementElements();
 		this.pForLoopParts = new ForLoopPartsElements();
@@ -10904,6 +13443,27 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		this.pDoStatement = new DoStatementElements();
 		this.pSwitchStatement = new SwitchStatementElements();
 		this.pSwitchCase = new SwitchCaseElements();
+		this.pPattern = new PatternElements();
+		this.pLogicalOrPattern = new LogicalOrPatternElements();
+		this.pLogicalAndPattern = new LogicalAndPatternElements();
+		this.pRelationalPattern = new RelationalPatternElements();
+		this.pUnaryPattern = new UnaryPatternElements();
+		this.pPrimaryPattern = new PrimaryPatternElements();
+		this.pVariablePattern = new VariablePatternElements();
+		this.pConstantPattern = new ConstantPatternElements();
+		this.pParenthesizedPattern = new ParenthesizedPatternElements();
+		this.pListPattern = new ListPatternElements();
+		this.pListPatternElement = new ListPatternElementElements();
+		this.pMapPattern = new MapPatternElements();
+		this.pMapPatternEntry = new MapPatternEntryElements();
+		this.pRecordPattern = new RecordPatternElements();
+		this.pPatternField = new PatternFieldElements();
+		this.pColonPatternField = new ColonPatternFieldElements();
+		this.pPositionalPatternField = new PositionalPatternFieldElements();
+		this.pObjectPattern = new ObjectPatternElements();
+		this.pOuterPattern = new OuterPatternElements();
+		this.pPatternVariableDeclaration = new PatternVariableDeclarationElements();
+		this.pGuardedPattern = new GuardedPatternElements();
 		this.pDefaultCase = new DefaultCaseElements();
 		this.pRethrowStatement = new RethrowStatementElements();
 		this.pTryStatement = new TryStatementElements();
@@ -10917,8 +13477,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		this.pYieldEachStatement = new YieldEachStatementElements();
 		this.pAssertStatement = new AssertStatementElements();
 		this.pTopLevelDeclaration = new TopLevelDeclarationElements();
-		this.pTopLevelGetter = new TopLevelGetterElements();
-		this.pTopLevelSetter = new TopLevelSetterElements();
+		this.pTopLevelCallable = new TopLevelCallableElements();
 		this.pExternalGetter = new ExternalGetterElements();
 		this.pExternalSetter = new ExternalSetterElements();
 		this.pLibraryDeclaration = new LibraryDeclarationElements();
@@ -10938,6 +13497,10 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		this.pType = new TypeElements();
 		this.pTypeNotVoid = new TypeNotVoidElements();
 		this.pTypeNotFunction = new TypeNotFunctionElements();
+		this.pRecordType = new RecordTypeElements();
+		this.pRecordTypeField = new RecordTypeFieldElements();
+		this.pRecordTypeNamedFields = new RecordTypeNamedFieldsElements();
+		this.pRecordTypeNamedField = new RecordTypeNamedFieldElements();
 		this.pTypeNotVoidNotFunction = new TypeNotVoidNotFunctionElements();
 		this.pTypeName = new TypeNameElements();
 		this.pTypeNameString = new TypeNameStringElements();
@@ -11051,19 +13614,12 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	///* =========================================================================
 	// * 9. FUNCTIONS
 	// * ========================================================================= */
-	//FunctionDeclaration:
-	//    (metadata+=Metadata)* (
-	//        isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';' |
-	//        (returnType=Type)? name=Identifier signature=FormalParameterPart body=FunctionBody
-	//    );
-	public FunctionDeclarationElements getFunctionDeclarationAccess() {
-		return pFunctionDeclaration;
-	}
-	
-	public ParserRule getFunctionDeclarationRule() {
-		return getFunctionDeclarationAccess().getRule();
-	}
-	
+	///*
+	// * Spec §9
+	// * [Disambiguation Note: External FunctionDeclaration is matched in TopLevelDeclaration, while
+	// * body-bearing FunctionDeclaration is factored into TopLevelCallable as the final alternative of
+	// * TopLevelDeclaration so body syntax errors report locally without backtracking.]
+	// */
 	//FormalParameterPart:
 	//    (typeParameters=TypeParameters)? parameters=FormalParameterList;
 	public FormalParameterPartElements getFormalParameterPartAccess() {
@@ -11257,15 +13813,24 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * ========================================================================= */
 	///*
 	// * Spec §10.1
-	// *
-	// * <classDeclaration> ::= abstract? class <typeIdentifier> <typeParameters>?
-	// * <superclass>? <interfaces>?
-	// * '{' (<metadata> <memberDeclaration>)* '}'
-	// * | abstract? class <mixinApplicationClass>
+	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
+	// * Extends the PDF draft production (<classDeclaration> ::= abstract? class ...) with
+	// * Dart 3.0 classModifiers (sealed | abstract? (base | interface | final)?) and
+	// * mixinClassModifiers (abstract? base? mixin).
 	// */
 	//ClassDeclaration:
 	//    MixinApplicationClass |
-	//    (metadata+=Metadata)* (isAbstract?='abstract')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)?
+	//    (metadata+=Metadata)*
+	//    (
+	//        isSealed?='sealed' |
+	//        (isAbstract?='abstract')? (
+	//            isBase?='base' (isMixin?='mixin')? |
+	//            isInterface?='interface' |
+	//            isFinal?='final' |
+	//            isMixin?='mixin'
+	//        )?
+	//    )
+	//    'class' name=TypeIdentifier (typeParameters=TypeParameters)?
 	//    (superclass=Superclass)? (interfaces=Interfaces)?
 	//    '{' (members+=MemberDeclaration)* '}';
 	public ClassDeclarationElements getClassDeclarationAccess() {
@@ -11614,11 +14179,16 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * ========================================================================= */
 	///*
 	// * Spec §12.3
-	// * <mixinApplicationClass> ::= abstract? class <identifier> <typeParameters>? '=' <mixinApplication> ';'
-	// * <mixinApplication> ::= <typeNotVoid> <mixins> <interfaces>?
+	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
+	// * Supports Dart 3.0 classModifiers and optional 'mixin' modifier on mixin application classes.
 	// */
 	//MixinApplicationClass:
-	//    (metadata+=Metadata)* (isAbstract?='abstract')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)? '='
+	//    (metadata+=Metadata)*
+	//    (
+	//        isSealed?='sealed' |
+	//        (isAbstract?='abstract')? (isBase?='base' | isInterface?='interface' | isFinal?='final')?
+	//    )
+	//    (isMixin?='mixin')? 'class' name=TypeIdentifier (typeParameters=TypeParameters)? '='
 	//    type=TypeNotVoid mixins=Mixins (interfaces=Interfaces)? ';';
 	public MixinApplicationClassElements getMixinApplicationClassAccess() {
 		return pMixinApplicationClass;
@@ -11630,12 +14200,11 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	
 	///*
 	// * Spec §12.2
-	// * <mixinDeclaration> ::= mixin <typeIdentifier> <typeParameters>?
-	// * (on <typeNotVoidList>)? <interfaces>?
-	// * '{' (<metadata> <memberDeclaration>)* '}'
+	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
+	// * Supports optional 'base' modifier on mixin declarations.
 	// */
 	//MixinDeclaration:
-	//    (metadata+=Metadata)* 'mixin' name=TypeIdentifier (typeParameters=TypeParameters)?
+	//    (metadata+=Metadata)* (isBase?='base')? 'mixin' name=TypeIdentifier (typeParameters=TypeParameters)?
 	//    ('on' onTypes+=TypeNotVoid (',' onTypes+=TypeNotVoid)*)?
 	//    (interfaces=Interfaces)?
 	//    '{' (members+=MemberDeclaration)* '}';
@@ -11741,7 +14310,13 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	///* =========================================================================
 	// * 17. EXPRESSIONS
 	// * ========================================================================= */
+	///*
+	// * Spec §17
+	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+	// * Added PatternAssignment (outerPattern '=' expression).
+	// */
 	//Expression:
+	//    PatternAssignment |
 	//    ThrowExpression |
 	//    AssignmentExpression |
 	//    CascadeExpression;
@@ -11751,6 +14326,16 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	
 	public ParserRule getExpressionRule() {
 		return getExpressionAccess().getRule();
+	}
+	
+	//PatternAssignment returns Expression:
+	//    {PatternAssignment} left=OuterPattern '=' right=Expression;
+	public PatternAssignmentElements getPatternAssignmentAccess() {
+		return pPatternAssignment;
+	}
+	
+	public ParserRule getPatternAssignmentRule() {
+		return getPatternAssignmentAccess().getRule();
 	}
 	
 	//ExpressionWithoutCascade returns Expression:
@@ -11791,11 +14376,15 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	//    StringLiteral |
 	//    {FunctionExpression} functionExpr=FunctionExpression |
 	//    {NewExpression} 'new' designation=ConstructorDesignation args=Arguments |
+	//    // [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
+	//    RecordLiteral |
 	//    {ConstExpression} 'const' designation=ConstructorDesignation args=Arguments |
 	//    // List literal - const? <type>? [ elements ]
 	//    {ListLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '[' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
 	//    {SetOrMapLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '{' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
 	//    {ConstructorInvocation} =>(typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier) args=Arguments |
+	//    // [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+	//    SwitchExpression |
 	//    {IdentifierRef} name=Identifier |
 	//    {ParenthesizedExpression} '(' expression=Expression ')' |
 	//    {SymbolLiteral} symbol=SymbolLiteral;
@@ -11805,6 +14394,79 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	
 	public ParserRule getPrimaryExpressionRule() {
 		return getPrimaryExpressionAccess().getRule();
+	}
+	
+	///*
+	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
+	// * Record literals: (), (expr,), (label: expr,?), and multi-field records.
+	// * Single unnamed expressions without a trailing comma fall through to ParenthesizedExpression.
+	// */
+	//RecordLiteral returns Expression:
+	//    {RecordLiteral} (isConst?='const')? '(' (
+	//        fields+=RecordFieldNamed (',' (fields+=RecordField (',' fields+=RecordField)* ','?)?)? |
+	//        fields+=RecordFieldPositional ',' (fields+=RecordField (',' fields+=RecordField)* ','?)?
+	//    )? ')';
+	public RecordLiteralElements getRecordLiteralAccess() {
+		return pRecordLiteral;
+	}
+	
+	public ParserRule getRecordLiteralRule() {
+		return getRecordLiteralAccess().getRule();
+	}
+	
+	//RecordField:
+	//    RecordFieldNamed | RecordFieldPositional;
+	public RecordFieldElements getRecordFieldAccess() {
+		return pRecordField;
+	}
+	
+	public ParserRule getRecordFieldRule() {
+		return getRecordFieldAccess().getRule();
+	}
+	
+	//RecordFieldNamed returns RecordField:
+	//    =>(name=Identifier ':') value=Expression;
+	public RecordFieldNamedElements getRecordFieldNamedAccess() {
+		return pRecordFieldNamed;
+	}
+	
+	public ParserRule getRecordFieldNamedRule() {
+		return getRecordFieldNamedAccess().getRule();
+	}
+	
+	//RecordFieldPositional returns RecordField:
+	//    value=Expression;
+	public RecordFieldPositionalElements getRecordFieldPositionalAccess() {
+		return pRecordFieldPositional;
+	}
+	
+	public ParserRule getRecordFieldPositionalRule() {
+		return getRecordFieldPositionalAccess().getRule();
+	}
+	
+	///*
+	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+	// * Switch expressions: switch (expr) { guardedPattern => expr, ... }
+	// */
+	//SwitchExpression returns Expression:
+	//    {SwitchExpression} 'switch' '(' expression=Expression ')'
+	//    '{' (cases+=SwitchExpressionCase (',' cases+=SwitchExpressionCase)* ','?)? '}';
+	public SwitchExpressionElements getSwitchExpressionAccess() {
+		return pSwitchExpression;
+	}
+	
+	public ParserRule getSwitchExpressionRule() {
+		return getSwitchExpressionAccess().getRule();
+	}
+	
+	//SwitchExpressionCase:
+	//    pattern=GuardedPattern '=>' expression=Expression;
+	public SwitchExpressionCaseElements getSwitchExpressionCaseAccess() {
+		return pSwitchExpressionCase;
+	}
+	
+	public ParserRule getSwitchExpressionCaseRule() {
+		return getSwitchExpressionCaseAccess().getRule();
 	}
 	
 	//// Spec §17.5: Numbers
@@ -11901,8 +14563,9 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getSpreadElementAccess().getRule();
 	}
 	
+	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
 	//IfElement:
-	//    {IfElement} 'if' '(' condition=Expression ')' thenElement=CollectionElement ('else' elseElement=CollectionElement)?;
+	//    {IfElement} 'if' '(' condition=Expression ('case' guardedPattern=GuardedPattern)? ')' thenElement=CollectionElement ('else' elseElement=CollectionElement)?;
 	public IfElementElements getIfElementAccess() {
 		return pIfElement;
 	}
@@ -12379,11 +15042,32 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getQualifiedNameAccess().getRule();
 	}
 	
-	//BuiltInIdentifier:
+	//// Helper for FunctionDeclaration header disambiguation in TopLevelDeclaration ('Function' is reserved for function types)
+	//FunctionNameIdentifier:
+	//    ID | BuiltInIdentifierExceptFunction | OtherIdentifier;
+	public FunctionNameIdentifierElements getFunctionNameIdentifierAccess() {
+		return pFunctionNameIdentifier;
+	}
+	
+	public ParserRule getFunctionNameIdentifierRule() {
+		return getFunctionNameIdentifierAccess().getRule();
+	}
+	
+	//BuiltInIdentifierExceptFunction:
 	//    'abstract' | 'as' | 'covariant' | 'deferred' |
-	//    'dynamic' | 'export' | 'external' | 'extension' | 'factory' | 'Function' | 'get' |
+	//    'dynamic' | 'export' | 'external' | 'extension' | 'factory' | 'get' |
 	//    'implements' | 'import' | 'interface' | 'late' | 'library' | 'mixin' | 'operator' |
 	//    'part' | 'required' | 'set' | 'static' | 'typedef';
+	public BuiltInIdentifierExceptFunctionElements getBuiltInIdentifierExceptFunctionAccess() {
+		return pBuiltInIdentifierExceptFunction;
+	}
+	
+	public ParserRule getBuiltInIdentifierExceptFunctionRule() {
+		return getBuiltInIdentifierExceptFunctionAccess().getRule();
+	}
+	
+	//BuiltInIdentifier:
+	//    BuiltInIdentifierExceptFunction | 'Function';
 	public BuiltInIdentifierElements getBuiltInIdentifierAccess() {
 		return pBuiltInIdentifier;
 	}
@@ -12392,8 +15076,10 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getBuiltInIdentifierAccess().getRule();
 	}
 	
+	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g §17.38]
+	//// Added Dart 3.0 contextual keywords 'base', 'sealed', and 'when'.
 	//OtherIdentifierNotType:
-	//    'async' | 'hide' | 'of' | 'on' | 'show' | 'sync' | 'await' | 'yield';
+	//    'async' | 'base' | 'hide' | 'of' | 'on' | 'sealed' | 'show' | 'sync' | 'await' | 'when' | 'yield';
 	public OtherIdentifierNotTypeElements getOtherIdentifierNotTypeAccess() {
 		return pOtherIdentifierNotType;
 	}
@@ -12467,8 +15153,8 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	//    YieldStatement |
 	//    YieldEachStatement |
 	//    AssertStatement |
-	//    =>LocalVariableDeclaration |
-	//    =>LocalFunctionDeclaration |
+	//    (=>({LocalFunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart) body=FunctionBody) |
+	//    LocalVariableDeclaration |
 	//    ExpressionStatement;
 	public NonLabelledStatementElements getNonLabelledStatementAccess() {
 		return pNonLabelledStatement;
@@ -12489,7 +15175,13 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getExpressionStatementAccess().getRule();
 	}
 	
+	///*
+	// * Spec §18.3
+	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+	// * Supports PatternVariableDeclaration alongside standard VariableDeclaration.
+	// */
 	//LocalVariableDeclaration:
+	//    patternVariable=PatternVariableDeclaration ';' |
 	//    variable=VariableDeclaration ';';
 	public LocalVariableDeclarationElements getLocalVariableDeclarationAccess() {
 		return pLocalVariableDeclaration;
@@ -12501,20 +15193,12 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	
 	///*
 	// * Spec §18.4 - LocalFunctionDeclaration
-	// * <localFunctionDeclaration> ::= <metadata> <functionSignature> <functionBody>
+	// * [Disambiguation Note: LocalFunctionDeclaration is defined inline inside NonLabelledStatement
+	// * with a syntactic predicate ('=>') on the header so body syntax errors stay inside the block.]
 	// */
-	//LocalFunctionDeclaration:
-	//    (metadata+=Metadata)* (returnType=Type)? name=Identifier signature=FormalParameterPart body=FunctionBody;
-	public LocalFunctionDeclarationElements getLocalFunctionDeclarationAccess() {
-		return pLocalFunctionDeclaration;
-	}
-	
-	public ParserRule getLocalFunctionDeclarationRule() {
-		return getLocalFunctionDeclarationAccess().getRule();
-	}
-	
+	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g §18.5 & Dart 3.0 Patterns spec]
 	//IfStatement:
-	//    'if' '(' condition=Expression ')' thenStatement=Statement ('else' elseStatement=Statement)?;
+	//    'if' '(' condition=Expression ('case' guardedPattern=GuardedPattern)? ')' thenStatement=Statement ('else' elseStatement=Statement)?;
 	public IfStatementElements getIfStatementAccess() {
 		return pIfStatement;
 	}
@@ -12545,9 +15229,14 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getForLoopPartsAccess().getRule();
 	}
 	
+	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g §18.6 & Dart 3.0 Patterns spec]
 	//ForInLoopParts:
 	//    (metadata+=Metadata)*
-	//    (declaredId=DeclaredIdentifier | name=Identifier);
+	//    (
+	//        declaredId=DeclaredIdentifier |
+	//        (isFinal?='final' | isVar?='var') pattern=OuterPattern |
+	//        name=Identifier
+	//    );
 	public ForInLoopPartsElements getForInLoopPartsAccess() {
 		return pForInLoopParts;
 	}
@@ -12558,7 +15247,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	
 	//ForInitializerStatement:
 	//    {ForInitializerStatement}
-	//    (localVar=VariableDeclaration ';' | expr=Expression? ';');
+	//    (localVar=VariableDeclaration ';' | patternVar=PatternVariableDeclaration ';' | expr=Expression? ';');
 	public ForInitializerStatementElements getForInitializerStatementAccess() {
 		return pForInitializerStatement;
 	}
@@ -12597,14 +15286,272 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getSwitchStatementAccess().getRule();
 	}
 	
+	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g §18.9 & Dart 3.0 Patterns spec]
 	//SwitchCase:
-	//    (labels+=Label)* 'case' expression=Expression ':' (statements+=Statement)*;
+	//    (labels+=Label)* 'case' pattern=GuardedPattern ':' (statements+=Statement)*;
 	public SwitchCaseElements getSwitchCaseAccess() {
 		return pSwitchCase;
 	}
 	
 	public ParserRule getSwitchCaseRule() {
 		return getSwitchCaseAccess().getRule();
+	}
+	
+	///* =========================================================================
+	// * 18A. PATTERNS
+	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+	// * ========================================================================= */
+	//Pattern:
+	//    LogicalOrPattern;
+	public PatternElements getPatternAccess() {
+		return pPattern;
+	}
+	
+	public ParserRule getPatternRule() {
+		return getPatternAccess().getRule();
+	}
+	
+	//LogicalOrPattern returns Pattern:
+	//    LogicalAndPattern ({LogicalOrPattern.left=current} '||' right=LogicalAndPattern)*;
+	public LogicalOrPatternElements getLogicalOrPatternAccess() {
+		return pLogicalOrPattern;
+	}
+	
+	public ParserRule getLogicalOrPatternRule() {
+		return getLogicalOrPatternAccess().getRule();
+	}
+	
+	//LogicalAndPattern returns Pattern:
+	//    RelationalPattern ({LogicalAndPattern.left=current} '&&' right=RelationalPattern)*;
+	public LogicalAndPatternElements getLogicalAndPatternAccess() {
+		return pLogicalAndPattern;
+	}
+	
+	public ParserRule getLogicalAndPatternRule() {
+		return getLogicalAndPatternAccess().getRule();
+	}
+	
+	//RelationalPattern returns Pattern:
+	//    {RelationalPattern} operator=('==' | '!=' | '>=' | '>' | '<=' | '<') operand=BitwiseOrExpression |
+	//    UnaryPattern;
+	public RelationalPatternElements getRelationalPatternAccess() {
+		return pRelationalPattern;
+	}
+	
+	public ParserRule getRelationalPatternRule() {
+		return getRelationalPatternAccess().getRule();
+	}
+	
+	//UnaryPattern returns Pattern:
+	//    PrimaryPattern (
+	//        {CastPattern.operand=current} 'as' type=Type |
+	//        {NullCheckPattern.operand=current} '?' |
+	//        {NullAssertPattern.operand=current} '!'
+	//    )?;
+	public UnaryPatternElements getUnaryPatternAccess() {
+		return pUnaryPattern;
+	}
+	
+	public ParserRule getUnaryPatternRule() {
+		return getUnaryPatternAccess().getRule();
+	}
+	
+	//PrimaryPattern returns Pattern:
+	//    VariablePattern |
+	//    ObjectPattern |
+	//    ConstantPattern |
+	//    ParenthesizedPattern |
+	//    ListPattern |
+	//    MapPattern |
+	//    RecordPattern;
+	public PrimaryPatternElements getPrimaryPatternAccess() {
+		return pPrimaryPattern;
+	}
+	
+	public ParserRule getPrimaryPatternRule() {
+		return getPrimaryPatternAccess().getRule();
+	}
+	
+	//VariablePattern returns Pattern:
+	//    {VariablePattern} (
+	//        isVar?='var' name=Identifier |
+	//        isFinal?='final' (
+	//            =>(type=Type name=Identifier) |
+	//            name=Identifier
+	//        ) |
+	//        =>(type=Type name=Identifier)
+	//    );
+	public VariablePatternElements getVariablePatternAccess() {
+		return pVariablePattern;
+	}
+	
+	public ParserRule getVariablePatternRule() {
+		return getVariablePatternAccess().getRule();
+	}
+	
+	//ConstantPattern returns Pattern:
+	//    {ConstantPattern} (
+	//        boolValue=('true' | 'false') |
+	//        isNull?='null' |
+	//        (isNegative?='-')? number=NumericLiteral |
+	//        string=StringLiteral |
+	//        symbol=SymbolLiteral |
+	//        isConst?='const' (
+	//            =>( (typeArguments=TypeArguments)? isList?='[' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
+	//            =>( (typeArguments=TypeArguments)? isMapOrSet?='{' ) (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
+	//            '(' expression=Expression ')' |
+	//            designation=ConstructorDesignation args=Arguments
+	//        ) |
+	//        qualifiedName=QualifiedName |
+	//        identifier=Identifier
+	//    );
+	public ConstantPatternElements getConstantPatternAccess() {
+		return pConstantPattern;
+	}
+	
+	public ParserRule getConstantPatternRule() {
+		return getConstantPatternAccess().getRule();
+	}
+	
+	//ParenthesizedPattern returns Pattern:
+	//    {ParenthesizedPattern} '(' pattern=Pattern ')';
+	public ParenthesizedPatternElements getParenthesizedPatternAccess() {
+		return pParenthesizedPattern;
+	}
+	
+	public ParserRule getParenthesizedPatternRule() {
+		return getParenthesizedPatternAccess().getRule();
+	}
+	
+	//ListPattern returns Pattern:
+	//    {ListPattern} (typeArguments=TypeArguments)? '[' (elements+=ListPatternElement (',' elements+=ListPatternElement)* ','?)? ']';
+	public ListPatternElements getListPatternAccess() {
+		return pListPattern;
+	}
+	
+	public ParserRule getListPatternRule() {
+		return getListPatternAccess().getRule();
+	}
+	
+	//ListPatternElement:
+	//    {ListPatternElement} (isRest?='...' (pattern=Pattern)? | pattern=Pattern);
+	public ListPatternElementElements getListPatternElementAccess() {
+		return pListPatternElement;
+	}
+	
+	public ParserRule getListPatternElementRule() {
+		return getListPatternElementAccess().getRule();
+	}
+	
+	//MapPattern returns Pattern:
+	//    {MapPattern} (typeArguments=TypeArguments)? '{' (entries+=MapPatternEntry (',' entries+=MapPatternEntry)* ','?)? '}';
+	public MapPatternElements getMapPatternAccess() {
+		return pMapPattern;
+	}
+	
+	public ParserRule getMapPatternRule() {
+		return getMapPatternAccess().getRule();
+	}
+	
+	//MapPatternEntry:
+	//    {MapPatternEntry} (
+	//        isRest?='...' |
+	//        key=Expression ':' value=Pattern
+	//    );
+	public MapPatternEntryElements getMapPatternEntryAccess() {
+		return pMapPatternEntry;
+	}
+	
+	public ParserRule getMapPatternEntryRule() {
+		return getMapPatternEntryAccess().getRule();
+	}
+	
+	//RecordPattern returns Pattern:
+	//    {RecordPattern} '(' (
+	//        fields+=ColonPatternField (',' (fields+=PatternField (',' fields+=PatternField)* ','?)?)? |
+	//        fields+=PositionalPatternField ',' (fields+=PatternField (',' fields+=PatternField)* ','?)?
+	//    )? ')';
+	public RecordPatternElements getRecordPatternAccess() {
+		return pRecordPattern;
+	}
+	
+	public ParserRule getRecordPatternRule() {
+		return getRecordPatternAccess().getRule();
+	}
+	
+	//PatternField:
+	//    ColonPatternField | PositionalPatternField;
+	public PatternFieldElements getPatternFieldAccess() {
+		return pPatternField;
+	}
+	
+	public ParserRule getPatternFieldRule() {
+		return getPatternFieldAccess().getRule();
+	}
+	
+	//ColonPatternField returns PatternField:
+	//    =>(name=Identifier? hasColon?=':') pattern=Pattern;
+	public ColonPatternFieldElements getColonPatternFieldAccess() {
+		return pColonPatternField;
+	}
+	
+	public ParserRule getColonPatternFieldRule() {
+		return getColonPatternFieldAccess().getRule();
+	}
+	
+	//PositionalPatternField returns PatternField:
+	//    pattern=Pattern;
+	public PositionalPatternFieldElements getPositionalPatternFieldAccess() {
+		return pPositionalPatternField;
+	}
+	
+	public ParserRule getPositionalPatternFieldRule() {
+		return getPositionalPatternFieldAccess().getRule();
+	}
+	
+	//ObjectPattern returns Pattern:
+	//    {ObjectPattern} (typeName=TypeName (typeArguments=TypeArguments)? | (prefix=TypeIdentifier '.')? isFunction?='Function')
+	//    '(' (fields+=PatternField (',' fields+=PatternField)* ','?)? ')';
+	public ObjectPatternElements getObjectPatternAccess() {
+		return pObjectPattern;
+	}
+	
+	public ParserRule getObjectPatternRule() {
+		return getObjectPatternAccess().getRule();
+	}
+	
+	//OuterPattern returns Pattern:
+	//    ParenthesizedPattern |
+	//    ListPattern |
+	//    MapPattern |
+	//    RecordPattern |
+	//    ObjectPattern;
+	public OuterPatternElements getOuterPatternAccess() {
+		return pOuterPattern;
+	}
+	
+	public ParserRule getOuterPatternRule() {
+		return getOuterPatternAccess().getRule();
+	}
+	
+	//PatternVariableDeclaration:
+	//    (metadata+=Metadata)* (isFinal?='final' | isVar?='var') pattern=OuterPattern '=' expression=Expression;
+	public PatternVariableDeclarationElements getPatternVariableDeclarationAccess() {
+		return pPatternVariableDeclaration;
+	}
+	
+	public ParserRule getPatternVariableDeclarationRule() {
+		return getPatternVariableDeclarationAccess().getRule();
+	}
+	
+	//GuardedPattern:
+	//    pattern=Pattern ('when' guard=Expression)?;
+	public GuardedPatternElements getGuardedPatternAccess() {
+		return pGuardedPattern;
+	}
+	
+	public ParserRule getGuardedPatternRule() {
+		return getGuardedPatternAccess().getRule();
 	}
 	
 	//DefaultCase:
@@ -12758,24 +15705,23 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * | (final | const) <type>? <staticFinalDeclarationList> ';'
 	// * | late final <type>? <initializedIdentifierList> ';'
 	// * | late? <varOrType> <initializedIdentifierList> ';'
+	// *
+	// * [Disambiguation Note: VariableDeclaration ';' and all keyword-led / external declarations
+	// * appear before TopLevelCallable. Making TopLevelCallable the last alternative ensures ANTLR 3's
+	// * backtrack=true decision commits unconditionally without wrapping FunctionBody in a syntactic
+	// * predicate, keeping syntax errors inside function, getter, and setter bodies local.]
 	// */
 	//TopLevelDeclaration:
-	//    // External top-level getter: external type? get name;
 	//    ExternalGetter |
-	//    // External top-level setter: external type? set name(params);
 	//    ExternalSetter |
-	//    // Top-level getter with body: type? get name { ... }
-	//    TopLevelGetter |
-	//    // Top-level setter with body: type? set name(params) { ... }
-	//    TopLevelSetter |
-	//    // Regular or external function declaration
-	//    FunctionDeclaration |
+	//    (=>({FunctionDeclaration} (metadata+=Metadata)* isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';')) |
 	//    ClassDeclaration |
 	//    MixinDeclaration |
 	//    ExtensionDeclaration |
 	//    EnumDeclaration |
 	//    TypeAlias |
-	//    VariableDeclaration ';';
+	//    VariableDeclaration ';' |
+	//    TopLevelCallable;
 	public TopLevelDeclarationElements getTopLevelDeclarationAccess() {
 		return pTopLevelDeclaration;
 	}
@@ -12784,24 +15730,19 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getTopLevelDeclarationAccess().getRule();
 	}
 	
-	//TopLevelGetter:
-	//    (metadata+=Metadata)* signature=GetterSignature body=FunctionBody;
-	public TopLevelGetterElements getTopLevelGetterAccess() {
-		return pTopLevelGetter;
+	//TopLevelCallable:
+	//    (
+	//        (=>({TopLevelGetter} (metadata+=Metadata)* signature=GetterSignature)) |
+	//        (=>({TopLevelSetter} (metadata+=Metadata)* signature=SetterSignature)) |
+	//        ({FunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart)
+	//    )
+	//    body=FunctionBody;
+	public TopLevelCallableElements getTopLevelCallableAccess() {
+		return pTopLevelCallable;
 	}
 	
-	public ParserRule getTopLevelGetterRule() {
-		return getTopLevelGetterAccess().getRule();
-	}
-	
-	//TopLevelSetter:
-	//    (metadata+=Metadata)* signature=SetterSignature body=FunctionBody;
-	public TopLevelSetterElements getTopLevelSetterAccess() {
-		return pTopLevelSetter;
-	}
-	
-	public ParserRule getTopLevelSetterRule() {
-		return getTopLevelSetterAccess().getRule();
+	public ParserRule getTopLevelCallableRule() {
+		return getTopLevelCallableAccess().getRule();
 	}
 	
 	//ExternalGetter:
@@ -12985,10 +15926,12 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * ========================================================================= */
 	///*
 	// * Spec §20.1 Static Types
+	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
+	// * Added RecordType to TypeNotVoid and TypeNotFunction.
 	// *
 	// * <type> ::= <functionType> '?'? | <typeNotFunction>
-	// * <typeNotVoid> ::= <functionType> '?'? | <typeNotVoidNotFunction> '?'?
-	// * <typeNotFunction> ::= void | <typeNotVoidNotFunction> '?'?
+	// * <typeNotVoid> ::= <functionType> '?'? | <recordType> '?'? | <typeNotVoidNotFunction> '?'?
+	// * <typeNotFunction> ::= void | <recordType> '?'? | <typeNotVoidNotFunction> '?'?
 	// * <typeNotVoidNotFunction> ::= <typeName> <typeArguments>? | (<typeIdentifier> '.')? Function
 	// * <typeName> ::= <typeIdentifier> ('.' <typeIdentifier>)?
 	// * <typeArguments> ::= '<' <typeList> '>'
@@ -13004,7 +15947,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	//TypeNotVoid returns Type:
-	//    FunctionType | TypeNotVoidNotFunction;
+	//    FunctionType | RecordType | TypeNotVoidNotFunction;
 	public TypeNotVoidElements getTypeNotVoidAccess() {
 		return pTypeNotVoid;
 	}
@@ -13015,6 +15958,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	
 	//TypeNotFunction:
 	//    isVoid?='void' |
+	//    RecordType |
 	//    TypeNotVoidNotFunction;
 	public TypeNotFunctionElements getTypeNotFunctionAccess() {
 		return pTypeNotFunction;
@@ -13022,6 +15966,57 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	
 	public ParserRule getTypeNotFunctionRule() {
 		return getTypeNotFunctionAccess().getRule();
+	}
+	
+	///*
+	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
+	// * Record types: (), (T,), (T1, T2), ({T name}), (T1, {T2 name}), optionally nullable ('?').
+	// * Single positional fields require a trailing comma to match Dart 3 record syntax.
+	// */
+	//RecordType returns TypeNotFunction:
+	//    {RecordType} '(' (
+	//        fields+=RecordTypeField ',' (
+	//            namedFields=RecordTypeNamedFields |
+	//            fields+=RecordTypeField (',' fields+=RecordTypeField)* (',' namedFields=RecordTypeNamedFields | ',')?
+	//        )? |
+	//        namedFields=RecordTypeNamedFields
+	//    )? ')' (isNullable?='?')?;
+	public RecordTypeElements getRecordTypeAccess() {
+		return pRecordType;
+	}
+	
+	public ParserRule getRecordTypeRule() {
+		return getRecordTypeAccess().getRule();
+	}
+	
+	//RecordTypeField:
+	//    (metadata+=Metadata)* type=Type (name=Identifier)?;
+	public RecordTypeFieldElements getRecordTypeFieldAccess() {
+		return pRecordTypeField;
+	}
+	
+	public ParserRule getRecordTypeFieldRule() {
+		return getRecordTypeFieldAccess().getRule();
+	}
+	
+	//RecordTypeNamedFields:
+	//    '{' fields+=RecordTypeNamedField (',' fields+=RecordTypeNamedField)* ','? '}';
+	public RecordTypeNamedFieldsElements getRecordTypeNamedFieldsAccess() {
+		return pRecordTypeNamedFields;
+	}
+	
+	public ParserRule getRecordTypeNamedFieldsRule() {
+		return getRecordTypeNamedFieldsAccess().getRule();
+	}
+	
+	//RecordTypeNamedField:
+	//    (metadata+=Metadata)* type=Type name=Identifier;
+	public RecordTypeNamedFieldElements getRecordTypeNamedFieldAccess() {
+		return pRecordTypeNamedField;
+	}
+	
+	public ParserRule getRecordTypeNamedFieldRule() {
+		return getRecordTypeNamedFieldAccess().getRule();
 	}
 	
 	//TypeNotVoidNotFunction returns TypeNotFunction:

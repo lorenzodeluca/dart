@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: it.lorenzodeluca.dart.tests.DartParsingTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.648 s <<< FAILURE! -- in it.lorenzodeluca.dart.tests.DartParsingTest
+it.lorenzodeluca.dart.tests.DartParsingTest.loadModel -- Time elapsed: 0.387 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected errors: XtextSyntaxDiagnostic: null:1 mismatched input '!' expecting '(', XtextSyntaxDiagnostic: null:1 no viable alternative at input '<EOF>' ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at it.lorenzodeluca.dart.tests.DartParsingTest.loadModel(DartParsingTest.java:41)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+

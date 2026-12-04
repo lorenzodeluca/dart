@@ -14,6 +14,7 @@ import org.eclipse.emf.common.util.EList;
  * The following features are supported:
  * </p>
  * <ul>
+ *   <li>{@link it.lorenzodeluca.dart.dart.MixinDeclaration#isIsBase <em>Is Base</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MixinDeclaration#getName <em>Name</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MixinDeclaration#getTypeParameters <em>Type Parameters</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.MixinDeclaration#getOnTypes <em>On Types</em>}</li>
@@ -27,6 +28,28 @@ import org.eclipse.emf.common.util.EList;
  */
 public interface MixinDeclaration extends TopLevelDeclaration
 {
+  /**
+   * Returns the value of the '<em><b>Is Base</b></em>' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Is Base</em>' attribute.
+   * @see #setIsBase(boolean)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getMixinDeclaration_IsBase()
+   * @model
+   * @generated
+   */
+  boolean isIsBase();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.MixinDeclaration#isIsBase <em>Is Base</em>}' attribute.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Is Base</em>' attribute.
+   * @see #isIsBase()
+   * @generated
+   */
+  void setIsBase(boolean value);
+
   /**
    * Returns the value of the '<em><b>Name</b></em>' attribute.
    * <!-- begin-user-doc -->

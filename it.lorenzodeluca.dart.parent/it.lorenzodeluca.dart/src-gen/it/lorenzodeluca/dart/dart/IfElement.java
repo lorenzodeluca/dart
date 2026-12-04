@@ -14,6 +14,7 @@ package it.lorenzodeluca.dart.dart;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.IfElement#getCondition <em>Condition</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.IfElement#getGuardedPattern <em>Guarded Pattern</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.IfElement#getThenElement <em>Then Element</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.IfElement#getElseElement <em>Else Element</em>}</li>
  * </ul>
@@ -45,6 +46,28 @@ public interface IfElement extends CollectionElement
    * @generated
    */
   void setCondition(Expression value);
+
+  /**
+   * Returns the value of the '<em><b>Guarded Pattern</b></em>' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return the value of the '<em>Guarded Pattern</em>' containment reference.
+   * @see #setGuardedPattern(GuardedPattern)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getIfElement_GuardedPattern()
+   * @model containment="true"
+   * @generated
+   */
+  GuardedPattern getGuardedPattern();
+
+  /**
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.IfElement#getGuardedPattern <em>Guarded Pattern</em>}' containment reference.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @param value the new value of the '<em>Guarded Pattern</em>' containment reference.
+   * @see #getGuardedPattern()
+   * @generated
+   */
+  void setGuardedPattern(GuardedPattern value);
 
   /**
    * Returns the value of the '<em><b>Then Element</b></em>' containment reference.

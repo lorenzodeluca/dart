@@ -51,15 +51,6 @@ public interface DartFactory extends EFactory
   InitializedIdentifier createInitializedIdentifier();
 
   /**
-   * Returns a new object of class '<em>Function Declaration</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Function Declaration</em>'.
-   * @generated
-   */
-  FunctionDeclaration createFunctionDeclaration();
-
-  /**
    * Returns a new object of class '<em>Formal Parameter Part</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -465,6 +456,24 @@ public interface DartFactory extends EFactory
   Metadata createMetadata();
 
   /**
+   * Returns a new object of class '<em>Record Field</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Record Field</em>'.
+   * @generated
+   */
+  RecordField createRecordField();
+
+  /**
+   * Returns a new object of class '<em>Switch Expression Case</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Switch Expression Case</em>'.
+   * @generated
+   */
+  SwitchExpressionCase createSwitchExpressionCase();
+
+  /**
    * Returns a new object of class '<em>String Literal</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -663,15 +672,6 @@ public interface DartFactory extends EFactory
   LocalVariableDeclaration createLocalVariableDeclaration();
 
   /**
-   * Returns a new object of class '<em>Local Function Declaration</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Local Function Declaration</em>'.
-   * @generated
-   */
-  LocalFunctionDeclaration createLocalFunctionDeclaration();
-
-  /**
    * Returns a new object of class '<em>If Statement</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -751,6 +751,60 @@ public interface DartFactory extends EFactory
    * @generated
    */
   SwitchCase createSwitchCase();
+
+  /**
+   * Returns a new object of class '<em>Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Pattern</em>'.
+   * @generated
+   */
+  Pattern createPattern();
+
+  /**
+   * Returns a new object of class '<em>List Pattern Element</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>List Pattern Element</em>'.
+   * @generated
+   */
+  ListPatternElement createListPatternElement();
+
+  /**
+   * Returns a new object of class '<em>Map Pattern Entry</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Map Pattern Entry</em>'.
+   * @generated
+   */
+  MapPatternEntry createMapPatternEntry();
+
+  /**
+   * Returns a new object of class '<em>Pattern Field</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Pattern Field</em>'.
+   * @generated
+   */
+  PatternField createPatternField();
+
+  /**
+   * Returns a new object of class '<em>Pattern Variable Declaration</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Pattern Variable Declaration</em>'.
+   * @generated
+   */
+  PatternVariableDeclaration createPatternVariableDeclaration();
+
+  /**
+   * Returns a new object of class '<em>Guarded Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Guarded Pattern</em>'.
+   * @generated
+   */
+  GuardedPattern createGuardedPattern();
 
   /**
    * Returns a new object of class '<em>Default Case</em>'.
@@ -870,22 +924,13 @@ public interface DartFactory extends EFactory
   TopLevelDeclaration createTopLevelDeclaration();
 
   /**
-   * Returns a new object of class '<em>Top Level Getter</em>'.
+   * Returns a new object of class '<em>Top Level Callable</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return a new object of class '<em>Top Level Getter</em>'.
+   * @return a new object of class '<em>Top Level Callable</em>'.
    * @generated
    */
-  TopLevelGetter createTopLevelGetter();
-
-  /**
-   * Returns a new object of class '<em>Top Level Setter</em>'.
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @return a new object of class '<em>Top Level Setter</em>'.
-   * @generated
-   */
-  TopLevelSetter createTopLevelSetter();
+  TopLevelCallable createTopLevelCallable();
 
   /**
    * Returns a new object of class '<em>External Getter</em>'.
@@ -1041,6 +1086,33 @@ public interface DartFactory extends EFactory
   TypeNotFunction createTypeNotFunction();
 
   /**
+   * Returns a new object of class '<em>Record Type Field</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Record Type Field</em>'.
+   * @generated
+   */
+  RecordTypeField createRecordTypeField();
+
+  /**
+   * Returns a new object of class '<em>Record Type Named Fields</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Record Type Named Fields</em>'.
+   * @generated
+   */
+  RecordTypeNamedFields createRecordTypeNamedFields();
+
+  /**
+   * Returns a new object of class '<em>Record Type Named Field</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Record Type Named Field</em>'.
+   * @generated
+   */
+  RecordTypeNamedField createRecordTypeNamedField();
+
+  /**
    * Returns a new object of class '<em>Type Name</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -1140,6 +1212,15 @@ public interface DartFactory extends EFactory
   TypeAlias createTypeAlias();
 
   /**
+   * Returns a new object of class '<em>Pattern Assignment</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Pattern Assignment</em>'.
+   * @generated
+   */
+  PatternAssignment createPatternAssignment();
+
+  /**
    * Returns a new object of class '<em>This Expression</em>'.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
@@ -1237,6 +1318,24 @@ public interface DartFactory extends EFactory
    * @generated
    */
   ParenthesizedExpression createParenthesizedExpression();
+
+  /**
+   * Returns a new object of class '<em>Record Literal</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Record Literal</em>'.
+   * @generated
+   */
+  RecordLiteral createRecordLiteral();
+
+  /**
+   * Returns a new object of class '<em>Switch Expression</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Switch Expression</em>'.
+   * @generated
+   */
+  SwitchExpression createSwitchExpression();
 
   /**
    * Returns a new object of class '<em>Number Literal</em>'.
@@ -1543,6 +1642,168 @@ public interface DartFactory extends EFactory
    * @generated
    */
   Postfix createPostfix();
+
+  /**
+   * Returns a new object of class '<em>Local Function Declaration</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Local Function Declaration</em>'.
+   * @generated
+   */
+  LocalFunctionDeclaration createLocalFunctionDeclaration();
+
+  /**
+   * Returns a new object of class '<em>Logical Or Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Logical Or Pattern</em>'.
+   * @generated
+   */
+  LogicalOrPattern createLogicalOrPattern();
+
+  /**
+   * Returns a new object of class '<em>Logical And Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Logical And Pattern</em>'.
+   * @generated
+   */
+  LogicalAndPattern createLogicalAndPattern();
+
+  /**
+   * Returns a new object of class '<em>Relational Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Relational Pattern</em>'.
+   * @generated
+   */
+  RelationalPattern createRelationalPattern();
+
+  /**
+   * Returns a new object of class '<em>Cast Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Cast Pattern</em>'.
+   * @generated
+   */
+  CastPattern createCastPattern();
+
+  /**
+   * Returns a new object of class '<em>Null Check Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Null Check Pattern</em>'.
+   * @generated
+   */
+  NullCheckPattern createNullCheckPattern();
+
+  /**
+   * Returns a new object of class '<em>Null Assert Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Null Assert Pattern</em>'.
+   * @generated
+   */
+  NullAssertPattern createNullAssertPattern();
+
+  /**
+   * Returns a new object of class '<em>Variable Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Variable Pattern</em>'.
+   * @generated
+   */
+  VariablePattern createVariablePattern();
+
+  /**
+   * Returns a new object of class '<em>Constant Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Constant Pattern</em>'.
+   * @generated
+   */
+  ConstantPattern createConstantPattern();
+
+  /**
+   * Returns a new object of class '<em>Parenthesized Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Parenthesized Pattern</em>'.
+   * @generated
+   */
+  ParenthesizedPattern createParenthesizedPattern();
+
+  /**
+   * Returns a new object of class '<em>List Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>List Pattern</em>'.
+   * @generated
+   */
+  ListPattern createListPattern();
+
+  /**
+   * Returns a new object of class '<em>Map Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Map Pattern</em>'.
+   * @generated
+   */
+  MapPattern createMapPattern();
+
+  /**
+   * Returns a new object of class '<em>Record Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Record Pattern</em>'.
+   * @generated
+   */
+  RecordPattern createRecordPattern();
+
+  /**
+   * Returns a new object of class '<em>Object Pattern</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Object Pattern</em>'.
+   * @generated
+   */
+  ObjectPattern createObjectPattern();
+
+  /**
+   * Returns a new object of class '<em>Function Declaration</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Function Declaration</em>'.
+   * @generated
+   */
+  FunctionDeclaration createFunctionDeclaration();
+
+  /**
+   * Returns a new object of class '<em>Top Level Getter</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Top Level Getter</em>'.
+   * @generated
+   */
+  TopLevelGetter createTopLevelGetter();
+
+  /**
+   * Returns a new object of class '<em>Top Level Setter</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Top Level Setter</em>'.
+   * @generated
+   */
+  TopLevelSetter createTopLevelSetter();
+
+  /**
+   * Returns a new object of class '<em>Record Type</em>'.
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @return a new object of class '<em>Record Type</em>'.
+   * @generated
+   */
+  RecordType createRecordType();
 
   /**
    * Returns the package supported by this factory.

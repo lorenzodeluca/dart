@@ -68,7 +68,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.DART_FILE: return createDartFile();
       case DartPackage.VARIABLE_DECLARATION: return createVariableDeclaration();
       case DartPackage.INITIALIZED_IDENTIFIER: return createInitializedIdentifier();
-      case DartPackage.FUNCTION_DECLARATION: return createFunctionDeclaration();
       case DartPackage.FORMAL_PARAMETER_PART: return createFormalParameterPart();
       case DartPackage.FUNCTION_BODY: return createFunctionBody();
       case DartPackage.BLOCK: return createBlock();
@@ -114,6 +113,8 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.TYPE_PARAMETER: return createTypeParameter();
       case DartPackage.TYPE_PARAMETERS: return createTypeParameters();
       case DartPackage.METADATA: return createMetadata();
+      case DartPackage.RECORD_FIELD: return createRecordField();
+      case DartPackage.SWITCH_EXPRESSION_CASE: return createSwitchExpressionCase();
       case DartPackage.STRING_LITERAL: return createStringLiteral();
       case DartPackage.SYMBOL_LITERAL: return createSymbolLiteral();
       case DartPackage.COLLECTION_ELEMENT: return createCollectionElement();
@@ -136,7 +137,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.NON_LABELLED_STATEMENT: return createNonLabelledStatement();
       case DartPackage.EXPRESSION_STATEMENT: return createExpressionStatement();
       case DartPackage.LOCAL_VARIABLE_DECLARATION: return createLocalVariableDeclaration();
-      case DartPackage.LOCAL_FUNCTION_DECLARATION: return createLocalFunctionDeclaration();
       case DartPackage.IF_STATEMENT: return createIfStatement();
       case DartPackage.FOR_STATEMENT: return createForStatement();
       case DartPackage.FOR_LOOP_PARTS: return createForLoopParts();
@@ -146,6 +146,12 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.DO_STATEMENT: return createDoStatement();
       case DartPackage.SWITCH_STATEMENT: return createSwitchStatement();
       case DartPackage.SWITCH_CASE: return createSwitchCase();
+      case DartPackage.PATTERN: return createPattern();
+      case DartPackage.LIST_PATTERN_ELEMENT: return createListPatternElement();
+      case DartPackage.MAP_PATTERN_ENTRY: return createMapPatternEntry();
+      case DartPackage.PATTERN_FIELD: return createPatternField();
+      case DartPackage.PATTERN_VARIABLE_DECLARATION: return createPatternVariableDeclaration();
+      case DartPackage.GUARDED_PATTERN: return createGuardedPattern();
       case DartPackage.DEFAULT_CASE: return createDefaultCase();
       case DartPackage.RETHROW_STATEMENT: return createRethrowStatement();
       case DartPackage.TRY_STATEMENT: return createTryStatement();
@@ -159,8 +165,7 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.YIELD_EACH_STATEMENT: return createYieldEachStatement();
       case DartPackage.ASSERT_STATEMENT: return createAssertStatement();
       case DartPackage.TOP_LEVEL_DECLARATION: return createTopLevelDeclaration();
-      case DartPackage.TOP_LEVEL_GETTER: return createTopLevelGetter();
-      case DartPackage.TOP_LEVEL_SETTER: return createTopLevelSetter();
+      case DartPackage.TOP_LEVEL_CALLABLE: return createTopLevelCallable();
       case DartPackage.EXTERNAL_GETTER: return createExternalGetter();
       case DartPackage.EXTERNAL_SETTER: return createExternalSetter();
       case DartPackage.LIBRARY_DECLARATION: return createLibraryDeclaration();
@@ -178,6 +183,9 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.URI_TEST: return createUriTest();
       case DartPackage.TYPE: return createType();
       case DartPackage.TYPE_NOT_FUNCTION: return createTypeNotFunction();
+      case DartPackage.RECORD_TYPE_FIELD: return createRecordTypeField();
+      case DartPackage.RECORD_TYPE_NAMED_FIELDS: return createRecordTypeNamedFields();
+      case DartPackage.RECORD_TYPE_NAMED_FIELD: return createRecordTypeNamedField();
       case DartPackage.TYPE_NAME: return createTypeName();
       case DartPackage.TYPE_ARGUMENTS: return createTypeArguments();
       case DartPackage.FUNCTION_TYPE: return createFunctionType();
@@ -189,6 +197,7 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.NORMAL_PARAMETER_TYPE: return createNormalParameterType();
       case DartPackage.NAMED_PARAMETER_TYPE: return createNamedParameterType();
       case DartPackage.TYPE_ALIAS: return createTypeAlias();
+      case DartPackage.PATTERN_ASSIGNMENT: return createPatternAssignment();
       case DartPackage.THIS_EXPRESSION: return createThisExpression();
       case DartPackage.SUPER_EXPRESSION: return createSuperExpression();
       case DartPackage.NULL_LITERAL: return createNullLiteral();
@@ -200,6 +209,8 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.CONSTRUCTOR_INVOCATION: return createConstructorInvocation();
       case DartPackage.IDENTIFIER_REF: return createIdentifierRef();
       case DartPackage.PARENTHESIZED_EXPRESSION: return createParenthesizedExpression();
+      case DartPackage.RECORD_LITERAL: return createRecordLiteral();
+      case DartPackage.SWITCH_EXPRESSION: return createSwitchExpression();
       case DartPackage.NUMBER_LITERAL: return createNumberLiteral();
       case DartPackage.ARGUMENT_LIST_NAMED_ONLY: return createArgumentListNamedOnly();
       case DartPackage.ARGUMENT_LIST_POSITIONAL_THEN_NAMED: return createArgumentListPositionalThenNamed();
@@ -234,6 +245,24 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
       case DartPackage.PROPERTY_ACCESS: return createPropertyAccess();
       case DartPackage.NULL_AWARE_PROPERTY_ACCESS: return createNullAwarePropertyAccess();
       case DartPackage.POSTFIX: return createPostfix();
+      case DartPackage.LOCAL_FUNCTION_DECLARATION: return createLocalFunctionDeclaration();
+      case DartPackage.LOGICAL_OR_PATTERN: return createLogicalOrPattern();
+      case DartPackage.LOGICAL_AND_PATTERN: return createLogicalAndPattern();
+      case DartPackage.RELATIONAL_PATTERN: return createRelationalPattern();
+      case DartPackage.CAST_PATTERN: return createCastPattern();
+      case DartPackage.NULL_CHECK_PATTERN: return createNullCheckPattern();
+      case DartPackage.NULL_ASSERT_PATTERN: return createNullAssertPattern();
+      case DartPackage.VARIABLE_PATTERN: return createVariablePattern();
+      case DartPackage.CONSTANT_PATTERN: return createConstantPattern();
+      case DartPackage.PARENTHESIZED_PATTERN: return createParenthesizedPattern();
+      case DartPackage.LIST_PATTERN: return createListPattern();
+      case DartPackage.MAP_PATTERN: return createMapPattern();
+      case DartPackage.RECORD_PATTERN: return createRecordPattern();
+      case DartPackage.OBJECT_PATTERN: return createObjectPattern();
+      case DartPackage.FUNCTION_DECLARATION: return createFunctionDeclaration();
+      case DartPackage.TOP_LEVEL_GETTER: return createTopLevelGetter();
+      case DartPackage.TOP_LEVEL_SETTER: return createTopLevelSetter();
+      case DartPackage.RECORD_TYPE: return createRecordType();
       default:
         throw new IllegalArgumentException("The class '" + eClass.getName() + "' is not a valid classifier");
     }
@@ -273,18 +302,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     InitializedIdentifierImpl initializedIdentifier = new InitializedIdentifierImpl();
     return initializedIdentifier;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public FunctionDeclaration createFunctionDeclaration()
-  {
-    FunctionDeclarationImpl functionDeclaration = new FunctionDeclarationImpl();
-    return functionDeclaration;
   }
 
   /**
@@ -833,6 +850,30 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public RecordField createRecordField()
+  {
+    RecordFieldImpl recordField = new RecordFieldImpl();
+    return recordField;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public SwitchExpressionCase createSwitchExpressionCase()
+  {
+    SwitchExpressionCaseImpl switchExpressionCase = new SwitchExpressionCaseImpl();
+    return switchExpressionCase;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public StringLiteral createStringLiteral()
   {
     StringLiteralImpl stringLiteral = new StringLiteralImpl();
@@ -1097,18 +1138,6 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public LocalFunctionDeclaration createLocalFunctionDeclaration()
-  {
-    LocalFunctionDeclarationImpl localFunctionDeclaration = new LocalFunctionDeclarationImpl();
-    return localFunctionDeclaration;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
   public IfStatement createIfStatement()
   {
     IfStatementImpl ifStatement = new IfStatementImpl();
@@ -1209,6 +1238,78 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     SwitchCaseImpl switchCase = new SwitchCaseImpl();
     return switchCase;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public Pattern createPattern()
+  {
+    PatternImpl pattern = new PatternImpl();
+    return pattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ListPatternElement createListPatternElement()
+  {
+    ListPatternElementImpl listPatternElement = new ListPatternElementImpl();
+    return listPatternElement;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public MapPatternEntry createMapPatternEntry()
+  {
+    MapPatternEntryImpl mapPatternEntry = new MapPatternEntryImpl();
+    return mapPatternEntry;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public PatternField createPatternField()
+  {
+    PatternFieldImpl patternField = new PatternFieldImpl();
+    return patternField;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public PatternVariableDeclaration createPatternVariableDeclaration()
+  {
+    PatternVariableDeclarationImpl patternVariableDeclaration = new PatternVariableDeclarationImpl();
+    return patternVariableDeclaration;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public GuardedPattern createGuardedPattern()
+  {
+    GuardedPatternImpl guardedPattern = new GuardedPatternImpl();
+    return guardedPattern;
   }
 
   /**
@@ -1373,22 +1474,10 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
-  public TopLevelGetter createTopLevelGetter()
+  public TopLevelCallable createTopLevelCallable()
   {
-    TopLevelGetterImpl topLevelGetter = new TopLevelGetterImpl();
-    return topLevelGetter;
-  }
-
-  /**
-   * <!-- begin-user-doc -->
-   * <!-- end-user-doc -->
-   * @generated
-   */
-  @Override
-  public TopLevelSetter createTopLevelSetter()
-  {
-    TopLevelSetterImpl topLevelSetter = new TopLevelSetterImpl();
-    return topLevelSetter;
+    TopLevelCallableImpl topLevelCallable = new TopLevelCallableImpl();
+    return topLevelCallable;
   }
 
   /**
@@ -1601,6 +1690,42 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public RecordTypeField createRecordTypeField()
+  {
+    RecordTypeFieldImpl recordTypeField = new RecordTypeFieldImpl();
+    return recordTypeField;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public RecordTypeNamedFields createRecordTypeNamedFields()
+  {
+    RecordTypeNamedFieldsImpl recordTypeNamedFields = new RecordTypeNamedFieldsImpl();
+    return recordTypeNamedFields;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public RecordTypeNamedField createRecordTypeNamedField()
+  {
+    RecordTypeNamedFieldImpl recordTypeNamedField = new RecordTypeNamedFieldImpl();
+    return recordTypeNamedField;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public TypeName createTypeName()
   {
     TypeNameImpl typeName = new TypeNameImpl();
@@ -1733,6 +1858,18 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
    * @generated
    */
   @Override
+  public PatternAssignment createPatternAssignment()
+  {
+    PatternAssignmentImpl patternAssignment = new PatternAssignmentImpl();
+    return patternAssignment;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
   public ThisExpression createThisExpression()
   {
     ThisExpressionImpl thisExpression = new ThisExpressionImpl();
@@ -1857,6 +1994,30 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     ParenthesizedExpressionImpl parenthesizedExpression = new ParenthesizedExpressionImpl();
     return parenthesizedExpression;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public RecordLiteral createRecordLiteral()
+  {
+    RecordLiteralImpl recordLiteral = new RecordLiteralImpl();
+    return recordLiteral;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public SwitchExpression createSwitchExpression()
+  {
+    SwitchExpressionImpl switchExpression = new SwitchExpressionImpl();
+    return switchExpression;
   }
 
   /**
@@ -2265,6 +2426,222 @@ public class DartFactoryImpl extends EFactoryImpl implements DartFactory
   {
     PostfixImpl postfix = new PostfixImpl();
     return postfix;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public LocalFunctionDeclaration createLocalFunctionDeclaration()
+  {
+    LocalFunctionDeclarationImpl localFunctionDeclaration = new LocalFunctionDeclarationImpl();
+    return localFunctionDeclaration;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public LogicalOrPattern createLogicalOrPattern()
+  {
+    LogicalOrPatternImpl logicalOrPattern = new LogicalOrPatternImpl();
+    return logicalOrPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public LogicalAndPattern createLogicalAndPattern()
+  {
+    LogicalAndPatternImpl logicalAndPattern = new LogicalAndPatternImpl();
+    return logicalAndPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public RelationalPattern createRelationalPattern()
+  {
+    RelationalPatternImpl relationalPattern = new RelationalPatternImpl();
+    return relationalPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public CastPattern createCastPattern()
+  {
+    CastPatternImpl castPattern = new CastPatternImpl();
+    return castPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NullCheckPattern createNullCheckPattern()
+  {
+    NullCheckPatternImpl nullCheckPattern = new NullCheckPatternImpl();
+    return nullCheckPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public NullAssertPattern createNullAssertPattern()
+  {
+    NullAssertPatternImpl nullAssertPattern = new NullAssertPatternImpl();
+    return nullAssertPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public VariablePattern createVariablePattern()
+  {
+    VariablePatternImpl variablePattern = new VariablePatternImpl();
+    return variablePattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ConstantPattern createConstantPattern()
+  {
+    ConstantPatternImpl constantPattern = new ConstantPatternImpl();
+    return constantPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ParenthesizedPattern createParenthesizedPattern()
+  {
+    ParenthesizedPatternImpl parenthesizedPattern = new ParenthesizedPatternImpl();
+    return parenthesizedPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ListPattern createListPattern()
+  {
+    ListPatternImpl listPattern = new ListPatternImpl();
+    return listPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public MapPattern createMapPattern()
+  {
+    MapPatternImpl mapPattern = new MapPatternImpl();
+    return mapPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public RecordPattern createRecordPattern()
+  {
+    RecordPatternImpl recordPattern = new RecordPatternImpl();
+    return recordPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public ObjectPattern createObjectPattern()
+  {
+    ObjectPatternImpl objectPattern = new ObjectPatternImpl();
+    return objectPattern;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public FunctionDeclaration createFunctionDeclaration()
+  {
+    FunctionDeclarationImpl functionDeclaration = new FunctionDeclarationImpl();
+    return functionDeclaration;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public TopLevelGetter createTopLevelGetter()
+  {
+    TopLevelGetterImpl topLevelGetter = new TopLevelGetterImpl();
+    return topLevelGetter;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public TopLevelSetter createTopLevelSetter()
+  {
+    TopLevelSetterImpl topLevelSetter = new TopLevelSetterImpl();
+    return topLevelSetter;
+  }
+
+  /**
+   * <!-- begin-user-doc -->
+   * <!-- end-user-doc -->
+   * @generated
+   */
+  @Override
+  public RecordType createRecordType()
+  {
+    RecordTypeImpl recordType = new RecordTypeImpl();
+    return recordType;
   }
 
   /**

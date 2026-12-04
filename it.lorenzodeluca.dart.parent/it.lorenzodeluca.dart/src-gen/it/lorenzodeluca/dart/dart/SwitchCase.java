@@ -17,7 +17,7 @@ import org.eclipse.emf.ecore.EObject;
  * </p>
  * <ul>
  *   <li>{@link it.lorenzodeluca.dart.dart.SwitchCase#getLabels <em>Labels</em>}</li>
- *   <li>{@link it.lorenzodeluca.dart.dart.SwitchCase#getExpression <em>Expression</em>}</li>
+ *   <li>{@link it.lorenzodeluca.dart.dart.SwitchCase#getPattern <em>Pattern</em>}</li>
  *   <li>{@link it.lorenzodeluca.dart.dart.SwitchCase#getStatements <em>Statements</em>}</li>
  * </ul>
  *
@@ -40,26 +40,26 @@ public interface SwitchCase extends EObject
   EList<Label> getLabels();
 
   /**
-   * Returns the value of the '<em><b>Expression</b></em>' containment reference.
+   * Returns the value of the '<em><b>Pattern</b></em>' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @return the value of the '<em>Expression</em>' containment reference.
-   * @see #setExpression(Expression)
-   * @see it.lorenzodeluca.dart.dart.DartPackage#getSwitchCase_Expression()
+   * @return the value of the '<em>Pattern</em>' containment reference.
+   * @see #setPattern(GuardedPattern)
+   * @see it.lorenzodeluca.dart.dart.DartPackage#getSwitchCase_Pattern()
    * @model containment="true"
    * @generated
    */
-  Expression getExpression();
+  GuardedPattern getPattern();
 
   /**
-   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.SwitchCase#getExpression <em>Expression</em>}' containment reference.
+   * Sets the value of the '{@link it.lorenzodeluca.dart.dart.SwitchCase#getPattern <em>Pattern</em>}' containment reference.
    * <!-- begin-user-doc -->
    * <!-- end-user-doc -->
-   * @param value the new value of the '<em>Expression</em>' containment reference.
-   * @see #getExpression()
+   * @param value the new value of the '<em>Pattern</em>' containment reference.
+   * @see #getPattern()
    * @generated
    */
-  void setExpression(Expression value);
+  void setPattern(GuardedPattern value);
 
   /**
    * Returns the value of the '<em><b>Statements</b></em>' containment reference list.
