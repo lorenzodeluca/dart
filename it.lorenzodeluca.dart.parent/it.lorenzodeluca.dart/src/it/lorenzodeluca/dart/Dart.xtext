@@ -18,7 +18,7 @@
  *  that PDF draft does not yet include several released Dart 3.0
  * constructs. To support those features cleanly, the sections marked with
  * '[Dart 3.0 Extension - beyond downloaded PDF spec]' implement released Dart 3.0 rules
- * using the official dart-lang/sdk reference ANTLR grammar (tools/spec_parser/Dart.g) and
+ * using the official dart-lang/sdk reference ANTLR 4 grammar (tools/spec_parser/Dart.g) and
  * accepted Dart 3.0 feature specifications:
  *   - Sec. 10 / 12: Class and mixin modifiers (sealed, final, base, interface, mixin class, base mixin).
  *   - Sec. 17 / 20: Records (RecordType and RecordLiteral).
@@ -69,7 +69,7 @@ InitializedIdentifier:
     name=Identifier ('=' initialValue=Expression)?;
 
 /*
- * Spec ง8
+ * Spec ยง8
  * <finalConstVarOrType> ::= late? final <type>?
  * | const <type>?
  * | late? <varOrType>
@@ -82,17 +82,14 @@ InitializedIdentifier:
  * ========================================================================= */
 
 /*
- * Spec ง9
- * [Disambiguation Note: External FunctionDeclaration is matched in TopLevelDeclaration, while
- * body-bearing FunctionDeclaration is factored into TopLevelCallable as the final alternative of
- * TopLevelDeclaration so body syntax errors report locally without backtracking.]
+ * Spec ยง9
  */
 
 FormalParameterPart:
     (typeParameters=TypeParameters)? parameters=FormalParameterList;
 
 /*
- * Spec ง9.3
+ * Spec ยง9.3
  * <functionBody> ::= async? '=>' <expression> ';'
  * | (async '*'? | sync '*')? <block>
  *
@@ -108,7 +105,7 @@ Block:
     {Block} '{' (statements+=Statement)* '}';
 
 /*
- * Spec ง9.2
+ * Spec ยง9.2
  * <formalParameterList> ::= '(' ')'
  * | '(' <normalFormalParameters> ','? ')'
  * | '(' <normalFormalParameters> ',' <optionalOrNamedFormalParameters> ')'
@@ -135,13 +132,13 @@ NamedFormalParameters:
 NormalFormalParameter:
     FieldFormalParameter | FunctionFormalParameter | SimpleFormalParameter;
 
-// Spec ง9.2.1: <functionFormalParameter> ::= covariant? <type>? <identifier> <formalParameterPart> '?'?
+// Spec ยง9.2.1: <functionFormalParameter> ::= covariant? <type>? <identifier> <formalParameterPart> '?'?
 FunctionFormalParameter:
     (metadata+=Metadata)*
     (isCovariant?='covariant')? (type=Type)? name=Identifier
     signature=FormalParameterPart (isNullable?='?')?;
 
-// Spec ง9.2.1: <simpleFormalParameter> ::= <declaredIdentifier> | covariant? <identifier>
+// Spec ยง9.2.1: <simpleFormalParameter> ::= <declaredIdentifier> | covariant? <identifier>
 SimpleFormalParameter:
     (metadata+=Metadata)*
     (isCovariant?='covariant')?
@@ -153,7 +150,7 @@ SimpleFormalParameter:
         name=Identifier
     );
 
-// Spec ง9.2.1: <declaredIdentifier> ::= covariant? <finalConstVarOrType> <identifier>
+// Spec ยง9.2.1: <declaredIdentifier> ::= covariant? <finalConstVarOrType> <identifier>
 DeclaredIdentifier:
     (isCovariant?='covariant')? (
         (isLate?='late')? isFinal?='final' (type=Type)? |
@@ -161,7 +158,7 @@ DeclaredIdentifier:
         (isLate?='late')? (isVar?='var' | type=Type)
     ) name=Identifier;
 
-// Spec ง9.2.1: <fieldFormalParameter> ::= <finalConstVarOrType>? this '.' <identifier> (<formalParameterPart> '?'?)?
+// Spec ยง9.2.1: <fieldFormalParameter> ::= <finalConstVarOrType>? this '.' <identifier> (<formalParameterPart> '?'?)?
 FieldFormalParameter:
     (metadata+=Metadata)*
     (
@@ -183,11 +180,7 @@ DefaultNamedParameter:
  * ========================================================================= */
 
 /*
- * Spec ง10.1
- * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
- * Extends the PDF draft production (<classDeclaration> ::= abstract? class ...) with
- * Dart 3.0 classModifiers (sealed | abstract? (base | interface | final)?) and
- * mixinClassModifiers (abstract? base? mixin).
+ * Spec ยง10.1
  */
 ClassDeclaration:
     MixinApplicationClass |
@@ -206,7 +199,7 @@ ClassDeclaration:
     '{' (members+=MemberDeclaration)* '}';
 
 /*
- * Spec ง10
+ * Spec ยง10
  *
  * <memberDeclaration> ::= <declaration> ';'
  * | <methodSignature> <functionBody>
@@ -229,7 +222,7 @@ MemberDeclaration:
     );
 
 /*
- * Spec ง10
+ * Spec ยง10
  *
  * <methodSignature> ::= <constructorSignature> <initializers>?
  * | <factoryConstructorSignature>
@@ -250,7 +243,7 @@ MethodSignature:
     );
 
 /*
- * Spec ง10
+ * Spec ยง10
  *
  * <declaration> ::= external <factoryConstructorSignature>
  * | external <constantConstructorSignature>
@@ -309,26 +302,26 @@ FunctionSignatureInDecl:
 StaticFinalDeclaration:
     name=Identifier '=' expression=Expression;
 
-// Spec ง10.2.1 (split '>', '[]' tokens so nested generics and empty list literals lex cleanly)
+// Spec ยง10.2.1 
 Operator:
     '~' | '==' | '[' ']' '=' | '[' ']' | '*' | '/' | '%' | '~/' | '+' | '-' | '<<' | '>' '>' '>' | '>' '>' | '&' | '^' | '|' | '>=' | '>' | '<=' | '<';
 
-// Spec ง10.3: <getterSignature> ::= <type>? get <identifier>
+// Spec ยง10.3: <getterSignature> ::= <type>? get <identifier>
 GetterSignature:
     (returnType=Type)? 'get' name=Identifier;
 
-// Spec ง10.4: <setterSignature> ::= <type>? set <identifier> <formalParameterList>
+// Spec ยง10.4: <setterSignature> ::= <type>? set <identifier> <formalParameterList>
 SetterSignature:
     (returnType=Type)? 'set' name=Identifier parameters=FormalParameterList;
 
-// Spec ง10.7.1 / ง10.7.3
+// Spec ยง10.7.1 / ยง10.7.3
 ConstructorSignature:
     (isConst?='const')? name=ConstructorName parameters=FormalParameterList;
 
 ConstructorName:
     className=TypeIdentifier ('.' constructorId=Identifier)?;
 
-// Spec ง10.7.1: <redirection> ::= ':' this ('.' <identifier>)? <arguments>
+// Spec ยง10.7.1: <redirection> ::= ':' this ('.' <identifier>)? <arguments>
 Redirection:
     ':' 'this' ('.' constructorId=Identifier)? args=Arguments;
 
@@ -344,14 +337,14 @@ SuperInitializer:
 FieldInitializer:
     {FieldInitializer} ('this' '.')? name=Identifier '=' expression=InitializerExpression;
 
-// Spec ง10.7.1
+// Spec ยง10.7.1
 InitializerExpression returns Expression:
     Expression;
 
 AssertInitializer:
     {AssertInitializer} 'assert' '(' condition=Expression (',' message=Expression)? ','? ')';
 
-// Spec ง10.7.2
+// Spec ยง10.7.2
 FactoryConstructorSignature:
     (isConst?='const')? 'factory' name=ConstructorName parameters=FormalParameterList;
 
@@ -359,13 +352,13 @@ RedirectingFactoryConstructorSignature:
     (isConst?='const')? 'factory' name=ConstructorName parameters=FormalParameterList
     '=' redirectee=ConstructorDesignation;
 
-// Spec ง10.7.2: <constructorDesignation> ::= <typeIdentifier> | <qualifiedName> | <typeName> <typeArguments> ('.' <identifier>)?
+// Spec ยง10.7.2: <constructorDesignation> ::= <typeIdentifier> | <qualifiedName> | <typeName> <typeArguments> ('.' <identifier>)?
 ConstructorDesignation:
     name=TypeNameString typeArguments=TypeArguments ('.' constructorId=Identifier)? |
     name=QualifiedName |
     name=TypeIdentifier;
 
-// Spec ง10.9: <superclass> ::= extends <typeNotVoid> <mixins>? | <mixins>
+// Spec ยง10.9: <superclass> ::= extends <typeNotVoid> <mixins>? | <mixins>
 Superclass:
     'extends' type=TypeNotVoid (mixins=Mixins)? |
     mixins=Mixins;
@@ -373,7 +366,7 @@ Superclass:
 Mixins:
     'with' types+=TypeNotVoid (',' types+=TypeNotVoid)*;
 
-// Spec ง10.10
+// Spec ยง10.10
 Interfaces:
     'implements' types+=TypeNotVoid (',' types+=TypeNotVoid)*;
 
@@ -382,8 +375,7 @@ Interfaces:
  * ========================================================================= */
 
 /*
- * Spec ง12.3
- * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
+ * Spec ยง12.3
  * Supports Dart 3.0 classModifiers and optional 'mixin' modifier on mixin application classes.
  */
 MixinApplicationClass:
@@ -396,8 +388,7 @@ MixinApplicationClass:
     type=TypeNotVoid mixins=Mixins (interfaces=Interfaces)? ';';
 
 /*
- * Spec ง12.2
- * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
+ * Spec ยง12.2
  * Supports optional 'base' modifier on mixin declarations.
  */
 MixinDeclaration:
@@ -418,7 +409,7 @@ ExtensionDeclaration:
  * 14. ENUMS
  * ========================================================================= */
 
-// Supports both Spec ง14 simple enums and Dart enhanced enums
+// Supports both Spec ยง14 simple enums and Dart enhanced enums
 EnumDeclaration:
     (metadata+=Metadata)* 'enum' name=Identifier (typeParameters=TypeParameters)?
     (interfaces=Interfaces)?
@@ -448,7 +439,7 @@ TypeParameters:
  * ========================================================================= */
 
 /*
- * Spec ง16
+ * Spec ยง16
  * <metadata> ::= ('@' <metadatum>)*
  * <metadatum> ::= <identifier> | <qualifiedName> | <constructorDesignation> <arguments>
  */
@@ -464,8 +455,7 @@ Metadata:
  * ========================================================================= */
 
 /*
- * Spec ง17
- * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+ * Spec ยง17
  * Added PatternAssignment (outerPattern '=' expression).
  */
 Expression:
@@ -474,16 +464,13 @@ Expression:
     AssignmentExpression |
     CascadeExpression;
 
-PatternAssignment returns Expression:
-    {PatternAssignment} left=OuterPattern '=' right=Expression;
-
 ExpressionWithoutCascade returns Expression:
     ThrowExpressionWithoutCascade |
     AssignmentExpressionWithoutCascade |
     ConditionalExpression;
 
 /*
- * Spec ง17
+ * Spec ยง17
  * <primary> ::= <thisExpression>
  * | super <unconditionalAssignableSelector>
  * | super <argumentPart>
@@ -508,51 +495,18 @@ PrimaryExpression returns Expression:
     StringLiteral |
     {FunctionExpression} functionExpr=FunctionExpression |
     {NewExpression} 'new' designation=ConstructorDesignation args=Arguments |
-    // [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
     RecordLiteral |
     {ConstExpression} 'const' designation=ConstructorDesignation args=Arguments |
     // List literal - const? <type>? [ elements ]
     {ListLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '[' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? ']' |
     {SetOrMapLiteral} (isConst?='const')? (typeArguments=TypeArguments)? '{' (elements+=CollectionElement (',' elements+=CollectionElement)* ','?)? '}' |
     {ConstructorInvocation} =>(typeName=TypeNameString typeArguments=TypeArguments '.' constructor=Identifier) args=Arguments |
-    // [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
     SwitchExpression |
     {IdentifierRef} name=Identifier |
     {ParenthesizedExpression} '(' expression=Expression ')' |
     {SymbolLiteral} symbol=SymbolLiteral;
 
-/*
- * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
- * Record literals: (), (expr,), (label: expr,?), and multi-field records.
- * Single unnamed expressions without a trailing comma fall through to ParenthesizedExpression.
- */
-RecordLiteral returns Expression:
-    {RecordLiteral} (isConst?='const')? '(' (
-        fields+=RecordFieldNamed (',' (fields+=RecordField (',' fields+=RecordField)* ','?)?)? |
-        fields+=RecordFieldPositional ',' (fields+=RecordField (',' fields+=RecordField)* ','?)?
-    )? ')';
-
-RecordField:
-    RecordFieldNamed | RecordFieldPositional;
-
-RecordFieldNamed returns RecordField:
-    =>(name=Identifier ':') value=Expression;
-
-RecordFieldPositional returns RecordField:
-    value=Expression;
-
-/*
- * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
- * Switch expressions: switch (expr) { guardedPattern => expr, ... }
- */
-SwitchExpression returns Expression:
-    {SwitchExpression} 'switch' '(' expression=Expression ')'
-    '{' (cases+=SwitchExpressionCase (',' cases+=SwitchExpressionCase)* ','?)? '}';
-
-SwitchExpressionCase:
-    pattern=GuardedPattern '=>' expression=Expression;
-
-// Spec ง17.5: Numbers
+// Spec ยง17.5: Numbers
 NumericLiteral returns Expression:
     {NumberLiteral} (
         intValue=INT (decimalPart=DOT_NUMBER)? |
@@ -562,7 +516,7 @@ NumericLiteral returns Expression:
     );
 
 /*
- * Spec ง17.7 Strings
+ * Spec ยง17.7 Strings
  * <stringLiteral> ::= (<multilineString> | <singleLineString>)+
  * Note: ANTLR 3 does not support stateful lexer modes for nested ${...} quotes,
  * so single-line, multi-line, raw, and adjacent strings are tokenized as string parts.
@@ -571,14 +525,14 @@ StringLiteral:
     {StringLiteral} (parts+=(STRING | MULTI_LINE_STRING | RAW_SINGLE_LINE_STRING | RAW_MULTI_LINE_STRING))+;
 
 /*
- * Spec ง17.8
+ * Spec ยง17.8
  * <symbolLiteral> ::= '#' (<identifier> ('.' <identifier>)* | <operator> | void)
  */
 SymbolLiteral:
     '#' (name=DottedIdentifierList | operator=Operator | isVoid?='void');
 
 /*
- * Spec ง17.9 Collection Literals
+ * Spec ยง17.9 Collection Literals
  * If ':' is present it is a map entry; otherwise it is a set or list element
  */
 CollectionElement:
@@ -597,21 +551,20 @@ MapElement:
 SpreadElement:
     {SpreadElement} (isNullAware?='...?' | '...') expression=Expression;
 
-// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
 IfElement:
     {IfElement} 'if' '(' condition=Expression ('case' guardedPattern=GuardedPattern)? ')' thenElement=CollectionElement ('else' elseElement=CollectionElement)?;
 
 ForElement:
     {ForElement} isAwait?='await'? 'for' '(' forLoopParts=ForLoopParts ')' element=CollectionElement;
 
-// Spec ง17.10: Throw
+// Spec ยง17.10: Throw
 ThrowExpression:
     {ThrowExpression} 'throw' expression=Expression;
 
 ThrowExpressionWithoutCascade:
     {ThrowExpression} 'throw' expression=ExpressionWithoutCascade;
 
-// Spec ง17.11: Function Expressions
+// Spec ยง17.11: Function Expressions
 FunctionExpression:
     signature=FormalParameterPart body=FunctionExpressionBody;
 
@@ -620,7 +573,7 @@ FunctionExpressionBody:
     (isAsync?='async' (isStar?='*')? | isSync?='sync' isStar?='*')? block=Block;
 
 /*
- * Spec ง17.15.1
+ * Spec ยง17.15.1
  * <arguments> ::= '(' (<argumentList> ','?)? ')'
  * <argumentList> ::= <namedArgument> (',' <namedArgument>)* | <expressionList> (',' <namedArgument>)*
  * <namedArgument> ::= <label> <expression>
@@ -639,7 +592,7 @@ ArgumentList:
 NamedArgument:
     name=Identifier ':' value=Expression;
 
-// Spec ง17.21.2: Cascades
+// Spec ยง17.21.2: Cascades
 CascadeExpression returns Expression:
     ConditionalExpression (
         {Cascade.receiver=current}
@@ -670,7 +623,7 @@ CascadeSelectorPart:
 CascadeAssignment:
     operator=AssignmentOperator expression=ExpressionWithoutCascade;
 
-// Spec ง17.23: Assignment
+// Spec ยง17.23: Assignment
 AssignmentExpression returns Expression:
     {Assignment} left=AssignableExpression operator=AssignmentOperator right=Expression;
 
@@ -678,35 +631,35 @@ AssignmentExpressionWithoutCascade returns Expression:
     {Assignment} left=AssignableExpression operator=AssignmentOperator right=ExpressionWithoutCascade;
 
 /*
- * Spec ง17.23
+ * Spec ยง17.23
  * <assignmentOperator> ::= '=' | <compoundAssignmentOperator>
  * <compoundAssignmentOperator> ::= '*=' | '/='| '~/=' | '%='| '+='| '-='| '<<='| '>>>='| '>>='| '&='| '^='| '|='| '??='
  */
 AssignmentOperator:
     '=' | '*=' | '/=' | '~/=' | '%=' | '+=' | '-=' | '<<=' | '>' '>' '>=' | '>' '>=' | '&=' | '^=' | '|=' | '??=';
 
-// Spec ง17.24: Conditional
+// Spec ยง17.24: Conditional
 ConditionalExpression returns Expression:
     IfNullExpression ({Conditional.condition=current} '?' thenExpr=ExpressionWithoutCascade ':' elseExpr=ExpressionWithoutCascade)?;
 
-// Spec ง17.25: If-null
+// Spec ยง17.25: If-null
 IfNullExpression returns Expression:
     LogicalOrExpression ({IfNull.left=current} '??' right=LogicalOrExpression)*;
 
-// Spec ง17.26: Logical Boolean
+// Spec ยง17.26: Logical Boolean
 LogicalOrExpression returns Expression:
     LogicalAndExpression ({LogicalOr.left=current} '||' right=LogicalAndExpression)*;
 
 LogicalAndExpression returns Expression:
     EqualityExpression ({LogicalAnd.left=current} '&&' right=EqualityExpression)*;
 
-// Spec ง17.27: Equality
+// Spec ยง17.27: Equality
 EqualityExpression returns Expression:
     (SuperTarget {Equality.left=current} operator=('==' | '!=') right=RelationalExpression) |
     RelationalExpression ({Equality.left=current} operator=('==' | '!=') right=RelationalExpression)?;
 
 /*
- * Spec ง17.28
+ * Spec ยง17.28
  * <relationalExpression> ::= <bitwiseOrExpression> (<typeTest> | <typeCast> | <relationalOperator> <bitwiseOrExpression>)?
  * | super <relationalOperator> <bitwiseOrExpression>
  * <relationalOperator> ::= '>=' | '>' | '<=' | '<'
@@ -718,7 +671,7 @@ RelationalExpression returns Expression:
         ({TypeCheck.left=current} operator=TypeCheckOperator type=TypeNotVoid)
     )?;
 
-// Spec ง17.29: Bitwise
+// Spec ยง17.29: Bitwise
 BitwiseOrExpression returns Expression:
     (SuperTarget ({BitwiseOr.left=current} '|' right=BitwiseXorExpression)+) |
     BitwiseXorExpression ({BitwiseOr.left=current} '|' right=BitwiseXorExpression)*;
@@ -731,7 +684,7 @@ BitwiseAndExpression returns Expression:
     (SuperTarget ({BitwiseAnd.left=current} '&' right=ShiftExpression)+) |
     ShiftExpression ({BitwiseAnd.left=current} '&' right=ShiftExpression)*;
 
-// Spec ง17.30: Shift
+// Spec ยง17.30: Shift
 ShiftExpression returns Expression:
     (SuperTarget ({Shift.left=current} operator=ShiftOperator right=AdditiveExpression)+) |
     AdditiveExpression ({Shift.left=current} operator=ShiftOperator right=AdditiveExpression)*;
@@ -739,18 +692,18 @@ ShiftExpression returns Expression:
 ShiftOperator:
     '<<' | '>' '>' '>' | '>' '>';
 
-// Spec ง17.31: Additive
+// Spec ยง17.31: Additive
 AdditiveExpression returns Expression:
     (SuperTarget ({Additive.left=current} operator=('+' | '-') right=MultiplicativeExpression)+) |
     MultiplicativeExpression ({Additive.left=current} operator=('+' | '-') right=MultiplicativeExpression)*;
 
-// Spec ง17.32: Multiplicative
+// Spec ยง17.32: Multiplicative
 MultiplicativeExpression returns Expression:
     (SuperTarget ({Multiplicative.left=current} operator=('*' | '/' | '%' | '~/') right=UnaryExpression)+) |
     UnaryExpression ({Multiplicative.left=current} operator=('*' | '/' | '%' | '~/') right=UnaryExpression)*;
 
 /*
- * Spec ง17.33
+ * Spec ยง17.33
  * <unaryExpression> ::= <prefixOperator> <unaryExpression>
  * | <awaitExpression>
  * | <postfixExpression>
@@ -767,7 +720,7 @@ SuperTarget returns Expression:
     {SuperExpression} 'super';
 
 /*
- * Spec ง17.35
+ * Spec ยง17.35
  * <postfixExpression> ::= <assignableExpression> <postfixOperator> | <primary> <selector>*
  * <postfixOperator> ::= <incrementOperator>
  * <constructorInvocation> ::= <typeName> <typeArguments> '.' <identifier> <arguments>
@@ -796,11 +749,11 @@ PostfixExpression returns Expression:
     // postfix operators
     ({Postfix.operand=current} operator=('++' | '--'))?;
 
-// Spec ง17.36 (PostfixExpression alias)
+// Spec ยง17.36 (PostfixExpression alias)
 AssignableExpression returns Expression:
     PostfixExpression;
 
-// Spec ง17.38: Identifier Reference
+// Spec ยง17.38: Identifier Reference
 Identifier:
     ID | BuiltInIdentifier | OtherIdentifier;
 
@@ -811,7 +764,7 @@ TypeIdentifier:
     TypeIdentifierNotType | 'type';
 
 /*
- * Spec ง17.38
+ * Spec ยง17.38
  * <qualifiedName> ::= <typeIdentifier> '.' <identifier> | <typeIdentifier> '.' <typeIdentifier> '.' <identifier>
  */
 QualifiedName:
@@ -830,7 +783,6 @@ BuiltInIdentifierExceptFunction:
 BuiltInIdentifier:
     BuiltInIdentifierExceptFunction | 'Function';
 
-// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง17.38]
 // Added Dart 3.0 contextual keywords 'base', 'sealed', and 'when'.
 OtherIdentifierNotType:
     'async' | 'base' | 'hide' | 'of' | 'on' | 'sealed' | 'show' | 'sync' | 'await' | 'when' | 'yield';
@@ -839,7 +791,7 @@ OtherIdentifier:
     OtherIdentifierNotType | 'type';
 
 /*
- * Spec ง17.39 and Spec ง17.40
+ * Spec ยง17.39 and Spec ยง17.40
  * <typeTest> ::= <isOperator> <typeNotVoid>
  * <isOperator> ::= is '!'?
  * <typeCast> ::= <asOperator> <typeNotVoid>
@@ -884,13 +836,12 @@ NonLabelledStatement:
     LocalVariableDeclaration |
     ExpressionStatement;
 
-// Spec ง18.2: <expressionStatement> ::= <expression>? ';'
+// Spec ยง18.2: <expressionStatement> ::= <expression>? ';'
 ExpressionStatement:
     {ExpressionStatement} (expression=Expression)? ';';
 
 /*
- * Spec ง18.3
- * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+ * Spec ยง18.3
  * Supports PatternVariableDeclaration alongside standard VariableDeclaration.
  */
 LocalVariableDeclaration:
@@ -898,16 +849,15 @@ LocalVariableDeclaration:
     variable=VariableDeclaration ';';
 
 /*
- * Spec ง18.4 - LocalFunctionDeclaration
+ * Spec ยง18.4 - LocalFunctionDeclaration
  * [Disambiguation Note: LocalFunctionDeclaration is defined inline inside NonLabelledStatement
  * with a syntactic predicate ('=>') on the header so body syntax errors stay inside the block.]
  */
 
-// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง18.5 & Dart 3.0 Patterns spec]
 IfStatement:
     'if' '(' condition=Expression ('case' guardedPattern=GuardedPattern)? ')' thenStatement=Statement ('else' elseStatement=Statement)?;
 
-// Spec ง18.6
+// Spec ยง18.6
 ForStatement:
     (isAwait?='await')? 'for' '(' forLoopParts=ForLoopParts ')' body=Statement;
 
@@ -915,7 +865,6 @@ ForLoopParts:
     ForInitializerStatement cond=Expression? ';' (updates+=Expression (',' updates+=Expression)*)? |
     ForInLoopParts 'in' iterable=Expression;
 
-// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง18.6 & Dart 3.0 Patterns spec]
 ForInLoopParts:
     (metadata+=Metadata)*
     (
@@ -937,14 +886,351 @@ DoStatement:
 SwitchStatement:
     'switch' '(' expression=Expression ')' '{' (cases+=SwitchCase)* (defaultCase=DefaultCase)? '}';
 
-// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง18.9 & Dart 3.0 Patterns spec]
 SwitchCase:
     (labels+=Label)* 'case' pattern=GuardedPattern ':' (statements+=Statement)*;
 
+DefaultCase:
+    {DefaultCase} (labels+=Label)* 'default' ':' (statements+=Statement)*;
+
+RethrowStatement:
+    {RethrowStatement} 'rethrow' ';';
+
+TryStatement:
+    'try' block=Block (
+        catchClauses+=CatchClause+ (finallyBlock=FinallyClause)? |
+        finallyBlock=FinallyClause
+    );
+
+// Spec ยง18.11.1
+CatchClause:
+    'catch' '(' exception=Identifier (',' stackTrace=Identifier)? ')' block=Block |
+    'on' type=TypeNotVoid ('catch' '(' exception=Identifier (',' stackTrace=Identifier)? ')')? block=Block;
+
+FinallyClause:
+    'finally' block=Block;
+
+ReturnStatement:
+    {ReturnStatement} 'return' expression=Expression? ';';
+
+Label:
+    name=Identifier ':';
+
+BreakStatement:
+    {BreakStatement} 'break' label=Identifier? ';';
+
+ContinueStatement:
+    {ContinueStatement} 'continue' label=Identifier? ';';
+
+// Spec ยง18.16: <yieldStatement> ::= yield <expression> ';'
+YieldStatement:
+    {YieldStatement} 'yield' expression=Expression ';';
+
+// Spec ยง18.17: <yieldEachStatement> ::= yield '*' <expression> ';'
+YieldEachStatement:
+    {YieldEachStatement} 'yield' '*' expression=Expression ';';
+
+/*
+ * Spec ยง18.18
+ * <assertStatement> ::= <assertion> ';'
+ * <assertion> ::= assert '(' <expression> (',' <expression> )? ','? ')'
+ */
+AssertStatement:
+    {AssertStatement} 'assert' '(' condition=Expression (',' message=Expression)? ','? ')' ';';
+
 /* =========================================================================
- * 18A. PATTERNS
- * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
+ * 19. LIBRARIES AND SCRIPTS
  * ========================================================================= */
+
+/*
+ * Spec ยง19
+ * <topLevelDeclaration> ::= <classDeclaration>
+ * | <mixinDeclaration>
+ * | <extensionDeclaration>
+ * | <enumType>
+ * | <typeAlias>
+ * | external <functionSignature> ';'
+ * | external <getterSignature> ';'
+ * | external <setterSignature> ';'
+ * | <functionSignature> <functionBody>
+ * | <getterSignature> <functionBody>
+ * | <setterSignature> <functionBody>
+ * | (final | const) <type>? <staticFinalDeclarationList> ';'
+ * | late final <type>? <initializedIdentifierList> ';'
+ * | late? <varOrType> <initializedIdentifierList> ';'
+ *
+ * [Disambiguation Note: VariableDeclaration ';' and all keyword-led / external declarations
+ * appear before TopLevelCallable. Making TopLevelCallable the last alternative ensures ANTLR 3's
+ * backtrack=true decision commits unconditionally without wrapping FunctionBody in a syntactic
+ * predicate, keeping syntax errors inside function, getter, and setter bodies local.]
+ */
+TopLevelDeclaration:
+    ExternalGetter |
+    ExternalSetter |
+    (=>({FunctionDeclaration} (metadata+=Metadata)* isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';')) |
+    ClassDeclaration |
+    MixinDeclaration |
+    ExtensionDeclaration |
+    EnumDeclaration |
+    TypeAlias |
+    VariableDeclaration ';' |
+    TopLevelCallable;
+
+TopLevelCallable:
+    (
+        (=>({TopLevelGetter} (metadata+=Metadata)* signature=GetterSignature)) |
+        (=>({TopLevelSetter} (metadata+=Metadata)* signature=SetterSignature)) |
+        ({FunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart)
+    )
+    body=FunctionBody;
+
+ExternalGetter:
+    (metadata+=Metadata)* 'external' signature=GetterSignature ';';
+
+ExternalSetter:
+    (metadata+=Metadata)* 'external' signature=SetterSignature ';';
+
+LibraryDeclaration:
+    {LibraryDeclaration}
+    (scriptTag=ScriptTag)?
+    (libraryName=LibraryName)?
+    (directives+=ImportOrExport)*
+    (partDirectives+=PartDirective)*
+    (declarations+=TopLevelDeclaration)*;
+
+ScriptTag:
+    content=SCRIPT_TAG;
+
+LibraryName:
+    (metadata+=Metadata)* 'library' name=DottedIdentifierList ';';
+
+ImportOrExport:
+    LibraryImport | LibraryExport;
+
+DottedIdentifierList:
+    Identifier ('.' Identifier)*;
+
+LibraryImport:
+    (metadata+=Metadata)* 'import' importURI=ConfigurableUri
+    ((isDeferred?='deferred')? 'as' prefix=TypeIdentifier)?
+    (combinators+=Combinator)* ';';
+
+LibraryExport:
+    (metadata+=Metadata)* 'export' exportURI=ConfigurableUri
+    (combinators+=Combinator)* ';';
+
+Combinator:
+    ('show' | 'hide') identifiers+=Identifier (',' identifiers+=Identifier)*;
+
+PartDirective:
+    (metadata+=Metadata)* 'part' partURI=StringLiteral ';';
+
+PartHeader:
+    (metadata+=Metadata)* 'part' 'of' (name=DottedIdentifierList | uri=StringLiteral) ';';
+
+PartDeclaration:
+    partHeader=PartHeader
+    (declarations+=TopLevelDeclaration)*;
+
+/*
+ * Spec ยง19.7
+ * <uri> ::= <stringLiteral>
+ * <configurableUri> ::= <uri> <configurationUri>*
+ * <configurationUri> ::= if '(' <uriTest> ')' <uri>
+ * <uriTest> ::= <dottedIdentifierList> ('==' <stringLiteral>)?
+ */
+ConfigurableUri:
+    base=StringLiteral configurations+=ConfigurationUri*;
+
+ConfigurationUri:
+    'if' '(' test=UriTest ')' uri=StringLiteral;
+
+UriTest:
+    key=DottedIdentifierList ('==' value=StringLiteral)?;
+
+/* =========================================================================
+ * 20. TYPES
+ * ========================================================================= */
+
+/*
+ * Spec ยง20.1 Static Types
+ * Added RecordType to TypeNotVoid and TypeNotFunction.
+ *
+ * <type> ::= <functionType> '?'? | <typeNotFunction>
+ * <typeNotVoid> ::= <functionType> '?'? | <recordType> '?'? | <typeNotVoidNotFunction> '?'?
+ * <typeNotFunction> ::= void | <recordType> '?'? | <typeNotVoidNotFunction> '?'?
+ * <typeNotVoidNotFunction> ::= <typeName> <typeArguments>? | (<typeIdentifier> '.')? Function
+ * <typeName> ::= <typeIdentifier> ('.' <typeIdentifier>)?
+ * <typeArguments> ::= '<' <typeList> '>'
+ */
+Type:
+    FunctionType | TypeNotFunction;
+
+TypeNotVoid returns Type:
+    FunctionType | RecordType | TypeNotVoidNotFunction;
+
+TypeNotFunction:
+    isVoid?='void' |
+    RecordType |
+    TypeNotVoidNotFunction;
+
+TypeNotVoidNotFunction returns TypeNotFunction:
+    (
+        name=TypeName (typeArguments=TypeArguments)? |
+        (prefix=TypeIdentifier '.')? isFunction?='Function'
+    ) (isNullable?='?')?;
+
+TypeName:
+    name=TypeNameString;
+
+TypeNameString:
+    TypeIdentifier ('.' TypeIdentifier)?;
+
+TypeArguments:
+    '<' types+=Type (',' types+=Type)* '>';
+
+FunctionType:
+    base=TypeNotFunction? tails+=FunctionTypeTail+;
+
+FunctionTypeTail:
+    'Function' (typeParameters=TypeParameters)? parameters=ParameterTypeList (isNullable?='?')?;
+
+// Parameter types for function types
+ParameterTypeList:
+    {ParameterTypeList} '('
+    (
+        optionalTypes=OptionalParameterTypes |
+        normalTypes+=NormalParameterType (',' normalTypes+=NormalParameterType)*
+        (',' optionalTypes=OptionalParameterTypes | ',')?
+    )?
+    ')';
+
+OptionalParameterTypes:
+    OptionalPositionalParameterTypes | NamedParameterTypes;
+
+OptionalPositionalParameterTypes:
+    {OptionalPositionalParameterTypes} '['
+        types+=NormalParameterType (',' types+=NormalParameterType)* ','?
+    ']';
+
+NamedParameterTypes:
+    {NamedParameterTypes} '{'
+        types+=NamedParameterType (',' types+=NamedParameterType)* ','?
+    '}';
+
+NormalParameterType:
+    (metadata+=Metadata)* (type=Type name=Identifier | type=Type);
+
+NamedParameterType:
+    (metadata+=Metadata)* (isRequired?='required')? type=Type name=Identifier;
+
+/*
+ * Spec ยง20.3
+ * <typeAlias> ::= typedef <typeIdentifier> <typeParameters>? '=' <type> ';' | typedef <functionTypeAlias>
+ */
+TypeAlias:
+    (metadata+=Metadata)* 'typedef'
+    (
+        // New style: typedef Name<T> = SomeType;
+        name=TypeIdentifier (typeParameters=TypeParameters)? '=' type=Type ';' |
+        // Old style: typedef ReturnType Name(params);
+        (returnType=Type)? name=Identifier signature=FormalParameterPart ';'
+    );
+
+/* =========================================================================
+ * 21. LEXICAL RULES
+ * ========================================================================= */
+
+@Override
+terminal ID:
+    ('a'..'z' | 'A'..'Z' | '_' | '$') ('a'..'z' | 'A'..'Z' | '_' | '$' | '0'..'9')*;
+
+terminal DOT_NUMBER:
+    '.' ('0'..'9')+ (('e' | 'E') ('+' | '-')? ('0'..'9')+)?;
+
+terminal EXP_NUMBER:
+    ('0'..'9')+ ('e' | 'E') ('+' | '-')? ('0'..'9')+;
+
+terminal HEX_NUMBER:
+    ('0x' | '0X') ('0'..'9' | 'a'..'f' | 'A'..'F')+;
+
+terminal RAW_MULTI_LINE_STRING:
+    'r' ("'''" -> "'''" | '"""' -> '"""');
+
+terminal RAW_SINGLE_LINE_STRING:
+    'r' ("'" (!("'" | '\r' | '\n'))* "'" | '"' (!('"' | '\r' | '\n'))* '"');
+
+terminal MULTI_LINE_STRING:
+    "'''" ( ("'" "'"?)? ( '\\' . | !("'" | '\\') ) )* "'''" |
+    '"""' ( ('"' '"'?)? ( '\\' . | !('"' | '\\') ) )* '"""';
+
+@Override
+terminal STRING:
+    "'" ( '\\' . | !('\\' | "'" | '\r' | '\n') )* "'" |
+    '"' ( '\\' . | !('\\' | '"' | '\r' | '\n') )* '"';
+
+terminal SCRIPT_TAG:
+    '#!' (!('\n' | '\r'))* ('\r'? '\n')?;
+
+/* =========================================================================
+ * 22. DART 3.0 EXTENSIONS (BEYOND DOWNLOADED PDF SPEC)
+ * ========================================================================= */
+
+/*
+ * Record literals: (), (expr,), (label: expr,?), and multi-field records.
+ * Single unnamed expressions without a trailing comma fall through to ParenthesizedExpression.
+ */
+RecordLiteral returns Expression:
+    {RecordLiteral} (isConst?='const')? '(' (
+        fields+=RecordFieldNamed (',' (fields+=RecordField (',' fields+=RecordField)* ','?)?)? |
+        fields+=RecordFieldPositional ',' (fields+=RecordField (',' fields+=RecordField)* ','?)?
+    )? ')';
+
+RecordField:
+    RecordFieldNamed | RecordFieldPositional;
+
+RecordFieldNamed returns RecordField:
+    =>(name=Identifier ':') value=Expression;
+
+RecordFieldPositional returns RecordField:
+    value=Expression;
+
+/*
+ * Record types: (), (T,), (T1, T2), ({T name}), (T1, {T2 name}), optionally nullable ('?').
+ * Single positional fields require a trailing comma to match Dart 3 record syntax.
+ */
+RecordType returns TypeNotFunction:
+    {RecordType} '(' (
+        fields+=RecordTypeField ',' (
+            namedFields=RecordTypeNamedFields |
+            fields+=RecordTypeField (',' fields+=RecordTypeField)* (',' namedFields=RecordTypeNamedFields | ',')?
+        )? |
+        namedFields=RecordTypeNamedFields
+    )? ')' (isNullable?='?')?;
+
+RecordTypeField:
+    (metadata+=Metadata)* type=Type (name=Identifier)?;
+
+RecordTypeNamedFields:
+    '{' fields+=RecordTypeNamedField (',' fields+=RecordTypeNamedField)* ','? '}';
+
+RecordTypeNamedField:
+    (metadata+=Metadata)* type=Type name=Identifier;
+
+/*
+ * Switch expressions: switch (expr) { guardedPattern => expr, ... }
+ */
+SwitchExpression returns Expression:
+    {SwitchExpression} 'switch' '(' expression=Expression ')'
+    '{' (cases+=SwitchExpressionCase (',' cases+=SwitchExpressionCase)* ','?)? '}';
+
+SwitchExpressionCase:
+    pattern=GuardedPattern '=>' expression=Expression;
+
+/*
+ * Patterns, pattern assignments, pattern variable declarations, and guarded patterns.
+ */
+PatternAssignment returns Expression:
+    {PatternAssignment} left=OuterPattern '=' right=Expression;
 
 Pattern:
     LogicalOrPattern;
@@ -1051,309 +1337,3 @@ PatternVariableDeclaration:
 
 GuardedPattern:
     pattern=Pattern ('when' guard=Expression)?;
-
-DefaultCase:
-    {DefaultCase} (labels+=Label)* 'default' ':' (statements+=Statement)*;
-
-RethrowStatement:
-    {RethrowStatement} 'rethrow' ';';
-
-TryStatement:
-    'try' block=Block (
-        catchClauses+=CatchClause+ (finallyBlock=FinallyClause)? |
-        finallyBlock=FinallyClause
-    );
-
-// Spec ง18.11.1
-CatchClause:
-    'catch' '(' exception=Identifier (',' stackTrace=Identifier)? ')' block=Block |
-    'on' type=TypeNotVoid ('catch' '(' exception=Identifier (',' stackTrace=Identifier)? ')')? block=Block;
-
-FinallyClause:
-    'finally' block=Block;
-
-ReturnStatement:
-    {ReturnStatement} 'return' expression=Expression? ';';
-
-Label:
-    name=Identifier ':';
-
-BreakStatement:
-    {BreakStatement} 'break' label=Identifier? ';';
-
-ContinueStatement:
-    {ContinueStatement} 'continue' label=Identifier? ';';
-
-// Spec ง18.16: <yieldStatement> ::= yield <expression> ';'
-YieldStatement:
-    {YieldStatement} 'yield' expression=Expression ';';
-
-// Spec ง18.17: <yieldEachStatement> ::= yield '*' <expression> ';'
-YieldEachStatement:
-    {YieldEachStatement} 'yield' '*' expression=Expression ';';
-
-/*
- * Spec ง18.18
- * <assertStatement> ::= <assertion> ';'
- * <assertion> ::= assert '(' <expression> (',' <expression> )? ','? ')'
- */
-AssertStatement:
-    {AssertStatement} 'assert' '(' condition=Expression (',' message=Expression)? ','? ')' ';';
-
-/* =========================================================================
- * 19. LIBRARIES AND SCRIPTS
- * ========================================================================= */
-
-/*
- * Spec ง19
- * <topLevelDeclaration> ::= <classDeclaration>
- * | <mixinDeclaration>
- * | <extensionDeclaration>
- * | <enumType>
- * | <typeAlias>
- * | external <functionSignature> ';'
- * | external <getterSignature> ';'
- * | external <setterSignature> ';'
- * | <functionSignature> <functionBody>
- * | <getterSignature> <functionBody>
- * | <setterSignature> <functionBody>
- * | (final | const) <type>? <staticFinalDeclarationList> ';'
- * | late final <type>? <initializedIdentifierList> ';'
- * | late? <varOrType> <initializedIdentifierList> ';'
- *
- * [Disambiguation Note: VariableDeclaration ';' and all keyword-led / external declarations
- * appear before TopLevelCallable. Making TopLevelCallable the last alternative ensures ANTLR 3's
- * backtrack=true decision commits unconditionally without wrapping FunctionBody in a syntactic
- * predicate, keeping syntax errors inside function, getter, and setter bodies local.]
- */
-TopLevelDeclaration:
-    ExternalGetter |
-    ExternalSetter |
-    (=>({FunctionDeclaration} (metadata+=Metadata)* isExternal?='external' (returnType=Type)? name=Identifier signature=FormalParameterPart ';')) |
-    ClassDeclaration |
-    MixinDeclaration |
-    ExtensionDeclaration |
-    EnumDeclaration |
-    TypeAlias |
-    VariableDeclaration ';' |
-    TopLevelCallable;
-
-TopLevelCallable:
-    (
-        (=>({TopLevelGetter} (metadata+=Metadata)* signature=GetterSignature)) |
-        (=>({TopLevelSetter} (metadata+=Metadata)* signature=SetterSignature)) |
-        ({FunctionDeclaration} (metadata+=Metadata)* (returnType=Type)? name=FunctionNameIdentifier signature=FormalParameterPart)
-    )
-    body=FunctionBody;
-
-ExternalGetter:
-    (metadata+=Metadata)* 'external' signature=GetterSignature ';';
-
-ExternalSetter:
-    (metadata+=Metadata)* 'external' signature=SetterSignature ';';
-
-LibraryDeclaration:
-    {LibraryDeclaration}
-    (scriptTag=ScriptTag)?
-    (libraryName=LibraryName)?
-    (directives+=ImportOrExport)*
-    (partDirectives+=PartDirective)*
-    (declarations+=TopLevelDeclaration)*;
-
-ScriptTag:
-    content=SCRIPT_TAG;
-
-LibraryName:
-    (metadata+=Metadata)* 'library' name=DottedIdentifierList ';';
-
-ImportOrExport:
-    LibraryImport | LibraryExport;
-
-DottedIdentifierList:
-    Identifier ('.' Identifier)*;
-
-LibraryImport:
-    (metadata+=Metadata)* 'import' importURI=ConfigurableUri
-    ((isDeferred?='deferred')? 'as' prefix=TypeIdentifier)?
-    (combinators+=Combinator)* ';';
-
-LibraryExport:
-    (metadata+=Metadata)* 'export' exportURI=ConfigurableUri
-    (combinators+=Combinator)* ';';
-
-Combinator:
-    ('show' | 'hide') identifiers+=Identifier (',' identifiers+=Identifier)*;
-
-PartDirective:
-    (metadata+=Metadata)* 'part' partURI=StringLiteral ';';
-
-PartHeader:
-    (metadata+=Metadata)* 'part' 'of' (name=DottedIdentifierList | uri=StringLiteral) ';';
-
-PartDeclaration:
-    partHeader=PartHeader
-    (declarations+=TopLevelDeclaration)*;
-
-/*
- * Spec ง19.7
- * <uri> ::= <stringLiteral>
- * <configurableUri> ::= <uri> <configurationUri>*
- * <configurationUri> ::= if '(' <uriTest> ')' <uri>
- * <uriTest> ::= <dottedIdentifierList> ('==' <stringLiteral>)?
- */
-ConfigurableUri:
-    base=StringLiteral configurations+=ConfigurationUri*;
-
-ConfigurationUri:
-    'if' '(' test=UriTest ')' uri=StringLiteral;
-
-UriTest:
-    key=DottedIdentifierList ('==' value=StringLiteral)?;
-
-/* =========================================================================
- * 20. TYPES
- * ========================================================================= */
-
-/*
- * Spec ง20.1 Static Types
- * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
- * Added RecordType to TypeNotVoid and TypeNotFunction.
- *
- * <type> ::= <functionType> '?'? | <typeNotFunction>
- * <typeNotVoid> ::= <functionType> '?'? | <recordType> '?'? | <typeNotVoidNotFunction> '?'?
- * <typeNotFunction> ::= void | <recordType> '?'? | <typeNotVoidNotFunction> '?'?
- * <typeNotVoidNotFunction> ::= <typeName> <typeArguments>? | (<typeIdentifier> '.')? Function
- * <typeName> ::= <typeIdentifier> ('.' <typeIdentifier>)?
- * <typeArguments> ::= '<' <typeList> '>'
- */
-Type:
-    FunctionType | TypeNotFunction;
-
-TypeNotVoid returns Type:
-    FunctionType | RecordType | TypeNotVoidNotFunction;
-
-TypeNotFunction:
-    isVoid?='void' |
-    RecordType |
-    TypeNotVoidNotFunction;
-
-/*
- * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
- * Record types: (), (T,), (T1, T2), ({T name}), (T1, {T2 name}), optionally nullable ('?').
- * Single positional fields require a trailing comma to match Dart 3 record syntax.
- */
-RecordType returns TypeNotFunction:
-    {RecordType} '(' (
-        fields+=RecordTypeField ',' (
-            namedFields=RecordTypeNamedFields |
-            fields+=RecordTypeField (',' fields+=RecordTypeField)* (',' namedFields=RecordTypeNamedFields | ',')?
-        )? |
-        namedFields=RecordTypeNamedFields
-    )? ')' (isNullable?='?')?;
-
-RecordTypeField:
-    (metadata+=Metadata)* type=Type (name=Identifier)?;
-
-RecordTypeNamedFields:
-    '{' fields+=RecordTypeNamedField (',' fields+=RecordTypeNamedField)* ','? '}';
-
-RecordTypeNamedField:
-    (metadata+=Metadata)* type=Type name=Identifier;
-
-TypeNotVoidNotFunction returns TypeNotFunction:
-    (
-        name=TypeName (typeArguments=TypeArguments)? |
-        (prefix=TypeIdentifier '.')? isFunction?='Function'
-    ) (isNullable?='?')?;
-
-TypeName:
-    name=TypeNameString;
-
-TypeNameString:
-    TypeIdentifier ('.' TypeIdentifier)?;
-
-TypeArguments:
-    '<' types+=Type (',' types+=Type)* '>';
-
-FunctionType:
-    base=TypeNotFunction? tails+=FunctionTypeTail+;
-
-FunctionTypeTail:
-    'Function' (typeParameters=TypeParameters)? parameters=ParameterTypeList (isNullable?='?')?;
-
-// Parameter types for function types
-ParameterTypeList:
-    {ParameterTypeList} '('
-    (
-        optionalTypes=OptionalParameterTypes |
-        normalTypes+=NormalParameterType (',' normalTypes+=NormalParameterType)*
-        (',' optionalTypes=OptionalParameterTypes | ',')?
-    )?
-    ')';
-
-OptionalParameterTypes:
-    OptionalPositionalParameterTypes | NamedParameterTypes;
-
-OptionalPositionalParameterTypes:
-    {OptionalPositionalParameterTypes} '['
-        types+=NormalParameterType (',' types+=NormalParameterType)* ','?
-    ']';
-
-NamedParameterTypes:
-    {NamedParameterTypes} '{'
-        types+=NamedParameterType (',' types+=NamedParameterType)* ','?
-    '}';
-
-NormalParameterType:
-    (metadata+=Metadata)* (type=Type name=Identifier | type=Type);
-
-NamedParameterType:
-    (metadata+=Metadata)* (isRequired?='required')? type=Type name=Identifier;
-
-/*
- * Spec ง20.3
- * <typeAlias> ::= typedef <typeIdentifier> <typeParameters>? '=' <type> ';' | typedef <functionTypeAlias>
- */
-TypeAlias:
-    (metadata+=Metadata)* 'typedef'
-    (
-        // New style: typedef Name<T> = SomeType;
-        name=TypeIdentifier (typeParameters=TypeParameters)? '=' type=Type ';' |
-        // Old style: typedef ReturnType Name(params);
-        (returnType=Type)? name=Identifier signature=FormalParameterPart ';'
-    );
-
-/* =========================================================================
- * 21. LEXICAL RULES
- * ========================================================================= */
-
-@Override
-terminal ID:
-    ('a'..'z' | 'A'..'Z' | '_' | '$') ('a'..'z' | 'A'..'Z' | '_' | '$' | '0'..'9')*;
-
-terminal DOT_NUMBER:
-    '.' ('0'..'9')+ (('e' | 'E') ('+' | '-')? ('0'..'9')+)?;
-
-terminal EXP_NUMBER:
-    ('0'..'9')+ ('e' | 'E') ('+' | '-')? ('0'..'9')+;
-
-terminal HEX_NUMBER:
-    ('0x' | '0X') ('0'..'9' | 'a'..'f' | 'A'..'F')+;
-
-terminal RAW_MULTI_LINE_STRING:
-    'r' ("'''" -> "'''" | '"""' -> '"""');
-
-terminal RAW_SINGLE_LINE_STRING:
-    'r' ("'" (!("'" | '\r' | '\n'))* "'" | '"' (!('"' | '\r' | '\n'))* '"');
-
-terminal MULTI_LINE_STRING:
-    "'''" ( ("'" "'"?)? ( '\\' . | !("'" | '\\') ) )* "'''" |
-    '"""' ( ('"' '"'?)? ( '\\' . | !('"' | '\\') ) )* '"""';
-
-@Override
-terminal STRING:
-    "'" ( '\\' . | !('\\' | "'" | '\r' | '\n') )* "'" |
-    '"' ( '\\' . | !('\\' | '"' | '\r' | '\n') )* '"';
-
-terminal SCRIPT_TAG:
-    '#!' (!('\n' | '\r'))* ('\r'? '\n')?;

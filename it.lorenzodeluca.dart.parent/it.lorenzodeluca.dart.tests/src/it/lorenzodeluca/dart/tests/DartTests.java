@@ -114,7 +114,7 @@ public class DartTests {
         FunctionDeclaration mainFunc = (FunctionDeclaration) firstDecl;
         Assertions.assertEquals("main", mainFunc.getName());
 
-        // Con la nuova grammatica void ่ TypeNotFunction con isVoid=true
+        // Con la nuova grammatica void รจ TypeNotFunction con isVoid=true
         if (mainFunc.getReturnType() != null) {
             Assertions.assertTrue(((TypeNotFunction) mainFunc.getReturnType()).isIsVoid(),
                 "Return type dovrebbe essere void");
@@ -976,7 +976,7 @@ public class DartTests {
         TypeArguments args = ((TypeNotFunction) var.getType()).getTypeArguments();
         Assertions.assertNotNull(args);
         Assertions.assertEquals(2, args.getTypes().size());
-        // Il secondo argomento ่ List<int>
+        // Il secondo argomento รจ List<int>
         TypeNotFunction listType = (TypeNotFunction) args.getTypes().get(1);
         Assertions.assertEquals("List", listType.getName().getName());
         Assertions.assertNotNull(listType.getTypeArguments());
@@ -1223,17 +1223,17 @@ public class DartTests {
 
     @Test
     void testSpecNegativeConstraints() throws Exception {
-        // Extension cannot be named 'type' (Spec ง13 / ง17.38)
+        // Extension cannot be named 'type' (Spec ยง13 / ยง17.38)
         assertParseError("extension type on int {}");
-        // Built-in identifier cannot name a class (Spec ง17.38)
+        // Built-in identifier cannot name a class (Spec ยง17.38)
         assertParseError("class interface {}");
-        // Bare super is invalid as a standalone expression (Spec ง17)
+        // Bare super is invalid as a standalone expression (Spec ยง17)
         assertParseError("void main() { var x = super; }");
-        // try without on/catch or finally is invalid (Spec ง18.11)
+        // try without on/catch or finally is invalid (Spec ยง18.11)
         assertParseError("void main() { try {} }");
-        // void? is invalid (Spec ง20.1)
+        // void? is invalid (Spec ยง20.1)
         assertParseError("void? x;");
-        // Null-aware cascade '?..' can only appear as the first cascade section (Spec ง17.21.2)
+        // Null-aware cascade '?..' can only appear as the first cascade section (Spec ยง17.21.2)
         assertParseError("void main() { var a = b?..x?..y; }");
     }
 

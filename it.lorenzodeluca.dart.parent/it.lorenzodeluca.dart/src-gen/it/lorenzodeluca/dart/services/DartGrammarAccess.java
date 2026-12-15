@@ -243,7 +243,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cParametersFormalParameterListParserRuleCall_1_0 = (RuleCall)cParametersAssignment_1.eContents().get(0);
 		
 		///*
-		// * Spec ง8
+		// * Spec ยง8
 		// * <finalConstVarOrType> ::= late? final <type>?
 		// * | const <type>?
 		// * | late? <varOrType>
@@ -254,7 +254,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		// * 9. FUNCTIONS
 		// * ========================================================================= */
 		///*
-		// * Spec ง9
+		// * Spec ยง9
 		// * [Disambiguation Note: External FunctionDeclaration is matched in TopLevelDeclaration, while
 		// * body-bearing FunctionDeclaration is factored into TopLevelCallable as the final alternative of
 		// * TopLevelDeclaration so body syntax errors report locally without backtracking.]
@@ -304,7 +304,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cBlockBlockParserRuleCall_1_1_0 = (RuleCall)cBlockAssignment_1_1.eContents().get(0);
 		
 		///*
-		// * Spec ง9.3
+		// * Spec ยง9.3
 		// * <functionBody> ::= async? '=>' <expression> ';'
 		// * | (async '*'? | sync '*')? <block>
 		// *
@@ -439,7 +439,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cRightParenthesisKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
 		///*
-		// * Spec ง9.2
+		// * Spec ยง9.2
 		// * <formalParameterList> ::= '(' ')'
 		// * | '(' <normalFormalParameters> ','? ')'
 		// * | '(' <normalFormalParameters> ',' <optionalOrNamedFormalParameters> ')'
@@ -694,7 +694,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cIsNullableAssignment_5 = (Assignment)cGroup.eContents().get(5);
 		private final Keyword cIsNullableQuestionMarkKeyword_5_0 = (Keyword)cIsNullableAssignment_5.eContents().get(0);
 		
-		//// Spec ง9.2.1: <functionFormalParameter> ::= covariant? <type>? <identifier> <formalParameterPart> '?'?
+		//// Spec ยง9.2.1: <functionFormalParameter> ::= covariant? <type>? <identifier> <formalParameterPart> '?'?
 		//FunctionFormalParameter:
 		//    (metadata+=Metadata)*
 		//    (isCovariant?='covariant')? (type=Type)? name=Identifier
@@ -783,7 +783,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cNameAssignment_2_4 = (Assignment)cAlternatives_2.eContents().get(4);
 		private final RuleCall cNameIdentifierParserRuleCall_2_4_0 = (RuleCall)cNameAssignment_2_4.eContents().get(0);
 		
-		//// Spec ง9.2.1: <simpleFormalParameter> ::= <declaredIdentifier> | covariant? <identifier>
+		//// Spec ยง9.2.1: <simpleFormalParameter> ::= <declaredIdentifier> | covariant? <identifier>
 		//SimpleFormalParameter:
 		//    (metadata+=Metadata)*
 		//    (isCovariant?='covariant')?
@@ -953,7 +953,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
 		private final RuleCall cNameIdentifierParserRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
 		
-		//// Spec ง9.2.1: <declaredIdentifier> ::= covariant? <finalConstVarOrType> <identifier>
+		//// Spec ยง9.2.1: <declaredIdentifier> ::= covariant? <finalConstVarOrType> <identifier>
 		//DeclaredIdentifier:
 		//    (isCovariant?='covariant')? (
 		//        (isLate?='late')? isFinal?='final' (type=Type)? |
@@ -1084,7 +1084,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cIsNullableAssignment_5_1 = (Assignment)cGroup_5.eContents().get(1);
 		private final Keyword cIsNullableQuestionMarkKeyword_5_1_0 = (Keyword)cIsNullableAssignment_5_1.eContents().get(0);
 		
-		//// Spec ง9.2.1: <fieldFormalParameter> ::= <finalConstVarOrType>? this '.' <identifier> (<formalParameterPart> '?'?)?
+		//// Spec ยง9.2.1: <fieldFormalParameter> ::= <finalConstVarOrType>? this '.' <identifier> (<formalParameterPart> '?'?)?
 		//FieldFormalParameter:
 		//    (metadata+=Metadata)*
 		//    (
@@ -1343,7 +1343,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		// * 10. CLASSES
 		// * ========================================================================= */
 		///*
-		// * Spec ง10.1
+		// * Spec ยง10.1
 		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
 		// * Extends the PDF draft production (<classDeclaration> ::= abstract? class ...) with
 		// * Dart 3.0 classModifiers (sealed | abstract? (base | interface | final)?) and
@@ -1558,7 +1558,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cSemicolonKeyword_1_4_1 = (Keyword)cGroup_1_4.eContents().get(1);
 		
 		///*
-		// * Spec ง10
+		// * Spec ยง10
 		// *
 		// * <memberDeclaration> ::= <declaration> ';'
 		// * | <methodSignature> <functionBody>
@@ -1777,7 +1777,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cSignatureFormalParameterPartParserRuleCall_1_1_2_2_0 = (RuleCall)cSignatureAssignment_1_1_2_2.eContents().get(0);
 		
 		///*
-		// * Spec ง10
+		// * Spec ยง10
 		// *
 		// * <methodSignature> ::= <constructorSignature> <initializers>?
 		// * | <factoryConstructorSignature>
@@ -2088,7 +2088,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cVariablesInitializedIdentifierParserRuleCall_10_3_1_0 = (RuleCall)cVariablesAssignment_10_3_1.eContents().get(0);
 		
 		///*
-		// * Spec ง10
+		// * Spec ยง10
 		// *
 		// * <declaration> ::= external <factoryConstructorSignature>
 		// * | external <constantConstructorSignature>
@@ -2747,7 +2747,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cLessThanSignEqualsSignKeyword_18 = (Keyword)cAlternatives.eContents().get(18);
 		private final Keyword cLessThanSignKeyword_19 = (Keyword)cAlternatives.eContents().get(19);
 		
-		//// Spec ง10.2.1 (split '>', '[]' tokens so nested generics and empty list literals lex cleanly)
+		//// Spec ยง10.2.1 (split '>', '[]' tokens so nested generics and empty list literals lex cleanly)
 		//Operator:
 		//    '~' | '==' | '[' ']' '=' | '[' ']' | '*' | '/' | '%' | '~/' | '+' | '-' | '<<' | '>' '>' '>' | '>' '>' | '&' | '^' | '|' | '>=' | '>' | '<=' | '<';
 		@Override public ParserRule getRule() { return rule; }
@@ -2854,7 +2854,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cNameAssignment_2 = (Assignment)cGroup.eContents().get(2);
 		private final RuleCall cNameIdentifierParserRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
 		
-		//// Spec ง10.3: <getterSignature> ::= <type>? get <identifier>
+		//// Spec ยง10.3: <getterSignature> ::= <type>? get <identifier>
 		//GetterSignature:
 		//    (returnType=Type)? 'get' name=Identifier;
 		@Override public ParserRule getRule() { return rule; }
@@ -2888,7 +2888,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cParametersAssignment_3 = (Assignment)cGroup.eContents().get(3);
 		private final RuleCall cParametersFormalParameterListParserRuleCall_3_0 = (RuleCall)cParametersAssignment_3.eContents().get(0);
 		
-		//// Spec ง10.4: <setterSignature> ::= <type>? set <identifier> <formalParameterList>
+		//// Spec ยง10.4: <setterSignature> ::= <type>? set <identifier> <formalParameterList>
 		//SetterSignature:
 		//    (returnType=Type)? 'set' name=Identifier parameters=FormalParameterList;
 		@Override public ParserRule getRule() { return rule; }
@@ -2927,7 +2927,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cParametersAssignment_2 = (Assignment)cGroup.eContents().get(2);
 		private final RuleCall cParametersFormalParameterListParserRuleCall_2_0 = (RuleCall)cParametersAssignment_2.eContents().get(0);
 		
-		//// Spec ง10.7.1 / ง10.7.3
+		//// Spec ยง10.7.1 / ยง10.7.3
 		//ConstructorSignature:
 		//    (isConst?='const')? name=ConstructorName parameters=FormalParameterList;
 		@Override public ParserRule getRule() { return rule; }
@@ -3000,7 +3000,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cArgsAssignment_3 = (Assignment)cGroup.eContents().get(3);
 		private final RuleCall cArgsArgumentsParserRuleCall_3_0 = (RuleCall)cArgsAssignment_3.eContents().get(0);
 		
-		//// Spec ง10.7.1: <redirection> ::= ':' this ('.' <identifier>)? <arguments>
+		//// Spec ยง10.7.1: <redirection> ::= ':' this ('.' <identifier>)? <arguments>
 		//Redirection:
 		//    ':' 'this' ('.' constructorId=Identifier)? args=Arguments;
 		@Override public ParserRule getRule() { return rule; }
@@ -3196,7 +3196,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.InitializerExpression");
 		private final RuleCall cExpressionParserRuleCall = (RuleCall)rule.eContents().get(1);
 		
-		//// Spec ง10.7.1
+		//// Spec ยง10.7.1
 		//InitializerExpression returns Expression:
 		//    Expression;
 		@Override public ParserRule getRule() { return rule; }
@@ -3270,7 +3270,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cParametersAssignment_3 = (Assignment)cGroup.eContents().get(3);
 		private final RuleCall cParametersFormalParameterListParserRuleCall_3_0 = (RuleCall)cParametersAssignment_3.eContents().get(0);
 		
-		//// Spec ง10.7.2
+		//// Spec ยง10.7.2
 		//FactoryConstructorSignature:
 		//    (isConst?='const')? 'factory' name=ConstructorName parameters=FormalParameterList;
 		@Override public ParserRule getRule() { return rule; }
@@ -3369,7 +3369,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cNameAssignment_2 = (Assignment)cAlternatives.eContents().get(2);
 		private final RuleCall cNameTypeIdentifierParserRuleCall_2_0 = (RuleCall)cNameAssignment_2.eContents().get(0);
 		
-		//// Spec ง10.7.2: <constructorDesignation> ::= <typeIdentifier> | <qualifiedName> | <typeName> <typeArguments> ('.' <identifier>)?
+		//// Spec ยง10.7.2: <constructorDesignation> ::= <typeIdentifier> | <qualifiedName> | <typeName> <typeArguments> ('.' <identifier>)?
 		//ConstructorDesignation:
 		//    name=TypeNameString typeArguments=TypeArguments ('.' constructorId=Identifier)? |
 		//    name=QualifiedName |
@@ -3432,7 +3432,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cMixinsAssignment_1 = (Assignment)cAlternatives.eContents().get(1);
 		private final RuleCall cMixinsMixinsParserRuleCall_1_0 = (RuleCall)cMixinsAssignment_1.eContents().get(0);
 		
-		//// Spec ง10.9: <superclass> ::= extends <typeNotVoid> <mixins>? | <mixins>
+		//// Spec ยง10.9: <superclass> ::= extends <typeNotVoid> <mixins>? | <mixins>
 		//Superclass:
 		//    'extends' type=TypeNotVoid (mixins=Mixins)? |
 		//    mixins=Mixins;
@@ -3516,7 +3516,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cTypesAssignment_2_1 = (Assignment)cGroup_2.eContents().get(1);
 		private final RuleCall cTypesTypeNotVoidParserRuleCall_2_1_0 = (RuleCall)cTypesAssignment_2_1.eContents().get(0);
 		
-		//// Spec ง10.10
+		//// Spec ยง10.10
 		//Interfaces:
 		//    'implements' types+=TypeNotVoid (',' types+=TypeNotVoid)*;
 		@Override public ParserRule getRule() { return rule; }
@@ -3583,7 +3583,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		// * 12. MIXINS
 		// * ========================================================================= */
 		///*
-		// * Spec ง12.3
+		// * Spec ยง12.3
 		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
 		// * Supports Dart 3.0 classModifiers and optional 'mixin' modifier on mixin application classes.
 		// */
@@ -3727,7 +3727,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cRightCurlyBracketKeyword_9 = (Keyword)cGroup.eContents().get(9);
 		
 		///*
-		// * Spec ง12.2
+		// * Spec ยง12.2
 		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
 		// * Supports optional 'base' modifier on mixin declarations.
 		// */
@@ -3914,7 +3914,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		///* =========================================================================
 		// * 14. ENUMS
 		// * ========================================================================= */
-		//// Supports both Spec ง14 simple enums and Dart enhanced enums
+		//// Supports both Spec ยง14 simple enums and Dart enhanced enums
 		//EnumDeclaration:
 		//    (metadata+=Metadata)* 'enum' name=Identifier (typeParameters=TypeParameters)?
 		//    (interfaces=Interfaces)?
@@ -4171,7 +4171,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		// * 16. METADATA
 		// * ========================================================================= */
 		///*
-		// * Spec ง16
+		// * Spec ยง16
 		// * <metadata> ::= ('@' <metadatum>)*
 		// * <metadatum> ::= <identifier> | <qualifiedName> | <constructorDesignation> <arguments>
 		// */
@@ -4239,7 +4239,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		// * 17. EXPRESSIONS
 		// * ========================================================================= */
 		///*
-		// * Spec ง17
+		// * Spec ยง17
 		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
 		// * Added PatternAssignment (outerPattern '=' expression).
 		// */
@@ -4446,7 +4446,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cSymbolSymbolLiteralParserRuleCall_16_1_0 = (RuleCall)cSymbolAssignment_16_1.eContents().get(0);
 		
 		///*
-		// * Spec ง17
+		// * Spec ยง17
 		// * <primary> ::= <thisExpression>
 		// * | super <unconditionalAssignableSelector>
 		// * | super <argumentPart>
@@ -5207,7 +5207,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cHexValueAssignment_1_3 = (Assignment)cAlternatives_1.eContents().get(3);
 		private final RuleCall cHexValueHEX_NUMBERTerminalRuleCall_1_3_0 = (RuleCall)cHexValueAssignment_1_3.eContents().get(0);
 		
-		//// Spec ง17.5: Numbers
+		//// Spec ยง17.5: Numbers
 		//NumericLiteral returns Expression:
 		//    {NumberLiteral} (
 		//        intValue=INT (decimalPart=DOT_NUMBER)? |
@@ -5281,7 +5281,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cPartsRAW_MULTI_LINE_STRINGTerminalRuleCall_1_0_3 = (RuleCall)cPartsAlternatives_1_0.eContents().get(3);
 		
 		///*
-		// * Spec ง17.7 Strings
+		// * Spec ยง17.7 Strings
 		// * <stringLiteral> ::= (<multilineString> | <singleLineString>)+
 		// * Note: ANTLR 3 does not support stateful lexer modes for nested ${...} quotes,
 		// * so single-line, multi-line, raw, and adjacent strings are tokenized as string parts.
@@ -5327,7 +5327,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cIsVoidVoidKeyword_1_2_0 = (Keyword)cIsVoidAssignment_1_2.eContents().get(0);
 		
 		///*
-		// * Spec ง17.8
+		// * Spec ยง17.8
 		// * <symbolLiteral> ::= '#' (<identifier> ('.' <identifier>)* | <operator> | void)
 		// */
 		//SymbolLiteral:
@@ -5371,7 +5371,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cExpressionElementParserRuleCall_4 = (RuleCall)cAlternatives.eContents().get(4);
 		
 		///*
-		// * Spec ง17.9 Collection Literals
+		// * Spec ยง17.9 Collection Literals
 		// * If ':' is present it is a map entry; otherwise it is a set or list element
 		// */
 		//CollectionElement:
@@ -5636,7 +5636,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cExpressionAssignment_2 = (Assignment)cGroup.eContents().get(2);
 		private final RuleCall cExpressionExpressionParserRuleCall_2_0 = (RuleCall)cExpressionAssignment_2.eContents().get(0);
 		
-		//// Spec ง17.10: Throw
+		//// Spec ยง17.10: Throw
 		//ThrowExpression:
 		//    {ThrowExpression} 'throw' expression=Expression;
 		@Override public ParserRule getRule() { return rule; }
@@ -5691,7 +5691,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cBodyAssignment_1 = (Assignment)cGroup.eContents().get(1);
 		private final RuleCall cBodyFunctionExpressionBodyParserRuleCall_1_0 = (RuleCall)cBodyAssignment_1.eContents().get(0);
 		
-		//// Spec ง17.11: Function Expressions
+		//// Spec ยง17.11: Function Expressions
 		//FunctionExpression:
 		//    signature=FormalParameterPart body=FunctionExpressionBody;
 		@Override public ParserRule getRule() { return rule; }
@@ -5816,7 +5816,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cRightParenthesisKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
 		///*
-		// * Spec ง17.15.1
+		// * Spec ยง17.15.1
 		// * <arguments> ::= '(' (<argumentList> ','?)? ')'
 		// * <argumentList> ::= <namedArgument> (',' <namedArgument>)* | <expressionList> (',' <namedArgument>)*
 		// * <namedArgument> ::= <label> <expression>
@@ -6018,7 +6018,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cSectionsAssignment_1_3_1 = (Assignment)cGroup_1_3.eContents().get(1);
 		private final RuleCall cSectionsCascadeSectionParserRuleCall_1_3_1_0 = (RuleCall)cSectionsAssignment_1_3_1.eContents().get(0);
 		
-		//// Spec ง17.21.2: Cascades
+		//// Spec ยง17.21.2: Cascades
 		//CascadeExpression returns Expression:
 		//    ConditionalExpression (
 		//        {Cascade.receiver=current}
@@ -6408,7 +6408,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cRightAssignment_3 = (Assignment)cGroup.eContents().get(3);
 		private final RuleCall cRightExpressionParserRuleCall_3_0 = (RuleCall)cRightAssignment_3.eContents().get(0);
 		
-		//// Spec ง17.23: Assignment
+		//// Spec ยง17.23: Assignment
 		//AssignmentExpression returns Expression:
 		//    {Assignment} left=AssignableExpression operator=AssignmentOperator right=Expression;
 		@Override public ParserRule getRule() { return rule; }
@@ -6500,7 +6500,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cQuestionMarkQuestionMarkEqualsSignKeyword_13 = (Keyword)cAlternatives.eContents().get(13);
 		
 		///*
-		// * Spec ง17.23
+		// * Spec ยง17.23
 		// * <assignmentOperator> ::= '=' | <compoundAssignmentOperator>
 		// * <compoundAssignmentOperator> ::= '*=' | '/='| '~/=' | '%='| '+='| '-='| '<<='| '>>>='| '>>='| '&='| '^='| '|='| '??='
 		// */
@@ -6581,7 +6581,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cElseExprAssignment_1_4 = (Assignment)cGroup_1.eContents().get(4);
 		private final RuleCall cElseExprExpressionWithoutCascadeParserRuleCall_1_4_0 = (RuleCall)cElseExprAssignment_1_4.eContents().get(0);
 		
-		//// Spec ง17.24: Conditional
+		//// Spec ยง17.24: Conditional
 		//ConditionalExpression returns Expression:
 		//    IfNullExpression ({Conditional.condition=current} '?' thenExpr=ExpressionWithoutCascade ':' elseExpr=ExpressionWithoutCascade)?;
 		@Override public ParserRule getRule() { return rule; }
@@ -6626,7 +6626,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cRightAssignment_1_2 = (Assignment)cGroup_1.eContents().get(2);
 		private final RuleCall cRightLogicalOrExpressionParserRuleCall_1_2_0 = (RuleCall)cRightAssignment_1_2.eContents().get(0);
 		
-		//// Spec ง17.25: If-null
+		//// Spec ยง17.25: If-null
 		//IfNullExpression returns Expression:
 		//    LogicalOrExpression ({IfNull.left=current} '??' right=LogicalOrExpression)*;
 		@Override public ParserRule getRule() { return rule; }
@@ -6662,7 +6662,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cRightAssignment_1_2 = (Assignment)cGroup_1.eContents().get(2);
 		private final RuleCall cRightLogicalAndExpressionParserRuleCall_1_2_0 = (RuleCall)cRightAssignment_1_2.eContents().get(0);
 		
-		//// Spec ง17.26: Logical Boolean
+		//// Spec ยง17.26: Logical Boolean
 		//LogicalOrExpression returns Expression:
 		//    LogicalAndExpression ({LogicalOr.left=current} '||' right=LogicalAndExpression)*;
 		@Override public ParserRule getRule() { return rule; }
@@ -6746,7 +6746,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cRightAssignment_1_1_2 = (Assignment)cGroup_1_1.eContents().get(2);
 		private final RuleCall cRightRelationalExpressionParserRuleCall_1_1_2_0 = (RuleCall)cRightAssignment_1_1_2.eContents().get(0);
 		
-		//// Spec ง17.27: Equality
+		//// Spec ยง17.27: Equality
 		//EqualityExpression returns Expression:
 		//    (SuperTarget {Equality.left=current} operator=('==' | '!=') right=RelationalExpression) |
 		//    RelationalExpression ({Equality.left=current} operator=('==' | '!=') right=RelationalExpression)?;
@@ -6848,7 +6848,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cTypeTypeNotVoidParserRuleCall_1_1_1_2_0 = (RuleCall)cTypeAssignment_1_1_1_2.eContents().get(0);
 		
 		///*
-		// * Spec ง17.28
+		// * Spec ยง17.28
 		// * <relationalExpression> ::= <bitwiseOrExpression> (<typeTest> | <typeCast> | <relationalOperator> <bitwiseOrExpression>)?
 		// * | super <relationalOperator> <bitwiseOrExpression>
 		// * <relationalOperator> ::= '>=' | '>' | '<=' | '<'
@@ -6982,7 +6982,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cRightAssignment_1_1_2 = (Assignment)cGroup_1_1.eContents().get(2);
 		private final RuleCall cRightBitwiseXorExpressionParserRuleCall_1_1_2_0 = (RuleCall)cRightAssignment_1_1_2.eContents().get(0);
 		
-		//// Spec ง17.29: Bitwise
+		//// Spec ยง17.29: Bitwise
 		//BitwiseOrExpression returns Expression:
 		//    (SuperTarget ({BitwiseOr.left=current} '|' right=BitwiseXorExpression)+) |
 		//    BitwiseXorExpression ({BitwiseOr.left=current} '|' right=BitwiseXorExpression)*;
@@ -7192,7 +7192,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cRightAssignment_1_1_2 = (Assignment)cGroup_1_1.eContents().get(2);
 		private final RuleCall cRightAdditiveExpressionParserRuleCall_1_1_2_0 = (RuleCall)cRightAssignment_1_1_2.eContents().get(0);
 		
-		//// Spec ง17.30: Shift
+		//// Spec ยง17.30: Shift
 		//ShiftExpression returns Expression:
 		//    (SuperTarget ({Shift.left=current} operator=ShiftOperator right=AdditiveExpression)+) |
 		//    AdditiveExpression ({Shift.left=current} operator=ShiftOperator right=AdditiveExpression)*;
@@ -7317,7 +7317,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cRightAssignment_1_1_2 = (Assignment)cGroup_1_1.eContents().get(2);
 		private final RuleCall cRightMultiplicativeExpressionParserRuleCall_1_1_2_0 = (RuleCall)cRightAssignment_1_1_2.eContents().get(0);
 		
-		//// Spec ง17.31: Additive
+		//// Spec ยง17.31: Additive
 		//AdditiveExpression returns Expression:
 		//    (SuperTarget ({Additive.left=current} operator=('+' | '-') right=MultiplicativeExpression)+) |
 		//    MultiplicativeExpression ({Additive.left=current} operator=('+' | '-') right=MultiplicativeExpression)*;
@@ -7415,7 +7415,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cRightAssignment_1_1_2 = (Assignment)cGroup_1_1.eContents().get(2);
 		private final RuleCall cRightUnaryExpressionParserRuleCall_1_1_2_0 = (RuleCall)cRightAssignment_1_1_2.eContents().get(0);
 		
-		//// Spec ง17.32: Multiplicative
+		//// Spec ยง17.32: Multiplicative
 		//MultiplicativeExpression returns Expression:
 		//    (SuperTarget ({Multiplicative.left=current} operator=('*' | '/' | '%' | '~/') right=UnaryExpression)+) |
 		//    UnaryExpression ({Multiplicative.left=current} operator=('*' | '/' | '%' | '~/') right=UnaryExpression)*;
@@ -7529,7 +7529,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cPostfixExpressionParserRuleCall_3 = (RuleCall)cAlternatives.eContents().get(3);
 		
 		///*
-		// * Spec ง17.33
+		// * Spec ยง17.33
 		// * <unaryExpression> ::= <prefixOperator> <unaryExpression>
 		// * | <awaitExpression>
 		// * | <postfixExpression>
@@ -7712,7 +7712,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cOperatorHyphenMinusHyphenMinusKeyword_2_1_0_1 = (Keyword)cOperatorAlternatives_2_1_0.eContents().get(1);
 		
 		///*
-		// * Spec ง17.35
+		// * Spec ยง17.35
 		// * <postfixExpression> ::= <assignableExpression> <postfixOperator> | <primary> <selector>*
 		// * <postfixOperator> ::= <incrementOperator>
 		// * <constructorInvocation> ::= <typeName> <typeArguments> '.' <identifier> <arguments>
@@ -7982,7 +7982,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "it.lorenzodeluca.dart.Dart.AssignableExpression");
 		private final RuleCall cPostfixExpressionParserRuleCall = (RuleCall)rule.eContents().get(1);
 		
-		//// Spec ง17.36 (PostfixExpression alias)
+		//// Spec ยง17.36 (PostfixExpression alias)
 		//AssignableExpression returns Expression:
 		//    PostfixExpression;
 		@Override public ParserRule getRule() { return rule; }
@@ -7997,7 +7997,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cBuiltInIdentifierParserRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
 		private final RuleCall cOtherIdentifierParserRuleCall_2 = (RuleCall)cAlternatives.eContents().get(2);
 		
-		//// Spec ง17.38: Identifier Reference
+		//// Spec ยง17.38: Identifier Reference
 		//Identifier:
 		//    ID | BuiltInIdentifier | OtherIdentifier;
 		@Override public ParserRule getRule() { return rule; }
@@ -8067,7 +8067,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cIdentifierParserRuleCall_3_1 = (RuleCall)cGroup_3.eContents().get(1);
 		
 		///*
-		// * Spec ง17.38
+		// * Spec ยง17.38
 		// * <qualifiedName> ::= <typeIdentifier> '.' <identifier> | <typeIdentifier> '.' <typeIdentifier> '.' <identifier>
 		// */
 		//QualifiedName:
@@ -8258,7 +8258,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cWhenKeyword_9 = (Keyword)cAlternatives.eContents().get(9);
 		private final Keyword cYieldKeyword_10 = (Keyword)cAlternatives.eContents().get(10);
 		
-		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง17.38]
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ยง17.38]
 		//// Added Dart 3.0 contextual keywords 'base', 'sealed', and 'when'.
 		//OtherIdentifierNotType:
 		//    'async' | 'base' | 'hide' | 'of' | 'on' | 'sealed' | 'show' | 'sync' | 'await' | 'when' | 'yield';
@@ -8328,7 +8328,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cExclamationMarkKeyword_1_1 = (Keyword)cGroup_1.eContents().get(1);
 		
 		///*
-		// * Spec ง17.39 and Spec ง17.40
+		// * Spec ยง17.39 and Spec ยง17.40
 		// * <typeTest> ::= <isOperator> <typeNotVoid>
 		// * <isOperator> ::= is '!'?
 		// * <typeCast> ::= <asOperator> <typeNotVoid>
@@ -8564,7 +8564,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cExpressionExpressionParserRuleCall_1_0 = (RuleCall)cExpressionAssignment_1.eContents().get(0);
 		private final Keyword cSemicolonKeyword_2 = (Keyword)cGroup.eContents().get(2);
 		
-		//// Spec ง18.2: <expressionStatement> ::= <expression>? ';'
+		//// Spec ยง18.2: <expressionStatement> ::= <expression>? ';'
 		//ExpressionStatement:
 		//    {ExpressionStatement} (expression=Expression)? ';';
 		@Override public ParserRule getRule() { return rule; }
@@ -8597,7 +8597,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cSemicolonKeyword_1_1 = (Keyword)cGroup_1.eContents().get(1);
 		
 		///*
-		// * Spec ง18.3
+		// * Spec ยง18.3
 		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
 		// * Supports PatternVariableDeclaration alongside standard VariableDeclaration.
 		// */
@@ -8654,11 +8654,11 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cElseStatementStatementParserRuleCall_6_1_0 = (RuleCall)cElseStatementAssignment_6_1.eContents().get(0);
 		
 		///*
-		// * Spec ง18.4 - LocalFunctionDeclaration
+		// * Spec ยง18.4 - LocalFunctionDeclaration
 		// * [Disambiguation Note: LocalFunctionDeclaration is defined inline inside NonLabelledStatement
 		// * with a syntactic predicate ('=>') on the header so body syntax errors stay inside the block.]
 		// */
-		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง18.5 & Dart 3.0 Patterns spec]
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ยง18.5 & Dart 3.0 Patterns spec]
 		//IfStatement:
 		//    'if' '(' condition=Expression ('case' guardedPattern=GuardedPattern)? ')' thenStatement=Statement ('else' elseStatement=Statement)?;
 		@Override public ParserRule getRule() { return rule; }
@@ -8724,7 +8724,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cBodyAssignment_5 = (Assignment)cGroup.eContents().get(5);
 		private final RuleCall cBodyStatementParserRuleCall_5_0 = (RuleCall)cBodyAssignment_5.eContents().get(0);
 		
-		//// Spec ง18.6
+		//// Spec ยง18.6
 		//ForStatement:
 		//    (isAwait?='await')? 'for' '(' forLoopParts=ForLoopParts ')' body=Statement;
 		@Override public ParserRule getRule() { return rule; }
@@ -8859,7 +8859,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cNameAssignment_1_2 = (Assignment)cAlternatives_1.eContents().get(2);
 		private final RuleCall cNameIdentifierParserRuleCall_1_2_0 = (RuleCall)cNameAssignment_1_2.eContents().get(0);
 		
-		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง18.6 & Dart 3.0 Patterns spec]
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ยง18.6 & Dart 3.0 Patterns spec]
 		//ForInLoopParts:
 		//    (metadata+=Metadata)*
 		//    (
@@ -9148,7 +9148,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cStatementsAssignment_4 = (Assignment)cGroup.eContents().get(4);
 		private final RuleCall cStatementsStatementParserRuleCall_4_0 = (RuleCall)cStatementsAssignment_4.eContents().get(0);
 		
-		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง18.9 & Dart 3.0 Patterns spec]
+		//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ยง18.9 & Dart 3.0 Patterns spec]
 		//SwitchCase:
 		//    (labels+=Label)* 'case' pattern=GuardedPattern ':' (statements+=Statement)*;
 		@Override public ParserRule getRule() { return rule; }
@@ -10802,7 +10802,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Assignment cBlockAssignment_1_3 = (Assignment)cGroup_1.eContents().get(3);
 		private final RuleCall cBlockBlockParserRuleCall_1_3_0 = (RuleCall)cBlockAssignment_1_3.eContents().get(0);
 		
-		//// Spec ง18.11.1
+		//// Spec ยง18.11.1
 		//CatchClause:
 		//    'catch' '(' exception=Identifier (',' stackTrace=Identifier)? ')' block=Block |
 		//    'on' type=TypeNotVoid ('catch' '(' exception=Identifier (',' stackTrace=Identifier)? ')')? block=Block;
@@ -11044,7 +11044,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cExpressionExpressionParserRuleCall_2_0 = (RuleCall)cExpressionAssignment_2.eContents().get(0);
 		private final Keyword cSemicolonKeyword_3 = (Keyword)cGroup.eContents().get(3);
 		
-		//// Spec ง18.16: <yieldStatement> ::= yield <expression> ';'
+		//// Spec ยง18.16: <yieldStatement> ::= yield <expression> ';'
 		//YieldStatement:
 		//    {YieldStatement} 'yield' expression=Expression ';';
 		@Override public ParserRule getRule() { return rule; }
@@ -11077,7 +11077,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cExpressionExpressionParserRuleCall_3_0 = (RuleCall)cExpressionAssignment_3.eContents().get(0);
 		private final Keyword cSemicolonKeyword_4 = (Keyword)cGroup.eContents().get(4);
 		
-		//// Spec ง18.17: <yieldEachStatement> ::= yield '*' <expression> ';'
+		//// Spec ยง18.17: <yieldEachStatement> ::= yield '*' <expression> ';'
 		//YieldEachStatement:
 		//    {YieldEachStatement} 'yield' '*' expression=Expression ';';
 		@Override public ParserRule getRule() { return rule; }
@@ -11120,7 +11120,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cSemicolonKeyword_7 = (Keyword)cGroup.eContents().get(7);
 		
 		///*
-		// * Spec ง18.18
+		// * Spec ยง18.18
 		// * <assertStatement> ::= <assertion> ';'
 		// * <assertion> ::= assert '(' <expression> (',' <expression> )? ','? ')'
 		// */
@@ -11200,7 +11200,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		// * 19. LIBRARIES AND SCRIPTS
 		// * ========================================================================= */
 		///*
-		// * Spec ง19
+		// * Spec ยง19
 		// * <topLevelDeclaration> ::= <classDeclaration>
 		// * | <mixinDeclaration>
 		// * | <extensionDeclaration>
@@ -11972,7 +11972,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final RuleCall cConfigurationsConfigurationUriParserRuleCall_1_0 = (RuleCall)cConfigurationsAssignment_1.eContents().get(0);
 		
 		///*
-		// * Spec ง19.7
+		// * Spec ยง19.7
 		// * <uri> ::= <stringLiteral>
 		// * <configurableUri> ::= <uri> <configurationUri>*
 		// * <configurationUri> ::= if '(' <uriTest> ')' <uri>
@@ -12081,7 +12081,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		// * 20. TYPES
 		// * ========================================================================= */
 		///*
-		// * Spec ง20.1 Static Types
+		// * Spec ยง20.1 Static Types
 		// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
 		// * Added RecordType to TypeNotVoid and TypeNotFunction.
 		// *
@@ -13013,7 +13013,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		private final Keyword cSemicolonKeyword_2_1_3 = (Keyword)cGroup_2_1.eContents().get(3);
 		
 		///*
-		// * Spec ง20.3
+		// * Spec ยง20.3
 		// * <typeAlias> ::= typedef <typeIdentifier> <typeParameters>? '=' <type> ';' | typedef <functionTypeAlias>
 		// */
 		//TypeAlias:
@@ -13604,7 +13604,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง8
+	// * Spec ยง8
 	// * <finalConstVarOrType> ::= late? final <type>?
 	// * | const <type>?
 	// * | late? <varOrType>
@@ -13615,7 +13615,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * 9. FUNCTIONS
 	// * ========================================================================= */
 	///*
-	// * Spec ง9
+	// * Spec ยง9
 	// * [Disambiguation Note: External FunctionDeclaration is matched in TopLevelDeclaration, while
 	// * body-bearing FunctionDeclaration is factored into TopLevelCallable as the final alternative of
 	// * TopLevelDeclaration so body syntax errors report locally without backtracking.]
@@ -13631,7 +13631,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง9.3
+	// * Spec ยง9.3
 	// * <functionBody> ::= async? '=>' <expression> ';'
 	// * | (async '*'? | sync '*')? <block>
 	// *
@@ -13661,7 +13661,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง9.2
+	// * Spec ยง9.2
 	// * <formalParameterList> ::= '(' ')'
 	// * | '(' <normalFormalParameters> ','? ')'
 	// * | '(' <normalFormalParameters> ',' <optionalOrNamedFormalParameters> ')'
@@ -13723,7 +13723,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getNormalFormalParameterAccess().getRule();
 	}
 	
-	//// Spec ง9.2.1: <functionFormalParameter> ::= covariant? <type>? <identifier> <formalParameterPart> '?'?
+	//// Spec ยง9.2.1: <functionFormalParameter> ::= covariant? <type>? <identifier> <formalParameterPart> '?'?
 	//FunctionFormalParameter:
 	//    (metadata+=Metadata)*
 	//    (isCovariant?='covariant')? (type=Type)? name=Identifier
@@ -13736,7 +13736,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getFunctionFormalParameterAccess().getRule();
 	}
 	
-	//// Spec ง9.2.1: <simpleFormalParameter> ::= <declaredIdentifier> | covariant? <identifier>
+	//// Spec ยง9.2.1: <simpleFormalParameter> ::= <declaredIdentifier> | covariant? <identifier>
 	//SimpleFormalParameter:
 	//    (metadata+=Metadata)*
 	//    (isCovariant?='covariant')?
@@ -13755,7 +13755,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getSimpleFormalParameterAccess().getRule();
 	}
 	
-	//// Spec ง9.2.1: <declaredIdentifier> ::= covariant? <finalConstVarOrType> <identifier>
+	//// Spec ยง9.2.1: <declaredIdentifier> ::= covariant? <finalConstVarOrType> <identifier>
 	//DeclaredIdentifier:
 	//    (isCovariant?='covariant')? (
 	//        (isLate?='late')? isFinal?='final' (type=Type)? |
@@ -13770,7 +13770,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getDeclaredIdentifierAccess().getRule();
 	}
 	
-	//// Spec ง9.2.1: <fieldFormalParameter> ::= <finalConstVarOrType>? this '.' <identifier> (<formalParameterPart> '?'?)?
+	//// Spec ยง9.2.1: <fieldFormalParameter> ::= <finalConstVarOrType>? this '.' <identifier> (<formalParameterPart> '?'?)?
 	//FieldFormalParameter:
 	//    (metadata+=Metadata)*
 	//    (
@@ -13812,7 +13812,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * 10. CLASSES
 	// * ========================================================================= */
 	///*
-	// * Spec ง10.1
+	// * Spec ยง10.1
 	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
 	// * Extends the PDF draft production (<classDeclaration> ::= abstract? class ...) with
 	// * Dart 3.0 classModifiers (sealed | abstract? (base | interface | final)?) and
@@ -13842,7 +13842,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง10
+	// * Spec ยง10
 	// *
 	// * <memberDeclaration> ::= <declaration> ';'
 	// * | <methodSignature> <functionBody>
@@ -13872,7 +13872,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง10
+	// * Spec ยง10
 	// *
 	// * <methodSignature> ::= <constructorSignature> <initializers>?
 	// * | <factoryConstructorSignature>
@@ -13900,7 +13900,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง10
+	// * Spec ยง10
 	// *
 	// * <declaration> ::= external <factoryConstructorSignature>
 	// * | external <constantConstructorSignature>
@@ -13980,7 +13980,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getStaticFinalDeclarationAccess().getRule();
 	}
 	
-	//// Spec ง10.2.1 (split '>', '[]' tokens so nested generics and empty list literals lex cleanly)
+	//// Spec ยง10.2.1 (split '>', '[]' tokens so nested generics and empty list literals lex cleanly)
 	//Operator:
 	//    '~' | '==' | '[' ']' '=' | '[' ']' | '*' | '/' | '%' | '~/' | '+' | '-' | '<<' | '>' '>' '>' | '>' '>' | '&' | '^' | '|' | '>=' | '>' | '<=' | '<';
 	public OperatorElements getOperatorAccess() {
@@ -13991,7 +13991,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getOperatorAccess().getRule();
 	}
 	
-	//// Spec ง10.3: <getterSignature> ::= <type>? get <identifier>
+	//// Spec ยง10.3: <getterSignature> ::= <type>? get <identifier>
 	//GetterSignature:
 	//    (returnType=Type)? 'get' name=Identifier;
 	public GetterSignatureElements getGetterSignatureAccess() {
@@ -14002,7 +14002,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getGetterSignatureAccess().getRule();
 	}
 	
-	//// Spec ง10.4: <setterSignature> ::= <type>? set <identifier> <formalParameterList>
+	//// Spec ยง10.4: <setterSignature> ::= <type>? set <identifier> <formalParameterList>
 	//SetterSignature:
 	//    (returnType=Type)? 'set' name=Identifier parameters=FormalParameterList;
 	public SetterSignatureElements getSetterSignatureAccess() {
@@ -14013,7 +14013,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getSetterSignatureAccess().getRule();
 	}
 	
-	//// Spec ง10.7.1 / ง10.7.3
+	//// Spec ยง10.7.1 / ยง10.7.3
 	//ConstructorSignature:
 	//    (isConst?='const')? name=ConstructorName parameters=FormalParameterList;
 	public ConstructorSignatureElements getConstructorSignatureAccess() {
@@ -14034,7 +14034,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getConstructorNameAccess().getRule();
 	}
 	
-	//// Spec ง10.7.1: <redirection> ::= ':' this ('.' <identifier>)? <arguments>
+	//// Spec ยง10.7.1: <redirection> ::= ':' this ('.' <identifier>)? <arguments>
 	//Redirection:
 	//    ':' 'this' ('.' constructorId=Identifier)? args=Arguments;
 	public RedirectionElements getRedirectionAccess() {
@@ -14085,7 +14085,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getFieldInitializerAccess().getRule();
 	}
 	
-	//// Spec ง10.7.1
+	//// Spec ยง10.7.1
 	//InitializerExpression returns Expression:
 	//    Expression;
 	public InitializerExpressionElements getInitializerExpressionAccess() {
@@ -14106,7 +14106,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getAssertInitializerAccess().getRule();
 	}
 	
-	//// Spec ง10.7.2
+	//// Spec ยง10.7.2
 	//FactoryConstructorSignature:
 	//    (isConst?='const')? 'factory' name=ConstructorName parameters=FormalParameterList;
 	public FactoryConstructorSignatureElements getFactoryConstructorSignatureAccess() {
@@ -14128,7 +14128,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getRedirectingFactoryConstructorSignatureAccess().getRule();
 	}
 	
-	//// Spec ง10.7.2: <constructorDesignation> ::= <typeIdentifier> | <qualifiedName> | <typeName> <typeArguments> ('.' <identifier>)?
+	//// Spec ยง10.7.2: <constructorDesignation> ::= <typeIdentifier> | <qualifiedName> | <typeName> <typeArguments> ('.' <identifier>)?
 	//ConstructorDesignation:
 	//    name=TypeNameString typeArguments=TypeArguments ('.' constructorId=Identifier)? |
 	//    name=QualifiedName |
@@ -14141,7 +14141,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getConstructorDesignationAccess().getRule();
 	}
 	
-	//// Spec ง10.9: <superclass> ::= extends <typeNotVoid> <mixins>? | <mixins>
+	//// Spec ยง10.9: <superclass> ::= extends <typeNotVoid> <mixins>? | <mixins>
 	//Superclass:
 	//    'extends' type=TypeNotVoid (mixins=Mixins)? |
 	//    mixins=Mixins;
@@ -14163,7 +14163,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getMixinsAccess().getRule();
 	}
 	
-	//// Spec ง10.10
+	//// Spec ยง10.10
 	//Interfaces:
 	//    'implements' types+=TypeNotVoid (',' types+=TypeNotVoid)*;
 	public InterfacesElements getInterfacesAccess() {
@@ -14178,7 +14178,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * 12. MIXINS
 	// * ========================================================================= */
 	///*
-	// * Spec ง12.3
+	// * Spec ยง12.3
 	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
 	// * Supports Dart 3.0 classModifiers and optional 'mixin' modifier on mixin application classes.
 	// */
@@ -14199,7 +14199,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง12.2
+	// * Spec ยง12.2
 	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Class Modifiers spec]
 	// * Supports optional 'base' modifier on mixin declarations.
 	// */
@@ -14233,7 +14233,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	///* =========================================================================
 	// * 14. ENUMS
 	// * ========================================================================= */
-	//// Supports both Spec ง14 simple enums and Dart enhanced enums
+	//// Supports both Spec ยง14 simple enums and Dart enhanced enums
 	//EnumDeclaration:
 	//    (metadata+=Metadata)* 'enum' name=Identifier (typeParameters=TypeParameters)?
 	//    (interfaces=Interfaces)?
@@ -14289,7 +14289,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * 16. METADATA
 	// * ========================================================================= */
 	///*
-	// * Spec ง16
+	// * Spec ยง16
 	// * <metadata> ::= ('@' <metadatum>)*
 	// * <metadatum> ::= <identifier> | <qualifiedName> | <constructorDesignation> <arguments>
 	// */
@@ -14311,7 +14311,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * 17. EXPRESSIONS
 	// * ========================================================================= */
 	///*
-	// * Spec ง17
+	// * Spec ยง17
 	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
 	// * Added PatternAssignment (outerPattern '=' expression).
 	// */
@@ -14351,7 +14351,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17
+	// * Spec ยง17
 	// * <primary> ::= <thisExpression>
 	// * | super <unconditionalAssignableSelector>
 	// * | super <argumentPart>
@@ -14469,7 +14469,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getSwitchExpressionCaseAccess().getRule();
 	}
 	
-	//// Spec ง17.5: Numbers
+	//// Spec ยง17.5: Numbers
 	//NumericLiteral returns Expression:
 	//    {NumberLiteral} (
 	//        intValue=INT (decimalPart=DOT_NUMBER)? |
@@ -14486,7 +14486,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17.7 Strings
+	// * Spec ยง17.7 Strings
 	// * <stringLiteral> ::= (<multilineString> | <singleLineString>)+
 	// * Note: ANTLR 3 does not support stateful lexer modes for nested ${...} quotes,
 	// * so single-line, multi-line, raw, and adjacent strings are tokenized as string parts.
@@ -14502,7 +14502,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17.8
+	// * Spec ยง17.8
 	// * <symbolLiteral> ::= '#' (<identifier> ('.' <identifier>)* | <operator> | void)
 	// */
 	//SymbolLiteral:
@@ -14516,7 +14516,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17.9 Collection Literals
+	// * Spec ยง17.9 Collection Literals
 	// * If ':' is present it is a map entry; otherwise it is a set or list element
 	// */
 	//CollectionElement:
@@ -14584,7 +14584,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getForElementAccess().getRule();
 	}
 	
-	//// Spec ง17.10: Throw
+	//// Spec ยง17.10: Throw
 	//ThrowExpression:
 	//    {ThrowExpression} 'throw' expression=Expression;
 	public ThrowExpressionElements getThrowExpressionAccess() {
@@ -14605,7 +14605,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getThrowExpressionWithoutCascadeAccess().getRule();
 	}
 	
-	//// Spec ง17.11: Function Expressions
+	//// Spec ยง17.11: Function Expressions
 	//FunctionExpression:
 	//    signature=FormalParameterPart body=FunctionExpressionBody;
 	public FunctionExpressionElements getFunctionExpressionAccess() {
@@ -14628,7 +14628,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17.15.1
+	// * Spec ยง17.15.1
 	// * <arguments> ::= '(' (<argumentList> ','?)? ')'
 	// * <argumentList> ::= <namedArgument> (',' <namedArgument>)* | <expressionList> (',' <namedArgument>)*
 	// * <namedArgument> ::= <label> <expression>
@@ -14668,7 +14668,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getNamedArgumentAccess().getRule();
 	}
 	
-	//// Spec ง17.21.2: Cascades
+	//// Spec ยง17.21.2: Cascades
 	//CascadeExpression returns Expression:
 	//    ConditionalExpression (
 	//        {Cascade.receiver=current}
@@ -14727,7 +14727,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getCascadeAssignmentAccess().getRule();
 	}
 	
-	//// Spec ง17.23: Assignment
+	//// Spec ยง17.23: Assignment
 	//AssignmentExpression returns Expression:
 	//    {Assignment} left=AssignableExpression operator=AssignmentOperator right=Expression;
 	public AssignmentExpressionElements getAssignmentExpressionAccess() {
@@ -14749,7 +14749,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17.23
+	// * Spec ยง17.23
 	// * <assignmentOperator> ::= '=' | <compoundAssignmentOperator>
 	// * <compoundAssignmentOperator> ::= '*=' | '/='| '~/=' | '%='| '+='| '-='| '<<='| '>>>='| '>>='| '&='| '^='| '|='| '??='
 	// */
@@ -14763,7 +14763,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getAssignmentOperatorAccess().getRule();
 	}
 	
-	//// Spec ง17.24: Conditional
+	//// Spec ยง17.24: Conditional
 	//ConditionalExpression returns Expression:
 	//    IfNullExpression ({Conditional.condition=current} '?' thenExpr=ExpressionWithoutCascade ':' elseExpr=ExpressionWithoutCascade)?;
 	public ConditionalExpressionElements getConditionalExpressionAccess() {
@@ -14774,7 +14774,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getConditionalExpressionAccess().getRule();
 	}
 	
-	//// Spec ง17.25: If-null
+	//// Spec ยง17.25: If-null
 	//IfNullExpression returns Expression:
 	//    LogicalOrExpression ({IfNull.left=current} '??' right=LogicalOrExpression)*;
 	public IfNullExpressionElements getIfNullExpressionAccess() {
@@ -14785,7 +14785,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getIfNullExpressionAccess().getRule();
 	}
 	
-	//// Spec ง17.26: Logical Boolean
+	//// Spec ยง17.26: Logical Boolean
 	//LogicalOrExpression returns Expression:
 	//    LogicalAndExpression ({LogicalOr.left=current} '||' right=LogicalAndExpression)*;
 	public LogicalOrExpressionElements getLogicalOrExpressionAccess() {
@@ -14806,7 +14806,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getLogicalAndExpressionAccess().getRule();
 	}
 	
-	//// Spec ง17.27: Equality
+	//// Spec ยง17.27: Equality
 	//EqualityExpression returns Expression:
 	//    (SuperTarget {Equality.left=current} operator=('==' | '!=') right=RelationalExpression) |
 	//    RelationalExpression ({Equality.left=current} operator=('==' | '!=') right=RelationalExpression)?;
@@ -14819,7 +14819,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17.28
+	// * Spec ยง17.28
 	// * <relationalExpression> ::= <bitwiseOrExpression> (<typeTest> | <typeCast> | <relationalOperator> <bitwiseOrExpression>)?
 	// * | super <relationalOperator> <bitwiseOrExpression>
 	// * <relationalOperator> ::= '>=' | '>' | '<=' | '<'
@@ -14838,7 +14838,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getRelationalExpressionAccess().getRule();
 	}
 	
-	//// Spec ง17.29: Bitwise
+	//// Spec ยง17.29: Bitwise
 	//BitwiseOrExpression returns Expression:
 	//    (SuperTarget ({BitwiseOr.left=current} '|' right=BitwiseXorExpression)+) |
 	//    BitwiseXorExpression ({BitwiseOr.left=current} '|' right=BitwiseXorExpression)*;
@@ -14872,7 +14872,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getBitwiseAndExpressionAccess().getRule();
 	}
 	
-	//// Spec ง17.30: Shift
+	//// Spec ยง17.30: Shift
 	//ShiftExpression returns Expression:
 	//    (SuperTarget ({Shift.left=current} operator=ShiftOperator right=AdditiveExpression)+) |
 	//    AdditiveExpression ({Shift.left=current} operator=ShiftOperator right=AdditiveExpression)*;
@@ -14894,7 +14894,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getShiftOperatorAccess().getRule();
 	}
 	
-	//// Spec ง17.31: Additive
+	//// Spec ยง17.31: Additive
 	//AdditiveExpression returns Expression:
 	//    (SuperTarget ({Additive.left=current} operator=('+' | '-') right=MultiplicativeExpression)+) |
 	//    MultiplicativeExpression ({Additive.left=current} operator=('+' | '-') right=MultiplicativeExpression)*;
@@ -14906,7 +14906,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getAdditiveExpressionAccess().getRule();
 	}
 	
-	//// Spec ง17.32: Multiplicative
+	//// Spec ยง17.32: Multiplicative
 	//MultiplicativeExpression returns Expression:
 	//    (SuperTarget ({Multiplicative.left=current} operator=('*' | '/' | '%' | '~/') right=UnaryExpression)+) |
 	//    UnaryExpression ({Multiplicative.left=current} operator=('*' | '/' | '%' | '~/') right=UnaryExpression)*;
@@ -14919,7 +14919,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17.33
+	// * Spec ยง17.33
 	// * <unaryExpression> ::= <prefixOperator> <unaryExpression>
 	// * | <awaitExpression>
 	// * | <postfixExpression>
@@ -14950,7 +14950,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17.35
+	// * Spec ยง17.35
 	// * <postfixExpression> ::= <assignableExpression> <postfixOperator> | <primary> <selector>*
 	// * <postfixOperator> ::= <incrementOperator>
 	// * <constructorInvocation> ::= <typeName> <typeArguments> '.' <identifier> <arguments>
@@ -14986,7 +14986,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getPostfixExpressionAccess().getRule();
 	}
 	
-	//// Spec ง17.36 (PostfixExpression alias)
+	//// Spec ยง17.36 (PostfixExpression alias)
 	//AssignableExpression returns Expression:
 	//    PostfixExpression;
 	public AssignableExpressionElements getAssignableExpressionAccess() {
@@ -14997,7 +14997,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getAssignableExpressionAccess().getRule();
 	}
 	
-	//// Spec ง17.38: Identifier Reference
+	//// Spec ยง17.38: Identifier Reference
 	//Identifier:
 	//    ID | BuiltInIdentifier | OtherIdentifier;
 	public IdentifierElements getIdentifierAccess() {
@@ -15029,7 +15029,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17.38
+	// * Spec ยง17.38
 	// * <qualifiedName> ::= <typeIdentifier> '.' <identifier> | <typeIdentifier> '.' <typeIdentifier> '.' <identifier>
 	// */
 	//QualifiedName:
@@ -15076,7 +15076,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getBuiltInIdentifierAccess().getRule();
 	}
 	
-	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง17.38]
+	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ยง17.38]
 	//// Added Dart 3.0 contextual keywords 'base', 'sealed', and 'when'.
 	//OtherIdentifierNotType:
 	//    'async' | 'base' | 'hide' | 'of' | 'on' | 'sealed' | 'show' | 'sync' | 'await' | 'when' | 'yield';
@@ -15099,7 +15099,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง17.39 and Spec ง17.40
+	// * Spec ยง17.39 and Spec ยง17.40
 	// * <typeTest> ::= <isOperator> <typeNotVoid>
 	// * <isOperator> ::= is '!'?
 	// * <typeCast> ::= <asOperator> <typeNotVoid>
@@ -15164,7 +15164,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getNonLabelledStatementAccess().getRule();
 	}
 	
-	//// Spec ง18.2: <expressionStatement> ::= <expression>? ';'
+	//// Spec ยง18.2: <expressionStatement> ::= <expression>? ';'
 	//ExpressionStatement:
 	//    {ExpressionStatement} (expression=Expression)? ';';
 	public ExpressionStatementElements getExpressionStatementAccess() {
@@ -15176,7 +15176,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง18.3
+	// * Spec ยง18.3
 	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Patterns spec]
 	// * Supports PatternVariableDeclaration alongside standard VariableDeclaration.
 	// */
@@ -15192,11 +15192,11 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง18.4 - LocalFunctionDeclaration
+	// * Spec ยง18.4 - LocalFunctionDeclaration
 	// * [Disambiguation Note: LocalFunctionDeclaration is defined inline inside NonLabelledStatement
 	// * with a syntactic predicate ('=>') on the header so body syntax errors stay inside the block.]
 	// */
-	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง18.5 & Dart 3.0 Patterns spec]
+	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ยง18.5 & Dart 3.0 Patterns spec]
 	//IfStatement:
 	//    'if' '(' condition=Expression ('case' guardedPattern=GuardedPattern)? ')' thenStatement=Statement ('else' elseStatement=Statement)?;
 	public IfStatementElements getIfStatementAccess() {
@@ -15207,7 +15207,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getIfStatementAccess().getRule();
 	}
 	
-	//// Spec ง18.6
+	//// Spec ยง18.6
 	//ForStatement:
 	//    (isAwait?='await')? 'for' '(' forLoopParts=ForLoopParts ')' body=Statement;
 	public ForStatementElements getForStatementAccess() {
@@ -15229,7 +15229,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getForLoopPartsAccess().getRule();
 	}
 	
-	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง18.6 & Dart 3.0 Patterns spec]
+	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ยง18.6 & Dart 3.0 Patterns spec]
 	//ForInLoopParts:
 	//    (metadata+=Metadata)*
 	//    (
@@ -15286,7 +15286,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getSwitchStatementAccess().getRule();
 	}
 	
-	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ง18.9 & Dart 3.0 Patterns spec]
+	//// [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g ยง18.9 & Dart 3.0 Patterns spec]
 	//SwitchCase:
 	//    (labels+=Label)* 'case' pattern=GuardedPattern ':' (statements+=Statement)*;
 	public SwitchCaseElements getSwitchCaseAccess() {
@@ -15587,7 +15587,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getTryStatementAccess().getRule();
 	}
 	
-	//// Spec ง18.11.1
+	//// Spec ยง18.11.1
 	//CatchClause:
 	//    'catch' '(' exception=Identifier (',' stackTrace=Identifier)? ')' block=Block |
 	//    'on' type=TypeNotVoid ('catch' '(' exception=Identifier (',' stackTrace=Identifier)? ')')? block=Block;
@@ -15649,7 +15649,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getContinueStatementAccess().getRule();
 	}
 	
-	//// Spec ง18.16: <yieldStatement> ::= yield <expression> ';'
+	//// Spec ยง18.16: <yieldStatement> ::= yield <expression> ';'
 	//YieldStatement:
 	//    {YieldStatement} 'yield' expression=Expression ';';
 	public YieldStatementElements getYieldStatementAccess() {
@@ -15660,7 +15660,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 		return getYieldStatementAccess().getRule();
 	}
 	
-	//// Spec ง18.17: <yieldEachStatement> ::= yield '*' <expression> ';'
+	//// Spec ยง18.17: <yieldEachStatement> ::= yield '*' <expression> ';'
 	//YieldEachStatement:
 	//    {YieldEachStatement} 'yield' '*' expression=Expression ';';
 	public YieldEachStatementElements getYieldEachStatementAccess() {
@@ -15672,7 +15672,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง18.18
+	// * Spec ยง18.18
 	// * <assertStatement> ::= <assertion> ';'
 	// * <assertion> ::= assert '(' <expression> (',' <expression> )? ','? ')'
 	// */
@@ -15690,7 +15690,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * 19. LIBRARIES AND SCRIPTS
 	// * ========================================================================= */
 	///*
-	// * Spec ง19
+	// * Spec ยง19
 	// * <topLevelDeclaration> ::= <classDeclaration>
 	// * | <mixinDeclaration>
 	// * | <extensionDeclaration>
@@ -15885,7 +15885,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง19.7
+	// * Spec ยง19.7
 	// * <uri> ::= <stringLiteral>
 	// * <configurableUri> ::= <uri> <configurationUri>*
 	// * <configurationUri> ::= if '(' <uriTest> ')' <uri>
@@ -15925,7 +15925,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	// * 20. TYPES
 	// * ========================================================================= */
 	///*
-	// * Spec ง20.1 Static Types
+	// * Spec ยง20.1 Static Types
 	// * [Dart 3.0 Extension - beyond downloaded PDF spec, aligned with Dart.g & Dart 3.0 Records spec]
 	// * Added RecordType to TypeNotVoid and TypeNotFunction.
 	// *
@@ -16154,7 +16154,7 @@ public class DartGrammarAccess extends AbstractElementFinder.AbstractGrammarElem
 	}
 	
 	///*
-	// * Spec ง20.3
+	// * Spec ยง20.3
 	// * <typeAlias> ::= typedef <typeIdentifier> <typeParameters>? '=' <type> ';' | typedef <functionTypeAlias>
 	// */
 	//TypeAlias:
