@@ -3,20 +3,19 @@
  * that it was really complex and most of all it forced me to write rules that were pretty different
  * from the original specifications(so they were harder to understand and mantain).
  * 
- * GenAI statement
+ * GenAI statement( https://www.unibo.it/it/ateneo/statuto-norme-strategie-bilanci/intelligenza-artificiale/Casi-uso-GenAI-comunita-studentesca-valutazione )
  * For writing the code included in this project GenAI tools were used mainly with the goal 
  * of supporting the translation of the official dart 3 specifications productions written in the EBNF format 
  * into the xtext grammar. The GenAI tools were mainly used to check the coherency of all the rules and helping it 
  * been as close as possible to the original specifications. I take responsibility for all the modifications i made 
  * due to the GenAI tools advices.
- * Tools: Claude Sonnet
- * Queries/use period: 1/2/2026 - 1/5/2026
+ * Tools/Queries/use period: Claude Sonnet(1/2/2026 - 1/5/2026), Gemini 4 Hydrogen (12/2026)
  * Reason: The grammar of a general purpose programming language is really complex, its hard for a single person to translate such big grammar in such short time
  * . The GenAI tools helped me spot mistakes, fix them quicker and reducing the time required to complete the project.
  *
  * Dart 3.0 Extensions & Spec Divergence Notice:
- * While this grammar is based on the downloaded Dart Language Specification PDF draft
- * (in 'official specs/'), that PDF draft does not yet include several released Dart 3.0
+ * While this grammar is based on the Dart Language Specification PDF draft, 
+ *  that PDF draft does not yet include several released Dart 3.0
  * constructs. To support those features cleanly, the sections marked with
  * '[Dart 3.0 Extension - beyond downloaded PDF spec]' implement released Dart 3.0 rules
  * using the official dart-lang/sdk reference ANTLR grammar (tools/spec_parser/Dart.g) and
