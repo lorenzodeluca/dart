@@ -1,0 +1,4 @@
+/* Hide the top-right Slidev Goto/chapters dialog */
+#slidev-goto-dialog {
+  display: none !important;
+}
