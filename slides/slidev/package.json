@@ -1,0 +1,16 @@
+{
+  "name": "dart-parser-xtext-slides",
+  "private": true,
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build --out dist && node -e \"const fs=require('fs'); fs.copyFileSync('dist/index.html', '../Presentazione.html');\"",
+    "export": "slidev export"
+  },
+  "dependencies": {
+    "@slidev/cli": "^51.0.0",
+    "@slidev/theme-default": "latest"
+  },
+  "devDependencies": {
+    "vite-plugin-singlefile": "^2.0.0"
+  }
+}

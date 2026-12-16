@@ -83,9 +83,6 @@ InitializedIdentifier:
 
 /*
  * Spec §9
- * [Disambiguation Note: External FunctionDeclaration is matched in TopLevelDeclaration, while
- * body-bearing FunctionDeclaration is factored into TopLevelCallable as the final alternative of
- * TopLevelDeclaration so body syntax errors report locally without backtracking.]
  */
 
 FormalParameterPart:
@@ -184,9 +181,6 @@ DefaultNamedParameter:
 
 /*
  * Spec §10.1
- * Extends the PDF draft production (<classDeclaration> ::= abstract? class ...) with
- * Dart 3.0 classModifiers (sealed | abstract? (base | interface | final)?) and
- * mixinClassModifiers (abstract? base? mixin).
  */
 ClassDeclaration:
     MixinApplicationClass |
@@ -308,7 +302,7 @@ FunctionSignatureInDecl:
 StaticFinalDeclaration:
     name=Identifier '=' expression=Expression;
 
-// Spec §10.2.1 (split '>', '[]' tokens so nested generics and empty list literals lex cleanly)
+// Spec §10.2.1 
 Operator:
     '~' | '==' | '[' ']' '=' | '[' ']' | '*' | '/' | '%' | '~/' | '+' | '-' | '<<' | '>' '>' '>' | '>' '>' | '&' | '^' | '|' | '>=' | '>' | '<=' | '<';
 
@@ -1179,11 +1173,9 @@ terminal SCRIPT_TAG:
 
 /* =========================================================================
  * 22. DART 3.0 EXTENSIONS (BEYOND DOWNLOADED PDF SPEC)
- * [Dart 3.0 Extension - beyond downloaded PDF spec]
  * ========================================================================= */
 
 /*
- * [Dart 3.0 Extension - beyond downloaded PDF spec]
  * Record literals: (), (expr,), (label: expr,?), and multi-field records.
  * Single unnamed expressions without a trailing comma fall through to ParenthesizedExpression.
  */
@@ -1203,7 +1195,6 @@ RecordFieldPositional returns RecordField:
     value=Expression;
 
 /*
- * [Dart 3.0 Extension - beyond downloaded PDF spec]
  * Record types: (), (T,), (T1, T2), ({T name}), (T1, {T2 name}), optionally nullable ('?').
  * Single positional fields require a trailing comma to match Dart 3 record syntax.
  */
@@ -1226,7 +1217,6 @@ RecordTypeNamedField:
     (metadata+=Metadata)* type=Type name=Identifier;
 
 /*
- * [Dart 3.0 Extension - beyond downloaded PDF spec]
  * Switch expressions: switch (expr) { guardedPattern => expr, ... }
  */
 SwitchExpression returns Expression:
@@ -1237,7 +1227,6 @@ SwitchExpressionCase:
     pattern=GuardedPattern '=>' expression=Expression;
 
 /*
- * [Dart 3.0 Extension - beyond downloaded PDF spec]
  * Patterns, pattern assignments, pattern variable declarations, and guarded patterns.
  */
 PatternAssignment returns Expression:
